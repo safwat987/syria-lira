@@ -166,7 +166,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
       <a class="sb" id="wa" target="_blank" rel="noopener">شارك على واتساب</a>
       <a class="sb" id="tgm" target="_blank" rel="noopener">تلغرام</a>
       <button class="sb" id="img">صورة سعر اليوم</button>
-      <button class="sb" id="inst" hidden>ثبّت الموقع على الموبايل</button>
+      <button class="sb" id="inst">ثبّت الموقع على الموبايل</button>
     </div>
   </div>
   <div class="conv">
@@ -246,6 +246,11 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 </div></section>
 </main>
 
+<div class="modal" id="imod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="iT" style="text-align:start">
+  <h2 id="iT" style="font-size:22px;margin-bottom:10px">ثبّت ليرتنا على الموبايل</h2>
+  <div id="iBody"></div>
+  <button class="btn s" id="iX">تمام</button>
+</div></div>
 <div class="modal" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="صورة سعر اليوم">
   <img id="mImg" alt="صورة فيها سعر الدولار واليورو اليوم">
   <p class="note" id="mHint">اضغط مطولاً على الصورة (أو كبسة يمين) واحفظها، وبعدين نزّلها وين ما بدك.</p>
@@ -424,8 +429,19 @@ async function loadLive(){
   }catch(e){}
 }
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.ph){const sp=document.createElement("span");sp.className="ph";sp.setAttribute("aria-hidden","true");sp.textContent=t.dataset.ph;t.replaceWith(sp)}},true);
-let dpr=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dpr=e;$("inst").hidden=false});
-$("inst").onclick=async()=>{if(!dpr)return;dpr.prompt();try{await dpr.userChoice}catch(e){}dpr=null;$("inst").hidden=true};
+let dpr=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dpr=e});
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(standalone()||window.self!==window.top)$("inst").hidden=true;
+window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
+$("inst").onclick=async()=>{
+  if(dpr){dpr.prompt();try{const c=await dpr.userChoice;if(c&&c.outcome==="accepted")$("inst").hidden=true}catch(e){}dpr=null;return}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  const steps=ios?["افتح الموقع بـ Safari (إذا كنت فاتحو من واتساب أو إنستغرام، اكبس على النقاط واختار فتح بـ Safari).","اكبس على زر المشاركة تحت (المربع مع السهم لفوق).","انزل واختار «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة»."]:["افتح الموقع بـ Chrome (إذا كنت فاتحو من واتساب أو فيسبوك، اكبس على النقاط واختار فتح بالمتصفح).","اكبس على النقاط التلاتة ⋮ فوق.","اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."];
+  $("iBody").innerHTML="<ol style='padding-inline-start:20px;margin:0 0 14px'>"+steps.map(x=>"<li style='margin-bottom:8px'>"+x+"</li>").join("")+"</ol><p class='note'>بعدها بتطلع أيقونة العقاب على شاشتك، وبيفتح الموقع متل تطبيق.</p>";
+  $("imod").hidden=false;$("iX").focus()};
+$("iX").onclick=()=>{$("imod").hidden=true};$("imod").onclick=e=>{if(e.target.id==="imod")$("imod").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("imod").hidden=true});
+if("serviceWorker" in navigator&&window.self===window.top&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 async function loadArchive(){
   if(window.self!==window.top)return;
   try{const t=await fetch("data/daily.csv",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()});
