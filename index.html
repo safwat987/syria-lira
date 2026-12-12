@@ -254,7 +254,7 @@ let old=false,mk=true,cc="USD",rg="M";
 const $=id=>document.getElementById(id);
 const f=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d??2,minimumFractionDigits:0});
 const k=n=>old?n*100:n;
-const dg=n=>{const v=Math.abs(k(n));return old?(v<10?2:0):(v<1?4:v<10?3:2)};
+const dg=n=>{const v=Math.abs(k(n));return old||v>=1000?(v<10?2:0):(v<1?4:v<10?3:2)};
 const fk=n=>f(k(n),dg(n));
 const unit=()=>old?"ليرة قديمة":"ليرة جديدة";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
