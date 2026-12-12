@@ -468,10 +468,12 @@ async function makeImg(){
   const V=val(hc),nd=v=>v<10?3:v>=1000?0:2;x.font=F(700,56);x.fillText("سعر "+HC[hc][0]+" في دمشق",Wd/2,290);
   x.font=F(400,32,'"IBM Plex Sans Arabic",sans-serif');x.fillStyle="#c9c3ad";x.fillText(updLabel(),Wd/2,340);
   x.fillStyle="#b9a779";x.font=F(700,hc==="G21"?170:190);x.fillText(f(+V[1],nd(+V[1])),Wd/2,535);
-  x.fillStyle="#edebe0";x.font=F(400,36,'"IBM Plex Sans Arabic",sans-serif');x.fillText("ليرة جديدة · مبيع · "+f(V[1]*100,0)+" ليرة قديمة",Wd/2,600);
+  x.fillStyle="#edebe0";x.font=F(400,36,'"IBM Plex Sans Arabic",sans-serif');x.fillText("مبيع بالليرة الجديدة · شراء "+f(+V[0],nd(+V[0])),Wd/2,600);
   const row=(lbl,val,y)=>{x.fillStyle="rgba(185,167,121,.12)";x.fillRect(110,y-62,860,92);x.textAlign="right";x.fillStyle="#edebe0";x.font=F(500,40,'"IBM Plex Sans Arabic",sans-serif');x.fillText(lbl,930,y);x.textAlign="left";x.fillStyle="#b9a779";x.font=F(700,52);x.fillText(val,150,y+4);x.textAlign="center"};
-  const RS=[["USD","الدولار · مبيع",S.cur.USD[1]],["EUR","اليورو · مبيع",S.cur.EUR[1]],["G21","غرام دهب عيار 21",S.gold.G21[1]]].filter(r=>r[0]!==hc).slice(0,2);
-  const RR=[[({USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"})[hc]+" · شراء",+V[0]],...RS.map(r=>[r[1],+r[2]])];RR.forEach((r,i)=>row(r[0],f(r[1],nd(r[1])),745+i*110));
+  const NM={USD:"الدولار",EUR:"اليورو",TRY:"الليرة التركية",G21:"غرام دهب 21"};const RR=["USD","EUR","TRY","G21"].filter(c=>c!==hc).map(c=>[NM[c],val(c)]);
+  RR.forEach((r,i)=>{const y=745+i*110;x.fillStyle="rgba(185,167,121,.12)";x.fillRect(110,y-62,860,92);x.textAlign="right";x.fillStyle="#edebe0";x.font=F(500,38,'"IBM Plex Sans Arabic",sans-serif');x.fillText(r[0],930,y);
+   [[r[1][0],"شراء",470],[r[1][1],"مبيع",150]].forEach(q=>{x.textAlign="left";x.fillStyle="#c9c3ad";x.font=F(400,20,'"IBM Plex Sans Arabic",sans-serif');x.fillText(q[1],q[2],y-30);x.fillStyle="#b9a779";x.font=F(700,44);x.fillText(f(+q[0],nd(+q[0])),q[2],y+14)})});
+  x.textAlign="center";
   if(S.fx){const yG=1125,items=[["اليورو بالدولار","$"+f(1/S.fx.EUR,3)],["الدولار بالتركي","₺"+f(S.fx.TRY,2)],["أونصة الدهب","$"+f(S.oz,0)]];
    x.textAlign="center";x.fillStyle="#c9c3ad";x.font=F(400,26,'"IBM Plex Sans Arabic",sans-serif');x.fillText("الأسعار العالمية",Wd/2,yG-28);
    items.forEach((it,i)=>{const cx=930-i*290-130;x.strokeStyle="rgba(185,167,121,.45)";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx-130,yG-14,260,58,14):x.rect(cx-130,yG-14,260,58);x.stroke();
