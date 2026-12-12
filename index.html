@@ -104,6 +104,20 @@ footer a{color:var(--gold)}
 .mbox{background:var(--card);border-radius:18px;padding:16px;max-width:min(560px,100%);max-height:100%;overflow:auto;text-align:center}
 .mbox img{width:100%;height:auto;border-radius:12px;display:block}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+
+h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
+.spr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.spk{width:min(100%,280px);height:72px}.spk[hidden]{display:none}
+.bd{display:flex;flex-direction:column;gap:6px}
+.bdg{font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(237,235,224,.1);width:max-content}
+.bdg:empty{display:none}
+.bdg.up{color:#ff9aa6}.bdg.dn{color:#8fe0b5}.bdg.eq{color:#c9c3ad}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;border:1.5px solid rgba(185,167,121,.4);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:#c9c3ad}
+.tl b{font-size:20px;color:#edebe0;font-family:"HayyakumAllah","Reem Kufi",sans-serif}
+.tl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tl[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#002623}.tl[aria-pressed=true] b{color:#002623}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -124,14 +138,10 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 
 <header class="hero"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
-    <p class="kick">سعر الدولار في دمشق اليوم · السوق الموازية · مبيع</p>
+    <h1 class="kick" id="hKick">سعر الدولار في دمشق · السوق · مبيع</h1>
     <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div>
-    <h1>الدولار أغلى بـ <span id="hGap">15%</span> بالسوق من سعر المصرف المركزي</h1>
-    <div class="pair">
-      <div>اليورو (سوق)<b id="hEur">—</b></div>
-      <div>الدولار (رسمي)<b id="hOff">—</b></div>
-      <div>غرام دهب 21<b id="hG21">—</b></div>
-    </div>
+    <div class="spr"><svg class="spk" id="spk" role="img" aria-label="حركة السعر بآخر 7 أيام"></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
+    <div class="tiles" id="tiles" role="group" aria-label="اختار العملة"></div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
     <div class="share">
       <a class="sb" id="wa" target="_blank" rel="noopener">شارك على واتساب</a>
@@ -250,7 +260,9 @@ const KEY="syp-rates-v2";
 let S=JSON.parse(JSON.stringify(SNAP)),live=false,manual=false;
 try{const m=JSON.parse(localStorage.getItem(KEY)||"null");if(m){applyManual(m);manual=true}}catch(e){}
 function applyManual(m){S.cur.USD=[m.usdB,m.usdS,0];S.cur.EUR=[m.eurB,m.eurS,0];S.off.USD=[m.offB,m.offS];S.updText=m.updText}
-let old=false,mk=true,cc="USD",rg="M";
+let old=false,mk=true,cc="USD",rg="M",hc="USD";
+const HC={USD:["الدولار","دولار $"],EUR:["اليورو","يورو €"],TRY:["الليرة التركية","تركي ₺"],G21:["غرام الدهب عيار 21","دهب 21"]};
+const val=c=>c==="G21"?S.gold.G21:S.cur[c];
 const $=id=>document.getElementById(id);
 const f=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d??2,minimumFractionDigits:0});
 const k=n=>old?n*100:n;
@@ -268,9 +280,7 @@ function opts(){const o=['<option value="SYP">ليرة سورية</option>',...C
 opts();
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
-  $("hUsd").textContent=fk(U[1]);$("hUnit").textContent=unit();
-  $("hEur").textContent=fk(E[1]);$("hOff").textContent=fk(O[1]);$("hG21").textContent=fk(S.gold.G21[1]);
-  $("hGap").textContent=f((U[1]/O[1]-1)*100,0)+"%";
+  hero();
   $("hUpd").textContent=(live?"أسعار مباشرة · ":manual?"":"آخر تحديث: ")+updLabel();$("live").hidden=!live;
   $("subU").textContent=old?"بالليرة السورية القديمة، شراء ومبيع.":"بالليرة السورية الجديدة، شراء ومبيع.";
   const cards=[["الدولار الأمريكي","سوق موازية","",U],["اليورو","سوق موازية","",E],["الدولار الأمريكي","المصرف المركزي","o",O],["اليورو","المصرف المركزي","o",OE]];
@@ -284,6 +294,20 @@ function render(){
   $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}</h3><p>شراء ${fk(+c[1])} · مبيع <b>${fk(+c[2])}</b></p></div></div>`}).join("");
   shareLinks();conv();draw();
 }
+function hero(){
+  const r=val(hc);
+  $("hKick").textContent="سعر "+HC[hc][0]+" في دمشق · السوق · مبيع";
+  $("hUsd").textContent=fk(r[1]);$("hUnit").textContent=unit();
+  const ch=+r[2]||0,bD=$("bD");bD.className="bdg "+(ch>0?"up":ch<0?"dn":"eq");bD.textContent=ch===0?"● مستقر اليوم":(ch>0?"▲ ":"▼ ")+f(Math.abs(ch),2)+"% اليوم";
+  const h=HIST[hc],bM=$("bM"),sv=$("spk");
+  if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+"% بالشهر";
+    const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=260,H=60,n=D.length-1;
+    const P=D.map((v,i)=>[W-i*(W/n),H-(v-lo)/rg*H]);
+    sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="#b9a779" stroke-width="3" stroke-linejoin="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="#b9a779"/>`;sv.hidden=false}
+  else{bM.textContent="";sv.hidden=true}
+  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span>${HC[c][1]}</span><b>${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></button>`).join("");
+}
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tl");if(!b)return;hc=b.dataset.c;hero()});
 function rateOf(c,sell){if(c==="SYP")return 1;if(!mk&&S.off[c])return c==="EUR"?offEur()[sell?1:0]:S.off[c][sell?1:0];return S.cur[c][sell?1:0]}
 function conv(){
   const a=parseFloat($("amt").value)||0,fr=$("from").value,to=$("to").value;
@@ -372,7 +396,8 @@ async function loadLive(){
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
     S.upd=L.updated_at||S.upd;live=true;render();
-    for(const c of["USD","EUR"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d]}));if(arr.length>5)HIST[c]=arr}catch(e){}}
+    for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d]}));if(arr.length>5)HIST[c]=arr}catch(e){}}
+    hero();
     const last=YEAR[YEAR.length-1],today=S.upd.slice(0,10);if(today>last.d)YEAR.push({d:today,s:S.cur.USD[1]});
     draw();
   }catch(e){}
