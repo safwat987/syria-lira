@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safwat987.github.io/syria-lira/sitemap.xml
