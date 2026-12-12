@@ -23,7 +23,7 @@
 <meta property="og:title" content="Liratna: Syrian pound rate today">
 <meta property="og:description" content="Dollar, euro, Turkish lira and gold rates in Damascus, live every 5 minutes.">
 <meta property="og:url" content="https://safwat987.github.io/syria-lira/en/">
-<meta property="og:image" content="https://safwat987.github.io/syria-lira/og.png">
+<meta property="og:image" content="https://safwat987.github.io/syria-lira/en/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -789,8 +789,11 @@ setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
 }
 
 (function(){const t=document.getElementById("allc");if(t)t.addEventListener("click",()=>{const o=document.querySelector(".ct").classList.toggle("open");t.setAttribute("aria-expanded",o);t.textContent=o?t.dataset.l:t.dataset.m});
- const bn=document.querySelectorAll(".bnav a");if(!bn.length||!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)bn.forEach(x=>x.classList.toggle("on",x.getAttribute("href")==="#"+e.target.id))},{rootMargin:"-45% 0px -50% 0px"});
- bn.forEach(x=>{const s=document.querySelector(x.getAttribute("href"));if(s)io.observe(s)})})();
+ const bn=[...document.querySelectorAll(".bnav a")];if(!bn.length)return;const tg=bn.map(x=>document.querySelector(x.getAttribute("href")));let lock=0,rq=0;
+ const set=i=>bn.forEach((x,j)=>x.classList.toggle("on",j===i));
+ const upd=()=>{rq=0;if(Date.now()<lock)return;const y=innerHeight*.35;let k=0,bt=-1e9;tg.forEach((s,i)=>{const t=s?s.getBoundingClientRect().top:1e9;if(t<=y&&t>bt){bt=t;k=i}});set(k)};
+ addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
+ bn.forEach((x,i)=>x.addEventListener("click",()=>{set(i);lock=Date.now()+900;setTimeout(upd,950)}));upd()})();
 
 </script>
 </body>

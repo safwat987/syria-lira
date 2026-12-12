@@ -15,8 +15,12 @@ jobs:
           python-version: "3.12"
       - run: python scripts/archive.py
       - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0
+          pip install -q pillow fonttools brotli
+          python scripts/og.py
+      - run: |
           git config user.name "liratna-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/daily.csv
+          git add data/daily.csv og.png en/og.png
           git diff --cached --quiet || git commit -m "أرشيف سعر $(date -u +%F)"
           git push
