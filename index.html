@@ -137,6 +137,22 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .tl[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#002623}.tl[aria-pressed=true] b{color:#002623}
 .by{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(185,167,121,.35);color:var(--gold);font-weight:500}
 .by bdi{color:#edebe0;font-weight:700}
+
+#remit{background:var(--g2)}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:820px){.rc{grid-template-columns:minmax(0,1fr)}}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.seg2{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg2 button{all:unset;cursor:pointer;padding:12px 16px;font-size:15px}.seg2 button[aria-pressed=true]{background:var(--g3);color:#fff}
+.seg2 button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.big2{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:clamp(40px,7vw,64px);line-height:1.1;color:var(--gold)}
+.flow{display:grid;gap:10px;margin-top:18px}
+.st{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06)}
+.st i{font-style:normal;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#002623;font-weight:700}
+.st b{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:20px;color:#edebe0;direction:ltr}
+.st.loss{background:rgba(206,17,38,.18)}.st.loss b{color:#ff9aa6}
+.res{background:var(--g);color:#edebe0;border-radius:20px;padding:clamp(18px,3vw,28px);border-top:4px solid var(--gold)}
+.res .sub{color:#c9c3ad}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -188,6 +204,27 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 </div></header>
 
 <main>
+<section id="remit"><div class="w rc">
+<div>
+<h2>حاسبة الحوالات</h2>
+<p class="sub">قديش أخدت شركة الحوالة فعلياً؟ اكتب قديش دفعت وقديش وصل لأهلك.</p>
+<div class="fl">
+ <div><label for="ra">قديش دفعت كلّو (مع العمولة)</label><input id="ra" type="number" inputmode="decimal" value="200" min="0"></div>
+ <div><label for="rc">بأي عملة</label><select id="rc"></select></div>
+</div>
+<label for="rg">قديش وصل لأهلك بالليرة</label>
+<div class="fl"><div><input id="rg" type="number" inputmode="decimal" value="31200" min="0"></div>
+<div><div class="seg2" role="group" aria-label="نوع الليرة"><button id="rln" aria-pressed="true">جديدة</button><button id="rlo" aria-pressed="false">قديمة</button></div></div></div>
+<p class="note" id="rH"></p>
+</div>
+<div class="res">
+<p class="sub" style="margin:0">العمولة الحقيقية</p>
+<div class="big2" id="rOut">—</div>
+<p style="margin:4px 0 0;font-weight:700" id="rVd"></p>
+<div class="flow" id="rFlow"></div>
+<p class="note" style="color:#c9c3ad">أقل من 2% ممتاز، من 2 لـ 5% مقبول، أكتر من 5% غالي.</p>
+</div>
+</div></section>
 <section><div class="w">
   <h2>أسعار الدولار واليورو</h2>
   <p class="sub" id="subU">بالليرة السورية الجديدة، شراء ومبيع.</p>
@@ -318,7 +355,7 @@ function render(){
   const b=[["دولار · سوق","",U[1]],["دولار · رسمي","o",O[1]],["يورو · سوق","",E[1]],["يورو · رسمي","o",OE[1]]];
   $("bars").innerHTML=b.map(x=>`<div class="bar"><span>${x[0]}</span><i class="${x[1]}" style="width:${(x[2]/mx*100).toFixed(1)}%"></i><b>${fk(x[2])}</b></div>`).join("");
   $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}</h3><p>شراء ${fk(+c[1])} · مبيع <b>${fk(+c[2])}</b></p></div></div>`}).join("");
-  shareLinks();conv();draw();
+  shareLinks();conv();draw();remit();
 }
 function hero(){
   const r=val(hc);
@@ -450,6 +487,25 @@ async function loadArchive(){
     if(pts.length<5)return;
     const keep=YEAR.filter(p=>p.d<pts[0].d);YEAR.length=0;YEAR.push(...keep,...pts);draw()}catch(e){}
 }
+let rOld=false;const RK="syp-remit-v1";
+$("rc").innerHTML=CODES.map(c=>`<option value="${c}">${NAMES[c][0]} ${NAMES[c][1]}</option>`).join("");$("rc").value="EUR";
+try{const v=JSON.parse(localStorage.getItem(RK)||"null");if(v){$("ra").value=v.a;$("rc").value=v.c;$("rg").value=v.g;rOld=!!v.o;$("rln").setAttribute("aria-pressed",!rOld);$("rlo").setAttribute("aria-pressed",rOld)}}catch(e){}
+function remit(){
+  const c=$("rc").value;if(!S.cur[c])return;
+  const a=+$("ra").value||0,m=S.cur[c][1],g=(+$("rg").value||0)/(rOld?100:1),dd=m<10?3:2;
+  $("rH").textContent="سعر السوق هلق: "+f(m,dd)+" ليرة جديدة لكل "+NAMES[c][0]+".";
+  const ideal=a*m,eff=a?g/a:0,loss=ideal-g,pc=ideal?loss/ideal*100:0;
+  $("rOut").textContent=f(Math.max(pc,0),1)+"%";
+  const v=!a||!g?["اكتب الرقمين","#c9c3ad"]:pc<0?["أحسن من سعر السوق!","#8fe0b5"]:pc<2?["ممتاز","#8fe0b5"]:pc<5?["مقبول","#e8d9a8"]:["غالي، دوّر على شركة تانية","#ff9aa6"];
+  $("rVd").textContent=v[0];$("rVd").style.color=v[1];
+  const st=[["1","دفعت",f(a,2)+" "+NAMES[c][1],""],["2","سعر الشركة الحقيقي",f(eff,dd)+" ل.س",""],["3","سعر السوق",f(m,dd)+" ل.س",""],["!","كان لازم يوصل "+f(ideal,0)+"، وصل "+f(g,0),"-"+f(Math.max(loss,0),0)+" ل.س","loss"]];
+  $("rFlow").innerHTML=st.map(x=>`<div class="st ${x[3]}"><i>${x[0]}</i><span>${x[1]}</span><b>${x[2]}</b></div>`).join("");
+  try{localStorage.setItem(RK,JSON.stringify({a:$("ra").value,c,g:$("rg").value,o:rOld}))}catch(e){}
+}
+$("rln").onclick=()=>{if(rOld){rOld=false;$("rg").value=Math.round((+$("rg").value||0)/100)}tg("rln","rlo",true);remit()};
+$("rlo").onclick=()=>{if(!rOld){rOld=true;$("rg").value=Math.round((+$("rg").value||0)*100)}tg("rln","rlo",false);remit()};
+$("rc").addEventListener("change",()=>{const c=$("rc").value;$("rg").value=Math.round((+$("ra").value||0)*S.cur[c][1]*0.95*(rOld?100:1));remit()});
+for(const i of["ra","rg"])$(i).addEventListener("input",remit);
 render();loadLive();loadArchive();
 setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
 }
