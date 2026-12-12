@@ -421,7 +421,11 @@ async function makeImg(){
   x.fillStyle="#edebe0";x.font=F(400,36,'"IBM Plex Sans Arabic",sans-serif');x.fillText("ليرة جديدة · مبيع · "+f(S.cur.USD[1]*100,0)+" ليرة قديمة",Wd/2,685);
   const row=(lbl,val,y)=>{x.fillStyle="rgba(185,167,121,.12)";x.fillRect(110,y-62,860,92);x.textAlign="right";x.fillStyle="#edebe0";x.font=F(500,40,'"IBM Plex Sans Arabic",sans-serif');x.fillText(lbl,930,y);x.textAlign="left";x.fillStyle="#b9a779";x.font=F(700,52);x.fillText(val,150,y+4);x.textAlign="center"};
   row("الدولار · شراء",f(S.cur.USD[0]),800);row("اليورو · مبيع",f(S.cur.EUR[1]),910);row("الدولار الرسمي",f(S.off.USD[1]),1020);row("غرام دهب عيار 21",f(S.gold.G21[1],0),1130);
-  x.fillStyle="#988561";x.fillRect(0,Hd-90,Wd,90);x.fillStyle="#002623";x.font=F(500,30,'"IBM Plex Sans Arabic",sans-serif');x.fillText("المصدر: ليرتي liraty.com · الأسعار للاسترشاد",Wd/2,Hd-35);
+  x.fillStyle="#054239";x.fillRect(0,Hd-140,Wd,140);x.fillStyle="#b9a779";x.fillRect(0,Hd-140,Wd,6);
+  const SITE="safwat987.github.io/syria-lira";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');const w2=x.measureText(SITE).width;x.font=F(700,46);const w1=x.measureText("ليرتنا").width;const x0=(Wd-(w1+30+w2))/2;
+  x.textAlign="left";x.direction="ltr";x.fillStyle="#edebe0";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');x.fillText(SITE,x0,Hd-80);
+  x.direction="rtl";x.fillStyle="#b9a779";x.font=F(700,46);x.textAlign="right";x.fillText("ليرتنا",x0+w2+30+w1,Hd-78);
+  x.textAlign="center";x.fillStyle="#c9c3ad";x.font=F(400,24,'"IBM Plex Sans Arabic",sans-serif');x.fillText("مصدر البيانات: ليرتي liraty.com، الأسعار للاسترشاد",Wd/2,Hd-30);
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};
