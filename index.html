@@ -193,6 +193,8 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .shr{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);color:var(--g3);font-size:16px}.shr:hover{border-color:var(--gold);background:var(--g2)}.shr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sgo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sb2{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 8px;border-radius:12px;background:var(--g3);color:#fff;font-weight:700}.sb2:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.offl{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(185,167,121,.16);border:1.5px solid rgba(185,167,121,.5);color:#edebe0;font-size:14px}.offl::before{content:"⚠ ";color:var(--gold)}
+.chips button[hidden],.offl[hidden]{display:none}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -213,7 +215,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 
 <header class="hero"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
-    <h1 class="kick" id="hKick">سعر الدولار في دمشق · السوق · مبيع</h1>
+    <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">سعر الدولار في دمشق · السوق · مبيع</h1>
     <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div><p class="hbuy" id="hBuy"></p>
     <div class="spr"><svg class="spk" id="spk" role="img" aria-label="حركة السعر بآخر 7 أيام"></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label="اختار العملة"></div>
@@ -280,7 +282,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
       <button id="cE" aria-pressed="false">اليورو</button>
     </div>
     <div class="chips" role="group" aria-label="الفترة">
-      <button id="rM" aria-pressed="true">آخر شهر</button>
+      <button id="rD" aria-pressed="false" hidden>اليوم</button><button id="rM" aria-pressed="true">آخر شهر</button>
       <button id="rY" aria-pressed="false">من أول 2026</button>
     </div>
   </div>
@@ -362,7 +364,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
   <button class="btn s" id="sX" style="margin-top:14px">سكّر</button>
 </div></div>
 <div class="modal" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="صورة سعر اليوم">
-  <img id="mImg" alt="صورة فيها سعر الدولار واليورو اليوم">
+  <div class="seg2" role="group" aria-label="مقاس الصورة" style="margin-bottom:12px"><button id="fP" aria-pressed="true">بوست</button><button id="fS" aria-pressed="false">ستوري</button></div><img id="mImg" alt="صورة فيها سعر الدولار واليورو اليوم">
   <p class="note" id="mHint">اضغط مطولاً على الصورة (أو كبسة يمين) واحفظها، وبعدين نزّلها وين ما بدك.</p>
   <a class="btn" id="mDl" download hidden>نزّل الصورة</a><button class="btn s" id="mX">سكّر</button>
 </div></div>
@@ -394,6 +396,11 @@ const ps=s=>s.split(";").map(r=>{const[d,v]=r.split(",");return{d,s:+v}});
 const HIST={USD:ps(H30.USD),EUR:ps(H30.EUR)},YEAR=ps(HY);
 const KEY="syp-rates-v2";
 let S=JSON.parse(JSON.stringify(SNAP)),live=false,manual=false;
+const LK="syp-last-v1";let cached=false;
+try{const L0=JSON.parse(localStorage.getItem(LK)||"null");if(L0&&L0.upd&&Date.parse(L0.upd)>Date.parse(S.upd)&&L0.cur&&L0.cur.USD){Object.assign(S,L0);cached=true}}catch(e){}
+function ago(t){const m=Math.max(1,Math.round((Date.now()-Date.parse(t))/60000));if(m<60)return m===1?"دقيقة":m===2?"دقيقتين":m<=10?m+" دقايق":m+" دقيقة";const h=Math.round(m/60);if(h<24)return h===1?"ساعة":h===2?"ساعتين":h<=10?h+" ساعات":h+" ساعة";const d=Math.round(h/24);return d===1?"يوم":d===2?"يومين":d<=10?d+" أيام":d+" يوم"}
+function showOff(){if(live||manual||window.self!==window.top)return;$("offl").textContent=(navigator.onLine===false?"ما في نت هلق. ":"ما قدرنا نجيب الأسعار المباشرة هلق. ")+(cached?"عم نعرض آخر أسعار انحفظت على جهازك، من "+ago(S.upd)+".":"عم نعرض أسعار "+updLabel()+".");$("offl").hidden=false}
+window.addEventListener("online",()=>loadLive());
 try{const m=JSON.parse(localStorage.getItem(KEY)||"null");if(m){applyManual(m);manual=true}}catch(e){}
 function applyManual(m){S.cur.USD=[m.usdB,m.usdS,0];S.cur.EUR=[m.eurB,m.eurS,0];S.off.USD=[m.offB,m.offS];S.updText=m.updText}
 let old=false,mk=true,cc="USD",rg="M",hc="USD";
@@ -407,7 +414,7 @@ const fk=n=>f(k(n),dg(n));
 const unit=()=>old?"ليرة قديمة":"ليرة جديدة";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const MO=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
-const dl=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1];
+const dl=d=>d.length>10?d.slice(11,16):+d.slice(8,10)+" "+MO[+d.slice(5,7)-1];
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function updLabel(){if(S.updText)return S.updText;const t=new Date(S.upd);if(isNaN(t))return "";const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(t).reduce((a,x)=>(a[x.type]=x.value,a),{});const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);return DAYS[wd]+" "+(+p.day)+" "+MO[+p.month-1]+" "+p.year+"، الساعة "+p.hour+":"+p.minute+" بتوقيت دمشق"}
 const offEur=()=>S.off.EUR;
@@ -450,6 +457,9 @@ $("other").addEventListener("click",e=>{const b=e.target.closest(".shr");if(b)sh
 $("sX").onclick=()=>{$("smod").hidden=true};$("smod").onclick=e=>{if(e.target.id==="smod")$("smod").hidden=true};
 $("sIm").onclick=()=>{$("smod").hidden=true;makeImg(shc)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("smod").hidden=true});
+let imgStory=false,lastImg="USD";
+$("fP").onclick=()=>{imgStory=false;$("fP").setAttribute("aria-pressed",true);$("fS").setAttribute("aria-pressed",false);makeImg(lastImg,false)};
+$("fS").onclick=()=>{imgStory=true;$("fS").setAttribute("aria-pressed",true);$("fP").setAttribute("aria-pressed",false);makeImg(lastImg,true)};
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
@@ -491,7 +501,8 @@ function conv(){
   const offOnly=!mk&&[fr,to].some(c=>c!=="SYP"&&!S.off[c]);
   $("resNote").textContent=(mk?"بسعر السوق":"بالسعر الرسمي")+(fr===to?"":fr==="SYP"?" · سعر المبيع":" · سعر الشراء")+(offOnly?" · ما في سعر رسمي لهالعملة، استعملنا سعر السوق":"");
 }
-function series(){if(rg==="Y")return YEAR;return HIST[cc]}
+const DAY={};
+function series(){if(rg==="Y")return YEAR;if(rg==="D"&&DAY[cc])return DAY[cc];return HIST[cc]}
 function draw(){
   const sv=$("ch"),W=sv.clientWidth||700,Ht=300,P={t:28,b:30,l:14,r:56};
   const D=series(),v=D.map(x=>k(x.s)),T=D.map(x=>Date.parse(x.d));
@@ -502,27 +513,27 @@ function draw(){
   for(let i=0;i<4;i++){const y=lo+(hi-lo)*(i+.5)/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${W-P.r+6}" y="${Y(y)+4}" text-anchor="start" direction="ltr">${f(y,old?0:1)}</text>`}
   const pts=D.map((x,i)=>X(i)+","+Y(v[i])).join(" ");
   const L=D.length-1,n=W<500?3:6,step=Math.max(1,Math.ceil(D.length/n));
-  for(let i=0;i<D.length;i+=step)g+=`<text x="${X(i)}" y="${Ht-8}" text-anchor="middle">${rg==="Y"?MO[+D[i].d.slice(5,7)-1]:dl(D[i].d)}</text>`;
+  for(let i=0;i<D.length;i+=step)g+=`<text x="${X(i)}" y="${Ht-8}" text-anchor="middle">${rg==="Y"?MO[+D[i].d.slice(5,7)-1]:rg==="D"?D[i].d.slice(11,16):dl(D[i].d)}</text>`;
   g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="#988561" opacity=".18"/><polyline points="${pts}" fill="none" stroke="var(--g3)" stroke-width="2.5" stroke-linejoin="round"/>`;
   if(rg==="Y")g+=D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
   g+=`<circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
   const name=cc==="USD"?"الدولار":"اليورو",ch=(v[L]/v[0]-1)*100,mxv=Math.max(...v),mi=v.indexOf(mxv),mnv=Math.min(...v),ni=v.indexOf(mnv);
-  $("chT").textContent=name+(ch>=0?" ارتفع ":" انخفض ")+f(Math.abs(ch),1)+"% "+(rg==="Y"?"من أول 2026":"خلال آخر شهر");
+  $("chT").textContent=name+(ch>=0?" ارتفع ":" انخفض ")+f(Math.abs(ch),1)+"% "+(rg==="Y"?"من أول 2026":rg==="D"?"اليوم":"خلال آخر شهر");
   $("chS").textContent="من "+f(v[0],old?0:2)+" إلى "+f(v[L],old?0:2)+" "+unit()+". أعلى سعر "+f(mxv,old?0:2)+" ("+dl(D[mi].d)+")"+(rg==="Y"?"، وأدنى سعر "+f(mnv,old?0:2)+" ("+dl(D[ni].d)+").":".");
-  $("chN").textContent=rg==="Y"?"سعر مبيع الدولار بالسوق. لحد تشرين الأول قراءة وحدة بكل شهر من تقارير شام والعين وتلفزيون سوريا، وبعدها سعر يومي من ليرتي بينحفظ كل يوم بأرشيف الموقع.":"سعر المبيع بالسوق الموازية بدمشق، سعر واحد بكل يوم. المصدر: ليرتي.";
+  $("chN").textContent=rg==="D"?"سعر المبيع بالسوق بدمشق خلال اليوم، كل ساعة تقريباً. المصدر: ليرتي.":rg==="Y"?"سعر مبيع الدولار بالسوق. لحد تشرين الأول قراءة وحدة بكل شهر من تقارير شام والعين وتلفزيون سوريا، وبعدها سعر يومي من ليرتي بينحفظ كل يوم بأرشيف الموقع.":"سعر المبيع بالسوق الموازية بدمشق، سعر واحد بكل يوم. المصدر: ليرتي.";
   const mv=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left;let bi=0,bd=1e9;for(let i=0;i<=L;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;bi=i}}const i=bi;$("hv").setAttribute("visibility","visible");$("hl").setAttribute("x1",X(i));$("hl").setAttribute("x2",X(i));$("hc").setAttribute("cx",X(i));$("hc").setAttribute("cy",Y(v[i]));const t=$("tip");t.hidden=false;t.textContent="";const b=document.createElement("b");b.textContent=f(v[i],old?0:2);t.append(b," · "+dl(D[i].d)+(rg==="Y"?" "+D[i].d.slice(0,4):""));t.style.left=Math.max(70,Math.min(W-70,X(i)))+"px"};
   sv.onpointermove=mv;sv.onpointerdown=mv;sv.onpointerleave=()=>{$("hv").setAttribute("visibility","hidden");$("tip").hidden=true};
 }
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return "سعر الصرف بدمشق اليوم (سوق):\nالدولار: شراء "+f(U[0])+" · مبيع "+f(U[1])+" ليرة جديدة ("+f(U[1]*100,0)+" قديمة)\nاليورو: مبيع "+f(E[1])+" ليرة جديدة\nالرسمي: "+f(S.off.USD[1])+"\nغرام 21: "+f(S.gold.G21[1],0)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
 function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://liraty.com/")+"&text="+t}
-async function makeImg(c0){const hc0=typeof c0==="string"?c0:hc,nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
-  const c=document.createElement("canvas"),Wd=1080,Hd=1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d");
+async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
+  const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d");
   x.fillStyle="#002623";x.fillRect(0,0,Wd,Hd);
   x.strokeStyle="rgba(185,167,121,.12)";x.lineWidth=2;for(let yy=0;yy<Hd;yy+=96)for(let xx=0;xx<Wd;xx+=96){x.beginPath();x.moveTo(xx+48,yy+12);x.lineTo(xx+59,yy+37);x.lineTo(xx+84,yy+48);x.lineTo(xx+59,yy+59);x.lineTo(xx+48,yy+84);x.lineTo(xx+37,yy+59);x.lineTo(xx+12,yy+48);x.lineTo(xx+37,yy+37);x.closePath();x.stroke()}
   const sym=$("eg");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="#988561">${sym.innerHTML}</svg>`;
-  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();x.drawImage(im,Wd/2-110,50,220,165)}catch(e){}
-  try{await document.fonts.ready}catch(e){}
+  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();story?x.drawImage(im,Wd/2-170,160,340,255):x.drawImage(im,Wd/2-110,50,220,165)}catch(e){}
+  try{await document.fonts.ready}catch(e){}if(story)x.translate(0,330);
   x.direction="rtl";x.textAlign="center";x.fillStyle="#edebe0";
   const F=(w,s,fam)=>w+" "+s+"px "+(fam||'"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif');
   const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;x.font=F(700,56);x.fillText("سعر "+nmOf(hc0)+" في دمشق",Wd/2,290);
@@ -538,6 +549,7 @@ async function makeImg(c0){const hc0=typeof c0==="string"?c0:hc,nmOf=c=>HC[c]?HC
    x.textAlign="center";x.fillStyle="#c9c3ad";x.font=F(400,26,'"IBM Plex Sans Arabic",sans-serif');x.fillText("الأسعار العالمية",Wd/2,yG-28);
    items.forEach((it,i)=>{const cx=930-i*290-130;x.strokeStyle="rgba(185,167,121,.45)";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx-130,yG-14,260,58,14):x.rect(cx-130,yG-14,260,58);x.stroke();
     x.fillStyle="#c9c3ad";x.font=F(400,22,'"IBM Plex Sans Arabic",sans-serif');x.fillText(it[0],cx,yG+8);x.fillStyle="#edebe0";x.font=F(700,26,'"IBM Plex Sans Arabic",sans-serif');x.direction="ltr";x.fillText(it[1],cx,yG+38);x.direction="rtl"});}
+  if(story){x.setTransform(1,0,0,1,0,0);x.textAlign="center";x.direction="rtl";x.fillStyle="#b9a779";x.font=F(700,44);x.fillText("كل العملات والدهب على ليرتنا",Wd/2,1640)}
   x.fillStyle="#054239";x.fillRect(0,Hd-140,Wd,140);x.fillStyle="#b9a779";x.fillRect(0,Hd-140,Wd,6);
   const SITE="safwat987.github.io/syria-lira";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');const w2=x.measureText(SITE).width;x.font=F(700,46);const w1=x.measureText("ليرتنا").width;const x0=(Wd-(w1+30+w2))/2;
   x.textAlign="left";x.direction="ltr";x.fillStyle="#edebe0";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');x.fillText(SITE,x0,Hd-80);
@@ -560,9 +572,11 @@ $("uOld").onclick=()=>{old=true;tg("uNew","uOld",false);render()};
 $("tMk").onclick=()=>{mk=true;tg("tMk","tOf",true);conv()};
 $("tOf").onclick=()=>{mk=false;tg("tMk","tOf",false);conv()};
 $("cU").onclick=()=>{cc="USD";tg("cU","cE",true);draw()};
-$("cE").onclick=()=>{cc="EUR";rg="M";tg("cU","cE",false);tg("rM","rY",true);draw()};
-$("rM").onclick=()=>{rg="M";tg("rM","rY",true);draw()};
-$("rY").onclick=()=>{rg="Y";cc="USD";tg("rM","rY",false);tg("cU","cE",true);draw()};
+$("cE").onclick=()=>{cc="EUR";if(rg==="Y"||(rg==="D"&&!DAY.EUR))rg="M";tg("cU","cE",false);tg3(rg);draw()};
+const tg3=k2=>{for(const [id,v] of [["rD","D"],["rM","M"],["rY","Y"]])$(id).setAttribute("aria-pressed",k2===v)};
+$("rD").onclick=()=>{rg="D";tg3("D");draw()};
+$("rM").onclick=()=>{rg="M";tg3("M");draw()};
+$("rY").onclick=()=>{rg="Y";cc="USD";tg3("Y");tg("cU","cE",true);draw()};
 $("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;conv()};
 for(const id of["amt","from","to"])$(id).addEventListener("input",conv);
 const chRO=new ResizeObserver(()=>draw());chRO.observe($("ch"));
@@ -578,13 +592,18 @@ async function loadLive(){
     S.cur=cur;if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    S.upd=L.updated_at||S.upd;live=true;render();
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();
+    try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d]}));if(arr.length>5)HIST[c]=arr}catch(e){}}
+    const dmf=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+    const dms=t=>{const p=dmf.formatToParts(new Date(t)).reduce((o,x)=>(o[x.type]=x.value,o),{});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute};
+    for(const c of["USD","EUR"]){try{const h=await get("history?code="+c+"&city=damascus&range=1d");const pts=(h.points||[]).filter(p=>+p.sell>0&&!isNaN(new Date(p.t))).map(p=>({d:dms(p.t),s:+p.sell})).sort((x,y)=>x.d<y.d?-1:1);if(pts.length>=3)DAY[c]=pts}catch(e){}}
+    $("rD").hidden=!DAY[cc];if(rg==="D"&&!DAY[cc]){rg="M";tg3("M")}
     hero();
     const last=YEAR[YEAR.length-1],today=S.upd.slice(0,10);if(today>last.d)YEAR.push({d:today,s:S.cur.USD[1]});
     draw();
-  }catch(e){}
+  }catch(e){showOff()}
 }
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.ph){const sp=document.createElement("span");sp.className="ph";sp.setAttribute("aria-hidden","true");sp.textContent=t.dataset.ph;t.replaceWith(sp)}},true);
 let dpr=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dpr=e});
