@@ -173,6 +173,9 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 #notesec .note a{color:var(--g3)}
+
+.tl .tb{display:flex;gap:10px;justify-content:space-between}.tl .tb i{font-style:normal;display:flex;flex-direction:column;font-size:11px;opacity:.85}.tl .tb b{font-size:18px}
+.hbuy{margin:2px 0 0;color:#c9c3ad;font-size:16px;font-family:"HayyakumAllah","Reem Kufi",sans-serif}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -194,7 +197,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <header class="hero"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
     <h1 class="kick" id="hKick">سعر الدولار في دمشق · السوق · مبيع</h1>
-    <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div>
+    <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div><p class="hbuy" id="hBuy"></p>
     <div class="spr"><svg class="spk" id="spk" role="img" aria-label="حركة السعر بآخر 7 أيام"></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label="اختار العملة"></div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
@@ -409,7 +412,7 @@ function render(){
 function hero(){
   const r=val(hc);
   $("hKick").textContent="سعر "+HC[hc][0]+" في دمشق · السوق · مبيع";
-  $("hUsd").textContent=fk(r[1]);$("hUnit").textContent=unit();
+  $("hUsd").textContent=fk(r[1]);$("hUnit").textContent=unit();$("hBuy").textContent="شراء "+(hc==="G21"?f(k(r[0]),0):fk(r[0]));
   const ch=+r[2]||0,bD=$("bD");bD.className="bdg "+(ch>0?"up":ch<0?"dn":"eq");bD.textContent=ch===0?"● مستقر اليوم":(ch>0?"▲ ":"▼ ")+f(Math.abs(ch),2)+"% اليوم";
   const h=HIST[hc],bM=$("bM"),sv=$("spk");
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+"% بالشهر";
@@ -417,7 +420,7 @@ function hero(){
     const P=D.map((v,i)=>[W-i*(W/n),H-(v-lo)/rg*H]);
     sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="#b9a779" stroke-width="3" stroke-linejoin="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="#b9a779"/>`;sv.hidden=false}
   else{bM.textContent="";sv.hidden=true}
-  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span>${HC[c][1]}</span><b>${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></button>`).join("");
+  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span>${HC[c][1]}</span><span class="tb"><i>شراء<b>${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}</b></i><i>مبيع<b>${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span></button>`).join("");
 }
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tl");if(!b)return;hc=b.dataset.c;hero()});
 function rateOf(c,sell){if(c==="SYP")return 1;if(!mk&&S.off[c])return c==="EUR"?offEur()[sell?1:0]:S.off[c][sell?1:0];return S.cur[c][sell?1:0]}
