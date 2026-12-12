@@ -138,7 +138,7 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .by{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(185,167,121,.35);color:var(--gold);font-weight:500}
 .by bdi{color:#edebe0;font-weight:700}
 
-#remit{background:var(--g2)}
+.rdet{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
 @media(max-width:820px){.rc{grid-template-columns:minmax(0,1fr)}}
 .fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
@@ -204,27 +204,6 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 </div></header>
 
 <main>
-<section id="remit"><div class="w rc">
-<div>
-<h2>حاسبة الحوالات</h2>
-<p class="sub">قديش أخدت شركة الحوالة فعلياً؟ اكتب قديش دفعت وقديش وصل لأهلك.</p>
-<div class="fl">
- <div><label for="ra">قديش دفعت كلّو (مع العمولة)</label><input id="ra" type="number" inputmode="decimal" value="200" min="0"></div>
- <div><label for="rc">بأي عملة</label><select id="rc"></select></div>
-</div>
-<label for="rg">قديش وصل لأهلك بالليرة</label>
-<div class="fl"><div><input id="rg" type="number" inputmode="decimal" value="31200" min="0"></div>
-<div><div class="seg2" role="group" aria-label="نوع الليرة"><button id="rln" aria-pressed="true">جديدة</button><button id="rlo" aria-pressed="false">قديمة</button></div></div></div>
-<p class="note" id="rH"></p>
-</div>
-<div class="res">
-<p class="sub" style="margin:0">العمولة الحقيقية</p>
-<div class="big2" id="rOut">—</div>
-<p style="margin:4px 0 0;font-weight:700" id="rVd"></p>
-<div class="flow" id="rFlow"></div>
-<p class="note" style="color:#c9c3ad">أقل من 2% ممتاز، من 2 لـ 5% مقبول، أكتر من 5% غالي.</p>
-</div>
-</div></section>
 <section><div class="w">
   <h2>أسعار الدولار واليورو</h2>
   <p class="sub" id="subU">بالليرة السورية الجديدة، شراء ومبيع.</p>
@@ -272,6 +251,26 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
   <div class="cities" id="cities"></div>
 </div></section>
 
+<section id="remit" style="padding-top:0"><div class="w"><details class="rdet"><summary>حاسبة الحوالات: قديش أخدت شركة الحوالة فعلياً؟</summary><div class="rc" style="margin-top:14px">
+<div>
+<p class="sub">اكتب قديش دفعت وقديش وصل لأهلك.</p>
+<div class="fl">
+ <div><label for="ra">قديش دفعت كلّو (مع العمولة)</label><input id="ra" type="number" inputmode="decimal" value="200" min="0"></div>
+ <div><label for="rc">بأي عملة</label><select id="rc"></select></div>
+</div>
+<label for="rg">قديش وصل لأهلك بالليرة</label>
+<div class="fl"><div><input id="rg" type="number" inputmode="decimal" value="31200" min="0"></div>
+<div><div class="seg2" role="group" aria-label="نوع الليرة"><button id="rln" aria-pressed="true">جديدة</button><button id="rlo" aria-pressed="false">قديمة</button></div></div></div>
+<p class="note" id="rH"></p>
+</div>
+<div class="res">
+<p class="sub" style="margin:0">العمولة الحقيقية</p>
+<div class="big2" id="rOut">—</div>
+<p style="margin:4px 0 0;font-weight:700" id="rVd"></p>
+<div class="flow" id="rFlow"></div>
+<p class="note" style="color:#c9c3ad">أقل من 2% ممتاز، من 2 لـ 5% مقبول، أكتر من 5% غالي.</p>
+</div>
+</div></details></div></section>
 <section style="padding-top:0"><div class="w">
   <details>
     <summary>حدّث الأسعار بنفسك</summary>
