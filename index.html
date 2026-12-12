@@ -95,7 +95,7 @@ footer a{color:var(--gold)}
 .goldb .c h3{color:#edebe0}.goldb .bs div{color:#c9c3ad}.goldb .bs b{color:var(--gold)}
 .tools{display:flex;gap:10px 18px;flex-wrap:wrap}
 .cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.city{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.city{display:flex;gap:14px;align-items:center;border-inline-start:4px solid var(--gold);border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
 .city svg,.city .ph{width:64px;height:64px;flex:none;color:var(--g3)}
 .city .ph{border-radius:12px;background:var(--g2);display:grid;place-items:center;font-family:"Reem Kufi";font-size:26px;color:light-dark(var(--g3),var(--gold))}
 .city h3{margin:0;font-size:18px}.city p{margin:2px 0 0;color:var(--mut);font-size:14px}.city p b{font-family:"Reem Kufi";font-size:20px;color:var(--ink)}
@@ -281,7 +281,7 @@ function render(){
   const mx=Math.max(U[1],E[1],O[1],OE[1]);
   const b=[["دولار · سوق","",U[1]],["دولار · رسمي","o",O[1]],["يورو · سوق","",E[1]],["يورو · رسمي","o",OE[1]]];
   $("bars").innerHTML=b.map(x=>`<div class="bar"><span>${x[0]}</span><i class="${x[1]}" style="width:${(x[2]/mx*100).toFixed(1)}%"></i><b>${fk(x[2])}</b></div>`).join("");
-  $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];const ic=ICON[c[0]],ph=`<span class="ph" aria-hidden="true">${esc(nm.replace("ال","")[0])}</span>`;return `<div class="city">${ic?`<img src="icons/${ic}.svg" alt="" data-ph="${esc(nm.replace("ال","")[0])}">`:ph}<div><h3>${esc(nm)}</h3><p>شراء ${fk(+c[1])} · مبيع <b>${fk(+c[2])}</b></p></div></div>`}).join("");
+  $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}</h3><p>شراء ${fk(+c[1])} · مبيع <b>${fk(+c[2])}</b></p></div></div>`}).join("");
   shareLinks();conv();draw();
 }
 function rateOf(c,sell){if(c==="SYP")return 1;if(!mk&&S.off[c])return c==="EUR"?offEur()[sell?1:0]:S.off[c][sell?1:0];return S.cur[c][sell?1:0]}
