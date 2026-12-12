@@ -430,7 +430,7 @@ async function loadLive(){
 }
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.ph){const sp=document.createElement("span");sp.className="ph";sp.setAttribute("aria-hidden","true");sp.textContent=t.dataset.ph;t.replaceWith(sp)}},true);
 let dpr=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dpr=e});
-const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 if(standalone()||window.self!==window.top)$("inst").hidden=true;
 window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{
