@@ -217,6 +217,17 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .sci{border:2px solid rgba(185,167,121,.45);border-radius:22px;padding:clamp(12px,2vw,28px);display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:4px 12px}.sci>span{grid-column:1/-1;font-size:clamp(18px,2.6vw,36px)}
 .sci i{display:block;font-style:normal;font-size:clamp(12px,1.4vw,18px);color:#c9c3ad}.sci b{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:clamp(34px,6vw,96px);line-height:1;color:#b9a779;direction:ltr;display:block;text-align:start}
 .scf{display:flex;justify-content:space-between;align-items:center;color:#c9c3ad;font-size:clamp(13px,1.5vw,20px)}.scf .qr{width:clamp(60px,8vw,110px);border-radius:6px}
+.story{background:var(--g2)}.story .note{text-align:center}
+.cz{position:relative;max-width:780px;margin:0 auto}.cz::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:50%;width:3px;background:var(--gold);transform:translateX(50%)}
+.ci{position:relative;width:50%;padding:0 34px 26px}.ci:nth-child(even){margin-inline-start:50%}
+.ci .card{background:var(--card);border-radius:18px;padding:16px 18px;border:1.5px solid var(--line);display:grid;gap:2px}
+.ci::after{content:"";position:absolute;top:18px;width:18px;height:18px;border-radius:50%;background:var(--g3);border:4px solid var(--g2);inset-inline-end:-11px}.ci:nth-child(even)::after{inset-inline-end:auto;inset-inline-start:-10px}
+.ci.up::after{background:#ce1126}.ci.dn::after{background:#2f9e63}.ci.now::after{background:var(--gold)}
+.ci time{font-size:13px;font-weight:700;color:var(--gold2)}.ci b{font-size:18px}.ci span{color:var(--mut);font-size:14px}.ci small{color:var(--mut);font-size:13px}
+.ci .big{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:32px;line-height:1.2;color:var(--g3);direction:ltr;text-align:start}
+.ci.up .big{color:#c23a49}.ci.dn .big{color:#2f9e63}.ci.now .big{color:var(--gold2)}
+:root[data-theme=dark] .ci .big{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ci .big{color:var(--gold)}}
+@media(max-width:640px){.cz::before{inset-inline-start:12px;transform:none}.ci,.ci:nth-child(even){width:100%;margin:0;padding:0 0 18px;padding-inline-start:40px}.ci::after,.ci:nth-child(even)::after{inset-inline-start:3px;inset-inline-end:auto}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -344,13 +355,6 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <p class="note" style="color:#c9c3ad">Under 2% is excellent, 2 to 5% is fair, over 5% is expensive.</p>
 </div>
 </div></details></div></section>
-<section><div class="w">
-  <h2>The new pound's story</h2>
-  <p class="sub">Key moments since the two zeros were removed.</p>
-  <ol class="tl2" id="tline"></ol>
-  <p class="note">Dates from Central Bank of Syria announcements and news reports. Highest and lowest rates from the site archive.</p>
-</div></section>
-
 <section class="shops" style="padding-top:0"><div class="w"><div class="shc">
   <div><h2>For shops and exchange offices</h2><p class="sub">Put today's rate up in your shop, or show it on a screen.</p></div>
   <div class="shb"><button class="btn" id="pst">🖨 Printable sheet</button><button class="btn s" id="scr">📺 Screen mode</button></div>
@@ -382,6 +386,13 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
     <button class="btn" id="save">Save</button><button class="btn s" id="reset">Restore original rates</button>
     <span id="saved" class="note" role="status"></span>
   </details>
+</div></section>
+
+<section class="story"><div class="w">
+  <h2 style="text-align:center">The new pound's story</h2>
+  <p class="sub" style="text-align:center">Key moments since the two zeros were removed.</p>
+  <div class="cz" id="tline"></div>
+  <p class="note">Dates from Central Bank of Syria announcements and news reports. Highest and lowest rates from the site archive.</p>
 </div></section>
 </main>
 
@@ -506,9 +517,9 @@ function mapR(){let g="";for(const c of S.cities){const p=CPX[c[0]];if(!p)contin
 function tlineR(){const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
  let lo=all[0],hi=all[0];for(const p of all){if(p.s<lo.s)lo=p;if(p.s>hi.s)hi=p}
  const dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1]+" "+d.slice(0,4);
- const it=[["2025-12-30","New banknotes unveiled","6 notes from 10 to 500 pounds, with no portraits."],["2026-01-01","The new pound begins","Two zeros removed: every 100 old pounds became 1 new pound."],[lo.d,"Lowest dollar rate of the year",f(k(lo.s),old?0:2)+" "+unit()+" on the market.","dn"],["2026-07-31","Last day for old notes","They stopped being legal tender; they can be exchanged at the Central Bank in Damascus for 5 years."],[hi.d,"Highest dollar rate of the year",f(k(hi.s),old?0:2)+" "+unit()+" on the market.","up"]].sort((x,y)=>x[0]<y[0]?-1:1);
- it.push(["now","Today",fk(S.cur.USD[1])+" "+unit()+" per dollar on the market.","now"]);
- $("tline").innerHTML=it.map(x=>`<li class="${x[3]||""}"><time>${x[0]==="now"?"Now":dd(x[0])}</time><b>${x[1]}</b><span>${x[2]}</span></li>`).join("")}
+ const it=[["2025-12-30","New banknotes unveiled","6 notes from 10 to 500 pounds, with no portraits."],["2026-01-01","The new pound begins","Two zeros removed: every 100 old pounds became 1 new pound."],[lo.d,"Lowest dollar rate of the year","","dn",f(k(lo.s),old?0:2)],["2026-07-31","Last day for old notes","They stopped being legal tender; they can be exchanged at the Central Bank in Damascus for 5 years."],[hi.d,"Highest dollar rate of the year","","up",f(k(hi.s),old?0:2)]].sort((x,y)=>x[0]<y[0]?-1:1);
+ it.push(["now","Today's rate","","now",fk(S.cur.USD[1])]);
+ $("tline").innerHTML=it.map(x=>`<div class="ci ${x[3]||""}"><div class="card"><time>${x[0]==="now"?"Now":dd(x[0])}</time><b>${x[1]}</b>${x[4]?`<span class="big">${x[4]}</span><small>${unit()} per dollar, market</small>`:`<span>${x[2]}</span>`}</div></div>`).join("")}
 function posterR(){const rows=[["USD","US dollar $",S.cur.USD],["EUR","Euro €",S.cur.EUR],["TRY","Turkish lira ₺",S.cur.TRY],["SAR","Saudi riyal",S.cur.SAR],["G21","Gold 21K, per gram",S.gold.G21]].filter(r=>r[2]);
  $("poster").innerHTML=`<div class="pt"><svg class="eg"><use href="#eg"/></svg><div><h1>Exchange rates today in Damascus</h1><p>${updLabel()} · market rate in new Syrian pounds</p></div></div>
  <table><thead><tr><th></th><th>Buy</th><th>Sell</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[1]}</td><td>${f(+r[2][0],r[0]==="G21"?0:dg(+r[2][0]))}</td><td>${f(+r[2][1],r[0]==="G21"?0:dg(+r[2][1]))}</td></tr>`).join("")}</tbody></table>
