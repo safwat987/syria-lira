@@ -371,6 +371,29 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .mbox img{max-height:calc(100dvh - 250px);width:auto;max-width:100%;margin-inline:auto;object-fit:contain}
 .mx{all:unset;box-sizing:border-box;cursor:pointer;position:sticky;top:0;float:inline-end;margin:-4px -4px 4px 0;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,38,35,.85);color:#edebe0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.25)}
 .mx:active{transform:scale(.92)}.mx:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* v20 لمسات */
+td b,.ct td b,#ch text,.mc text,.days b,.pt li b{font-family:"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif}
+.ct td b{font-weight:700;font-size:1.05em}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
+.hero,.goldb{position:relative}
+.hero{border-bottom:0;overflow:visible}
+.hero::after,.goldb::after,footer::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);z-index:2;pointer-events:none}
+.hero::before,.goldb::before,footer .ft::before{content:"";position:absolute;left:50%;bottom:-15px;width:30px;height:30px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%23b9a779'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23002623'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.hero::before{top:auto}
+footer{position:relative;border-top:0;background:radial-gradient(90% 120% at 85% 0%,#0b5a4c 0%,transparent 60%),linear-gradient(180deg,#003a33,#001f1c)}
+footer::before{top:-1px;bottom:auto}
+footer .ft{position:relative;padding-top:18px}
+footer .ft::before{top:-41px;bottom:auto}
+.fb .eg{width:96px;height:72px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+@media(min-width:900px){footer .ft{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}.fb{flex-direction:column;align-items:center}}
+.by{opacity:.75}
+.pl{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:700;font-size:.9em;white-space:nowrap;background:rgba(127,127,127,.12);color:var(--mut)}
+.pl.up{background:light-dark(#fbe4e7,rgba(255,138,150,.15));color:light-dark(#b0233a,#ff8a96)}
+.pl.dn{background:light-dark(#dff2e8,rgba(127,216,169,.15));color:light-dark(#1d7a4f,#7fd8a9)}
+.ct tbody tr{transition:background .2s}.ct tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -704,7 +727,7 @@ function render(){
   $("subU").textContent=old?"بالليرة السورية القديمة، شراء ومبيع.":"بالليرة السورية الجديدة، شراء ومبيع.";
   const cards=[["الدولار الأمريكي","USD",U,O],["اليورو","EUR",E,OE]];
   $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}</span><span class="tag">سوق موازية</span></h3><div class="bs"><div>شراء<b>${fk(c[2][0])}</b></div><div>مبيع<b>${fk(c[2][1])}</b></div></div><p class="ofr"><span class="tag o">المصرف المركزي</span><span>شراء <b>${fk(c[3][0])}</b></span><span>مبيع <b>${fk(c[3][1])}</b></span></p></div>`).join("");
-  $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td class="${cl}" dir="ltr">${ch>0?"+":""}${f(ch,2)}%</td><td><button class="shr" data-c="${c}" aria-label="شارك سعر ${NAMES[c][0]}">↗</button></td></tr>`}).join("");
+  $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td><button class="shr" data-c="${c}" aria-label="شارك سعر ${NAMES[c][0]}">↗</button></td></tr>`}).join("");
   $("gSub").textContent="بدمشق، بال"+unit()+". سعر الأونصة العالمي: $"+f(S.oz,0)+".";
   $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c].replace(" (","<small>").replace(")","</small>")}</h3><div class="bs"><div>شراء<b>${f(k(+g[0]),0)}</b></div><div>مبيع<b>${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
   {const ps=S.cities.map(c=>+c[2]).filter(v=>v>0);if(ps.length>1){const lo=Math.min(...ps),hi=Math.max(...ps),pc=(hi-lo)/lo*100;$("mapS").textContent=pc<1?"السعر تقريباً نفسو بكل المدن، الفرق أقل من 1%.":"الفرق بين أغلى وأرخص مدينة "+f(pc,1)+"%."}}
@@ -933,6 +956,12 @@ let y0=null;shs.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;shs.st
 shs.addEventListener("touchmove",e=>{if(y0==null)return;const d=Math.max(0,e.touches[0].clientY-y0);shs.style.transform="translateY("+d+"px)"},{passive:true});
 shs.addEventListener("touchend",e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;y0=null;shs.style.transition="";if(d>80)close();else shs.style.transform=""});
 })();
+
+// الأقسام بتطلع بنعومة وقت تنزل
+(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const els=[...document.querySelectorAll("main section")].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
+els.forEach(e=>e.classList.add("rv"));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});els.forEach(e=>io.observe(e));
+setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
 
 </script>
 </body>
