@@ -1,0 +1,11 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section class="story"><div class="w">
+  <span class="kk">{t.background}</span><h2 style="text-align:center">{t.the_new_pound_s}</h2>
+  <p class="sub" style="text-align:center">{t.the_dollar_rate_through}</p>
+  <div class="sc"><svg id="tline" role="img" aria-label={t.us_dollar_rate_during}></svg><ol class="sl" id="tlist"></ol></div>
+  <p class="note">{t.dates_from_central_bank}</p>
+</div></section>

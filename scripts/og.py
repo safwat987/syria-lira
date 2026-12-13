@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, features
 from fontTools.ttLib import TTFont
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-P = lambda *a: os.path.join(ROOT, *a)
+P = lambda *a: os.path.join(ROOT, "public", *a)  # static files live in public/ (Astro)
 assert features.check("raqm"), "Pillow needs libraqm for Arabic text"
 
 def font(name, size):

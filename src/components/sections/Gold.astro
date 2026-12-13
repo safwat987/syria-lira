@@ -1,0 +1,14 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section class="goldb" id="goldsec"><div class="w">
+  <span class="kk">{t.rates}</span><h2>{t.gold_prices}</h2>
+  <p class="sub" id="gSub"></p>
+  <div class="grid" id="gold"></div>
+  <div class="gcal"><h3>{t.price_your_gold}</h3>
+   <div class="gcf"><div><label for="gg">{t.grams}</label><input id="gg" type="number" inputmode="decimal" value="10" min="0" step="0.1"></div><div><label for="gk">{t.karat}</label><select id="gk"><option value="G21">{t.k21k}</option><option value="G18">{t.k18k}</option><option value="G24">{t.k24k}</option></select></div></div>
+   <div class="gout" id="gOut"></div></div>
+</div></section>
+

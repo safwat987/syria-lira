@@ -1,0 +1,22 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section><div class="w">
+  <span class="kk">{t.price_trend}</span><h2 id="chT">{t.us_dollar}</h2>
+  <p class="sub" id="chS"></p>
+  <div class="tools">
+    <div class="chips" role="group" aria-label={t.chart_currency}>
+      <button id="cU" aria-pressed="true">{t.dollar}</button>
+      <button id="cE" aria-pressed="false">{t.euro}</button>
+    </div>
+    <div class="chips" role="group" aria-label={t.period}>
+      <button id="rD" aria-pressed="false" hidden>{t.today_2}</button><button id="rM" aria-pressed="true">{t.last_month}</button>
+      <button id="rY" aria-pressed="false">{t.since_jan_2026}</button>
+    </div>
+  </div>
+  <div class="chart"><svg id="ch" role="img" aria-label={t.sell_price_chart}></svg><div id="tip" class="tip" hidden></div></div>
+  <p class="note" id="chN"></p>
+</div></section>
+

@@ -1,0 +1,11 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section style="padding-top:0"><div class="w"><div class="oldc">
+  <div><span class="kk">{t.tools}</span><h2>{t.got_a_price_in}</h2><p class="sub">{t.type_the_price_the}</p>
+  <label for="oa">{t.price_in_old_pounds}</label><input id="oa" type="number" inputmode="numeric" value="500000" min="0"></div>
+  <div class="oout" id="oOut"></div>
+</div></div></section>
+

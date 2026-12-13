@@ -1,7 +1,7 @@
 """يحفظ سعر اليوم من ليرتي بملف data/daily.csv (سطر واحد لكل يوم)."""
 import csv, json, os, urllib.request
 API = "https://liraty.com/api/v1/"
-PATH = os.path.join(os.path.dirname(__file__), "..", "data", "daily.csv")
+PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "daily.csv")
 COLS = ["date", "usd_buy", "usd_sell", "eur_sell", "try_sell", "sar_sell", "aed_sell", "g21_sell", "official_usd_sell"]
 
 def get(path):

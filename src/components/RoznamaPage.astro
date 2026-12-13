@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../i18n/ui";
+import headAr from "../legacy/roznama.ar.head.html?raw";
+import headEn from "../legacy/roznama.en.head.html?raw";
+import cssAr from "../legacy/roznama.ar.css?raw";
+import cssEn from "../legacy/roznama.en.css?raw";
+import bodyAr from "../legacy/roznama.ar.body.html?raw";
+import bodyEn from "../legacy/roznama.en.body.html?raw";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+---
+<Base lang={lang} headHtml={ar ? headAr : headEn} pageCss={ar ? cssAr : cssEn}>
+<Fragment set:html={ar ? bodyAr : bodyEn} />
+</Base>

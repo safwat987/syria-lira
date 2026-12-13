@@ -1,0 +1,14 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<nav><div class="w">
+  <div class="logo"><svg class="eg" role="img" aria-label={t.emblem_of_the_syrian}><use href="#eg"/></svg>{t.liratna}<svg class="flag lf" role="img" aria-label={t.flag_of_syria}><use href="#fl"/></svg></div>
+  <div class="tnav"><a href="#top">{t.rate}</a><a href="#conv">{t.convert}</a><a href="#fxsec">{t.currencies}</a><a href="#goldsec">{t.gold}</a></div>
+  <div class="navr"><a class="lang" href={t.href} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><button class="thm" id="thm" aria-label={t.switch_light_or_dark}></button>
+  <div class="seg" role="group" aria-label={t.pound_type}>
+    <button id="uNew" aria-pressed="true">{t.new_pound}</button>
+    <button id="uOld" aria-pressed="false">{t.old_pound}</button>
+  </div></div>
+</div></nav>

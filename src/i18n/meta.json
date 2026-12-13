@@ -1,0 +1,84 @@
+{
+ "splash": [
+  [
+   "(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1320x2868.png"
+  ],
+  [
+   "(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1206x2622.png"
+  ],
+  [
+   "(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1290x2796.png"
+  ],
+  [
+   "(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1179x2556.png"
+  ],
+  [
+   "(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1284x2778.png"
+  ],
+  [
+   "(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1170x2532.png"
+  ],
+  [
+   "(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1125x2436.png"
+  ],
+  [
+   "(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1242x2688.png"
+  ],
+  [
+   "(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)",
+   "splash-828x1792.png"
+  ],
+  [
+   "(device-width:360px) and (device-height:780px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1080x2340.png"
+  ],
+  [
+   "(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)",
+   "splash-750x1334.png"
+  ],
+  [
+   "(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)",
+   "splash-1242x2208.png"
+  ],
+  [
+   "(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)",
+   "splash-640x1136.png"
+  ]
+ ],
+ "ar": {
+  "title": "ليرتنا: سعر الدولار والليرة السورية اليوم بدمشق",
+  "search": "صفحة عربية لسعر الليرة السورية الجديدة مقابل الدولار واليورو والليرة التركية والريال والدرهم، بسعر السوق والمصرف المركزي، مع سعر الدهب ورسم بياني للسنة ومحوّل عملات. فيها مشاركة على واتساب وصورة سعر يومية، بألوان الهوية البصرية السورية مع العقاب والعلم.",
+  "description": "سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق، سعر السوق والمصرف المركزي، يتحدث كل 5 دقايق.",
+  "canonical": "https://safwat987.github.io/syria-lira/",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"ليرتنا\", \"alternateName\": \"Liratna\", \"url\": \"https://safwat987.github.io/syria-lira/\", \"inLanguage\": \"ar\"}, {\"@type\": \"WebPage\", \"name\": \"ليرتنا\", \"url\": \"https://safwat987.github.io/syria-lira/\", \"inLanguage\": \"ar\", \"description\": \"سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق.\", \"about\": {\"@type\": \"Thing\", \"name\": \"Syrian pound\"}}]}",
+  "appTitle": "ليرتنا",
+  "ogLocale": "ar_SY",
+  "ogSite": "ليرتنا",
+  "ogTitle": "ليرتنا: سعر الليرة السورية اليوم",
+  "ogDesc": "سعر الدولار واليورو والتركي والدهب بدمشق، أسعار مباشرة كل 5 دقايق.",
+  "ogUrl": "https://safwat987.github.io/syria-lira/",
+  "ogImage": "https://safwat987.github.io/syria-lira/og.png"
+ },
+ "en": {
+  "title": "Liratna: Syrian pound & US dollar rate today in Damascus",
+  "search": null,
+  "description": "Syrian pound exchange rate today against the US dollar, euro, Turkish lira and gold in Damascus. Market and Central Bank rates, updated every 5 minutes.",
+  "canonical": "https://safwat987.github.io/syria-lira/en/",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"Liratna\", \"alternateName\": \"ليرتنا\", \"url\": \"https://safwat987.github.io/syria-lira/en/\", \"inLanguage\": \"en\"}, {\"@type\": \"WebPage\", \"name\": \"Liratna\", \"url\": \"https://safwat987.github.io/syria-lira/en/\", \"inLanguage\": \"en\", \"description\": \"Syrian pound exchange rate today against the US dollar, euro, Turkish lira and gold in Damascus.\", \"about\": {\"@type\": \"Thing\", \"name\": \"Syrian pound\"}}]}",
+  "appTitle": "Liratna",
+  "ogLocale": "en_US",
+  "ogSite": "Liratna",
+  "ogTitle": "Liratna: Syrian pound rate today",
+  "ogDesc": "Dollar, euro, Turkish lira and gold rates in Damascus, live every 5 minutes.",
+  "ogUrl": "https://safwat987.github.io/syria-lira/en/",
+  "ogImage": "https://safwat987.github.io/syria-lira/en/og.png"
+ }
+}

@@ -1,0 +1,40 @@
+---
+import meta from "../i18n/meta.json";
+import { BASE, type Lang } from "../i18n/ui";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const m = meta[lang];
+const SITE = "https://safwat987.github.io" + BASE;
+const fontsCss =
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap";
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{m.title}</title>
+{m.search && <meta name="claude:search" content={m.search}>}
+<meta name="description" content={m.description}>
+<meta name="theme-color" content="#002623">
+<link rel="icon" href={BASE + "favicon.svg"} type="image/svg+xml">
+<link rel="icon" href={BASE + "favicon.png"} type="image/png" sizes="64x64">
+{meta.splash.map(([media, file]) => <link rel="apple-touch-startup-image" media={media} href={BASE + "splash/" + file}>)}
+<link rel="apple-touch-icon" href={BASE + "apple-touch-icon.png"}>
+<link rel="manifest" href={BASE + (lang === "en" ? "en/" : "") + "manifest.webmanifest"}>
+<link rel="canonical" href={m.canonical}>
+<link rel="alternate" hreflang="x-default" href={SITE}>
+<script type="application/ld+json" is:inline set:html={m.jsonld}></script>
+<link rel="alternate" hreflang="ar" href={SITE}>
+<link rel="alternate" hreflang="en" href={SITE + "en/"}>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content={m.appTitle}>
+<meta property="og:type" content="website">
+<meta property="og:locale" content={m.ogLocale}>
+<meta property="og:site_name" content={m.ogSite}>
+<meta property="og:title" content={m.ogTitle}>
+<meta property="og:description" content={m.ogDesc}>
+<meta property="og:url" content={m.ogUrl}>
+<meta property="og:image" content={m.ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href={fontsCss} rel="stylesheet">

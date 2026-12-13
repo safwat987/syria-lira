@@ -1,0 +1,11 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section><div class="w">
+  <span class="kk">{t.rates}</span><h2>{t.dollar_and_euro_rates}</h2>
+  <p class="sub" id="subU">{t.in_new_syrian_pounds}</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+

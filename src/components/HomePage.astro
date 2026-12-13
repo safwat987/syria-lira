@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "./sections/Nav.astro";
+import RzBar from "./sections/RzBar.astro";
+import Hero from "./sections/Hero.astro";
+import Cards from "./sections/Cards.astro";
+import FxTable from "./sections/FxTable.astro";
+import OldPrice from "./sections/OldPrice.astro";
+import Gold from "./sections/Gold.astro";
+import Chart from "./sections/Chart.astro";
+import CityMap from "./sections/CityMap.astro";
+import Remit from "./sections/Remit.astro";
+import Notes from "./sections/Notes.astro";
+import ManualRates from "./sections/ManualRates.astro";
+import Shops from "./sections/Shops.astro";
+import Story from "./sections/Story.astro";
+import ShareSheet from "./sections/ShareSheet.astro";
+import BottomNav from "./sections/BottomNav.astro";
+import Modals from "./sections/Modals.astro";
+import Footer from "./sections/Footer.astro";
+import { useUI, BASE, type Lang } from "../i18n/ui";
+import appAr from "../i18n/app-ar.js?raw";
+import appEn from "../i18n/app-en.js?raw";
+import app from "../scripts/app.js?raw";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useUI(lang);
+/* One inline script, as before: the language table (T, RTL) followed by the shared page code. */
+const script = "\n" + (lang === "ar" ? appAr : appEn) + app + "\n";
+---
+<Base lang={lang}>
+<Nav t={t} />
+<RzBar t={t} />
+<Hero t={t} />
+<main>
+<Cards t={t} />
+<FxTable t={t} />
+<OldPrice t={t} />
+<Gold t={t} />
+<Chart t={t} />
+<CityMap t={t} />
+<Remit t={t} />
+<Notes t={t} />
+<ManualRates t={t} />
+<Shops t={t} />
+<Story t={t} />
+</main>
+<ShareSheet t={t} />
+<BottomNav t={t} />
+<Modals t={t} />
+<Footer t={t} />
+<script is:inline src={BASE + "rz.js"} defer></script>
+<script is:inline set:html={script}></script>
+</Base>
