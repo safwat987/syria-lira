@@ -51,7 +51,7 @@ function bar(){const el=document.getElementById("rzbar");if(!el)return;const en=
  const f0=fmt(t,en?"en":"ar").split(" "),parts=[`<b><span class="rzy">${f0[0]} </span>${f0.slice(1,-1).join(" ")}<span class="rzy"> ${f0[f0.length-1]}</span></b>`,`<span class="rzh">${fmtH(t,en?"en":"ar")}</span>`];
  if(u.cur)parts.push(en?`<em>Today is a public holiday: ${u.cur.en}. Exchange offices may be closed.</em>`:`<em>اليوم عطلة رسمية: ${u.cur.ar}، ممكن الصرافين يكونو مسكّرين.</em>`);
  else if(u.next)parts.push(en?`<span>${u.next.en} ${u.inDays===1?"tomorrow":"in "+u.inDays+" days"}</span>`:`<span>${u.next.ar} ${u.inDays===1?"بكرا":u.inDays===2?"بعد يومين":"بعد "+u.inDays+" يوم"}</span>`);
- el.innerHTML=`<div class="w"><a href="${el.dataset.href}">${parts.join('<i aria-hidden="true">·</i>')}<span class="rzgo"><span class="rzl">${en?"Calendar (Arabic) ":"الروزنامة "}</span>${en?"→":"←"}</span></a></div>`;el.hidden=false}
+ el.innerHTML=`<div class="w"><a href="${el.dataset.href}">${parts.join('<i aria-hidden="true">·</i>')}<span class="rzgo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>${en?"Calendar":"الروزنامة"}</span></span></a></div>`;el.hidden=false}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bar);else bar();
 setInterval(bar,60*1000);
 })();
