@@ -301,6 +301,14 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 @media(max-width:700px){.ago{max-width:none}.agi{padding:9px 12px}.agi b{font-size:22px}}
 
 @media(min-width:1000px){nav:not(.bnav){position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}#top,#conv,#goldsec,#fxsec{scroll-margin-top:80px}#top{scroll-margin-top:0}.tnav a.on{background:rgba(185,167,121,.2);color:var(--gold)}}
+
+.rzbar{background:#001b18;border-bottom:1px solid rgba(185,167,121,.25);font-size:14px}
+.rzbar a{display:flex;align-items:center;gap:10px;padding-block:8px;color:#c9c3ad;text-decoration:none;white-space:nowrap;overflow:hidden}
+.rzbar b{color:#edebe0;font-weight:700}.rzbar i{font-style:normal;opacity:.5}.rzbar em{font-style:normal;color:var(--gold);font-weight:700}
+.rzbar .rzgo{margin-inline-start:auto;color:var(--gold);font-weight:700;flex:none}
+.rzbar a:hover .rzgo{text-decoration:underline}
+@media(max-width:700px){.rzbar{font-size:13px}.rzbar .rzh,.rzbar .rzh+i{display:none}.rzbar a>span:not(.rzgo),.rzbar em{overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:700px){.rzbar .rzy,.rzbar .rzl{display:none}.rzbar a>span:not(.rzgo){flex:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -319,6 +327,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
     <button id="uOld" aria-pressed="false">الليرة القديمة</button>
   </div></div>
 </div></nav>
+<div class="rzbar" id="rzbar" data-href="roznama/" hidden></div>
 
 <header class="hero" id="top"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
@@ -490,6 +499,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
   <p class="fl2"><a href="en/" hreflang="en" lang="en">English</a><button type="button" data-go="pst">ورقة للمحل</button><button type="button" data-go="inst">ثبّت الموقع</button><a href="https://liraty.com/">مصدر الأسعار</a><a href="#top">لفوق ↑</a></p>
   <p class="by">تصميم وتطوير: <bdi>Safwat Hakeem</bdi> · 2026</p>
 </div></div></footer>
+<script src="rz.js" defer></script>
 
 <script>
 {
