@@ -272,7 +272,7 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
  .share{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;padding-bottom:2px}.share::-webkit-scrollbar{display:none}.share .sb{flex:none}
 }
 @media print{.bnav{display:none!important}}
-html{scroll-behavior:smooth}#top,#conv,#goldsec,#fxsec{scroll-margin-top:12px}
+#top,#conv,#goldsec,#fxsec{scroll-margin-top:12px}
 .cn{white-space:nowrap}#remit,#notesec{padding-bottom:0}@media(max-width:700px){.cn .cd{display:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -793,7 +793,8 @@ setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
  const set=i=>bn.forEach((x,j)=>x.classList.toggle("on",j===i));
  const upd=()=>{rq=0;if(Date.now()<lock)return;const y=innerHeight*.35;let k=0,bt=-1e9;tg.forEach((s,i)=>{const t=s?s.getBoundingClientRect().top:1e9;if(t<=y&&t>bt){bt=t;k=i}});set(k)};
  addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
- bn.forEach((x,i)=>x.addEventListener("click",()=>{set(i);lock=Date.now()+900;setTimeout(upd,950)}));upd()})();
+ bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(s)s.scrollIntoView({behavior:"smooth",block:"start"});set(i);lock=Date.now()+900;setTimeout(upd,950)}));upd()})();
+if("scrollRestoration" in history)history.scrollRestoration="manual";if(/^#(top|conv|goldsec|fxsec)$/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}addEventListener("load",()=>setTimeout(()=>scrollTo(0,0),0))}scrollTo(0,0);
 
 </script>
 </body>
