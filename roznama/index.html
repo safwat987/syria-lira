@@ -376,6 +376,25 @@ footer .ft::before{top:-41px;bottom:auto}
 .pl.up{background:light-dark(#fbe4e7,rgba(255,138,150,.15));color:light-dark(#b0233a,#ff8a96)}
 .pl.dn{background:light-dark(#dff2e8,rgba(127,216,169,.15));color:light-dark(#1d7a4f,#7fd8a9)}
 .ct tbody tr{transition:background .2s}.ct tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
+
+/* v21b قسم المحلات: نفس شكل كروت الأدوات */
+.shops .shc{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;gap:12px 14px;align-items:center;justify-content:flex-start;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px rgba(0,38,35,.06)}
+:root[data-theme=dark] .shops .shc{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shops .shc{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
+.shops .shc .kk{display:none}
+.shops .shc h2{font-size:17px;margin:0 0 2px;font-family:inherit;font-weight:700}
+.shops .shc .sub{font-size:14px;color:var(--mut)}
+.shops .sht{flex:1 1 200px}
+.shi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(5,66,57,.25)}
+.shi svg{width:24px;height:24px}
+.shbx{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.shbx{flex:1 1 100%}}
+.spb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);border:1.5px solid var(--line);background:transparent;transition:transform .15s,background .2s;flex:1 1 auto}
+.spb svg{width:18px;height:18px}
+.spb:hover{background:var(--g2)}.spb:active{transform:scale(.96)}.spb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.spb.g{color:#fff;border-color:transparent;background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.spb.g:hover{filter:brightness(1.1)}
+.shops{margin-top:-30px}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}

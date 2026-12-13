@@ -395,18 +395,24 @@ footer .ft::before{top:-41px;bottom:auto}
 .pl.dn{background:light-dark(#dff2e8,rgba(127,216,169,.15));color:light-dark(#1d7a4f,#7fd8a9)}
 .ct tbody tr{transition:background .2s}.ct tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
 
-/* v21 قسم المحلات */
-.shops .shc{position:relative;overflow:hidden;border:0;border-radius:24px;padding:24px;gap:18px 20px;color:#edebe0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23b9a779' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 90% 0%,#0b5a4c 0%,transparent 60%),linear-gradient(160deg,#003a33,#002623);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,38,35,.22);justify-content:flex-start}
-.shops .shc h2{color:#edebe0}.shops .shc .sub{color:#c9c3ad}.shops .shc .kk{color:var(--gold)}
-.shops .sht{flex:1 1 220px}
-.shi{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#002623;background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.3)}
-.shi svg{width:30px;height:30px}
-.shbx{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 100%}
-@media(min-width:800px){.shbx{flex:none}}
-.spb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;color:#edebe0;background:rgba(255,255,255,.08);border:1px solid rgba(237,235,224,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s,background .2s;flex:1 1 auto}
-.spb:hover{background:rgba(255,255,255,.14)}.spb:active{transform:scale(.96)}.spb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.spb.g{color:#002623;border:0;background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.25)}
-.spb.g:hover{filter:brightness(1.05)}
+/* v21b قسم المحلات: نفس شكل كروت الأدوات */
+.shops .shc{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;gap:12px 14px;align-items:center;justify-content:flex-start;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px rgba(0,38,35,.06)}
+:root[data-theme=dark] .shops .shc{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shops .shc{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
+.shops .shc .kk{display:none}
+.shops .shc h2{font-size:17px;margin:0 0 2px;font-family:inherit;font-weight:700}
+.shops .shc .sub{font-size:14px;color:var(--mut)}
+.shops .sht{flex:1 1 200px}
+.shi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(5,66,57,.25)}
+.shi svg{width:24px;height:24px}
+.shbx{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.shbx{flex:1 1 100%}}
+.spb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);border:1.5px solid var(--line);background:transparent;transition:transform .15s,background .2s;flex:1 1 auto}
+.spb svg{width:18px;height:18px}
+.spb:hover{background:var(--g2)}.spb:active{transform:scale(.96)}.spb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.spb.g{color:#fff;border-color:transparent;background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.spb.g:hover{filter:brightness(1.1)}
+.shops{margin-top:-30px}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -804,33 +810,33 @@ function draw(){
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return "Damascus exchange rates today (market):\nDollar: buy "+f(U[0])+" · sell "+f(U[1])+" new SYP ("+f(U[1]*100,0)+" old)\nEuro: buy "+f(E[0])+" · sell "+f(E[1])+" new SYP\nGold 21K: "+f(S.gold.G21[1],0)+" per gram"+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
 function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://liraty.com/")+"&text="+t}
 async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
-  const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d");
-  x.fillStyle="#002623";x.fillRect(0,0,Wd,Hd);
-  x.strokeStyle="rgba(185,167,121,.12)";x.lineWidth=2;for(let yy=0;yy<Hd;yy+=96)for(let xx=0;xx<Wd;xx+=96){x.beginPath();x.moveTo(xx+48,yy+12);x.lineTo(xx+59,yy+37);x.lineTo(xx+84,yy+48);x.lineTo(xx+59,yy+59);x.lineTo(xx+48,yy+84);x.lineTo(xx+37,yy+59);x.lineTo(xx+12,yy+48);x.lineTo(xx+37,yy+37);x.closePath();x.stroke()}
-  const sym=$("eg");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="#988561">${sym.innerHTML}</svg>`;
-  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();story?x.drawImage(im,Wd/2-170,160,340,255):x.drawImage(im,Wd/2-110,50,220,165)}catch(e){}
-  try{await document.fonts.ready}catch(e){}if(story)x.translate(0,330);
-  x.direction="ltr";x.textAlign="center";x.fillStyle="#edebe0";
-  const F=(w,s,fam)=>w+" "+s+"px "+(fam||'"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif');
-  const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;x.font=F(700,56);x.fillText(nmOf(hc0)+" in Damascus",Wd/2,290);
-  x.font=F(400,32,'"IBM Plex Sans Arabic",sans-serif');x.fillStyle="#c9c3ad";x.fillText(updLabel(),Wd/2,340);
-  x.fillStyle="#b9a779";x.font=F(700,hc0==="G21"?170:190);x.fillText(f(+V[1],nd(+V[1])),Wd/2,535);
-  x.fillStyle="#edebe0";x.font=F(400,36,'"IBM Plex Sans Arabic",sans-serif');x.fillText("Sell, in new SYP · Buy "+f(+V[0],nd(+V[0])),Wd/2,600);
-  const row=(lbl,val,y)=>{x.fillStyle="rgba(185,167,121,.12)";x.fillRect(110,y-62,860,92);x.textAlign="right";x.fillStyle="#edebe0";x.font=F(500,40,'"IBM Plex Sans Arabic",sans-serif');x.fillText(lbl,930,y);x.textAlign="left";x.fillStyle="#b9a779";x.font=F(700,52);x.fillText(val,150,y+4);x.textAlign="center"};
-  const NM={USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K (g)"};const RR=["USD","EUR","TRY","G21"].filter(c=>c!==hc0).slice(0,3).map(c=>[NM[c],val(c)]);
-  RR.forEach((r,i)=>{const y=745+i*110;x.fillStyle="rgba(185,167,121,.12)";x.fillRect(110,y-62,860,92);x.textAlign="left";x.fillStyle="#edebe0";x.font=F(500,38,'"IBM Plex Sans Arabic",sans-serif');x.fillText(r[0],150,y);
-   [[r[1][0],"Buy",700],[r[1][1],"Sell",930]].forEach(q=>{x.textAlign="right";x.fillStyle="#c9c3ad";x.font=F(400,20,'"IBM Plex Sans Arabic",sans-serif');x.fillText(q[1],q[2],y-30);x.fillStyle="#b9a779";x.font=F(700,44);x.fillText(f(+q[0],nd(+q[0])),q[2],y+14)})});
-  x.textAlign="center";
-  if(S.fx){const yG=1125,items=[["EUR/USD","$"+f(1/S.fx.EUR,3)],["USD/TRY","₺"+f(S.fx.TRY,2)],["Gold ounce","$"+f(S.oz,0)]];
-   x.textAlign="center";x.fillStyle="#c9c3ad";x.font=F(400,26,'"IBM Plex Sans Arabic",sans-serif');x.fillText("World markets",Wd/2,yG-28);
-   items.forEach((it,i)=>{const cx=250+i*290;x.strokeStyle="rgba(185,167,121,.45)";x.lineWidth=2;x.beginPath();x.roundRect?x.roundRect(cx-130,yG-14,260,58,14):x.rect(cx-130,yG-14,260,58);x.stroke();
-    x.fillStyle="#c9c3ad";x.font=F(400,22,'"IBM Plex Sans Arabic",sans-serif');x.fillText(it[0],cx,yG+8);x.fillStyle="#edebe0";x.font=F(700,26,'"IBM Plex Sans Arabic",sans-serif');x.direction="ltr";x.fillText(it[1],cx,yG+38);x.direction="ltr"});}
-  if(story){x.setTransform(1,0,0,1,0,0);x.textAlign="center";x.direction="ltr";x.fillStyle="#b9a779";x.font=F(700,44);x.fillText("All currencies and gold on Liratna",Wd/2,1640)}
+  const IL={rtl:false,t:n=>n+" in Damascus",sub:b=>"Sell, in new SYP · Buy "+b,buy:"Buy",sell:"Sell",nm:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K (g)"},gl:"World markets",gi:["EUR/USD","USD/TRY","Gold ounce"],all:"All currencies and gold on Liratna",brand:"Liratna",src:"Data: Liraty (liraty.com) and the ECB · indicative only"};
+  const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d"),R=IL.rtl;
+  x.fillStyle="#002623";x.fillRect(0,0,Wd,Hd);{const gr=x.createRadialGradient(Wd*.85,0,0,Wd*.85,0,Hd*.9);gr.addColorStop(0,"#0b5a4c");gr.addColorStop(1,"rgba(0,38,35,0)");x.fillStyle=gr;x.fillRect(0,0,Wd,Hd)}
+  const sym=$("eg");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="#b9a779">${sym.innerHTML}</svg>`;
+  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();story?x.drawImage(im,Wd/2-160,150,320,240):x.drawImage(im,Wd/2-90,42,180,135)}catch(e){}
+  try{await document.fonts.ready}catch(e){}if(story)x.translate(0,300);
+  const HF='"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif',PF='"IBM Plex Sans Arabic",sans-serif';
+  const T=(s,X,Y,size,col,al,w,fam,dir)=>{x.font=(w||400)+" "+size+"px "+(fam||HF);x.fillStyle=col;x.textAlign=al||"center";x.direction=dir||(R?"rtl":"ltr");x.fillText(s,X,Y)};
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;
+  T(IL.t(nmOf(hc0)),Wd/2,255,62,"#edebe0","center",700);
+  T(updLabel(),Wd/2,305,30,"#c9c3ad","center",400,PF);
+  T(f(+V[1],nd(+V[1])),Wd/2,545,hc0==="G21"?205:230,"#b9a779","center",700,HF,"ltr");
+  T(IL.sub(f(+V[0],nd(+V[0]))),Wd/2,612,40,"#edebe0","center",400,PF);
+  const RR=["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3);
+  RR.forEach((k,i)=>{const top=668+i*130,v=val(k);x.fillStyle="rgba(237,235,224,.07)";rr(80,top,920,116,22);x.fill();x.strokeStyle="rgba(185,167,121,.28)";x.lineWidth=2;x.stroke();
+   T(IL.nm[k],R?960:120,top+72,46,"#edebe0",R?"right":"left",700);
+   const cols=R?[[IL.buy,v[0],520],[IL.sell,v[1],240]]:[[IL.buy,v[0],600],[IL.sell,v[1],860]];
+   cols.forEach(q=>{T(q[0],q[2],top+40,26,"#c9c3ad","center",400,PF);T(f(+q[1],nd(+q[1])),q[2],top+98,58,"#b9a779","center",700,HF,"ltr")})});
+  if(S.fx){const it=[[IL.gi[0],"$"+f(1/S.fx.EUR,3)],[IL.gi[1],"₺"+f(S.fx.TRY,2)],[IL.gi[2],"$"+f(S.oz,0)]],cx=R?[820,540,260]:[260,540,820];
+   T(IL.gl,Wd/2,1094,28,"#c9c3ad","center",400,PF);
+   it.forEach((q,i)=>{x.strokeStyle="rgba(185,167,121,.45)";x.lineWidth=2;rr(cx[i]-130,1112,260,84,18);x.stroke();T(q[0],cx[i],1144,24,"#c9c3ad","center",400,PF);T(q[1],cx[i],1184,34,"#edebe0","center",700,PF,"ltr")})}
+  if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,"#b9a779","center",700)}
   x.fillStyle="#054239";x.fillRect(0,Hd-140,Wd,140);x.fillStyle="#b9a779";x.fillRect(0,Hd-140,Wd,6);
-  const SITE="safwat987.github.io/syria-lira";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');const w2=x.measureText(SITE).width;x.font=F(700,46);const w1=x.measureText("Liratna").width;const x0=(Wd-(w1+30+w2))/2;
-  x.textAlign="left";x.direction="ltr";x.fillStyle="#edebe0";x.font=F(700,34,'"IBM Plex Sans Arabic",sans-serif');x.fillText(SITE,x0,Hd-80);
-  x.direction="ltr";x.fillStyle="#b9a779";x.font=F(700,46);x.textAlign="right";x.fillText("Liratna",x0+w2+30+w1,Hd-78);
-  x.textAlign="center";x.fillStyle="#c9c3ad";x.font=F(400,24,'"IBM Plex Sans Arabic",sans-serif');x.fillText("Data: Liraty (liraty.com) and the European Central Bank. Indicative only.",Wd/2,Hd-30);
+  const SITE="safwat987.github.io/syria-lira";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
+  T(SITE,R?x0:x0+w1+30,Hd-80,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-78,46,"#b9a779",R?"right":"left",700);
+  T(IL.src,Wd/2,Hd-30,22,"#c9c3ad","center",400,PF);
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};document.querySelectorAll(".modal .mx").forEach(b=>b.onclick=()=>{b.closest(".modal").hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.hidden=true)});$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};
