@@ -428,6 +428,12 @@ nav .flag.lf{width:27px;height:18px;border-radius:2px;margin-inline-start:2px;al
 .oout b{color:light-dark(var(--g3),var(--gold))}
 .oout span{color:var(--mut)}
 .oout .ox i{background:light-dark(rgba(5,66,57,.08),rgba(185,167,121,.15));color:light-dark(var(--g3),#edebe0)}
+
+/* v26 حواف دهبية للحاسبة */
+.conv{position:relative;box-shadow:0 0 0 1px rgba(214,200,156,.35),0 0 24px rgba(214,200,156,.12),0 20px 50px rgba(0,0,0,.25)}
+.conv::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(160deg,#fff8e0,#d6c89c 22%,rgba(185,167,121,.35) 50%,#b9a779 78%,#f3e7c2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+:root[data-theme=dark] .conv::before{opacity:.7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .conv::before{opacity:.7}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
