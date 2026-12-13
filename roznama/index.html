@@ -570,6 +570,86 @@ html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,f
 .cpk .cd{display:none;flex:1;font-weight:700;letter-spacing:.5px}
 @container (max-width:190px){.cpk .nm{display:none}.cpk .cd{display:block}}
 .note2.bn2 .u{direction:inherit;unicode-bidi:plaintext;text-align:start}
+/* v38 ١ الرسم البياني */
+#ch.pre .cln,#ch.pre polygon,#ch.pre circle{opacity:0}
+#ch.drw .cln{stroke-dasharray:1;stroke-dashoffset:1;animation:chdrw 1.3s cubic-bezier(.45,0,.2,1) forwards}
+#ch.drw polygon{opacity:0;animation:chfade .8s .75s ease-out forwards}
+#ch.drw circle{opacity:0;animation:chfade .35s 1.2s ease-out forwards}
+@keyframes chdrw{to{stroke-dashoffset:0}}@keyframes chfade{to{opacity:1}}
+/* ٢ خط التقدّم */
+#sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:130;transform:scaleX(0);transform-origin:right;background:linear-gradient(270deg,#f3e6bd,#d6c89c 40%,#b9a779);box-shadow:0 0 8px rgba(214,200,156,.6);pointer-events:none}
+[dir=ltr] #sprog{transform-origin:left;background:linear-gradient(90deg,#f3e6bd,#d6c89c 40%,#b9a779)}
+@media print{#sprog{display:none}}
+/* ٣ توهّج بيتنفّس */
+.hero .hglow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero .hglow::before,.hero .hglow::after{content:"";position:absolute;border-radius:50%;filter:blur(40px)}
+.hero .hglow::before{width:70vmax;height:70vmax;top:-35vmax;inset-inline-start:-15vmax;background:radial-gradient(closest-side,rgba(20,120,100,.55),transparent);animation:hbr1 14s ease-in-out infinite alternate}
+.hero .hglow::after{width:50vmax;height:50vmax;bottom:-25vmax;inset-inline-end:-10vmax;background:radial-gradient(closest-side,rgba(185,167,121,.16),transparent);animation:hbr2 18s ease-in-out infinite alternate}
+@keyframes hbr1{to{transform:translate(12%,10%) scale(1.15);opacity:.7}}
+@keyframes hbr2{to{transform:translate(-14%,-8%) scale(1.2);opacity:.6}}
+/* ٤ أيقونات العناوين */
+h2.hih .hic{vertical-align:middle;margin-inline-end:10px;position:relative;top:-2px}
+.hic{flex:none;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#002623;background:linear-gradient(150deg,#f3e6bd,#c9b783 55%,#a8935f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 10px -3px rgba(152,133,97,.7)}
+.hic svg{width:18px;height:18px}
+/* ٥ لمعة الدهب */
+#gold .c{position:relative;overflow:hidden}
+#gold .c::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,244,205,.38) 46%,rgba(255,255,255,.55) 50%,rgba(255,244,205,.38) 54%,transparent 70%);transform:translateX(-130%);z-index:1}
+#gold.shn .c::before{animation:gsh2 1.6s cubic-bezier(.3,0,.2,1) forwards}
+#gold.shn .c:nth-child(2)::before{animation-delay:.15s}#gold.shn .c:nth-child(3)::before{animation-delay:.3s}#gold.shn .c:nth-child(4)::before{animation-delay:.45s}
+#gold .c:hover::before{animation:gsh2 1.1s ease-out}
+@keyframes gsh2{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+/* ٦ فوتر */
+footer .fwm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+footer .fwm svg{position:absolute;width:min(70vw,460px);height:min(56vw,370px);inset-inline-end:-8%;bottom:-18%;color:#b9a779;fill:currentColor;opacity:.07}
+footer .ft{z-index:1}
+footer .fb .eg{filter:drop-shadow(0 4px 14px rgba(185,167,121,.35))}
+.fl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
+@media(min-width:700px){.fl2{grid-template-columns:repeat(3,minmax(0,max-content))}}
+.fl2 a,.fl2 button{text-align:center;transition:background-color .2s,border-color .2s,transform .15s}
+.fl2 a:hover,.fl2 button:hover{border-color:var(--gold);transform:translateY(-1px)}
+footer .by{margin-top:16px;padding-top:12px;border-top:1px solid rgba(185,167,121,.2);opacity:.85}
+/* ٨ تفاصيل صغيرة */
+::selection{background:rgba(214,200,156,.55);color:#002623}
+:focus-visible{outline:2px solid #d6c89c;outline-offset:2px}
+@media(pointer:fine){html{scrollbar-width:thin;scrollbar-color:#b9a779 transparent}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d6c89c,#988561);border-radius:9px;border:2px solid transparent;background-clip:padding-box}}
+@media(prefers-reduced-motion:reduce){#ch.drw .cln,#ch.drw polygon,#ch.drw circle{animation:none;stroke-dasharray:none;opacity:1}.hero .hglow::before,.hero .hglow::after,#gold.shn .c::before,#gold .c:hover::before{animation:none}}
+
+/* v38 ٧ الوضع الليلي */
+
+:root[data-theme=dark] .ci .tag,:root[data-theme=dark] #cards .tag{color:#d6c89c;background:rgba(185,167,121,.14)}
+:root[data-theme=dark] #ch .cln{stroke:#d6c89c}
+:root[data-theme=dark] .conv .lnk,:root[data-theme=dark] .conv .lnk *{color:#d6c89c!important;border-color:rgba(214,200,156,.5)!important}
+:root[data-theme=dark] #other td button,:root[data-theme=dark] #other td a{color:#d6c89c;border-color:rgba(185,167,121,.45)}
+
+:root[data-theme=dark]{--bg:#001a17;--card:#002a26;--g2:#06342f;--line:rgba(185,167,121,.2);--mut:#b9b39d}
+:root[data-theme=dark] body{background:radial-gradient(120% 60% at 50% 0%,#00302a 0%,transparent 60%) fixed,#001a17}
+:root[data-theme=dark] :is(.rdet,.shops .shc,.conv,.oldc,.ct,.c2,.ci,.sl,#cards>div,.card){border-color:rgba(185,167,121,.24)!important;box-shadow:inset 0 1px 0 rgba(237,235,224,.07),0 10px 30px -12px rgba(0,0,0,.6)}
+:root[data-theme=dark] .conv{background:linear-gradient(165deg,#033a34,#002a26 60%)!important}
+:root[data-theme=dark] .cpk,:root[data-theme=dark] .conv input,:root[data-theme=dark] .conv .out,:root[data-theme=dark] .oldc input{background:rgba(0,20,18,.55);border-color:rgba(185,167,121,.28);color:#edebe0}
+:root[data-theme=dark] h2,:root[data-theme=dark] h3{color:#f1ecd9}
+:root[data-theme=dark] .kk{color:#d6c89c}
+:root[data-theme=dark] .hic{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 14px -2px rgba(214,200,156,.45)}
+:root[data-theme=dark] #other tr:nth-child(even) td{background:rgba(237,235,224,.025)}
+:root[data-theme=dark] .note2.bn2{box-shadow:0 12px 26px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22)}
+:root[data-theme=dark] ::selection{background:rgba(214,200,156,.45);color:#fff}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) #cards .tag{color:#d6c89c;background:rgba(185,167,121,.14)}
+:root:not([data-theme=light]) #ch .cln{stroke:#d6c89c}
+:root:not([data-theme=light]) .conv .lnk,:root:not([data-theme=light]) .conv .lnk *{color:#d6c89c!important;border-color:rgba(214,200,156,.5)!important}
+:root:not([data-theme=light]) #other td button,:root:not([data-theme=light]) #other td a{color:#d6c89c;border-color:rgba(185,167,121,.45)}
+
+:root:not([data-theme=light]){--bg:#001a17;--card:#002a26;--g2:#06342f;--line:rgba(185,167,121,.2);--mut:#b9b39d}
+:root:not([data-theme=light]) body{background:radial-gradient(120% 60% at 50% 0%,#00302a 0%,transparent 60%) fixed,#001a17}
+:root:not([data-theme=light]) :is(.rdet,.shops .shc,.conv,.oldc,.ct,.c2,.ci,.sl,#cards>div,.card){border-color:rgba(185,167,121,.24)!important;box-shadow:inset 0 1px 0 rgba(237,235,224,.07),0 10px 30px -12px rgba(0,0,0,.6)}
+:root:not([data-theme=light]) .conv{background:linear-gradient(165deg,#033a34,#002a26 60%)!important}
+:root:not([data-theme=light]) .cpk,:root:not([data-theme=light]) .conv input,:root:not([data-theme=light]) .conv .out,:root:not([data-theme=light]) .oldc input{background:rgba(0,20,18,.55);border-color:rgba(185,167,121,.28);color:#edebe0}
+:root:not([data-theme=light]) h2,:root:not([data-theme=light]) h3{color:#f1ecd9}
+:root:not([data-theme=light]) .kk{color:#d6c89c}
+:root:not([data-theme=light]) .hic{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 14px -2px rgba(214,200,156,.45)}
+:root:not([data-theme=light]) #other tr:nth-child(even) td{background:rgba(237,235,224,.025)}
+:root:not([data-theme=light]) .note2.bn2{box-shadow:0 12px 26px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22)}
+:root:not([data-theme=light]) ::selection{background:rgba(214,200,156,.45);color:#fff}
+}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -701,4 +781,4 @@ async function weather(){try{const c=new AbortController();setTimeout(()=>c.abor
 tick();setInterval(tick,1000);weather();
 </script>
 <script>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();})();</script>
-<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213185024",K="syp-upd";const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);location.reload()}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body></html>
+<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213192025",K="syp-upd";try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);const u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body></html>
