@@ -1,0 +1,31 @@
+---
+import Head from "../components/Head.astro";
+import symbols from "../legacy/symbols.svg?raw";
+import legacyCss from "../styles/legacy.css?raw";
+import autoUpdate from "../legacy/autoupdate.html?raw";
+import "../styles/tw.css";
+import type { Lang } from "../i18n/ui";
+interface Props {
+  lang: Lang;
+  /** Raw <head> tags for pages that are not the rate page (e.g. the calendar). */
+  headHtml?: string;
+  /** Page-specific CSS appended after the shared styles. */
+  pageCss?: string;
+}
+const { lang, headHtml, pageCss = "" } = Astro.props;
+/* Build stamp: the page compares it with version.txt and reloads once when a newer build is live. */
+const g = globalThis as { __LIRATNA_BUILD__?: string };
+const BUILD = (g.__LIRATNA_BUILD__ ??= new Date().toISOString().replace(/\D/g, "").slice(0, 14));
+---
+<!DOCTYPE html>
+<html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+<head>
+{headHtml ? <Fragment set:html={headHtml} /> : <Head lang={lang} />}
+<style is:inline set:html={legacyCss + pageCss}></style>
+</head>
+<body>
+<Fragment set:html={symbols} />
+<slot />
+<Fragment set:html={autoUpdate.replace("__BV__", BUILD)} />
+</body>
+</html>

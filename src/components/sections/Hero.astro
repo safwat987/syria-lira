@@ -1,0 +1,35 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<header class="hero" id="top"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
+  <div>
+    <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">{t.us_dollar_in_damascus}</h1>
+    <div class="big"><span id="hUsd">155.25</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">{t.new_syp}</small></div><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
+    <div class="spr"><svg class="spk" id="spk" role="img" aria-label={t.price_over_the_last}></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
+    <div class="tiles" id="tiles" role="group" aria-label={t.choose_currency}></div>
+    <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
+    <div class="share">
+      <button class="shb" id="shb" aria-haspopup="dialog" aria-controls="shs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><span>{t.share_the_rate}</span></button>
+      <button class="inst2" id="inst">{t.install_the_app}</button>
+    </div>
+  </div>
+  <div class="conv" id="conv">
+    <h2>{t.convert_2}</h2>
+    <div class="chips" role="group" aria-label={t.rate_type}>
+      <button id="tMk" aria-pressed="true">{t.market_rate}</button>
+      <button id="tOf" aria-pressed="false">{t.official_rate}</button>
+    </div>
+    <div class="row">
+      <div><label for="amt">{t.amount}</label><input id="amt" type="number" inputmode="decimal" min="0" value="100"></div>
+      <div><label for="from">{t.from}</label><select id="from"></select></div>
+    </div>
+    <button class="swap" id="swap" aria-label={t.swap_direction}>⇅</button>
+    <div class="row" style="grid-template-columns:minmax(0,1fr)">
+      <div><label for="to">{t.to}</label><select id="to"></select></div>
+    </div>
+    <div class="out"><b id="res">—</b><span id="resNote"></span></div><button class="lnk" id="cpl">{t.share_this_conversion}</button><span class="note" id="cplN" role="status"></span>
+  </div>
+</div></header>
+

@@ -12,7 +12,7 @@ r2 = raw.strip()
 print("فحص المفتاح (بدون قيمته): طول", len(r2), "| أرقام قبل النقطتين", len(r2.split(":")[0]) if ":" in r2 else "ما في نقطتين", "| بعد النقطتين", len(r2.split(":",1)[1]) if ":" in r2 else 0, "| فيه فراغ أو سطر جديد", bool(re.search(r"\s", r2)), "| مطابق للشكل", bool(m))
 if not tok or not chat:
     print("ما في إعدادات تيليغرام، ما نشرنا شي"); sys.exit(0)
-rows = [r for r in csv.DictReader(open("data/daily.csv", encoding="utf-8")) if r.get("usd_sell")]
+rows = [r for r in csv.DictReader(open("public/data/daily.csv", encoding="utf-8")) if r.get("usd_sell")]
 last, prev = rows[-1], (rows[-2] if len(rows) > 1 else None)
 MO = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"]
 DY = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
@@ -40,7 +40,7 @@ body = b""
 for k, v in (("chat_id", chat), ("caption", cap)):
     body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
 body += f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"liratna.png\"\r\nContent-Type: image/png\r\n\r\n".encode()
-body += open("og.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
+body += open("public/og.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
 req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=body,
                              headers={"Content-Type": f"multipart/form-data; boundary={b}"})
 try:

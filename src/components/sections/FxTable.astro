@@ -1,0 +1,11 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section style="padding-top:0" id="fxsec"><div class="w">
+  <span class="kk">{t.rates}</span><h2>{t.other_currencies}</h2>
+  <p class="sub">{t.damascus_market_rate_in}</p>
+  <div class="scroll"><table class="ct"><thead><tr><th>{t.currency}</th><th>{t.buy}</th><th>{t.sell}</th><th>{t.today}</th><th><span class="vh">{t.share}</span></th></tr></thead><tbody id="other"></tbody></table></div><button class="btn s allc" id="allc" aria-expanded="false" data-m={t.data_m_show_all} data-l={t.data_l_hide_currencies}>{t.data_m_show_all}</button>
+</div></section>
+

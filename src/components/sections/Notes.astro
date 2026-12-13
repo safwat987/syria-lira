@@ -1,0 +1,24 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section id="notesec" style="padding-top:0"><div class="w"><details class="rdet"><summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><span class="sx"><b>{t.the_new_banknotes}</b><small>{t.the_six_notes_their}</small></span></summary><div style="margin-top:14px">
+<p class="sub" style="margin-bottom:12px">{t.k6_notes_since_january}</p>
+<div class="seg2" role="group" aria-label={t.value_in} style="margin-bottom:14px"><button id="vU" aria-pressed="true">{t.in_dollars}</button><button id="vE" aria-pressed="false">{t.in_euros}</button></div>
+<div class="notes" id="notes"></div>
+<p class="note">{t.colours_are_each_note}<a href="https://proarab.com/%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/" target="_blank" rel="noopener">{t.proarab}</a>{t.and}<a href="https://learn.planetbanknote.com/syria-2026-redenomination/" target="_blank" rel="noopener">Planet Banknote</a>{t.shades_are_approximate_motifs}</p>
+<div class="pay" style="margin-top:18px">
+<div>
+<h3 style="margin:0 0 6px">{t.how_to_pay_an}</h3>
+<p class="sub" style="margin-bottom:12px">{t.enter_any_amount_in}</p>
+<label for="amt2">{t.amount}</label><input id="amt2" type="number" inputmode="numeric" value="1385" min="0">
+<p class="note" id="rest"></p>
+</div>
+<div class="tot">
+<p style="margin:0;color:#c9c3ad">{t.you_need}</p>
+<div class="big2" id="cnt">—</div>
+<div class="stk" id="stk"></div>
+</div>
+</div>
+</div></details></div></section>

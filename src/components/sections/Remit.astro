@@ -1,0 +1,25 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section id="remit" style="padding-top:0"><div class="w"><details class="rdet"><summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><span class="sx"><b>{t.remittance_check}</b><small>{t.see_how_much_the}</small></span></summary><div class="rc" style="margin-top:14px">
+<div>
+<p class="sub">{t.enter_what_you_paid}</p>
+<div class="fl">
+ <div><label for="ra">{t.total_you_paid_with}</label><input id="ra" type="number" inputmode="decimal" value="200" min="0"></div>
+ <div><label for="rc">{t.currency_2}</label><select id="rc"></select></div>
+</div>
+<label for="rg">{t.pounds_your_family_received}</label>
+<div class="fl"><div><input id="rg" type="number" inputmode="decimal" value="31200" min="0"></div>
+<div><div class="seg2" role="group" aria-label={t.pound_type}><button id="rln" aria-pressed="true">{t.new}</button><button id="rlo" aria-pressed="false">{t.old}</button></div></div></div>
+<p class="note" id="rH"></p>
+</div>
+<div class="res">
+<p class="sub" style="margin:0">{t.real_cost}</p>
+<div class="big2" id="rOut">—</div>
+<p style="margin:4px 0 0;font-weight:700" id="rVd"></p>
+<div class="flow" id="rFlow"></div>
+<p class="note" style="color:#c9c3ad">{t.under_2_is_excellent}</p>
+</div>
+</div></details></div></section>

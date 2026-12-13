@@ -1,0 +1,17 @@
+/* Tailwind without its reset (preflight), so the existing look stays exactly the same.
+   New components can use utility classes; the identity colours are theme tokens. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "../";
+
+@theme {
+  --color-forest: #002623;
+  --color-forest-2: #054239;
+  --color-forest-3: #428177;
+  --color-wheat: #b9a779;
+  --color-wheat-2: #988561;
+  --color-wheat-3: #edebe0;
+  --color-umber: #6b1f2a;
+  --font-sans: "HayyakumAllah", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
