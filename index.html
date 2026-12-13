@@ -339,6 +339,31 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 :root[data-theme=dark] .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
 @media(prefers-reduced-motion:reduce){.cpu,.mpu{animation:none;display:none}}
+
+/* v18 زر المشاركة */
+.share{display:flex;gap:14px;align-items:center;flex-wrap:wrap;overflow:visible}
+.shb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);color:#002623;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.shb:hover{filter:brightness(1.05)}.shb:active{transform:scale(.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 8px rgba(0,0,0,.25)}
+.shb:focus-visible{outline:3px solid #edebe0;outline-offset:3px}
+.shb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:gsh 1.4s 1s ease-out 1 both}
+.inst2{all:unset;cursor:pointer;color:#c9c3ad;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px 2px}.inst2:hover{color:var(--gold)}.inst2:focus-visible{outline:2px solid var(--gold)}
+.shd{position:fixed;inset:0;z-index:89;background:rgba(0,20,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.shd.on{opacity:1}
+.shs{position:fixed;inset-inline:0;bottom:0;z-index:90;margin-inline:auto;max-width:520px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),rgba(0,38,35,.9);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(237,235,224,.16);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(26px + env(safe-area-inset-bottom));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 -12px 40px rgba(0,0,0,.35);color:#edebe0;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,1.25,.35,1)}
+.shs.on{transform:translateY(0)}
+@media(min-width:700px){.shs{bottom:24px;border-radius:26px;border-bottom:1px solid rgba(237,235,224,.16)}}
+.shs .gr{width:40px;height:5px;border-radius:9px;background:rgba(237,235,224,.3);margin:0 auto 14px}
+.shs h4{margin:0 0 4px;font-size:18px;color:#edebe0}.shs p{margin:0 0 18px;color:#c9c3ad;font-size:14px}
+.shs .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
+.shs .g>*{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:7px;font-size:12px;color:#edebe0;text-align:center;padding:4px 0;border-radius:14px;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.shs .g>[hidden]{display:none}
+.shs.on .g>*{opacity:1;transform:none}
+.shs.on .g>:nth-child(1){transition-delay:.08s}.shs.on .g>:nth-child(2){transition-delay:.13s}.shs.on .g>:nth-child(3){transition-delay:.18s}.shs.on .g>:nth-child(4){transition-delay:.23s}.shs.on .g>:nth-child(5){transition-delay:.28s}
+.shs .g>*:focus-visible{outline:2px solid var(--gold)}
+.shs .g i{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(0,0,0,.2);transition:transform .15s}
+.shs .g i svg{width:26px;height:26px}.shs .g>*:active i{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.shs,.shs .g>*,.shd{transition:none}.shb::after{display:none}}
+@media print{.shs,.shd{display:none!important}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -367,10 +392,8 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
     <div class="tiles" id="tiles" role="group" aria-label="اختار العملة"></div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
     <div class="share">
-      <a class="sb" id="wa" target="_blank" rel="noopener">شارك على واتساب</a>
-      <a class="sb" id="tgm" target="_blank" rel="noopener">تلغرام</a>
-      <button class="sb" id="img">صورة سعر اليوم</button>
-      <button class="sb" id="inst">ثبّت الموقع على الموبايل</button>
+      <button class="shb" id="shb" aria-haspopup="dialog" aria-controls="shs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>شارك السعر</span></button>
+      <button class="inst2" id="inst">ثبّت الموقع</button>
     </div>
   </div>
   <div class="conv" id="conv">
@@ -502,6 +525,13 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
   <p class="note">التواريخ من إعلانات مصرف سورية المركزي والأخبار. أعلى وأقل سعر من أرشيف الموقع.</p>
 </div></section>
 </main>
+<div class="shd" id="shd" hidden></div><div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shH" hidden><div class="gr" aria-hidden="true"></div><h4 id="shH">شارك سعر اليوم</h4><p id="shP"></p><div class="g">
+<a id="wa" target="_blank" rel="noopener"><i style="background:#25D366"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></i>واتساب</a>
+<a id="tgm" target="_blank" rel="noopener"><i style="background:#2AABEE"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5zM8.6 14.1l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.3-1.8-4.7z"/></svg></i>تلغرام</a>
+<button id="img"><i style="background:linear-gradient(150deg,#d6c89c,#b9a779)"><svg viewBox="0 0 24 24" fill="none" stroke="#002623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></i>صورة السعر</button>
+<button id="shcp"><i><svg viewBox="0 0 24 24" fill="none" stroke="#edebe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><span id="shcpT">نسخ النص</span></button>
+<button id="nsh" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="#edebe0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></i>غير تطبيق</button>
+</div></div>
 <nav class="bnav" aria-label="تنقّل سريع"><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg><span>السعر</span></a><a href="#conv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span>الحاسبة</span></a><a href="#goldsec"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l3-7h5l3 7z"/><path d="M10 11l3-6h5l3 6"/></svg><span>الدهب</span></a><a href="#fxsec"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>العملات</span></a></nav>
 
 <div class="modal" id="imod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="iT" style="text-align:start">
@@ -854,6 +884,7 @@ const ldEnd=()=>document.documentElement.classList.remove("ld");
 if(window.self===window.top&&!manual&&navigator.onLine!==false){document.documentElement.classList.add("ld");setTimeout(ldEnd,9000)}
 render();loadLive();loadArchive();
 setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
+window.LS=()=>S;window.LF=f;
 }
 
 (function(){const t=document.getElementById("allc");if(t)t.addEventListener("click",()=>{const o=document.querySelector(".ct").classList.toggle("open");t.setAttribute("aria-expanded",o);t.textContent=o?t.dataset.l:t.dataset.m});
@@ -879,6 +910,22 @@ const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("
   const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t;const t0=performance.now(),D=e.id==="hUsd"?900:700;
   const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(fin*(.82+.18*k))):t;e.textContent=last;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
+
+// زر المشاركة الواحد: لوحة من تحت
+(function(){const g=id=>document.getElementById(id),shs=g("shs"),shd=g("shd"),btn=g("shb");if(!shs||!btn)return;
+const SL={p:(s,b)=>"الدولار بدمشق: مبيع "+s+" · شراء "+b,cp:"نسخ النص",ok:"انتسخ ✓",t:"سعر الليرة السورية اليوم"};
+let last=null;const open=()=>{last=document.activeElement;try{shareLinks()}catch(e){}const S0=window.LS&&LS(),U=S0&&S0.cur&&S0.cur.USD;g("shP").textContent=U?SL.p(LF(U[1]),LF(U[0])):"";
+ shd.hidden=false;shs.hidden=false;requestAnimationFrame(()=>{shd.classList.add("on");shs.classList.add("on")});document.documentElement.classList.add("shon");setTimeout(()=>{const a=shs.querySelector("a,button:not([hidden])");a&&a.focus({preventScroll:true})},250)};
+const close=()=>{shd.classList.remove("on");shs.classList.remove("on");shs.style.transform="";document.documentElement.classList.remove("shon");setTimeout(()=>{shd.hidden=true;shs.hidden=true},320);last&&last.focus&&last.focus({preventScroll:true})};
+btn.onclick=open;shd.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!shs.hidden)close()});
+shs.querySelectorAll("#wa,#tgm").forEach(a=>a.addEventListener("click",()=>setTimeout(close,200)));g("img").addEventListener("click",close);
+const url=()=>window.self===window.top?location.href.split("#")[0]:"";
+g("shcp").onclick=async()=>{const t=shareText();try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}g("shcpT").textContent=SL.ok;setTimeout(()=>{g("shcpT").textContent=SL.cp},1600)};
+if(navigator.share&&window.self===window.top){g("nsh").hidden=false;g("nsh").onclick=async()=>{try{await navigator.share({title:SL.t,text:shareText(),url:url()||undefined});close()}catch(e){}}}
+let y0=null;shs.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;shs.style.transition="none"},{passive:true});
+shs.addEventListener("touchmove",e=>{if(y0==null)return;const d=Math.max(0,e.touches[0].clientY-y0);shs.style.transform="translateY("+d+"px)"},{passive:true});
+shs.addEventListener("touchend",e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;y0=null;shs.style.transition="";if(d>80)close();else shs.style.transform=""});
+})();
 
 </script>
 </body>
