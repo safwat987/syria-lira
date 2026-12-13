@@ -444,6 +444,18 @@ nav .flag.lf{width:27px;height:18px;border-radius:2px;margin-inline-start:2px;al
 
 /* v28 مسافة تحت كلمة أسعار */
 .kk{margin:0 0 10px!important;line-height:1.4}
+
+/* v29 الرقم الكبير: كسور أصغر، لمعة دهبية، وميض، فرق اليوم، وحدة أهدى */
+.big #hUsd .fr{font-size:.55em;opacity:.88}
+html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}
+.big #hUsd.fdn{animation:hfdn 1.7s ease-out}.big #hUsd.fup{animation:hfup 1.7s ease-out}
+@keyframes hfdn{0%,35%{filter:hue-rotate(95deg) saturate(1.7) drop-shadow(0 0 26px rgba(79,209,139,.65))}100%{filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}}
+@keyframes hfup{0%,35%{filter:hue-rotate(-50deg) saturate(1.9) drop-shadow(0 0 26px rgba(194,58,73,.6))}100%{filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}}
+.big .dlt{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:700;letter-spacing:0;line-height:1.2;padding:4px 12px;border-radius:999px;align-self:center;direction:ltr;white-space:nowrap}
+.big .dlt.up{background:rgba(194,58,73,.2);color:#ffb3bd}.big .dlt.dn{background:rgba(79,209,139,.16);color:#9ff0c2}
+.big .dlt[hidden]{display:none}
+.big small{font-size:clamp(15px,1.6vw,18px)!important;opacity:.6!important}
+@media(prefers-reduced-motion:reduce){.big #hUsd.fdn,.big #hUsd.fup{animation:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -467,7 +479,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <header class="hero" id="top"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
     <p class="offl" style="margin:0 0 12px" id="offl" role="status" hidden></p><h1 class="kick" id="hKick">US dollar in Damascus · market · sell</h1>
-    <div class="big"><span id="hUsd">155.25</span><small id="hUnit">new SYP</small></div><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
+    <div class="big"><span id="hUsd">155.25</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">new SYP</small></div><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
     <div class="spr"><svg class="spk" id="spk" role="img" aria-label="Price over the last 7 days"></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label="Choose currency"></div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
@@ -642,6 +654,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <script src="../rz.js" defer></script>
 
 <script>
+window.setBig=(el,t)=>{const i=t.lastIndexOf(".");if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 {
 const NAMES={USD:["US dollar","$"],EUR:["Euro","€"],TRY:["Turkish lira","₺"],SAR:["Saudi riyal","SR"],AED:["UAE dirham","AED"],GBP:["British pound","£"],JOD:["Jordanian dinar","JD"],QAR:["Qatari riyal","QR"],KWD:["Kuwaiti dinar","KD"],EGP:["Egyptian pound","E£"],IQD:["Iraqi dinar","IQD"],CAD:["Canadian dollar","C$"],SEK:["Swedish krona","kr"],CHF:["Swiss franc","CHF"]};
 const ORDER=["TRY","SAR","AED","GBP","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF"];
@@ -969,6 +982,9 @@ function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{cons
  const P=v.map((y,j)=>{const t=j/(v.length-1);return[(rtl?1-t:t)*(W-8)+4,4+(1-(y-lo)/rg)*(H-10)]});const up=v[v.length-1]>=v[0],col=up?"#c23a49":"#2f9e63",id="cg"+code;
  sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("preserveAspectRatio","none");
  sv.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${P[0][0]},${H} ${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")} ${P[P.length-1][0]},${H}" fill="url(#${id})"/><polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`})}
+{const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
+ if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):f(k(Math.abs(a)),2))}}
+ if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
 window.LS=()=>S;window.LF=f;
 }
 
@@ -993,7 +1009,7 @@ document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.c
 const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
  els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
   const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t;const t0=performance.now(),D=e.id==="hUsd"?900:700;
-  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(fin*(.82+.18*k))):t;e.textContent=last;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت

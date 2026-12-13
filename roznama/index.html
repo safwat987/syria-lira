@@ -426,6 +426,18 @@ nav .flag.lf{width:27px;height:18px;border-radius:2px;margin-inline-start:2px;al
 
 /* v28 مسافة تحت كلمة أسعار */
 .kk{margin:0 0 10px!important;line-height:1.4}
+
+/* v29 الرقم الكبير: كسور أصغر، لمعة دهبية، وميض، فرق اليوم، وحدة أهدى */
+.big #hUsd .fr{font-size:.55em;opacity:.88}
+html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}
+.big #hUsd.fdn{animation:hfdn 1.7s ease-out}.big #hUsd.fup{animation:hfup 1.7s ease-out}
+@keyframes hfdn{0%,35%{filter:hue-rotate(95deg) saturate(1.7) drop-shadow(0 0 26px rgba(79,209,139,.65))}100%{filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}}
+@keyframes hfup{0%,35%{filter:hue-rotate(-50deg) saturate(1.9) drop-shadow(0 0 26px rgba(194,58,73,.6))}100%{filter:drop-shadow(0 2px 10px rgba(214,200,156,.25))}}
+.big .dlt{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:700;letter-spacing:0;line-height:1.2;padding:4px 12px;border-radius:999px;align-self:center;direction:ltr;white-space:nowrap}
+.big .dlt.up{background:rgba(194,58,73,.2);color:#ffb3bd}.big .dlt.dn{background:rgba(79,209,139,.16);color:#9ff0c2}
+.big .dlt[hidden]{display:none}
+.big small{font-size:clamp(15px,1.6vw,18px)!important;opacity:.6!important}
+@media(prefers-reduced-motion:reduce){.big #hUsd.fdn,.big #hUsd.fup{animation:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
