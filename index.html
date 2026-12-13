@@ -291,6 +291,14 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){background-image:linear-gradient(100deg,rgba(185,167,121,.2) 30%,rgba(246,232,190,.95) 50%,rgba(185,167,121,.2) 70%)}
 .ld .tl[aria-pressed=true] b{background-image:linear-gradient(100deg,rgba(0,38,35,.14) 30%,rgba(255,250,232,.9) 50%,rgba(0,38,35,.14) 70%)!important}
 @media(max-width:700px){.map{max-width:330px}}
+
+.ago{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 4px;max-width:560px}.ago:empty{display:none}
+.agi{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(237,235,224,.07);border:1px solid rgba(185,167,121,.3)}
+.agi span{font-size:13px;color:#c9c3ad;line-height:1.35}.agi small{display:block;font-size:12px;opacity:.8}
+.agi b{grid-row:1/3;grid-column:2;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:24px;color:#edebe0;text-align:end}
+.agi em{font-style:normal;font-size:12px;grid-column:1}.agi em.up{color:#ff9aa6}.agi em.dn{color:#8fe0b5}.agi em.eq{color:#c9c3ad}
+.ld .agi b{color:transparent}
+@media(max-width:700px){.ago{grid-template-columns:1fr 1fr}.agi{grid-template-columns:1fr;padding:9px 12px}.agi b{grid-row:auto;grid-column:1;text-align:start;font-size:22px;order:2}.agi span{order:1;font-size:12px}.agi em{order:3}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -313,7 +321,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <header class="hero" id="top"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
     <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">سعر الدولار في دمشق · السوق · مبيع</h1>
-    <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div><p class="hbuy" id="hBuy"></p>
+    <div class="big"><span id="hUsd">155.25</span><small id="hUnit">ليرة جديدة</small></div><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
     <div class="spr"><svg class="spk" id="spk" role="img" aria-label="حركة السعر بآخر 7 أيام"></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label="اختار العملة"></div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
@@ -630,6 +638,12 @@ function hero(){
   $("hUsd").textContent=fk(r[1]);$("hUnit").textContent=unit();$("hBuy").textContent="شراء "+(hc==="G21"?f(k(r[0]),0):fk(r[0]));
   const ch=+r[2]||0,bD=$("bD");bD.className="bdg "+(ch>0?"up":ch<0?"dn":"eq");bD.textContent=ch===0?"● مستقر اليوم":(ch>0?"▲ ":"▼ ")+f(Math.abs(ch),2)+"% اليوم";
   const h=HIST[hc],bM=$("bM"),sv=$("spk");
+  {const ag=[],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1],fv=v=>hc==="G21"?f(k(v),0):fk(v),now=r[1];
+   const tgt=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+   const src=(hc==="USD"?[...YEAR,...(h||[])]:(h||[])).filter(p=>p.d<=tgt).sort((x,y)=>x.d<y.d?-1:1),m=src[src.length-1];
+   if(m&&tgt.slice(0,10)>=m.d&&Date.parse(tgt)-Date.parse(m.d)<7*864e5)ag.push(["مثل هاليوم الشهر الماضي",dd(m.d),m.s]);
+   if(hc==="USD"){const y0=YEAR.filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1)[0];if(y0)ag.push(["أول ما بلّشت الليرة الجديدة",dd(y0.d),y0.s])}
+   $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq";return `<div class="agi"><span>${x[0]}<small>${x[1]}</small></span><b>${fv(x[2])}</b><em class="${cl}">${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div>`}).join("")}
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+"% بالشهر";
     const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=260,H=60,n=D.length-1;
     const P=D.map((v,i)=>[W-i*(W/n),H-(v-lo)/rg*H]);
