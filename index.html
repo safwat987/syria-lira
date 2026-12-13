@@ -292,13 +292,13 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .ld .tl[aria-pressed=true] b{background-image:linear-gradient(100deg,rgba(0,38,35,.14) 30%,rgba(255,250,232,.9) 50%,rgba(0,38,35,.14) 70%)!important}
 @media(max-width:700px){.map{max-width:330px}}
 
-.ago{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 4px;max-width:560px}.ago:empty{display:none}
+.ago{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 4px;max-width:340px}.ago:empty{display:none}
 .agi{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(237,235,224,.07);border:1px solid rgba(185,167,121,.3)}
 .agi span{font-size:13px;color:#c9c3ad;line-height:1.35}.agi small{display:block;font-size:12px;opacity:.8}
 .agi b{grid-row:1/3;grid-column:2;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:24px;color:#edebe0;text-align:end}
 .agi em{font-style:normal;font-size:12px;grid-column:1}.agi em.up{color:#ff9aa6}.agi em.dn{color:#8fe0b5}.agi em.eq{color:#c9c3ad}
 .ld .agi b{color:transparent}
-@media(max-width:700px){.ago{grid-template-columns:1fr 1fr}.agi{grid-template-columns:1fr;padding:9px 12px}.agi b{grid-row:auto;grid-column:1;text-align:start;font-size:22px;order:2}.agi span{order:1;font-size:12px}.agi em{order:3}}
+@media(max-width:700px){.ago{max-width:none}.agi{padding:9px 12px}.agi b{font-size:22px}}
 
 @media(min-width:1000px){nav:not(.bnav){position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}#top,#conv,#goldsec,#fxsec{scroll-margin-top:80px}#top{scroll-margin-top:0}.tnav a.on{background:rgba(185,167,121,.2);color:var(--gold)}}
 .scroll{overflow-x:auto}
@@ -642,9 +642,8 @@ function hero(){
   const h=HIST[hc],bM=$("bM"),sv=$("spk");
   {const ag=[],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1],fv=v=>hc==="G21"?f(k(v),0):fk(v),now=r[1];
    const tgt=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
-   const src=(hc==="USD"?[...YEAR,...(h||[])]:(h||[])).filter(p=>p.d<=tgt).sort((x,y)=>x.d<y.d?-1:1),m=src[src.length-1];
-   if(m&&tgt.slice(0,10)>=m.d&&Date.parse(tgt)-Date.parse(m.d)<7*864e5)ag.push(["مثل هاليوم الشهر الماضي",dd(m.d),m.s]);
-   if(hc==="USD"){const y0=YEAR.filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1)[0];if(y0)ag.push(["أول ما بلّشت الليرة الجديدة",dd(y0.d),y0.s])}
+   let m=null,bd=4.5*864e5;for(const p of (hc==="USD"?[...YEAR,...(h||[])]:(h||[]))){const df=Math.abs(Date.parse(p.d)-Date.parse(tgt));if(df<bd){bd=df;m=p}}
+   if(m)ag.push(["مثل هاليوم الشهر الماضي",dd(m.d),m.s]);
    $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq";return `<div class="agi"><span>${x[0]}<small>${x[1]}</small></span><b>${fv(x[2])}</b><em class="${cl}">${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div>`}).join("")}
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+"% بالشهر";
     const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=260,H=60,n=D.length-1;
