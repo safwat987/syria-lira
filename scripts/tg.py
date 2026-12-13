@@ -1,8 +1,12 @@
 # بينشر صورة سعر اليوم (og.png) على قناة تيليغرام. بيشتغل بس إذا في سرّين:
 # TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID (متل @liratna). بدونهن ما بيعمل شي.
-import csv, json, os, sys, urllib.request, uuid, datetime
+import csv, json, os, re, sys, urllib.request, uuid, datetime
 tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", tok)  # لو انلصق مع المفتاح نص زيادة
+tok = m.group(0) if m else re.sub(r"\s+", "", tok)
+chat = re.sub(r"\s+", "", os.environ.get("TELEGRAM_CHAT_ID", ""))
+if chat and not chat.startswith("@") and not chat.lstrip("-").isdigit():
+    chat = "@" + chat.split("/")[-1]  # لو انحط رابط t.me/اسم أو الاسم بدون @
 if not tok or not chat:
     print("ما في إعدادات تيليغرام، ما نشرنا شي"); sys.exit(0)
 rows = [r for r in csv.DictReader(open("data/daily.csv", encoding="utf-8")) if r.get("usd_sell")]
@@ -40,4 +44,4 @@ try:
     r = json.load(urllib.request.urlopen(req, timeout=30))
     print("نشرنا عالقناة" if r.get("ok") else r)
 except Exception as e:
-    print("فشل النشر:", getattr(e, "read", lambda: e)()); sys.exit(0)
+    print("فشل النشر:", getattr(e, "read", lambda: e)()); sys.exit(1)
