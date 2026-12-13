@@ -7,6 +7,9 @@ tok = m.group(0) if m else re.sub(r"\s+", "", tok)
 chat = re.sub(r"\s+", "", os.environ.get("TELEGRAM_CHAT_ID", ""))
 if chat and not chat.startswith("@") and not chat.lstrip("-").isdigit():
     chat = "@" + chat.split("/")[-1]  # لو انحط رابط t.me/اسم أو الاسم بدون @
+raw = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+shape = re.sub(r"[0-9]+", lambda x: f"<{len(x.group())} أرقام>", re.sub(r"[A-Za-z_-]+", lambda x: f"<{len(x.group())} حروف>", raw))
+print("شكل المفتاح (بدون قيمته):", shape if len(shape) < 300 else f"طويل كتير: {len(raw)} حرف", "| مطابق للشكل الصح:", bool(m))
 if not tok or not chat:
     print("ما في إعدادات تيليغرام، ما نشرنا شي"); sys.exit(0)
 rows = [r for r in csv.DictReader(open("data/daily.csv", encoding="utf-8")) if r.get("usd_sell")]
