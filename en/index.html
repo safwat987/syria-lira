@@ -668,7 +668,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <script src="../rz.js" defer></script>
 
 <script>
-window.setBig=(el,t)=>{const i=t.lastIndexOf(".");if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
+window.setBig=(el,t)=>{let i=t.lastIndexOf(".");if(i<0)i=t.lastIndexOf(",");if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 {
 const NAMES={USD:["US dollar","$"],EUR:["Euro","€"],TRY:["Turkish lira","₺"],SAR:["Saudi riyal","SR"],AED:["UAE dirham","AED"],GBP:["British pound","£"],JOD:["Jordanian dinar","JD"],QAR:["Qatari riyal","QR"],KWD:["Kuwaiti dinar","KD"],EGP:["Egyptian pound","E£"],IQD:["Iraqi dinar","IQD"],CAD:["Canadian dollar","C$"],SEK:["Swedish krona","kr"],CHF:["Swiss franc","CHF"]};
 const ORDER=["TRY","SAR","AED","GBP","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF"];
