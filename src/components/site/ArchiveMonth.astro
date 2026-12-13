@@ -1,0 +1,53 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import LineChart from "./LineChart.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { P, monthName, dayName } from "../../i18n/pages";
+import { rows, series, stats, fmt, months } from "../../lib/data";
+interface Props { lang: Lang; m: string }
+const { lang, m } = Astro.props;
+const p = P[lang], root = BASE + (lang === "en" ? "en/" : ""), mn = monthName(m, lang);
+const usd = series("USD").filter((x) => x.d.startsWith(m));
+const st = stats(usd)!;
+const days = rows.filter((r) => r.date.startsWith(m)).reverse();
+const all = months(), i = all.indexOf(m), newer = all[i - 1], older = all[i + 1];
+const v = (x: string | undefined, d = 2) => (x && +x > 0 ? fmt(+x, d) : "—");
+const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
+---
+<SubPage lang={lang} title={p.monthT(mn)} description={p.monthD(mn)} path={`archive/${m}/`}>
+<header class="sp-hero"><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · <a href={root + "archive/"}>{p.archive}</a> · {mn}</p>
+  <h1>{p.monthH(mn)}</h1>
+  <p class="sub">{dayName(st.first.d, lang)} – {dayName(st.last.d, lang)} · {usd.length} {p.days}</p>
+</div></header>
+<main>
+<section><div class="w [display:grid] gap-5 lg:grid-cols-[1.5fr_1fr] items-start">
+  <div class="sp-card">
+    <span class="kk">{lang === "ar" ? "الدولار" : "US dollar"}</span><h2 class="text-[24px]! mb-3!">{mn}</h2>
+    <LineChart points={usd} rtl={lang === "ar"} label={p.monthH(mn)} id="lcM" height={280} wide />
+  </div>
+  <div class="sp-card [display:grid] grid-cols-2 gap-4">
+    <div><div class="text-[13px]" style="color:var(--mut)">{lang === "ar" ? "أول الشهر" : "Start"}</div><div class="sp-num text-[26px]">{fmt(st.first.v)}</div></div>
+    <div><div class="text-[13px]" style="color:var(--mut)">{lang === "ar" ? "آخر الشهر" : "End"}</div><div class="sp-num text-[26px]">{fmt(st.last.v)}</div></div>
+    <div><div class="text-[13px]" style="color:var(--mut)">{p.low}</div><div class="sp-num text-[26px] dn">{fmt(st.lo.v)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.lo.d, lang)}</div></div>
+    <div><div class="text-[13px]" style="color:var(--mut)">{p.high}</div><div class="sp-num text-[26px] up">{fmt(st.hi.v)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.hi.d, lang)}</div></div>
+    <div class="col-span-2"><div class="text-[13px]" style="color:var(--mut)">{p.change}</div><div class={"sp-num text-[26px] " + (st.pct > 0 ? "up" : st.pct < 0 ? "dn" : "")}>{pct(st.pct)}</div></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <div class="sp-card">
+    <span class="kk">{p.daily}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل يوم" : "Day by day"}</h2>
+    <div class="scroll"><table class="sp-tbl">
+      <thead><tr><th>{p.date}</th><th>{lang === "ar" ? "دولار شراء" : "USD buy"}</th><th>{lang === "ar" ? "دولار مبيع" : "USD sell"}</th><th>{lang === "ar" ? "يورو" : "EUR"}</th><th>{lang === "ar" ? "تركي" : "TRY"}</th><th>{lang === "ar" ? "دهب 21" : "Gold 21K"}</th></tr></thead>
+      <tbody>{days.map((r) => <tr><td>{dayName(r.date, lang)}</td><td class="sp-num">{v(r.usd_buy)}</td><td><b class="sp-num">{v(r.usd_sell)}</b></td><td class="sp-num">{v(r.eur_sell)}</td><td class="sp-num">{v(r.try_sell, 3)}</td><td class="sp-num">{v(r.g21_sell, 0)}</td></tr>)}</tbody>
+    </table></div>
+    <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق، سعر واحد بآخر اليوم. الخانات الفاضية يعني ما كان في سعر محفوظ." : "Sell rates in new SYP, Damascus market, one rate at the end of each day. Empty cells mean no saved rate."}</p>
+    <div class="flex flex-wrap gap-2 mt-3">
+      {older && <a class="sp-chip" href={root + "archive/" + older + "/"}>{lang === "ar" ? "→ " : "← "}{monthName(older, lang)}</a>}
+      {newer && <a class="sp-chip" href={root + "archive/" + newer + "/"}>{monthName(newer, lang)}{lang === "ar" ? " ←" : " →"}</a>}
+      <a class="sp-chip" href={root + "archive/"}>{p.archive}</a>
+    </div>
+  </div>
+</div></section>
+</main>
+</SubPage>

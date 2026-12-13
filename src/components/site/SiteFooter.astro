@@ -1,0 +1,21 @@
+---
+import { BASE, type Lang } from "../../i18n/ui";
+import { CUR, P } from "../../i18n/pages";
+import type { Code } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const root = BASE + (lang === "en" ? "en/" : "");
+const p = P[lang];
+const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
+---
+<footer><div class="w ft"><div class="fb"><svg class="eg" aria-hidden="true"><use href="#eg"/></svg><svg class="flag" aria-hidden="true"><use href="#fl"/></svg></div><div>
+  <p style="margin:0">{p.source} {lang === "ar" ? "الأسعار تقريبية للاطّلاع بس." : "Rates are indicative only."}</p>
+  <p class="fl2">
+    <a href={root}>{p.home}</a>
+    {codes.map((c) => <a href={root + CUR[lang][c].slug + "/"}>{CUR[lang][c].name}</a>)}
+    <a href={root + "week/"}>{p.week}</a>
+    <a href={root + "archive/"}>{p.archive}</a>
+    <a href={root + "roznama/"}>{lang === "ar" ? "الروزنامة" : "Calendar"}</a>
+  </p>
+  <p class="by">{lang === "ar" ? "تصميم وتطوير: " : "Design & development: "}<bdi>Safwat Hakeem</bdi> · 2026</p>
+</div></div></footer>

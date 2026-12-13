@@ -135,5 +135,9 @@
  "rate_source": "مصدر الأسعار",
  "back_to_top": "لفوق ↑",
  "design_and_development": "تصميم وتطوير: ",
- "src_rz_js": "rz.js"
+ "src_rz_js": "rz.js",
+ "nav_usd": "سعر الدولار",
+ "nav_gold": "سعر الدهب",
+ "nav_week": "ملخص الأسبوع",
+ "nav_archive": "الأرشيف"
 }

@@ -1,0 +1,33 @@
+---
+/** Layout for secondary pages: shared look, simple nav and footer. */
+import Base from "./Base.astro";
+import PageHead from "../components/site/PageHead.astro";
+import SiteNav from "../components/site/SiteNav.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import type { Lang } from "../i18n/ui";
+interface Props { lang: Lang; title: string; description: string; path: string; hasAlt?: boolean; jsonld?: object }
+const { lang, title, description, path, hasAlt = true, jsonld } = Astro.props;
+const css = `
+.sp-hero{background:var(--g) radial-gradient(120% 70% at 85% 0%,#0b5a4c 0%,transparent 60%);color:#edebe0;padding-block:30px 46px;border-bottom:4px solid var(--gold);position:relative}
+.sp-hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 10px}
+.sp-hero .sub{color:#c9c3ad;margin:0}
+.sp-crumb{font-size:14px;color:#c9c3ad;margin:0}.sp-crumb a{color:var(--gold);text-decoration:none}
+.backr{display:inline-flex;align-items:center;gap:6px;color:#edebe0;text-decoration:none;border:1px solid rgba(185,167,121,.45);border-radius:99px;padding:6px 14px;font-size:14px}
+.sp-card{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:clamp(16px,3vw,24px)}
+.sp-num{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[dir=rtl] div.sp-num,[dir=rtl] td.sp-num{text-align:right}
+.fg.ing{border-radius:4px;width:20px;height:13px;background:linear-gradient(160deg,#fbf3d6,#d6c89c 40%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.15);margin:0}
+.sp-chip .fg,h2 .fg{margin:0}
+.sp-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.sp-chip:hover{border-color:var(--gold)}
+.sp-tbl{width:100%;border-collapse:collapse}.sp-tbl th,.sp-tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}.sp-tbl th{color:var(--mut);font-weight:500;font-size:14px}
+.sp-tbl tbody tr:nth-child(even){background:light-dark(rgba(185,167,121,.07),rgba(237,235,224,.03))}
+.up{color:light-dark(#b0233a,#ff8a96)}.dn{color:light-dark(#1d7a4f,#7fd8a9)}
+`;
+---
+<Base lang={lang} pageCss={css}>
+  <PageHead slot="head" lang={lang} title={title} description={description} path={path} hasAlt={hasAlt} jsonld={jsonld} />
+  <SiteNav lang={lang} path={path} hasAlt={hasAlt} />
+  <slot />
+  <SiteFooter lang={lang} />
+</Base>

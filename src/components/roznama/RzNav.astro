@@ -1,0 +1,9 @@
+---
+import type { RZ } from "../../i18n/rz";
+interface Props { t: RZ }
+const { t } = Astro.props;
+---
+<nav><div class="w">
+  <a class="logo" href={t.href} style="color:inherit;text-decoration:none"><svg class="eg" role="img" aria-label={t.emblem_of_the_syrian}><use href="#eg"/></svg>{t.liratna}<svg class="flag lf" role="img" aria-label={t.flag_of_syria}><use href="#fl"/></svg></a>
+  <div class="navr"><a class="backr" href={t.href}>{t.today_s_rates}</a><a class="backr" href={t.href_syria_lira_roznama} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><button class="thm" id="thm" aria-label={t.switch_between_light_and}></button></div>
+</div></nav>

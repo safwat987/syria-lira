@@ -20,7 +20,7 @@ const BUILD = (g.__LIRATNA_BUILD__ ??= new Date().toISOString().replace(/\D/g, "
 <!DOCTYPE html>
 <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
 <head>
-{headHtml ? <Fragment set:html={headHtml} /> : <Head lang={lang} />}
+{Astro.slots.has("head") ? <slot name="head" /> : headHtml ? <Fragment set:html={headHtml} /> : <Head lang={lang} />}
 <style is:inline set:html={legacyCss + pageCss}></style>
 </head>
 <body>

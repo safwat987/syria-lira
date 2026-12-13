@@ -1,0 +1,7 @@
+---
+import ArchiveMonth from "../../components/site/ArchiveMonth.astro";
+import { months } from "../../lib/data";
+export const getStaticPaths = () => months().map((month) => ({ params: { month } }));
+const { month } = Astro.params;
+---
+<ArchiveMonth lang="ar" m={month!} />

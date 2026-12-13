@@ -1,0 +1,44 @@
+---
+/** Static SVG line chart with the site's gold line and a soft gradient fill. Time runs right-to-left in Arabic. */
+import type { Point } from "../../lib/data";
+import { fmt } from "../../lib/data";
+interface Props { points: Point[]; rtl: boolean; label: string; dp?: number; height?: number; id?: string; wide?: boolean }
+const { points, rtl, label, dp = 2, height = 240, id = "lc", wide = false } = Astro.props;
+const W = wide ? 900 : 560, H = height, padT = 24, padB = 20, ax = 64, pe = 14;
+const vs = points.map((p) => p.v);
+let lo = Math.min(...vs), hi = Math.max(...vs);
+const pad = (hi - lo) * 0.15 || hi * 0.01 || 1; lo -= pad; hi += pad;
+const t0 = Date.parse(points[0]?.d ?? ""), t1 = Date.parse(points[points.length - 1]?.d ?? "");
+const fr = (d: string) => (t1 > t0 ? (Date.parse(d) - t0) / (t1 - t0) : 0.5);
+const X = (d: string) => (rtl ? W - ax - fr(d) * (W - ax - pe) : ax + fr(d) * (W - ax - pe));
+const Y = (v: number) => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+const P = points.map((p) => [X(p.d), Y(p.v)] as [number, number]);
+/* monotone cubic: smooth without inventing peaks */
+const smooth = (Q: [number, number][]) => {
+  const n = Q.length; if (n < 3) return "M" + Q.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L");
+  const d: number[] = [], m: number[] = [];
+  for (let i = 0; i < n - 1; i++) d.push((Q[i + 1][1] - Q[i][1]) / (Q[i + 1][0] - Q[i][0] || 1e-6));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  let s = `M${Q[0][0].toFixed(1)} ${Q[0][1].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) { const h = (Q[i + 1][0] - Q[i][0]) / 3;
+    s += `C${(Q[i][0] + h).toFixed(1)} ${(Q[i][1] + m[i] * h).toFixed(1)} ${(Q[i + 1][0] - h).toFixed(1)} ${(Q[i + 1][1] - m[i + 1] * h).toFixed(1)} ${Q[i + 1][0].toFixed(1)} ${Q[i + 1][1].toFixed(1)}`; }
+  return s;
+};
+const line = smooth(P);
+const area = P.length ? `${line}L${P[P.length - 1][0].toFixed(1)} ${H - padB}L${P[0][0].toFixed(1)} ${H - padB}Z` : "";
+const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
+const last = P[P.length - 1];
+const lx = rtl ? W - ax + 10 : ax - 10;
+---
+<svg class="lc" id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style="width:100%;height:auto;display:block;direction:ltr">
+  <defs><linearGradient id={id + "g"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".38"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs>
+  {ticks.map((v) => <g><line x1={rtl ? pe : ax} x2={rtl ? W - ax : W - pe} y1={Y(v)} y2={Y(v)} stroke="var(--line)" /><text x={lx} y={Y(v) + 4} text-anchor={rtl ? "start" : "end"} font-size="15" fill="var(--mut)">{fmt(v, dp)}</text></g>)}
+  <path d={area} fill={`url(#${id}g)`} />
+  <path d={line} fill="none" stroke="var(--lcs, #054239)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  {last && <circle cx={last[0]} cy={last[1]} r="5" fill="#b9a779" stroke="var(--card)" stroke-width="2.5" />}
+</svg>
+<style is:global>
+  :root[data-theme=dark] .lc{--lcs:#b9a779}
+  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lcs:#b9a779}}
+</style>
