@@ -303,6 +303,24 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .rzbar .rzgo{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 @keyframes gsh{to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]::after,.rzbar .rzgo::after{animation:none;display:none}}
+
+/* v17 */
+#gold .c h3:has(small){display:block}#gold .c h3 small{display:block;font-size:12px;font-weight:400;color:#c9c3ad;margin-top:2px}
+@media(max-width:700px){#gold .bs{gap:8px}#gold .bs b{font-size:clamp(15px,4.4vw,20px);letter-spacing:-.2px}}
+.cln{filter:drop-shadow(0 3px 4px rgba(5,66,57,.25))}
+.cpu{transform-box:fill-box;transform-origin:center;animation:cpu 2s ease-out infinite}
+@keyframes cpu{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+.tip{background:rgba(0,38,35,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:700px){.map{max-width:100%}}
+.mc.dm>circle:not(.mpu){fill:var(--gold)}
+.mpu{fill:var(--gold);transform-box:fill-box;transform-origin:center;animation:cpu 2.2s ease-out infinite}
+.mc rect{filter:drop-shadow(0 2px 4px rgba(0,38,35,.12))}
+.rdet{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px rgba(0,38,35,.06);transition:transform .2s,box-shadow .2s}
+.rdet:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px rgba(0,38,35,.1)}
+.si{background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(5,66,57,.25)}
+:root[data-theme=dark] .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
+@media(prefers-reduced-motion:reduce){.cpu,.mpu{animation:none;display:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}

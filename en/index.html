@@ -321,6 +321,24 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .rzbar .rzgo{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 @keyframes gsh{to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]::after,.rzbar .rzgo::after{animation:none;display:none}}
+
+/* v17 */
+#gold .c h3:has(small){display:block}#gold .c h3 small{display:block;font-size:12px;font-weight:400;color:#c9c3ad;margin-top:2px}
+@media(max-width:700px){#gold .bs{gap:8px}#gold .bs b{font-size:clamp(15px,4.4vw,20px);letter-spacing:-.2px}}
+.cln{filter:drop-shadow(0 3px 4px rgba(5,66,57,.25))}
+.cpu{transform-box:fill-box;transform-origin:center;animation:cpu 2s ease-out infinite}
+@keyframes cpu{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+.tip{background:rgba(0,38,35,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:700px){.map{max-width:100%}}
+.mc.dm>circle:not(.mpu){fill:var(--gold)}
+.mpu{fill:var(--gold);transform-box:fill-box;transform-origin:center;animation:cpu 2.2s ease-out infinite}
+.mc rect{filter:drop-shadow(0 2px 4px rgba(0,38,35,.12))}
+.rdet{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px rgba(0,38,35,.06);transition:transform .2s,box-shadow .2s}
+.rdet:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px rgba(0,38,35,.1)}
+.si{background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(5,66,57,.25)}
+:root[data-theme=dark] .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rdet{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
+@media(prefers-reduced-motion:reduce){.cpu,.mpu{animation:none;display:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -601,10 +619,10 @@ $("fS").onclick=()=>{imgStory=true;$("fS").setAttribute("aria-pressed",true);$("
 
 const QRN=29,QRD="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h1v1h-1zM13 1h2v1h-2zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM13 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h3v1h-3zM14 4h4v1h-4zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h2v1h-2zM16 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM12 8h1v1h-1zM15 8h3v1h-3zM19 8h2v1h-2zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h2v1h-2zM16 9h9v1h-9zM28 9h1v1h-1zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h3v1h-3zM11 10h3v1h-3zM16 10h1v1h-1zM18 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM0 11h4v1h-4zM7 11h4v1h-4zM13 11h2v1h-2zM19 11h1v1h-1zM21 11h3v1h-3zM28 11h1v1h-1zM6 12h2v1h-2zM9 12h2v1h-2zM13 12h2v1h-2zM17 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h3v1h-3zM11 13h1v1h-1zM14 13h2v1h-2zM19 13h1v1h-1zM21 13h2v1h-2zM26 13h3v1h-3zM2 14h1v1h-1zM6 14h9v1h-9zM19 14h4v1h-4zM24 14h1v1h-1zM26 14h3v1h-3zM1 15h4v1h-4zM8 15h2v1h-2zM14 15h2v1h-2zM19 15h3v1h-3zM23 15h2v1h-2zM27 15h1v1h-1zM1 16h8v1h-8zM10 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM1 17h4v1h-4zM9 17h2v1h-2zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h3v1h-3zM10 18h1v1h-1zM12 18h6v1h-6zM21 18h4v1h-4zM26 18h1v1h-1zM3 19h3v1h-3zM8 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM1 20h4v1h-4zM6 20h4v1h-4zM12 20h1v1h-1zM15 20h3v1h-3zM20 20h7v1h-7zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM18 23h3v1h-3zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM10 24h1v1h-1zM15 24h3v1h-3zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM13 25h7v1h-7zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h2v1h-2zM17 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM13 27h3v1h-3zM19 27h5v1h-5zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h3v1h-3zM12 28h2v1h-2zM15 28h2v1h-2zM18 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z",SITE_URL="https://safwat987.github.io/syria-lira/en/";
 const qrSvg=()=>`<svg class="qr" viewBox="-2 -2 ${QRN+4} ${QRN+4}" aria-hidden="true"><rect x="-2" y="-2" width="${QRN+4}" height="${QRN+4}" fill="#fff"/><path d="${QRD}"/></svg>`;
-const CPX={"damascus": [67.6, 411.1], "aleppo": [140.8, 135.3], "idlib": [96.2, 163], "hasakah": [443, 104.6], "homs": [103.8, 286], "hama": [106.3, 245], "latakia": [24.6, 205], "tartous": [33.9, 269.6], "daraa": [51.6, 502.3], "raqqa": [296.5, 160.9], "deirezzor": [391.6, 223.5], "qamishli": [483.4, 48.2], "sweida": [91.1, 493.1]},CSIDE={damascus:"r",aleppo:"r",idlib:"b",hasakah:"l",homs:"r",hama:"r",latakia:"b",tartous:"b",daraa:"r",raqqa:"b",deirezzor:"b",qamishli:"l",sweida:"r"};
-function mapR(){let g="";for(const c of S.cities){const p=CPX[c[0]];if(!p)continue;const nm=CITY[c[0]]||c[0],t=nm+"  "+fk(+c[2]),s=CSIDE[c[0]]||"r",w=t.length*8.6+22;
- let lx=s==="r"?p[0]+12:s==="l"?p[0]-12-w:p[0]-w/2,ly=s==="b"?p[1]+14:p[1]-17;lx=Math.max(4,Math.min(600-w-4,lx));
- g+=`<g class="mc"><circle cx="${p[0]}" cy="${p[1]}" r="7"/><rect x="${lx}" y="${ly}" width="${w}" height="34" rx="10"/><text x="${lx+w/2}" y="${ly+23}" text-anchor="middle">${esc(nm)} <tspan>${fk(+c[2])}</tspan></text></g>`}
+const CPX={"damascus": [67.6, 411.1], "aleppo": [140.8, 135.3], "idlib": [96.2, 163], "hasakah": [443, 104.6], "homs": [103.8, 286], "hama": [106.3, 245], "latakia": [24.6, 205], "tartous": [33.9, 269.6], "daraa": [51.6, 502.3], "raqqa": [296.5, 160.9], "deirezzor": [391.6, 223.5], "qamishli": [483.4, 48.2], "sweida": [91.1, 493.1]},CSIDE={damascus:"r",aleppo:"r",idlib:"b",hasakah:"b",homs:"r",hama:"r",latakia:"b",tartous:"b",daraa:"r",raqqa:"b",deirezzor:"b",qamishli:"l",sweida:"r"};
+function mapR(){let g="";for(const c of S.cities){const p=CPX[c[0]];if(!p)continue;const Z=innerWidth<700?1.3:1,nm=CITY[c[0]]||c[0],t=nm+"  "+fk(+c[2]),s=CSIDE[c[0]]||"r",w=(t.length*8.6+22)*Z;
+ let lx=s==="r"?p[0]+12*Z:s==="l"?p[0]-12*Z-w:p[0]-w/2,ly=s==="b"?p[1]+14*Z:p[1]-17*Z;lx=Math.max(4,Math.min(600-w-4,lx));
+ g+=`<g class="mc${c[0]==="damascus"?" dm":""}">${c[0]==="damascus"?`<circle class="mpu" cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/>`:""}<circle cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/><rect x="${lx}" y="${ly}" width="${w}" height="${34*Z}" rx="${10*Z}"/><text x="${lx+w/2}" y="${ly+23*Z}" text-anchor="middle" style="font-size:${15*Z}px">${esc(nm)} <tspan>${fk(+c[2])}</tspan></text></g>`}
  $("mapc").innerHTML=g}
 function tlineR(){const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
  const today=new Date().toISOString().slice(0,10),last=all[all.length-1];if(S.cur.USD&&S.cur.USD[1]>0&&today>last.d)all.push({d:today,s:S.cur.USD[1]});
@@ -651,7 +669,7 @@ function render(){
   $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}</span><span class="tag">Parallel market</span></h3><div class="bs"><div>Buy<b>${fk(c[2][0])}</b></div><div>Sell<b>${fk(c[2][1])}</b></div></div><p class="ofr"><span class="tag o">Central Bank</span><span>Buy <b>${fk(c[3][0])}</b></span><span>Sell <b>${fk(c[3][1])}</b></span></p></div>`).join("");
   $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td class="${cl}" dir="ltr">${ch>0?"+":""}${f(ch,2)}%</td><td><button class="shr" data-c="${c}" aria-label="Share ${NAMES[c][0]} rate">↗</button></td></tr>`}).join("");
   $("gSub").textContent="Damascus, in "+unit()+". World ounce price: $"+f(S.oz,0)+".";
-  $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c]}</h3><div class="bs"><div>Buy<b>${f(k(+g[0]),0)}</b></div><div>Sell<b>${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
+  $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c].replace(" (","<small>").replace(")","</small>")}</h3><div class="bs"><div>Buy<b>${f(k(+g[0]),0)}</b></div><div>Sell<b>${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
   {const ps=S.cities.map(c=>+c[2]).filter(v=>v>0);if(ps.length>1){const lo=Math.min(...ps),hi=Math.max(...ps),pc=(hi-lo)/lo*100;$("mapS").textContent=pc<1?"Rates are almost the same in every city; the gap is under 1%.":"Gap between the highest and lowest city: "+f(pc,1)+"%."}}
   $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}</h3><p>Buy ${fk(+c[1])} · Sell <b>${fk(+c[2])}</b></p></div></div>`}).join("");
   shareLinks();conv();draw();remit();notesR();payR();goldC();oldC();mapR();tlineR();scrR();if(!$("pmod").hidden)posterR();
@@ -694,14 +712,14 @@ function draw(){
   let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
   const t0=T[0],t1=T[T.length-1];
   const X=i=>P.l+((T[i]-t0)/(t1-t0||1))*(W-P.l-P.r),Y=y=>P.t+(1-(y-lo)/(hi-lo))*(Ht-P.t-P.b);
-  sv.setAttribute("viewBox","0 0 "+W+" "+Ht);let g="";
+  sv.setAttribute("viewBox","0 0 "+W+" "+Ht);let g=`<defs><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".45"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs>`;
   for(let i=0;i<4;i++){const y=lo+(hi-lo)*(i+.5)/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${W-P.r+6}" y="${Y(y)+4}" text-anchor="start" direction="ltr">${f(y,old?0:1)}</text>`}
   const pts=D.map((x,i)=>X(i)+","+Y(v[i])).join(" ");
   const L=D.length-1,n=W<500?3:6,step=Math.max(1,Math.ceil(D.length/n));
   for(let i=0;i<D.length;i+=step)g+=`<text x="${X(i)}" y="${Ht-8}" text-anchor="middle">${rg==="Y"?MO[+D[i].d.slice(5,7)-1]:rg==="D"?D[i].d.slice(11,16):dl(D[i].d)}</text>`;
-  g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="#988561" opacity=".18"/><polyline points="${pts}" fill="none" stroke="var(--g3)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="url(#cgr)"/><polyline class="cln" points="${pts}" fill="none" stroke="var(--g3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(rg==="Y")g+=D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
-  g+=`<circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
   const name=cc==="USD"?"The dollar":"The euro",ch=(v[L]/v[0]-1)*100,mxv=Math.max(...v),mi=v.indexOf(mxv),mnv=Math.min(...v),ni=v.indexOf(mnv);
   $("chT").textContent=name+(ch>=0?" rose ":" fell ")+f(Math.abs(ch),1)+"% "+(rg==="Y"?"since January 2026":rg==="D"?"today":"over the last month");
@@ -853,6 +871,14 @@ if(document.getElementById("inst").hidden){const fi=document.querySelector('.fl2
 // زجاج: الشريط الفوقاني بيصير شفاف وقت تنزل، ولمعة المربعات بتلحق الماوس
 (function(){const h=document.documentElement;const f=()=>h.classList.toggle('glsc',scrollY>10);addEventListener('scroll',f,{passive:true});f();
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tl');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+
+// الأرقام بتعد مرة وحدة وقت تفتح الصفحة
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
+const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
+ els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
+  const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t;const t0=performance.now(),D=e.id==="hUsd"?900:700;
+  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(fin*(.82+.18*k))):t;e.textContent=last;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 </script>
 </body>
