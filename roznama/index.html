@@ -620,4 +620,4 @@ async function weather(){try{const c=new AbortController();setTimeout(()=>c.abor
 tick();setInterval(tick,1000);weather();
 </script>
 <script>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();})();</script>
-</body></html>
+<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213152811",K="syp-upd";const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);location.reload()}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body></html>
