@@ -703,6 +703,11 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 @keyframes tfu{0%,30%{background:rgba(194,58,73,.28);color:#c23a49}}
 @keyframes tfd{0%,30%{background:rgba(47,158,99,.28);color:#2f9e63}}
 @media(prefers-reduced-motion:reduce){.stw>*{opacity:1}.stg>*,details.opn>*,#other td b.tfu,#other td b.tfd{animation:none}}
+/* v40 تباين أوضح (WCAG AA) */
+.kk,.ci time,.sl time{color:#76663f}
+.goldb .kk{color:var(--gold)}
+:root[data-theme=dark] :is(.kk,.ci time,.sl time){color:#b9a779}:root[data-theme=dark] :is(.ci.up,.sl .up) .big{color:#ff7b88}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.kk,.ci time,.sl time){color:#b9a779}:root:not([data-theme=light]) :is(.ci.up,.sl .up) .big{color:#ff7b88}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -860,7 +865,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 <section class="story"><div class="w">
   <span class="kk">معلومات</span><h2 style="text-align:center">قصة الليرة الجديدة</h2>
   <p class="sub" style="text-align:center">سعر الدولار خلال 2026، مع أهم المحطات.</p>
-  <div class="sc"><svg id="tline" role="img"></svg><ol class="sl" id="tlist"></ol></div>
+  <div class="sc"><svg id="tline" role="img" aria-label="سعر الدولار خلال 2026 مع أهم المحطات"></svg><ol class="sl" id="tlist"></ol></div>
   <p class="note">التواريخ من إعلانات مصرف سورية المركزي والأخبار. أعلى وأقل سعر من أرشيف الموقع.</p>
 </div></section>
 </main>
@@ -1246,9 +1251,9 @@ addEventListener("touchend",async()=>{if(y0===null)return;y0=null;el.classList.a
 {const V37L=["اختار العملة","ابحث عن عملة…","ما في نتائج","رجعت الأسعار المباشرة ✓"];
 /* ١ قائمة العملات بأعلام */
 const flagI=c=>c==="SYP"?'<svg class="fg fsy" aria-hidden="true"><use href="#fl"/></svg>':/^(USD|EUR|TRY|SAR|AED|GBP|JOD|QAR|KWD|EGP|IQD|CAD|SEK|CHF)$/.test(c)?`<i class="fg fg-${c}" aria-hidden="true"></i>`:`<i class="fg fgt" aria-hidden="true">${c}</i>`;
-const dlg=document.createElement("div");dlg.innerHTML=`<div class="shd" id="cpD" hidden></div><div class="shs cps" id="cpS" role="dialog" aria-modal="true" aria-labelledby="cpH" hidden><div class="gr"></div><div class="cph"><h4 id="cpH">${V37L[0]}</h4><button type="button" class="cpx" aria-label="✕">✕</button></div><input class="cpq" type="search" placeholder="${V37L[1]}" autocomplete="off"><ul class="cplst" role="listbox"></ul></div>`;document.body.append(...dlg.children);
+const dlg=document.createElement("div");dlg.innerHTML=`<div class="shd" id="cpD" hidden></div><div class="shs cps" id="cpS" role="dialog" aria-modal="true" aria-labelledby="cpH" hidden><div class="gr"></div><div class="cph"><h4 id="cpH">${V37L[0]}</h4><button type="button" class="cpx" aria-label="✕">✕</button></div><input class="cpq" type="search" placeholder="${V37L[1]}" autocomplete="off"><ul class="cplst" role="listbox" aria-labelledby="cpH"></ul></div>`;document.body.append(...dlg.children);
 const cS=$("cpS"),cD=$("cpD"),cQ=cS.querySelector(".cpq"),cL=cS.querySelector(".cplst");let cTgt=null;
-const btns={};for(const id of["from","to"]){const s=$(id);s.classList.add("cpsel");s.tabIndex=-1;const b=document.createElement("button");b.type="button";b.className="cpk";b.id=id+"B";s.after(b);btns[id]=b;b.onclick=()=>openCp(id);const lb=document.querySelector(`label[for="${id}"]`);if(lb)lb.htmlFor=id+"B"}
+const btns={};for(const id of["from","to"]){const s=$(id);s.classList.add("cpsel");s.tabIndex=-1;s.setAttribute("aria-hidden","true");const b=document.createElement("button");b.type="button";b.className="cpk";b.id=id+"B";s.after(b);btns[id]=b;b.onclick=()=>openCp(id);const lb=document.querySelector(`label[for="${id}"]`);if(lb)lb.htmlFor=id+"B"}
 const updB=()=>{for(const id in btns){const s=$(id),o=s.options[s.selectedIndex];btns[id].innerHTML=`${flagI(s.value)}<span class="nm">${o?o.text:""}</span><span class="cd">${s.value}</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}};
 const fill=q=>{const s=$(cTgt);q=(q||"").trim().toLowerCase();const it=[...s.options].filter(o=>!q||o.text.toLowerCase().includes(q)||o.value.toLowerCase().includes(q));cL.innerHTML=it.length?it.map(o=>`<li role="option" tabindex="0" data-v="${o.value}" aria-selected="${o.value===s.value}">${flagI(o.value)}<span>${o.text}</span><small>${o.value}</small></li>`).join(""):`<li class="cpn">${V37L[2]}</li>`};
 const closeCp=()=>{cS.classList.remove("on");cD.classList.remove("on");setTimeout(()=>{cS.hidden=true;cD.hidden=true},300);if(cTgt&&btns[cTgt])btns[cTgt].focus()};
@@ -1396,5 +1401,5 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
   new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();[...el.children].forEach((c,i)=>c.style.setProperty("--si",Math.min(i,8)));el.classList.remove("stw");el.classList.add("stg");setTimeout(()=>{el.classList.remove("stg")},1600)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"}).observe(el)})})();
 
 </script>
-<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213193136",K="syp-upd";try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);const u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body>
+<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213214758",K="syp-upd";try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);const u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body>
 </html>

@@ -683,6 +683,11 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 @keyframes tfu{0%,30%{background:rgba(194,58,73,.28);color:#c23a49}}
 @keyframes tfd{0%,30%{background:rgba(47,158,99,.28);color:#2f9e63}}
 @media(prefers-reduced-motion:reduce){.stw>*{opacity:1}.stg>*,details.opn>*,#other td b.tfu,#other td b.tfd{animation:none}}
+/* v40 تباين أوضح (WCAG AA) */
+.kk,.ci time,.sl time{color:#76663f}
+.goldb .kk{color:var(--gold)}
+:root[data-theme=dark] :is(.kk,.ci time,.sl time){color:#b9a779}:root[data-theme=dark] :is(.ci.up,.sl .up) .big{color:#ff7b88}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.kk,.ci time,.sl time){color:#b9a779}:root:not([data-theme=light]) :is(.ci.up,.sl .up) .big{color:#ff7b88}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -814,4 +819,4 @@ async function weather(){try{const c=new AbortController();setTimeout(()=>c.abor
 tick();setInterval(tick,1000);weather();
 </script>
 <script>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();})();</script>
-<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213193136",K="syp-upd";try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);const u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body></html>
+<script>(()=>{if(!/github\.io$/.test(location.hostname))return;const V="20261213214758",K="syp-upd";try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}const ck=()=>fetch("/syria-lira/version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!t||t===V)return;if(sessionStorage.getItem(K)===t)return;sessionStorage.setItem(K,t);const u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}).catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ck()});window.addEventListener("pageshow",e=>{if(e.persisted)ck()});setTimeout(ck,4000);setInterval(ck,15*60*1000)})()</script></body></html>
