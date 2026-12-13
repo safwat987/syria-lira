@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # build the newest main (the daily archive calls this right after its own push); PRs build their merge commit
-          ref: ${{ github.event_name == 'pull_request' && '' || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
