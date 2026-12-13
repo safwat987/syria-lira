@@ -441,6 +441,14 @@ html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40
 /* v30 الكسور بتبين على Safari كمان: الكسر إلو لمعته الخاصة */
 html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .big #hUsd{direction:ltr;unicode-bidi:isolate}
+/* v31 من آخر زيارة: فقاعة فوق الرقم */
+.big{position:relative}
+.vbub{position:absolute;top:-6px;right:0;transform:translateY(-100%) translateY(-8px);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);font:700 14px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.3;padding:6px 13px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;z-index:3}
+.vbub.on{opacity:1;transform:translateY(-100%)}
+.vbub.up{background:rgba(120,30,42,.55);color:#ffc2ca;border:1px solid rgba(255,179,189,.3)}
+.vbub.dn{background:rgba(20,90,55,.55);color:#b4f3cf;border:1px solid rgba(159,240,194,.3)}
+#hKick{transition:opacity .3s}.vbon #hKick{opacity:0}
+[dir=ltr] .vbub{right:auto;left:0}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}

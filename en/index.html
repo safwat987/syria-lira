@@ -459,6 +459,14 @@ html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40
 /* v30 الكسور بتبين على Safari كمان: الكسر إلو لمعته الخاصة */
 html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .big #hUsd{direction:ltr;unicode-bidi:isolate}
+/* v31 من آخر زيارة: فقاعة فوق الرقم */
+.big{position:relative}
+.vbub{position:absolute;top:-6px;right:0;transform:translateY(-100%) translateY(-8px);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);font:700 14px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.3;padding:6px 13px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;z-index:3}
+.vbub.on{opacity:1;transform:translateY(-100%)}
+.vbub.up{background:rgba(120,30,42,.55);color:#ffc2ca;border:1px solid rgba(255,179,189,.3)}
+.vbub.dn{background:rgba(20,90,55,.55);color:#b4f3cf;border:1px solid rgba(159,240,194,.3)}
+#hKick{transition:opacity .3s}.vbon #hKick{opacity:0}
+[dir=ltr] .vbub{right:auto;left:0}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -986,8 +994,9 @@ function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{cons
  sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("preserveAspectRatio","none");
  sv.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${P[0][0]},${H} ${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")} ${P[P.length-1][0]},${H}" fill="url(#${id})"/><polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`})}
 {const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
- if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):f(k(Math.abs(a)),2))}}
+ if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
+window.LHC=()=>hc;window.LVAL=c=>val(c);{let sv0=false;const _h2=hero;hero=function(){_h2();if(live&&!sv0){sv0=true;try{const o={};for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(r&&+r[1]>0)o[c]=+r[1]}localStorage.setItem("syp-seen-v1",JSON.stringify({t:Date.now(),v:o}))}catch(_){}}}}
 window.LS=()=>S;window.LF=f;
 }
 
@@ -1008,11 +1017,18 @@ if(document.getElementById("inst").hidden){const fi=document.querySelector('.fl2
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tl');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 
 // الأرقام بتعد مرة وحدة وقت تفتح الصفحة
-(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
+(function(){let SEEN=null;try{SEEN=JSON.parse(localStorage.getItem("syp-seen-v1")||"null")}catch(_){}
+const BL={ago:(n,u)=>u==="m"?n+" min ago":u==="h"?(n===1?"1 hour ago":n+" hours ago"):(n===1?"yesterday":n+" days ago"),since:"since your last visit"};
+const visitFx=(e,dl,t)=>{const c=LHC(),r=LVAL(c);e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(dl>0?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800);
+ const mins=Math.max(1,Math.round((Date.now()-t)/6e4)),ago=mins<60?BL.ago(mins,"m"):mins<1440?BL.ago(Math.round(mins/60),"h"):BL.ago(Math.round(mins/1440),"d");
+ const sc=(+e.textContent.replace(/,/g,""))/(+r[1]||1),a=Math.abs(dl)*sc,txt=(dl>0?"▲ ":"▼ ")+(c==="G21"?LF(a,0):a.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))+" "+BL.since+" · "+ago;
+ const big=e.parentElement,b=document.createElement("div");b.className="vbub "+(dl>0?"up":"dn");b.setAttribute("role","status");b.textContent=txt;big.appendChild(b);document.documentElement.classList.add("vbon");
+ requestAnimationFrame(()=>b.classList.add("on"));setTimeout(()=>{b.classList.remove("on");document.documentElement.classList.remove("vbon");setTimeout(()=>b.remove(),500)},6000)};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
  els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
-  const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t;const t0=performance.now(),D=e.id==="hUsd"?900:700;
-  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+  const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t,from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}const t0=performance.now(),D=from!=null?1700:e.id==="hUsd"?900:700;
+  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl,SEEN.t)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت
