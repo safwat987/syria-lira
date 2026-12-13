@@ -137,6 +137,8 @@
  "design_and_development": "Design and development: ",
  "src_rz_js": "../rz.js",
  "nav_usd": "Dollar rate",
+ "nav_eur": "Euro rate",
+ "nav_try": "Turkish lira rate",
  "nav_gold": "Gold price",
  "nav_week": "Weekly summary",
  "nav_archive": "Archive"
