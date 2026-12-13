@@ -309,6 +309,18 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .rzbar .rzgo{background:var(--gold);color:#002623;border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}.rzbar .rzgo svg{flex:none}.rzbar a:hover .rzgo{filter:brightness(1.1)}
 @media(max-width:700px){.rzbar{font-size:13px}.rzbar .rzh,.rzbar .rzh+i{display:none}.rzbar a>span:not(.rzgo),.rzbar em{overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:700px){.rzbar .rzy,.rzbar .rzl{display:none}.rzbar a>span:not(.rzgo){flex:none}}
+
+/* زجاج خفيف */
+@media(min-width:1000px){.glsc nav:not(.bnav){background:rgba(0,38,35,.74);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 -1px 0 rgba(237,235,224,.08),0 6px 20px rgba(0,0,0,.18)}}
+@media(max-width:999px){.bnav{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(0,38,35,.78);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(237,235,224,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.2),0 10px 30px rgba(0,0,0,.3)}}
+.tl{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%);border:1px solid rgba(237,235,224,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s}
+.tl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),transparent 70%);opacity:.9}
+.tl[aria-pressed=true]{background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.25)}
+.tl:hover{transform:translateY(-1px)}
+.tl[aria-pressed=true]::after,.rzbar .rzgo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:gsh 1.4s .6s ease-out 1 both}
+.rzbar .rzgo{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+@keyframes gsh{to{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]::after,.rzbar .rzgo::after{animation:none;display:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -837,6 +849,10 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";if(/^#(top|
 document.querySelectorAll(".tnav a,.fl2 a[href^='#']").forEach(x=>x.addEventListener("click",e=>{const h=x.getAttribute("href"),s=document.querySelector(h);if(!s)return;e.preventDefault();if(h==="#top")scrollTo({top:0,behavior:"smooth"});else s.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".fl2 [data-go]").forEach(x=>x.addEventListener("click",()=>{const t=document.getElementById(x.dataset.go);if(t)t.click()}));
 if(document.getElementById("inst").hidden){const fi=document.querySelector('.fl2 [data-go="inst"]');if(fi)fi.hidden=true}
+
+// زجاج: الشريط الفوقاني بيصير شفاف وقت تنزل، ولمعة المربعات بتلحق الماوس
+(function(){const h=document.documentElement;const f=()=>h.classList.toggle('glsc',scrollY>10);addEventListener('scroll',f,{passive:true});f();
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tl');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 
 </script>
 </body>
