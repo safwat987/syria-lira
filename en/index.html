@@ -869,7 +869,7 @@ function hero(){
     const P=D.map((v,i)=>[i*(W/n),H-(v-lo)/rg*H]);
     sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="#b9a779" stroke-width="3" stroke-linejoin="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="#b9a779"/>`;sv.hidden=false}
   else{bM.textContent="";sv.hidden=true}
-  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span>${HC[c][1]}</span><span class="tb"><i>Buy<b>${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}</b></i><i>Sell<b>${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span></button>`).join("");
+  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span><i class="${c==="G21"?"fg ing":"fg fg-"+c}" aria-hidden="true"></i>${HC[c][1]}</span><span class="tb"><i>Buy<b>${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}</b></i><i>Sell<b>${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span></button>`).join("");
 }
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tl");if(!b)return;hc=b.dataset.c;hero()});
 function rateOf(c,sell){if(c==="SYP")return 1;if(!mk&&S.off[c])return c==="EUR"?offEur()[sell?1:0]:S.off[c][sell?1:0];return S.cur[c][sell?1:0]}
