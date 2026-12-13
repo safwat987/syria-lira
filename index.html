@@ -434,6 +434,13 @@ nav .flag.lf{width:27px;height:18px;border-radius:2px;margin-inline-start:2px;al
 .conv::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(180deg,#e6d9b0,#c9b88a 50%,#b9a779);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 :root[data-theme=dark] .conv::before{opacity:.7}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .conv::before{opacity:.7}}
+
+/* v27 مسافة وفاصل بين شراء ومبيع بكروت الدهب */
+#gold .bs{gap:0}
+#gold .bs>div{min-width:0}
+#gold .bs>div+div{border-inline-start:1px solid rgba(185,167,121,.28);padding-inline-start:14px}
+#gold .bs>div:first-child{padding-inline-end:14px}
+#gold .bs b{font-size:clamp(19px,1.9vw,25px)!important;white-space:nowrap}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
