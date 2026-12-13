@@ -835,8 +835,7 @@ async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;cons
   if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,"#b9a779","center",700)}
   x.fillStyle="#054239";x.fillRect(0,Hd-140,Wd,140);x.fillStyle="#b9a779";x.fillRect(0,Hd-140,Wd,6);
   const SITE="safwat987.github.io/syria-lira";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
-  T(SITE,R?x0:x0+w1+30,Hd-80,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-78,46,"#b9a779",R?"right":"left",700);
-  T(IL.src,Wd/2,Hd-30,22,"#c9c3ad","center",400,PF);
+  T(SITE,R?x0:x0+w1+30,Hd-56,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-54,46,"#b9a779",R?"right":"left",700);
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};document.querySelectorAll(".modal .mx").forEach(b=>b.onclick=()=>{b.closest(".modal").hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.hidden=true)});$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};
