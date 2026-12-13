@@ -461,6 +461,29 @@ html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180
 .onc i{font-style:normal;display:grid;place-items:center;min-width:52px;height:30px;padding:0 8px;border-radius:7px;color:#fff;font-weight:700;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .onc em{font-style:normal;font-weight:700;color:var(--ink);font-size:15px}
 .onb small{display:block;margin-top:8px;font-size:12px;color:var(--mut)}
+
+/* v34 تحسينات جمالية */
+/* 1. دمغة العيار */
+#gold .c h3{position:relative;padding-inline-start:44px;min-height:34px}
+#gold .c h3 .kr{position:absolute;inset-inline-start:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px "HayyakumAllah",sans-serif;color:#002623;background:radial-gradient(circle at 35% 30%,#f3e7c2,#c9b88a 55%,#988561);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.25)}
+#gold .c h3 .kr::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(0,38,35,.35)}
+/* 2. خط دهبي تحت عناوين الأقسام */
+section>.w>h2::after,.oldc h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,#d6c89c,#b9a779)}
+[dir=rtl] section>.w>h2::after,[dir=rtl] .oldc h2::after{background:linear-gradient(270deg,#d6c89c,#b9a779)}
+.story h2::after{margin-inline:0}
+/* 3. جدول العملات */
+#fxsec tbody tr:nth-child(even){background:light-dark(rgba(0,38,35,.025),rgba(255,255,255,.025))}
+#fxsec tbody tr{transition:background-color .2s}
+#fxsec tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
+#fxsec thead th{font-size:12px;letter-spacing:.2px;text-transform:none;border-bottom:1.5px solid var(--line);padding-bottom:10px}
+/* 5. انتقال ناعم */
+html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+/* 7. أزرار موحّدة */
+.seg button,.seg2 button,#cU,#cE,#rD,#rM,#rY,.btn,.lnk,#allc,.spb,.swap,.thm,.lang{transition:transform .15s,background-color .2s,box-shadow .2s,color .2s}
+.seg button:active,.seg2 button:active,#cU:active,#cE:active,#rD:active,#rM:active,#rY:active,.btn:active,#allc:active,.spb:active,.swap:active,.thm:active,.tl:active{transform:scale(.95)}
+.btn,#allc,.spb{border-radius:999px!important}
+@media(prefers-reduced-motion:reduce){.seg button:active,.seg2 button:active,.btn:active,#allc:active,.spb:active,.swap:active,.thm:active,.tl:active{transform:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}

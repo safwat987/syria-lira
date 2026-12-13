@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ليرتنا: سعر الدولار والليرة السورية اليوم بدمشق</title>
+<title>Liratna: Syrian pound & US dollar rate today in Damascus</title>
 
 <meta name="description" content="Syrian pound exchange rate today against the US dollar, euro, Turkish lira and gold in Damascus. Market and Central Bank rates, updated every 5 minutes.">
 <meta name="theme-color" content="#002623">
@@ -479,6 +479,29 @@ html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180
 .onc i{font-style:normal;display:grid;place-items:center;min-width:52px;height:30px;padding:0 8px;border-radius:7px;color:#fff;font-weight:700;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .onc em{font-style:normal;font-weight:700;color:var(--ink);font-size:15px}
 .onb small{display:block;margin-top:8px;font-size:12px;color:var(--mut)}
+
+/* v34 تحسينات جمالية */
+/* 1. دمغة العيار */
+#gold .c h3{position:relative;padding-inline-start:44px;min-height:34px}
+#gold .c h3 .kr{position:absolute;inset-inline-start:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px "HayyakumAllah",sans-serif;color:#002623;background:radial-gradient(circle at 35% 30%,#f3e7c2,#c9b88a 55%,#988561);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.25)}
+#gold .c h3 .kr::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(0,38,35,.35)}
+/* 2. خط دهبي تحت عناوين الأقسام */
+section>.w>h2::after,.oldc h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,#d6c89c,#b9a779)}
+[dir=rtl] section>.w>h2::after,[dir=rtl] .oldc h2::after{background:linear-gradient(270deg,#d6c89c,#b9a779)}
+.story h2::after{margin-inline:0}
+/* 3. جدول العملات */
+#fxsec tbody tr:nth-child(even){background:light-dark(rgba(0,38,35,.025),rgba(255,255,255,.025))}
+#fxsec tbody tr{transition:background-color .2s}
+#fxsec tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
+#fxsec thead th{font-size:12px;letter-spacing:.2px;text-transform:none;border-bottom:1.5px solid var(--line);padding-bottom:10px}
+/* 5. انتقال ناعم */
+html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+/* 7. أزرار موحّدة */
+.seg button,.seg2 button,#cU,#cE,#rD,#rM,#rY,.btn,.lnk,#allc,.spb,.swap,.thm,.lang{transition:transform .15s,background-color .2s,box-shadow .2s,color .2s}
+.seg button:active,.seg2 button:active,#cU:active,#cE:active,#rD:active,#rM:active,#rY:active,.btn:active,#allc:active,.spb:active,.swap:active,.thm:active,.tl:active{transform:scale(.95)}
+.btn,#allc,.spb{border-radius:999px!important}
+@media(prefers-reduced-motion:reduce){.seg button:active,.seg2 button:active,.btn:active,#allc:active,.spb:active,.swap:active,.thm:active,.tl:active{transform:none}}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -750,7 +773,7 @@ function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-
  const dark=t?t==="dark":(()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}})();
  $("thm").textContent=dark?"☀":"☾";$("thm").setAttribute("aria-pressed",dark)}
 try{setTheme(localStorage.getItem(TK))}catch(e){setTheme(null)}
-$("thm").onclick=()=>{const dark=$("thm").getAttribute("aria-pressed")==="true",t=dark?"light":"dark";try{localStorage.setItem(TK,t)}catch(e){}setTheme(t)};
+$("thm").onclick=()=>{const dark=$("thm").getAttribute("aria-pressed")==="true",t=dark?"light":"dark";try{localStorage.setItem(TK,t)}catch(e){}const go=()=>setTheme(t);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else{document.documentElement.classList.add("thx");go();setTimeout(()=>document.documentElement.classList.remove("thx"),450)}};
 
 let shc="SAR";
 function shareOne(c){shc=c;const r=S.cur[c],nm=NAMES[c][0];$("sT").textContent="Share the "+nm+" rate";
@@ -861,12 +884,12 @@ function draw(){
   let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
   const t0=T[0],t1=T[T.length-1];
   const X=i=>P.l+((T[i]-t0)/(t1-t0||1))*(W-P.l-P.r),Y=y=>P.t+(1-(y-lo)/(hi-lo))*(Ht-P.t-P.b);
-  sv.setAttribute("viewBox","0 0 "+W+" "+Ht);let g=`<defs><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".45"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs>`;
+  sv.setAttribute("viewBox","0 0 "+W+" "+Ht);let g=`<defs><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".45"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="cln2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a779"/><stop offset="1" stop-color="#428177"/></linearGradient></defs>`;
   for(let i=0;i<4;i++){const y=lo+(hi-lo)*(i+.5)/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${W-P.r+6}" y="${Y(y)+4}" text-anchor="start" direction="ltr">${f(y,old?0:1)}</text>`}
   const pts=D.map((x,i)=>X(i)+","+Y(v[i])).join(" ");
   const L=D.length-1,n=W<500?3:6,step=Math.max(1,Math.ceil(D.length/n));
   for(let i=0;i<D.length;i+=step)g+=`<text x="${X(i)}" y="${Ht-8}" text-anchor="middle">${rg==="Y"?MO[+D[i].d.slice(5,7)-1]:rg==="D"?D[i].d.slice(11,16):dl(D[i].d)}</text>`;
-  g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="url(#cgr)"/><polyline class="cln" points="${pts}" fill="none" stroke="var(--g3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="url(#cgr)"/><polyline class="cln" points="${pts}" fill="none" stroke="url(#cln2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(rg==="Y")g+=D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
   g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
@@ -1012,6 +1035,8 @@ function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{cons
  if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
 window.LHC=()=>hc;window.LVAL=c=>val(c);{let sv0=false;const _h2=hero;hero=function(){_h2();if(live&&!sv0){sv0=true;try{const o={};for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(r&&+r[1]>0)o[c]=+r[1]}localStorage.setItem("syp-seen-v1",JSON.stringify({t:Date.now(),v:o}))}catch(_){}}}}
+{const TT={t:v=>"USD "+v+" · Liratna"};const _r=render;render=function(){_r();try{const u=S.cur.USD;if(u&&+u[1]>0)document.title=TT.t(fk(+u[1]))}catch(_){}
+ const K={G21:"21",G18:"18",G24:"24",GLR:"21"};document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3");if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})};try{const u=S.cur.USD;if(u&&+u[1]>0)document.title=TT.t(fk(+u[1]))}catch(_){}document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3"),K={G21:"21",G18:"18",G24:"24",GLR:"21"};if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})}
 window.LS=()=>S;window.LF=f;
 }
 
