@@ -1,16 +1,34 @@
 ---
 import Base from "../layouts/Base.astro";
-import type { Lang } from "../i18n/ui";
+import RzNav from "./roznama/RzNav.astro";
+import RzHero from "./roznama/RzHero.astro";
+import RzCards from "./roznama/RzCards.astro";
+import RzHolidays from "./roznama/RzHolidays.astro";
+import RzFooter from "./roznama/RzFooter.astro";
+import { BASE, type Lang } from "../i18n/ui";
+import { useRZ } from "../i18n/rz";
 import headAr from "../legacy/roznama.ar.head.html?raw";
 import headEn from "../legacy/roznama.en.head.html?raw";
-import cssAr from "../legacy/roznama.ar.css?raw";
-import cssEn from "../legacy/roznama.en.css?raw";
-import bodyAr from "../legacy/roznama.ar.body.html?raw";
-import bodyEn from "../legacy/roznama.en.body.html?raw";
+import css from "../styles/roznama.css?raw";
+import txAr from "../i18n/rz-app-ar.js?raw";
+import txEn from "../i18n/rz-app-en.js?raw";
+import page from "../scripts/roznama.js?raw";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === "ar";
+const t = useRZ(lang);
+const script = (ar ? txAr : txEn) + page;
 ---
-<Base lang={lang} headHtml={ar ? headAr : headEn} pageCss={ar ? cssAr : cssEn}>
-<Fragment set:html={ar ? bodyAr : bodyEn} />
+<Base lang={lang} headHtml={ar ? headAr : headEn} pageCss={css}>
+<RzNav t={t} />
+<RzHero t={t} />
+<main>
+<RzCards t={t} />
+<RzHolidays t={t} />
+</main>
+<RzFooter t={t} />
+<script is:inline src={BASE + "rz.js"}></script>
+<script is:inline src={BASE + "assets/adhan.min.js"}></script>
+<script is:inline set:html={script}></script>
+<script is:inline>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();})();</script>
 </Base>

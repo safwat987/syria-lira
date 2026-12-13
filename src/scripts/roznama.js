@@ -1,0 +1,44 @@
+
+const $=id=>document.getElementById(id),R=window.RZ;
+const TK="syp-theme";
+function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");const dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;$("thm").textContent=dark?"☀":"☾";$("thm").setAttribute("aria-pressed",dark)}
+try{setTheme(localStorage.getItem(TK))}catch(e){setTheme(null)}
+$("thm").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";try{localStorage.setItem(TK,n)}catch(e){}setTheme(n)};
+const tf=new Intl.DateTimeFormat("en-GB",{timeZone:R.TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+const hm=new Intl.DateTimeFormat("en-GB",{timeZone:R.TZ,hour:"2-digit",minute:"2-digit",hour12:false});
+const dl=n=>n===0?TX.today:n===1?TX.tomorrow:TX.inDays(n);
+let day="";
+function tick(){const p=tf.format(new Date()).split(":");$("clk").firstChild.nodeValue=p[0]+":"+p[1];$("sec").textContent=":"+p[2];
+ const t=R.today();if(t!==day){day=t;daily()}prayers()}
+function daily(){const t=day;$("dt").textContent=R.fmt(t,TX.en);$("hj").textContent=R.fmtH(t,TX.en);
+ const u=R.upcoming(t);let h="";
+ if(u.cur)h=`${TX.span_class_today_public}${u.cur[TX.L]}</h2><p>${u.cur["note_"+TX.L]||""}${TX.exchange_offices_and_banks}`;
+ if(u.next)h+=`${u.cur?'<hr style="border:0;border-top:1px solid rgba(185,167,121,.3);width:100%;margin:8px 0">':""}${TX.span_class_k_next}${u.next[TX.L]}</h2><p>${R.fmt(u.next.d,TX.en)}${u.next.est?TX.span_class_est_expected:""}</p><div class="cd"><b>${u.inDays}</b><span>${u.inDays===1?TX.day_that_s_tomorrow:TX.days_to_go}</span></div>`;
+ $("nx").innerHTML=h;
+ const r=R.ramadan(t);if(r){$("rT").textContent=TX.how_long_until_ramadan+r.hy+TX.ah;$("rS").textContent=TX.expected_first_day+R.fmt(r.d,TX.en);$("rN").textContent=r.inDays;$("rU").textContent=r.inDays===1?TX.day_to_go:TX.days_to_go}
+ years();holis()}
+let yrSel=0;
+function years(){const y=+day.slice(0,4);$("yrs").innerHTML=`<button aria-pressed="${yrSel===0}${TX.data_y_0_upcoming}`+[y,y+1].map(v=>`<button aria-pressed="${v===yrSel}" data-y="${v}">${v}</button>`).join("")}
+$("yrs").onclick=e=>{const b=e.target.closest("button");if(!b)return;yrSel=+b.dataset.y;years();holis()};
+function holis(){const t=day;let soonSet=false;
+ const y0=+t.slice(0,4),lim=R.add(t,365);const list=yrSel?R.holidays(yrSel):[...R.holidays(y0),...R.holidays(y0+1)].filter(h=>R.add(h.d,h.days-1)>=t&&h.d<=lim);
+ $("hl").innerHTML=list.map(h=>{const end=R.add(h.d,h.days-1),past=end<t,now=t>=h.d&&t<=end,n=R.diff(t,h.d);let cls=past?"past":now?"now":"",tg=past?TX.passed:now?TX.today:dl(n);
+  if(!past&&!now&&!soonSet){cls="soon";soonSet=true}
+  const d=new Date(h.d+"T12:00:00Z");
+  return `<li class="${cls}"><div class="dd"><b>${d.getUTCDate()}</b><small>${TX.monShort(R,d)}</small></div><h4>${h[TX.L]}${h.est&&h.d>t?TX.span_class_est_expected_2:""}</h4><p>${R[TX.DAY][d.getUTCDay()]}${h.days>1?" · "+h.days+TX.days:""}${TX.note(h)?" · "+h["note_"+TX.L]:""}</p><span class="tg">${tg}</span></li>`}).join("")}
+const NM={fajr:TX.fajr,sunrise:TX.sunrise,dhuhr:TX.dhuhr,asr:TX.asr,maghrib:TX.maghrib,isha:TX.isha};
+let PT=null,ptDay="";
+function prayers(){if(!window.adhan)return;const t=day;if(ptDay!==t){ptDay=t;const a=window.adhan,c=new a.Coordinates(33.5138,36.2765),p=a.CalculationMethod.MuslimWorldLeague();p.madhab=a.Madhab.Shafi;
+  const [Y,M,D]=t.split("-").map(Number);PT=new a.PrayerTimes(c,new Date(Y,M-1,D,12),p);
+  const tm=new a.PrayerTimes(c,new Date(Y,M-1,D+1,12),p);PT._nextFajr=tm.fajr;$("pS").textContent=R.fmtH(t,TX.en)}
+ const now=new Date();let nx=null;for(const k of Object.keys(NM))if(PT[k]>now){nx=k;break}
+ const nt=nx?PT[nx]:PT._nextFajr,left=Math.max(0,nt-now),hh=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4);
+ $("pt").innerHTML=Object.keys(NM).map(k=>`<li class="${k===(nx||"fajr")?"nxt":""}"><span data-left="${k===(nx||"fajr")?TX.in+(hh?hh+TX.h:"")+mm+TX.m:""}">${NM[k]}</span><b>${hm.format(PT[k])}</b></li>`).join("")}
+const WC={0:TX.clear_sky,1:TX.mostly_clear,2:TX.partly_cloudy,3:TX.overcast,45:TX.fog,48:TX.fog,51:TX.light_drizzle,53:TX.drizzle,55:TX.heavy_drizzle,61:TX.light_rain,63:TX.rain,65:TX.heavy_rain,66:TX.freezing_rain,67:TX.freezing_rain,71:TX.light_snow,73:TX.snow,75:TX.heavy_snow,77:TX.snow,80:TX.rain_showers,81:TX.rain_showers,82:TX.heavy_showers,85:TX.snow_showers,86:TX.snow_showers,95:TX.thunderstorm,96:TX.storm_with_hail,99:TX.storm_with_hail};
+const WI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=67||(c>=80&&c<=82)?"🌧️":c<=86?"🌨️":"⛈️";
+async function weather(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);
+ const w=await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.51&longitude=36.29&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FDamascus&forecast_days=4",{signal:c.signal}).then(r=>r.json());
+ const cu=w.current;$("wx").innerHTML=`<span aria-hidden="true">${WI(cu.weather_code)}</span><b>${Math.round(cu.temperature_2m)}°</b><span>${WC[cu.weather_code]||""}</span>`;
+ $("days").innerHTML=w.daily.time.map((d,i)=>`<div>${i===0?TX.today:TX.dayShort(R,d)}<span style="display:block;font-size:22px" aria-hidden="true">${WI(w.daily.weather_code[i])}</span><b>${Math.round(w.daily.temperature_2m_max[i])}° / ${Math.round(w.daily.temperature_2m_min[i])}°</b></div>`).join("")}
+ catch(e){$("wS").textContent=TX.couldn_t_load_the}}
+tick();setInterval(tick,1000);weather();

@@ -135,5 +135,9 @@
  "rate_source": "Rate source",
  "back_to_top": "Back to top ↑",
  "design_and_development": "Design and development: ",
- "src_rz_js": "../rz.js"
+ "src_rz_js": "../rz.js",
+ "nav_usd": "Dollar rate",
+ "nav_gold": "Gold price",
+ "nav_week": "Weekly summary",
+ "nav_archive": "Archive"
 }

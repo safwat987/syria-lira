@@ -1,0 +1,52 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import LineChart from "./LineChart.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { CUR, P, dayName } from "../../i18n/pages";
+import { rows, series, stats, fmt, dp, type Code } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
+const span = rows.slice(-7).map((r) => r.date);
+const from = span[0], to = span[span.length - 1];
+const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
+const cards = codes.map((c) => ({ c, s: stats(series(c).filter((x) => x.d >= from)) , pts: series(c).filter((x) => x.d >= from) })).filter((x) => x.s && x.pts.length >= 2);
+const usd = cards.find((x) => x.c === "USD")!;
+const word = (v: number) => (v > 0.05 ? p.rose : v < -0.05 ? p.fell : p.flat);
+const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
+const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
+const lead = lang === "ar"
+  ? `الدولار ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% هالأسبوع، من ${fmt(usd.s!.first.v)} لـ ${fmt(usd.s!.last.v)} ليرة جديدة.`
+  : `The dollar went ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% this week, from ${fmt(usd.s!.first.v)} to ${fmt(usd.s!.last.v)} new SYP.`;
+---
+<SubPage lang={lang} title={p.weekT} description={p.weekD} path="week/">
+<header class="sp-hero"><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · {p.week}</p>
+  <h1>{p.weekH}</h1>
+  <p class="sub">{p.weekSub(dayName(from, lang), dayName(to, lang))}</p>
+  <p class="mt-4! text-[clamp(18px,2.4vw,22px)]" style="color:#edebe0;max-width:46ch">{lead}</p>
+</div></header>
+<main>
+<section><div class="w [display:grid] gap-5 md:grid-cols-2">
+  {cards.map(({ c, s, pts }) => <div class="sp-card">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-[22px]! m-0! flex items-center gap-2"><i class={c === "G21" ? "fg ing" : "fg fg-" + c} aria-hidden="true"></i>{CUR[lang][c].name}</h2>
+      <span class={"pl " + cls(s!.pct)}>{pct(s!.pct)}</span>
+    </div>
+    <div class="sp-num text-[40px] leading-tight mt-2">{fmt(s!.last.v, dp(c))}</div>
+    <LineChart points={pts} rtl={lang === "ar"} dp={dp(c)} label={CUR[lang][c].name} id={"lw" + c} height={170} />
+    <div class="[display:grid] grid-cols-2 gap-3 mt-3 text-[14px]">
+      <div><span style="color:var(--mut)">{p.low}</span> <b class="sp-num dn">{fmt(s!.lo.v, dp(c))}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(s!.lo.d, lang)}</span></div>
+      <div><span style="color:var(--mut)">{p.high}</span> <b class="sp-num up">{fmt(s!.hi.v, dp(c))}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(s!.hi.d, lang)}</span></div>
+    </div>
+    <p class="note"><a href={root + CUR[lang][c].slug + "/"} style="color:var(--g3)">{lang === "ar" ? `صفحة ${CUR[lang][c].name} ←` : `${CUR[lang][c].name} page →`}</a></p>
+  </div>)}
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <div class="sp-card flex flex-wrap items-center justify-between gap-4">
+    <div><span class="kk">{p.bestBuy}</span><div class="sp-num text-[30px]">{fmt(usd.s!.lo.v)}</div><div style="color:var(--mut)">{dayName(usd.s!.lo.d, lang)}</div></div>
+    <p class="m-0! max-w-[46ch]" style="color:var(--mut)">{lang === "ar" ? "الملخص بيتحدّث كل يوم بآخر 7 أيام، وكل جمعة بينزل عالقناة بالتيليغرام." : "This summary updates daily with the last 7 days, and is posted to the Telegram channel every Friday."}</p>
+  </div>
+</div></section>
+</main>
+</SubPage>

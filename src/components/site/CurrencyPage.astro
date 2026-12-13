@@ -1,0 +1,97 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import LineChart from "./LineChart.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { CUR, P, dayName } from "../../i18n/pages";
+import { series, stats, fmt, dp, usdBuy, type Code } from "../../lib/data";
+interface Props { lang: Lang; code: Code }
+const { lang, code } = Astro.props;
+const c = CUR[lang][code], p = P[lang], rtl = lang === "ar", d = dp(code);
+const root = BASE + (lang === "en" ? "en/" : "");
+const all = series(code);
+const last30 = all.slice(-31);
+const st = stats(last30)!;
+const last = all[all.length - 1], prev = all[all.length - 2];
+const dayPct = prev ? ((last.v - prev.v) / prev.v) * 100 : 0;
+const buy0 = code === "USD" ? usdBuy(last.d) : undefined;
+const table = all.slice(-14).reverse().map((x, i, a) => ({ ...x, ch: a[i + 1] ? ((x.v - a[i + 1].v) / a[i + 1].v) * 100 : null }));
+const others = (["USD", "EUR", "TRY", "G21"] as Code[]).filter((x) => x !== code);
+const pct = (v: number) => (v > 0 ? "▲ " : v < 0 ? "▼ " : "") + fmt(Math.abs(v), 2) + "%";
+const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
+const jsonld = {
+  "@context": "https://schema.org", "@type": "WebPage", name: c.h1, inLanguage: lang, description: c.desc,
+  about: { "@type": "ExchangeRateSpecification", currency: code === "G21" ? "XAU" : code, currentExchangeRate: { "@type": "UnitPriceSpecification", price: last.v, priceCurrency: "SYP" } },
+};
+---
+<SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld}>
+<header class="sp-hero"><div class="w [display:grid] gap-6 md:grid-cols-[1.1fr_1fr] items-center">
+  <div>
+    <p class="sp-crumb"><a href={root}>{p.home}</a> · {c.name}</p>
+    <h1>{c.h1}</h1>
+    <p class="sub">{c.about}</p>
+  </div>
+  <div class="rounded-[20px] p-5 md:p-6" style="background:rgba(237,235,224,.06);border:1.5px solid rgba(185,167,121,.35)" data-cur={code} data-dp={d}>
+    <div class="flex items-center justify-between gap-3">
+      <span class="text-[14px]" style="color:#c9c3ad">{p.sell} · {c.unit}</span>
+      <span class="text-[13px] rounded-full px-3 py-1" style="background:rgba(237,235,224,.1)" data-k="st">{p.saved}</span>
+    </div>
+    <div class="sp-num leading-none mt-2" style="font-size:clamp(56px,10vw,96px);color:var(--gold)" data-k="sell">{fmt(last.v, d)}</div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-[15px]" style="color:#c9c3ad">
+      <span data-k="buyw" hidden={!buy0}>{p.buy} <b class="sp-num" style="color:#edebe0" data-k="buy">{buy0 ? fmt(buy0, d) : ""}</b></span>
+      <span class={"pl " + cls(dayPct)} data-k="ch">{pct(dayPct)}</span>
+      <span class="text-[13px]">{p.updated}: <bdi data-k="upd">{dayName(last.d, lang)}</bdi></span>
+    </div>
+  </div>
+</div></header>
+<main>
+<section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start">
+  <div class="sp-card">
+    <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`}</h2>
+    <label for="cA">{p.amount} ({c.short})</label>
+    <input id="cA" type="number" inputmode="decimal" value={code === "G21" ? "1" : "100"} min="0">
+    <div class="out mt-3"><span>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * last.v, 0)}</b></div>
+    <p class="note">{lang === "ar" ? "على سعر المبيع. للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "At the sell rate. The home page has the full converter for every currency."}</p>
+  </div>
+  <div class="sp-card">
+    <span class="kk">{p.month}</span><h2 class="text-[24px]! mb-1!">{lang === "ar" ? `${c.name} خلال آخر شهر` : `${c.name}, last month`}</h2>
+    <p class="sub mb-3!"><span class={cls(st.pct)}>{pct(st.pct)}</span> · {dayName(st.first.d, lang)} – {dayName(st.last.d, lang)}</p>
+    <LineChart points={last30} rtl={rtl} dp={d} label={c.h1} id={"lc" + code} />
+    <div class="[display:grid] grid-cols-3 gap-3 mt-4 text-center">
+      <div><div class="text-[13px]" style="color:var(--mut)">{p.low}</div><div class="sp-num text-[22px] dn">{fmt(st.lo.v, d)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.lo.d, lang)}</div></div>
+      <div><div class="text-[13px]" style="color:var(--mut)">{p.avg}</div><div class="sp-num text-[22px]">{fmt(st.avg, d)}</div></div>
+      <div><div class="text-[13px]" style="color:var(--mut)">{p.high}</div><div class="sp-num text-[22px] up">{fmt(st.hi.v, d)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.hi.d, lang)}</div></div>
+    </div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="w [display:grid] gap-5 lg:grid-cols-[1.4fr_1fr] items-start">
+  <div class="sp-card">
+    <span class="kk">{p.archive}</span><h2 class="text-[24px]! mb-3!">{p.last14}</h2>
+    <table class="sp-tbl"><thead><tr><th>{p.date}</th><th>{p.sell}</th><th>{p.change}</th></tr></thead>
+    <tbody>{table.map((r) => <tr><td>{dayName(r.d, lang)}</td><td><b class="sp-num">{fmt(r.v, d)}</b></td><td class={r.ch === null ? "" : cls(r.ch)}>{r.ch === null ? "—" : pct(r.ch)}</td></tr>)}</tbody></table>
+    <p class="note"><a href={root + "archive/"} style="color:var(--g3)">{lang === "ar" ? "الأرشيف الكامل ←" : "Full archive →"}</a></p>
+  </div>
+  <div class="sp-card">
+    <span class="kk">{p.others}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "شوف كمان" : "See also"}</h2>
+    <div class="flex flex-wrap gap-2">
+      {others.map((o) => <a class="sp-chip" href={root + CUR[lang][o].slug + "/"}><i class={o === "G21" ? "fg ing" : "fg fg-" + o} aria-hidden="true"></i>{CUR[lang][o].name}</a>)}
+      <a class="sp-chip" href={root + "week/"}>{p.week}</a>
+      <a class="sp-chip" href={root}>{p.home}</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<script is:inline define:vars={{ code, d, lang, liveTxt: p.live }}>
+(()=>{const box=document.querySelector("[data-cur]"),q=k=>box.querySelector(`[data-k=${k}]`);
+let rate=+q("sell").textContent.replace(/,/g,"");
+const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
+const A=document.getElementById("cA"),R=document.getElementById("cR");
+const conv=()=>{const a=+A.value||0;R.textContent=fm(a*rate,code==="G21"?0:2)};A.addEventListener("input",conv);
+const API="https://liraty.com/api/v1/",get=u=>fetch(API+u).then(r=>{if(!r.ok)throw 0;return r.json()});
+(code==="G21"?get("gold?city=damascus").then(j=>(j.items||[]).find(i=>i.code==="G21")&&{r:(j.items||[]).find(i=>i.code==="G21"),t:j.updated_at}):get("latest?city=damascus").then(j=>({r:(j.rates||[]).find(x=>x.code===code),t:j.updated_at})))
+.then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){q("buy").textContent=fm(+o.r.buy,d);q("buyw").hidden=false}
+ const ch=+o.r.change_pct||0,c=q("ch");c.className="pl "+(ch>0?"up":ch<0?"dn":"");c.textContent=(ch>0?"▲ ":ch<0?"▼ ":"")+fm(Math.abs(ch),2)+"%";
+ if(o.t){const t=new Date(o.t);if(!isNaN(t))q("upd").textContent=t.toLocaleTimeString(lang==="ar"?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})}
+ const s=q("st");s.textContent="● "+liveTxt;s.style.color="#8fe0b5";conv()}).catch(()=>{});
+})();
+</script>
+</SubPage>

@@ -1,0 +1,13 @@
+---
+import type { RZ } from "../../i18n/rz";
+interface Props { t: RZ }
+const { t } = Astro.props;
+---
+<section><div class="w"><div class="rg">
+  <div class="rc2 ram"><span class="kk">{t.ramadan}</span><h3 id="rT">{t.how_long_until_ramadan}</h3><p class="sub" id="rS"></p><b id="rN"></b> <span id="rU" style="color:var(--mut)"></span>
+   <p class="note" style="margin-top:10px">{t.first_day_by_the}</p></div>
+  <div class="rc2"><span class="kk">{t.prayer_times}</span><h3>{t.prayer_times_in_damascus}</h3><p class="sub" id="pS"></p><ul class="pt" id="pt"></ul>
+   <p class="note" style="margin-top:10px">{t.muslim_world_league_method}</p></div>
+  <div class="rc2"><span class="kk">{t.weather}</span><h3>{t.weather_in_damascus}</h3><p class="sub" id="wS">{t.the_next_few_days}</p><div class="days" id="days"></div>
+   <p class="note" style="margin-top:10px">{t.source}<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p></div>
+</div></div></section>

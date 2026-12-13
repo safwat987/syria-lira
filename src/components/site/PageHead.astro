@@ -1,0 +1,44 @@
+---
+/** <head> tags for the secondary pages (currency, archive, week). */
+import { BASE, type Lang } from "../../i18n/ui";
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this page without base or language, e.g. "usd/" */
+  path: string;
+  /** Whether the other language has the same page. */
+  hasAlt?: boolean;
+  jsonld?: object;
+}
+const { lang, title, description, path, hasAlt = true, jsonld } = Astro.props;
+const SITE = "https://safwat987.github.io" + BASE;
+const url = (l: Lang) => SITE + (l === "en" ? "en/" : "") + path;
+const og = SITE + (lang === "en" ? "en/" : "") + "og.png";
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#002623">
+<link rel="icon" href={BASE + "favicon.svg"} type="image/svg+xml">
+<link rel="icon" href={BASE + "favicon.png"} type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href={BASE + "apple-touch-icon.png"}>
+<link rel="manifest" href={BASE + (lang === "en" ? "en/" : "") + "manifest.webmanifest"}>
+<link rel="canonical" href={url(lang)}>
+{hasAlt && <link rel="alternate" hreflang="ar" href={url("ar")}>}
+{hasAlt && <link rel="alternate" hreflang="en" href={url("en")}>}
+{hasAlt && <link rel="alternate" hreflang="x-default" href={url("ar")}>}
+<meta property="og:type" content="website">
+<meta property="og:locale" content={lang === "ar" ? "ar_SY" : "en_US"}>
+<meta property="og:site_name" content={lang === "ar" ? "ليرتنا" : "Liratna"}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url(lang)}>
+<meta property="og:image" content={og}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{jsonld && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)}></script>}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">

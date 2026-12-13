@@ -1,0 +1,11 @@
+---
+import type { RZ } from "../../i18n/rz";
+interface Props { t: RZ }
+const { t } = Astro.props;
+---
+<section style="padding-top:0"><div class="w">
+  <span class="kk">{t.holidays}</span><h2>{t.public_holidays_in_syria}</h2>
+  <p class="sub">{t.per_decree_188_of}</p>
+  <div class="chips yrs" role="group" aria-label={t.year} id="yrs"></div>
+  <ul class="hl" id="hl"></ul>
+</div></section>

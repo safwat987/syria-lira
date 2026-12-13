@@ -1,0 +1,48 @@
+---
+import SubPage from "../../layouts/SubPage.astro";
+import LineChart from "./LineChart.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { P, monthName, dayName } from "../../i18n/pages";
+import { series, stats, fmt, months, MONTHLY_2026 } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
+const daily = series("USD");
+const year = [...MONTHLY_2026, ...daily].filter((x) => x.d >= "2026-01-01");
+const dm = months();
+const rows = [
+  ...dm.map((m) => ({ m, s: stats(daily.filter((x) => x.d.startsWith(m)))!, daily: true })),
+  ...MONTHLY_2026.slice().reverse().filter((x) => !dm.includes(x.d.slice(0, 7))).map((x) => ({ m: x.d.slice(0, 7), s: stats([x])!, daily: false })),
+];
+---
+<SubPage lang={lang} title={p.archiveT} description={p.archiveD} path="archive/">
+<header class="sp-hero"><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · {p.archive}</p>
+  <h1>{p.archiveH}</h1>
+  <p class="sub">{p.archiveSub}</p>
+</div></header>
+<main>
+<section><div class="w">
+  <div class="sp-card">
+    <span class="kk">2026</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "الدولار خلال 2026" : "The dollar in 2026"}</h2>
+    <LineChart points={year} rtl={lang === "ar"} label={p.archiveH} id="lcY" height={300} wide />
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <div class="sp-card">
+    <span class="kk">{lang === "ar" ? "الأشهر" : "Months"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل شهر" : "Month by month"}</h2>
+    <div class="scroll"><table class="sp-tbl">
+      <thead><tr><th>{lang === "ar" ? "الشهر" : "Month"}</th><th>{p.low}</th><th>{p.high}</th><th>{lang === "ar" ? "آخر سعر" : "Last"}</th><th></th></tr></thead>
+      <tbody>{rows.map((r) => <tr>
+        <td>{r.daily ? <a href={root + "archive/" + r.m + "/"} style="color:var(--g3);font-weight:700">{monthName(r.m, lang)}</a> : monthName(r.m, lang)}</td>
+        <td>{r.daily ? <b class="sp-num dn">{fmt(r.s.lo.v)}</b> : "—"}</td>
+        <td>{r.daily ? <b class="sp-num up">{fmt(r.s.hi.v)}</b> : "—"}</td>
+        <td><b class="sp-num">{fmt(r.s.last.v)}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(r.s.last.d, lang)}</span></td>
+        <td class="text-[13px]" style="color:var(--mut)">{r.daily ? p.daily : p.oneA}</td>
+      </tr>)}</tbody>
+    </table></div>
+    <p class="note">{lang === "ar" ? "الأشهر قبل تشرين الثاني 2026 فيها سعر واحد من تقارير شام والعين وتلفزيون سوريا. من تشرين الثاني الموقع عم يحفظ سعر كل يوم." : "Months before November 2026 have one rate from Shaam, Al-Ain and Syria TV reports. Since November the site saves a rate every day."}</p>
+  </div>
+</div></section>
+</main>
+</SubPage>
