@@ -456,6 +456,9 @@ html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40
 .big .dlt[hidden]{display:none}
 .big small{font-size:clamp(15px,1.6vw,18px)!important;opacity:.6!important}
 @media(prefers-reduced-motion:reduce){.big #hUsd.fdn,.big #hUsd.fup{animation:none}}
+/* v30 الكسور بتبين على Safari كمان: الكسر إلو لمعته الخاصة */
+html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.big #hUsd{direction:ltr;unicode-bidi:isolate}
 .scroll{overflow-x:auto}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HayyakumAllah";src:url("../fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
