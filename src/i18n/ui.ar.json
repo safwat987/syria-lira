@@ -137,6 +137,8 @@
  "design_and_development": "تصميم وتطوير: ",
  "src_rz_js": "rz.js",
  "nav_usd": "سعر الدولار",
+ "nav_eur": "سعر اليورو",
+ "nav_try": "سعر التركي",
  "nav_gold": "سعر الدهب",
  "nav_week": "ملخص الأسبوع",
  "nav_archive": "الأرشيف"
