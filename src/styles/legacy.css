@@ -953,11 +953,15 @@ nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;strok
 #tline.scd .ar{opacity:0;transition:opacity .2s}
 #tline.scd .mk{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 #tline.scd .mk.on{opacity:1;transform:none}
-:root[data-theme=dark] nav .logo .eg{filter:drop-shadow(0 0 7px rgba(233,220,178,.55));animation:egmn 5s ease-in-out infinite}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo .eg{filter:drop-shadow(0 0 7px rgba(233,220,178,.55));animation:egmn 5s ease-in-out infinite}}
-@keyframes egmn{0%,100%{filter:drop-shadow(0 0 5px rgba(233,220,178,.4))}50%{filter:drop-shadow(0 0 12px rgba(233,220,178,.75))}}
 @view-transition{navigation:auto}
 nav .logo{view-transition-name:logo}
 ::view-transition-old(root){animation:vtout .28s ease-in both}::view-transition-new(root){animation:vtin .38s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vtout{to{opacity:0;transform:translateY(-10px)}}@keyframes vtin{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){.mc>circle:not(.mpu),nav .logo .eg{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}#tline.scd .ln{stroke-dashoffset:0!important}#tline.scd .mk,#tline.scd .ar{opacity:1!important;transform:none}}
+@media(prefers-reduced-motion:reduce){.mc>circle:not(.mpu){animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}#tline.scd .ln{stroke-dashoffset:0!important}#tline.scd .mk,#tline.scd .ar{opacity:1!important;transform:none}}
+
+/* v62 dark-mode eagle: metallic fill + rotating light ring (user picked option 2) */
+#eg{fill:var(--egf,currentColor)}
+@property --ega{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes egr{to{--ega:360deg}}
+:root[data-theme=dark] nav .logo .eg{--egf:url(#egMetal);position:relative;z-index:1}:root[data-theme=dark] nav .logo{position:relative}:root[data-theme=dark] nav .logo::before,:root[data-theme=dark] nav .logo::after{content:"";position:absolute;inset-inline-start:-6px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;pointer-events:none}:root[data-theme=dark] nav .logo::before{background:conic-gradient(from var(--ega),transparent 0 55%,rgba(233,220,178,.9) 75%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);animation:egr 4s linear infinite}:root[data-theme=dark] nav .logo::after{background:radial-gradient(closest-side,rgba(233,220,178,.16),transparent 75%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo .eg{--egf:url(#egMetal);position:relative;z-index:1}:root:not([data-theme=light]) nav .logo{position:relative}:root:not([data-theme=light]) nav .logo::before,:root:not([data-theme=light]) nav .logo::after{content:"";position:absolute;inset-inline-start:-6px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;pointer-events:none}:root:not([data-theme=light]) nav .logo::before{background:conic-gradient(from var(--ega),transparent 0 55%,rgba(233,220,178,.9) 75%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);animation:egr 4s linear infinite}:root:not([data-theme=light]) nav .logo::after{background:radial-gradient(closest-side,rgba(233,220,178,.16),transparent 75%)}}
+@media(prefers-reduced-motion:reduce){nav .logo::before{animation:none!important}}
