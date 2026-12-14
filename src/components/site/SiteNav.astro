@@ -2,12 +2,14 @@
 /** Top bar for secondary pages: logo home, links, language and theme switch. */
 import { BASE, type Lang } from "../../i18n/ui";
 import { P } from "../../i18n/pages";
+import SiteTicker from "./SiteTicker.astro";
 interface Props { lang: Lang; path: string; hasAlt?: boolean }
 const { lang, path, hasAlt = true } = Astro.props;
 const home = BASE + (lang === "en" ? "en/" : "");
 const alt = BASE + (lang === "en" ? "" : "en/") + (hasAlt ? path : "");
 const p = P[lang];
 ---
+<SiteTicker lang={lang} />
 <nav><div class="w">
   <a class="logo" href={home} style="color:inherit;text-decoration:none"><svg class="eg" role="img" aria-label={lang === "ar" ? "شعار الجمهورية العربية السورية" : "Emblem of the Syrian Arab Republic"}><use href="#eg"/></svg> {lang === "ar" ? "ليرتنا" : "Liratna"}<svg class="flag lf" role="img" aria-label={lang === "ar" ? "علم سوريا" : "Flag of Syria"}><use href="#fl"/></svg></a>
   <div class="navr">
