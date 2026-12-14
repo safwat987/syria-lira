@@ -14,9 +14,18 @@ const rows = [
   ...dm.map((m) => ({ m, s: stats(daily.filter((x) => x.d.startsWith(m)))!, daily: true })),
   ...MONTHLY_2026.slice().reverse().filter((x) => !dm.includes(x.d.slice(0, 7))).map((x) => ({ m: x.d.slice(0, 7), s: stats([x])!, daily: false })),
 ];
+const rtl = lang === "ar";
+/* tiny sparkline path for a month with daily points (viewBox 100x30) */
+const spark = (m: string) => {
+  const pts = daily.filter((x) => x.d.startsWith(m)); if (pts.length < 2) return "";
+  const vs = pts.map((x) => x.v), lo = Math.min(...vs), hi = Math.max(...vs), r = hi - lo || 1;
+  return pts.map((x, i) => { const fx = (i / (pts.length - 1)) * 96 + 2; return (i ? "L" : "M") + (rtl ? 100 - fx : fx).toFixed(1) + " " + (27 - ((x.v - lo) / r) * 24).toFixed(1); }).join("");
+};
+const cards = rows.map((r, i) => { const prev = rows[i + 1]; const ch = prev ? ((r.s.last.v - prev.s.last.v) / prev.s.last.v) * 100 : null; return { ...r, ch, sp: r.daily ? spark(r.m) : "" }; });
+const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
 ---
 <SubPage lang={lang} title={p.archiveT} description={p.archiveD} path="archive/">
-<header class="sp-hero"><div class="w">
+<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
   <p class="sp-crumb"><a href={root}>{p.home}</a> · {p.archive}</p>
   <h1>{p.archiveH}</h1>
   <p class="sub">{p.archiveSub}</p>
@@ -31,16 +40,13 @@ const rows = [
 <section style="padding-top:0"><div class="w">
   <div class="sp-card">
     <span class="kk">{lang === "ar" ? "الأشهر" : "Months"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل شهر" : "Month by month"}</h2>
-    <div class="scroll"><table class="sp-tbl">
-      <thead><tr><th>{lang === "ar" ? "الشهر" : "Month"}</th><th>{p.low}</th><th>{p.high}</th><th>{lang === "ar" ? "آخر سعر" : "Last"}</th><th></th></tr></thead>
-      <tbody>{rows.map((r) => <tr>
-        <td>{r.daily ? <a href={root + "archive/" + r.m + "/"} style="color:var(--g3);font-weight:700">{monthName(r.m, lang)}</a> : monthName(r.m, lang)}</td>
-        <td>{r.daily ? <b class="sp-num dn">{fmt(r.s.lo.v)}</b> : "—"}</td>
-        <td>{r.daily ? <b class="sp-num up">{fmt(r.s.hi.v)}</b> : "—"}</td>
-        <td><b class="sp-num">{fmt(r.s.last.v)}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(r.s.last.d, lang)}</span></td>
-        <td class="text-[13px]" style="color:var(--mut)">{r.daily ? p.daily : p.oneA}</td>
-      </tr>)}</tbody>
-    </table></div>
+    <div class="mo-grid">{cards.map((r, i) => { const Tag = r.daily ? "a" : "div"; return (
+      <Tag class={"mo" + (i === 0 ? " on" : "")} href={r.daily ? root + "archive/" + r.m + "/" : undefined}>
+        <div class="mn"><span>{monthName(r.m, lang)}</span>{r.daily ? <span class="sp-badge" style="font-size:11px;padding:3px 9px">{p.daily}</span> : <span class="text-[12px] font-normal" style="color:var(--mut)">{p.oneA}</span>}</div>
+        <div class="flex items-end justify-between gap-2"><div class="mv">{fmt(r.s.last.v)}</div>{r.ch !== null && <span class={"text-[14px] " + cls(r.ch)}>{r.ch > 0.05 ? "▲" : r.ch < -0.05 ? "▼" : "•"} {fmt(Math.abs(r.ch), 1)}%</span>}</div>
+        {r.sp && <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d={r.sp} fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
+        {r.daily ? <div class="mr"><span>{p.low} <b class="dn">{fmt(r.s.lo.v)}</b></span><span>{p.high} <b class="up">{fmt(r.s.hi.v)}</b></span></div> : <div class="mr"><span>{dayName(r.s.last.d, lang)}</span></div>}
+      </Tag>); })}</div>
     <p class="note">{lang === "ar" ? "الأشهر قبل تشرين الثاني 2026 فيها سعر واحد من تقارير شام والعين وتلفزيون سوريا. من تشرين الثاني الموقع عم يحفظ سعر كل يوم." : "Months before November 2026 have one rate from Shaam, Al-Ain and Syria TV reports. Since November the site saves a rate every day."}</p>
   </div>
 </div></section>

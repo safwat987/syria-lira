@@ -23,19 +23,19 @@ const jsonld = {
   about: { "@type": "ExchangeRateSpecification", currency: code === "G21" ? "XAU" : code, currentExchangeRate: { "@type": "UnitPriceSpecification", price: last.v, priceCurrency: "SYP" } },
 };
 ---
-<SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld}>
-<header class="sp-hero"><div class="w [display:grid] gap-6 md:grid-cols-[1.1fr_1fr] items-center">
+<SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld} active={code === "G21" ? "gold" : undefined}>
+<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w [display:grid] gap-6 md:grid-cols-[1.1fr_1fr] items-center">
   <div>
     <p class="sp-crumb"><a href={root}>{p.home}</a> · {c.name}</p>
-    <h1>{c.h1}</h1>
+    <div class="sp-tl"><i class={code === "G21" ? "fg ing fgL" : "fg fgL fg-" + code} aria-hidden="true">{code === "G21" ? "21" : ""}</i><h1>{c.h1}</h1></div>
     <p class="sub">{c.about}</p>
   </div>
-  <div class="rounded-[20px] p-5 md:p-6" style="background:rgba(237,235,224,.06);border:1.5px solid rgba(185,167,121,.35)" data-cur={code} data-dp={d}>
+  <div class="sp-glass rounded-[22px] p-5 md:p-6" data-cur={code} data-dp={d}>
     <div class="flex items-center justify-between gap-3">
       <span class="text-[14px]" style="color:#c9c3ad">{p.sell} · {c.unit}</span>
       <span class="text-[13px] rounded-full px-3 py-1" style="background:rgba(237,235,224,.1)" data-k="st">{p.saved}</span>
     </div>
-    <div class="sp-num leading-none mt-2" style="font-size:clamp(56px,10vw,96px);color:var(--gold)" data-k="sell">{fmt(last.v, d)}</div>
+    <div class="sp-num sp-gnum leading-none mt-2 pb-1" style="font-size:clamp(56px,10vw,96px)" data-k="sell">{fmt(last.v, d)}</div>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-[15px]" style="color:#c9c3ad">
       <span data-k="buyw" hidden={!buy0}>{p.buy} <b class="sp-num" style="color:#edebe0" data-k="buy">{buy0 ? fmt(buy0, d) : ""}</b></span>
       <span class={"pl " + cls(dayPct)} data-k="ch">{pct(dayPct)}</span>

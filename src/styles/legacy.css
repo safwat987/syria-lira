@@ -678,7 +678,7 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 /* v41 غرافيكس */
 #ch .spb2{fill:rgba(185,167,121,.22)}
 #ch .bln{stroke:var(--g3);stroke-width:1.6;stroke-dasharray:4 3;opacity:.85}
-#ch .clg text{font-size:11px;fill:var(--mut)}
+#ch .clg text{font-size:14px;fill:var(--mut)}
 #ch{touch-action:pan-y}
 .tip small{display:block;font-size:12px;color:#c9c3ad;margin-top:2px}
 .v41g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
