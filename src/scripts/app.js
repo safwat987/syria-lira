@@ -148,6 +148,7 @@ function render(){
 }
 function tspk(c){const D=(window.SPK7&&SPK7[c]||[]).slice();if(D.length<3)return "";const v=val(c);if(v&&+v[1]>0)D[D.length-1]=+v[1];const lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=100,H=22,n=D.length-1,d=D[n]-D[0],col=d>0?"#ff8a96":d<0?"#6fd3a0":"#d6c89c";
   return `<svg class="tsp" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${D.map((x,i)=>((RTL?W-i*W/n:i*W/n)).toFixed(1)+","+(H-(x-lo)/rg*H).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+let HA=null;
 function hero(){
   const r=val(hc);
   $("hKick").textContent=TX.rateOf(HC[hc][0])+TX.in_damascus_market_sell;
@@ -158,6 +159,7 @@ function hero(){
    const tgt=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
    let m=null,bd=4.5*864e5;for(const p of (hc==="USD"?[...YEAR,...(h||[])]:(h||[]))){const df=Math.abs(Date.parse(p.d)-Date.parse(tgt));if(df<bd){bd=df;m=p}}
    if(m)ag.push([TX.same_day_last_month,dd(m.d),m.s]);
+   HA=m?[fv(m.s),(now/m.s-1)*100]:null;
    $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq",lo=Math.min(now,x[2])*.985,hi=Math.max(now,x[2]),w=v=>(28+72*(v-lo)/((hi-lo)||1)).toFixed(1);
     return `<div class="agx ${cl}"><div class="agh"><span>${x[0]}<small>${x[1]}</small></span><em>${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div><div class="agr"><span>${RTL?"وقتها":"Then"}</span><i><u style="width:${w(x[2])}%"></u></i><b>${fv(x[2])}</b></div><div class="agr nw"><span>${RTL?"اليوم":"Today"}</span><i><u style="width:${w(now)}%"></u></i><b>${fv(now)}</b></div></div>`}).join("")}
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+TX.this_month;
@@ -166,6 +168,7 @@ function hero(){
     const sc=m>0.05?"#ff8a96":m<-0.05?"#6fd3a0":"#d6c89c",pts=P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");$("spr").dataset.dir=m>0.05?"up":m<-0.05?"dn":"eq";
     sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc}" stop-opacity=".35"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></linearGradient></defs><polygon points="${P[0][0].toFixed(1)},${H+6} ${pts} ${P[n][0].toFixed(1)},${H+6}" fill="url(#spg)"/><polyline points="${pts}" fill="none" stroke="${sc}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="${sc}"/>`;sv.hidden=false}
   else{bM.textContent="";sv.hidden=true}
+  if(HA){const p=HA[1];bM.className="bdg bm2 "+(p>0.05?"up":p<-0.05?"dn":"eq");bM.innerHTML=`${p>0?"▲":p<0?"▼":"●"} ${f(Math.abs(p),1)}% ${RTL?"عن الشهر الماضي":"vs last month"}<small>${RTL?"كان":"was"} <bdi>${HA[0]}</bdi></small>`}
   $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span><i class="${c==="G21"?"fg ing":"fg fg-"+c}" aria-hidden="true"></i>${HC[c][1]}${TX.span_span_class_tb}${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}${TX.b_i_i_sell}${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span>${tspk(c)}</button>`).join("");
 }
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tl");if(!b)return;hc=b.dataset.c;hero()});

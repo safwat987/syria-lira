@@ -867,3 +867,8 @@ nav:not(.bnav) .navr>.backr:first-child{display:none}
 main>section:not(.dvd)+section:not(.dvd)>.w{position:relative}
 main>section:not(.dvd)+section:not(.dvd)>.w::before{content:"";position:absolute;top:-1px;inset-inline:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(185,167,121,.45),transparent)}
 #hAgo{max-width:none!important}.hero .spr{max-width:none}
+/* v56 hero declutter: one card (sparkline + month change), no duplicate today pill or month card */
+.hero #hAgo,.hero #bD{display:none!important}
+.hero .bdg.bm2{display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:7px 12px;line-height:1.3}
+.hero .bdg.bm2 small{font-size:12px;color:#b9b39d;font-weight:400}
+.hero .spr{margin-top:14px}
