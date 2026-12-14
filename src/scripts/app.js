@@ -381,6 +381,28 @@ updB();
 {let prev=null;$("tiles").addEventListener("click",()=>{prev=hc},true);$("tiles").addEventListener("click",()=>{if(prev===null||prev===hc)return;const h=$("hUsd");h.classList.remove("swin","fup","fdn");void h.offsetWidth;h.classList.add("swin");const k=$("hBuy");if(k){k.classList.remove("swin2");void k.offsetWidth;k.classList.add("swin2")}})}
 /* ٧ رسالة ما في إنترنت */
 {const o=$("offl");let shown=!o.hidden,busy=false;new MutationObserver(()=>{if(busy)return;if(!o.hidden){shown=true;o.classList.remove("ok","bye");return}if(shown){shown=false;busy=true;o.hidden=false;o.classList.add("ok");o.textContent=V37L[3];setTimeout(()=>{o.classList.add("bye");setTimeout(()=>{o.hidden=true;o.classList.remove("ok","bye");busy=false},450)},1800)}}).observe(o,{attributes:true,attributeFilter:["hidden"]})}
+/* v65: 3D map + keypad */
+{const L=(a,e)=>RTL?a:e,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 5. custom keypad for the amount */
+{const am=$("amt");if(am&&matchMedia("(pointer:coarse)").matches){am.setAttribute("inputmode","none");am.readOnly=true;am.classList.add("kpi");
+ const kd=document.createElement("div");kd.innerHTML=`<div class="shd" id="kpD" hidden></div><div class="kpd" id="kpS" role="dialog" aria-modal="true" aria-label="${L("لوحة الأرقام","Keypad")}" hidden><div class="gr"></div><div class="kpv"><span class="kpc"></span><b id="kpV" dir="ltr">0</b></div><div class="kpq">${[100,500,1000,5000].map(n=>`<button type="button" data-q="${n}">${f(n,0)}</button>`).join("")}</div><div class="kpg">${["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(x=>`<button type="button" data-k="${x}"${x==="⌫"?' aria-label="'+L("امسح","Delete")+'"':""}>${x}</button>`).join("")}</div><button type="button" class="kpok">${L("تمام","Done")}</button></div>`;document.body.appendChild(kd);
+ const sh=$("kpS"),dm=$("kpD"),vv=$("kpV");let s="",fresh=true;
+ const put=()=>{vv.textContent=s?(s.endsWith(".")?f(+s.slice(0,-1),0)+".":(s.includes(".")?f(+s.split(".")[0],0)+"."+s.split(".")[1]:f(+s,0))):"0";am.value=s||"0";am.dispatchEvent(new Event("input",{bubbles:true}));sh.querySelector(".kpc").textContent=$("from").value};
+ const open=()=>{s=String(+am.value||"");fresh=true;put();dm.hidden=sh.hidden=false;requestAnimationFrame(()=>sh.classList.add("on"))},close=()=>{sh.classList.remove("on");setTimeout(()=>{dm.hidden=sh.hidden=true},260)};
+ am.addEventListener("click",open);dm.onclick=close;sh.querySelector(".kpok").onclick=close;
+ sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{if(navigator.vibrate)navigator.vibrate(5)}catch(_){}
+  if(b.dataset.q){s=b.dataset.q;fresh=false;put();return}const x=b.dataset.k;if(!x)return;if(fresh&&x!=="⌫"){s="";}fresh=false;
+  if(x==="⌫")s=s.slice(0,-1);else if(x===".")s=s.includes(".")?s:(s||"0")+".";else if(s.replace(".","").length<9)s=(s==="0"?"":s)+x;put()})}}
+/* 7. 3D map */
+{const mp=$("map"),land=mp&&mp.querySelector(".land");if(land){const NS="http://www.w3.org/2000/svg";
+ const df=document.createElementNS(NS,"defs");df.innerHTML=`<linearGradient id="lnd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9a8d"/><stop offset=".55" stop-color="#2f6f62"/><stop offset="1" stop-color="#054239"/></linearGradient>`;df.insertAdjacentHTML("beforeend",`<path id="landP" d="${land.getAttribute("d")}"/>`);mp.prepend(df);
+ const ex=document.createElementNS(NS,"g");ex.setAttribute("class","mx3");ex.setAttribute("aria-hidden","true");let h=`<use href="#landP" class="msh" transform="translate(10 34)"/>`;for(let i=16;i>=1;i--)h+=`<use href="#landP" transform="translate(0 ${i*1.2})" style="--i:${i}"/>`;ex.innerHTML=h;land.before(ex);land.classList.add("l3");
+ const box=mp.parentNode;box.classList.add("m3");
+ const set=(x,y)=>{mp.style.setProperty("--rx",(38-y*14).toFixed(1)+"deg");mp.style.setProperty("--rz",(x*-10).toFixed(1)+"deg")};
+ if(!RM){new IntersectionObserver(es=>{if(es[0].isIntersecting)box.classList.add("up")},{threshold:.3}).observe(box);
+  box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});box.addEventListener("pointerleave",()=>set(0,0));
+  let d=null;box.addEventListener("touchstart",e=>{const t=e.touches[0];d={x:t.clientX,y:t.clientY}},{passive:true});box.addEventListener("touchmove",e=>{if(!d)return;const t=e.touches[0];set(Math.max(-.6,Math.min(.6,(t.clientX-d.x)/250)),0)},{passive:true});box.addEventListener("touchend",()=>{d=null;set(0,0)})}else box.classList.add("up")}}
+}
 }
 {/* ١ الرسم البياني بيرسم حالو */
 const chv=$("ch");let chSeen=false;
