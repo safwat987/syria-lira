@@ -756,3 +756,34 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .cptst.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:701px){.cptst{bottom:28px}}
 @media(prefers-reduced-motion:reduce){.cpf{animation:none}}
+/* v50 screen mode + print poster polish */
+.scrm{background:radial-gradient(90% 70% at 88% 0%,#0b5a4c 0%,transparent 60%),radial-gradient(55% 60% at 0% 100%,rgba(185,167,121,.13),transparent 70%),#002623}
+.scx{all:unset;cursor:pointer;position:absolute;inset-inline-end:16px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:#edebe0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(237,235,224,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:.85;z-index:2}
+.scx:hover{opacity:1}
+.sch{padding-inline-end:64px}
+#scClock{background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+.sci{position:relative;overflow:hidden;border:1px solid rgba(237,235,224,.16);border-top:3px solid #b9a779;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sci>span{display:flex;align-items:center;gap:.45em;font-weight:700;color:#edebe0}
+.sci .pfg{width:1.25em;height:1.25em;margin:0;box-shadow:0 0 0 2px rgba(214,200,156,.7),0 4px 12px rgba(0,0,0,.3)}
+.pfg.ing{border-radius:50%;display:inline-grid;place-items:center;font:700 .5em/1 "HayyakumAllah",sans-serif;color:#5a4a26;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
+.sci .pfg.ing{font-size:.5em;width:2.5em;height:2.5em}
+.sci div:first-of-type b{color:#edebe0}
+.sci div:last-of-type b{background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(214,200,156,.22))}
+.sci i{letter-spacing:.02em}
+.scf .qr{padding:6px;background:#fff;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#scU{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14)}
+.poster{position:relative;border-top:14px solid #002623;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster::before{content:"";position:absolute;inset:calc(14px + 2.2%) 3.2% 3.2%;border:1.5px solid #d6c89c;border-radius:10px;pointer-events:none}
+.poster::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#b9a779,#e8dcb4,#b9a779)}
+.poster table{flex:1}
+.poster tbody tr:nth-child(odd) td{background:#faf8f1}
+.poster td{padding:.5em .4em;vertical-align:middle}
+.poster td:first-child{font-weight:700;color:#1d2a27}
+.poster td:first-child .pfg{width:1.15em;height:1.15em;margin-inline-end:.45em;vertical-align:-.2em;box-shadow:0 0 0 1.5px #d6c89c}
+.poster td .pfg.ing{display:inline-grid;font-size:.42em;width:2.75em;height:2.75em;vertical-align:-.45em}
+.poster td:last-child{color:#8a7448;font-size:1.08em}
+.poster th{padding-inline:.4em}
+.poster .pf .qr{padding:6px;border:1.5px solid #d6c89c;border-radius:12px}
+.scx:focus-visible{outline:2px solid #b9a779;outline-offset:2px}
+@media(max-width:700px){.scx{top:14px;width:38px;height:38px;font-size:15px}.sch{padding-inline-end:50px}.scrm{overflow:auto}.sci{padding:12px 16px}.scf{gap:12px}#scU{font-size:12px}}
