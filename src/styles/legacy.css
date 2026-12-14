@@ -879,3 +879,11 @@ main>section:not(.dvd)+section:not(.dvd)>.w::before{content:"";position:absolute
 .hero .spr{display:none!important}
 .shs[hidden],.shd[hidden]{visibility:hidden!important;pointer-events:none}
 @media(max-width:420px){table.ct th,table.ct td{padding-inline:5px}table.ct .cn{white-space:normal;line-height:1.25}table.ct .shr{width:30px;height:30px}}
+/* v58 graphics: Damascus skyline, tool icons, loading eagle */
+.hero{position:relative;overflow:hidden}.hero>.w{position:relative;z-index:1}
+.hero .sky{position:absolute;left:0;right:0;bottom:clamp(14px,3vw,30px);width:100%;height:clamp(70px,11vw,130px);color:#d6c89c;opacity:.2;pointer-events:none;z-index:0}
+.si{background:radial-gradient(circle at 30% 25%,#0e6a59,#043a32 75%);border:1.5px solid rgba(214,200,156,.65);box-shadow:inset 0 0 0 3px rgba(0,38,35,.6),inset 0 0 0 4px rgba(214,200,156,.18),0 4px 12px rgba(5,66,57,.25);color:#e9dcb2;border-radius:14px}
+.si svg{stroke-width:1.7}
+.ld nav .logo .eg{animation:egsh 1.6s ease-in-out infinite}
+@keyframes egsh{0%,100%{filter:none}50%{filter:drop-shadow(0 0 8px rgba(233,220,178,.85)) brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.ld nav .logo .eg{animation:none}}

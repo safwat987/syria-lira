@@ -84,7 +84,11 @@ $("other").addEventListener("click",e=>{const b=e.target.closest(".shr");if(b)sh
 $("sX").onclick=()=>{$("smod").hidden=true};$("smod").onclick=e=>{if(e.target.id==="smod")$("smod").hidden=true};
 $("sIm").onclick=()=>{$("smod").hidden=true;makeImg(shc)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("smod").hidden=true});
-let imgStory=false,lastImg="USD";
+let imgStory=false,lastImg="USD",imgTheme="d";
+const IMGP={d:{bg:"#002623",glow:"#0b5a4c",glow0:"rgba(0,38,35,0)",ink:"#edebe0",sub:"#c9c3ad",acc:"#b9a779",card:"rgba(237,235,224,.07)",line:"rgba(185,167,121,.32)",band:"#054239",bandTop:"#b9a779"},
+ l:{bg:"#f7f5ee",glow:"#ebe3cb",glow0:"rgba(247,245,238,0)",ink:"#14231f",sub:"#6b675c",acc:"#8a7448",card:"rgba(0,38,35,.045)",line:"rgba(138,116,72,.38)",band:"#054239",bandTop:"#b9a779"},
+ g:{bg:"#b9a779",glow:"#f1e4bd",glow0:"rgba(185,167,121,0)",ink:"#002623",sub:"#3d3a2e",acc:"#002623",card:"rgba(0,38,35,.08)",line:"rgba(0,38,35,.3)",band:"#002623",bandTop:"#e2d4a6"}};
+for(const [id,v] of [["tDk","d"],["tLt","l"],["tGd","g"]]){const b=document.getElementById(id);if(b)b.onclick=()=>{imgTheme=v;for(const z of ["tDk","tLt","tGd"])$(z).setAttribute("aria-pressed",z===id);makeImg(lastImg)}}
 $("fP").onclick=()=>{imgStory=false;$("fP").setAttribute("aria-pressed",true);$("fS").setAttribute("aria-pressed",false);makeImg(lastImg,false)};
 $("fS").onclick=()=>{imgStory=true;$("fS").setAttribute("aria-pressed",true);$("fP").setAttribute("aria-pressed",false);makeImg(lastImg,true)};
 
@@ -199,13 +203,13 @@ function draw(){
   const hasB=rg!=="Y"&&D.length>1&&D.every(x=>x.b>0),vb=hasB?D.map(x=>k(x.b)):null;g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="url(#cgr)"/><polyline class="cln" points="${pts}" fill="none" stroke="url(#cln2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(hasB){const pb=D.map((x,i)=>X(i)+","+Y(vb[i])).join(" ");const band=pts+" "+D.map((x,i)=>X(L-i)+","+Y(vb[L-i])).join(" ");g=g.replace('<polyline class="cln"',`<polygon class="spb2" points="${band}"/><polyline class="bln" points="${pb}" fill="none"/><polyline class="cln"`);g+=`<g class="clg" transform="translate(${P.l+4},12)"><rect width="14" height="4" y="-6" rx="2" fill="#b9a779"/><text x="20" y="0" direction="ltr" text-anchor="start">${V41L[13]}</text><rect x="84" width="14" height="4" y="-6" rx="2" fill="var(--g3)"/><text x="104" y="0" direction="ltr" text-anchor="start">${V41L[14]}</text></g>`}
   if(rg==="Y")g+=D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
-  g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><line id="hh" x1="${P.l}" x2="${W-P.r}" stroke="var(--gold)" stroke-dasharray="3 3" opacity=".7"/><g id="hy"><rect x="${W-P.r+2}" y="-11" width="${P.r-4}" height="22" rx="11" fill="var(--g)"/><text id="hyt" x="${W-P.r+P.r/2}" y="4" text-anchor="middle" direction="ltr" fill="#e2d4a6" style="font-weight:700"></text></g><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
   const name=cc==="USD"?TX.the_dollar:TX.the_euro,ch=(v[L]/v[0]-1)*100,mxv=Math.max(...v),mi=v.indexOf(mxv),mnv=Math.min(...v),ni=v.indexOf(mnv);
   $("chT").textContent=name+(ch>=0?TX.rose:TX.fell)+f(Math.abs(ch),1)+"% "+(rg==="Y"?TX.since_january_2026:rg==="D"?TX.today_2:TX.over_the_last_month);
   $("chS").textContent=TX.from+f(v[0],old?0:2)+TX.to+f(v[L],old?0:2)+" "+unit()+TX.high+f(mxv,old?0:2)+" ("+dl(D[mi].d)+")"+(rg==="Y"?TX.low+f(mnv,old?0:2)+" ("+dl(D[ni].d)+").":".");
   $("chN").textContent=rg==="D"?TX.market_sell_price_in:rg==="Y"?TX.market_sell_price_of:TX.parallel_market_sell_price;
-  const mv=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left;let bi=0,bd=1e9;for(let i=0;i<=L;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;bi=i}}const i=bi;$("hv").setAttribute("visibility","visible");$("hl").setAttribute("x1",X(i));$("hl").setAttribute("x2",X(i));$("hc").setAttribute("cx",X(i));$("hc").setAttribute("cy",Y(v[i]));const t=$("tip");t.hidden=false;t.textContent="";const b=document.createElement("b");b.textContent=f(v[i],old?0:2);t.append(b," · "+dl(D[i].d)+(rg==="Y"?" "+D[i].d.slice(0,4):""));if(hasB){const sm=document.createElement("small");sm.textContent=V41L[14]+" "+f(vb[i],old?0:2);t.append(sm)}if(sv._li!==i){sv._li=i;try{if(e.pointerType==="touch"&&navigator.vibrate)navigator.vibrate(4)}catch(_){}}t.style.left=Math.max(70,Math.min(W-70,X(i)))+"px"};
+  const mv=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left;let bi=0,bd=1e9;for(let i=0;i<=L;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;bi=i}}const i=bi;$("hv").setAttribute("visibility","visible");$("hl").setAttribute("x1",X(i));$("hl").setAttribute("x2",X(i));$("hc").setAttribute("cx",X(i));$("hc").setAttribute("cy",Y(v[i]));$("hh").setAttribute("y1",Y(v[i]));$("hh").setAttribute("y2",Y(v[i]));$("hy").setAttribute("transform","translate(0,"+Y(v[i])+")");$("hyt").textContent=f(v[i],old?0:(v[i]<10?3:1));const t=$("tip");t.hidden=false;t.textContent="";const b=document.createElement("b");b.textContent=f(v[i],old?0:2);t.append(b," · "+dl(D[i].d)+(rg==="Y"?" "+D[i].d.slice(0,4):""));if(hasB){const sm=document.createElement("small");sm.textContent=V41L[14]+" "+f(vb[i],old?0:2);t.append(sm)}if(sv._li!==i){sv._li=i;try{if(e.pointerType==="touch"&&navigator.vibrate)navigator.vibrate(4)}catch(_){}}t.style.left=Math.max(70,Math.min(W-70,X(i)))+"px"};
   sv.onpointermove=mv;sv.onpointerdown=mv;sv.onpointerleave=()=>{$("hv").setAttribute("visibility","hidden");$("tip").hidden=true};
 }
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return TX.dayText(U,E,S,f)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
@@ -213,28 +217,28 @@ function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="http
 async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
   const IL={rtl:TX.false,t:n=>TX.rateOf(n)+TX.in_damascus,sub:b=>TX.sell_in_new_syp+b,buy:TX.buy_2,sell:TX.sell_2,nm:{USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},gl:TX.world_markets,gi:[TX.eur_usd,TX.usd_try,TX.gold_ounce],all:TX.all_currencies_and_gold,brand:TX.liratna,src:TX.data_liraty_liraty_com};
   const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d"),R=IL.rtl;
-  x.fillStyle="#002623";x.fillRect(0,0,Wd,Hd);{const gr=x.createRadialGradient(Wd*.85,0,0,Wd*.85,0,Hd*.9);gr.addColorStop(0,"#0b5a4c");gr.addColorStop(1,"rgba(0,38,35,0)");x.fillStyle=gr;x.fillRect(0,0,Wd,Hd)}
-  const sym=$("eg");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="#b9a779">${sym.innerHTML}</svg>`;
+  const PA=IMGP[imgTheme]||IMGP.d;x.fillStyle=PA.bg;x.fillRect(0,0,Wd,Hd);{const gr=x.createRadialGradient(Wd*.85,0,0,Wd*.85,0,Hd*.9);gr.addColorStop(0,PA.glow);gr.addColorStop(1,PA.glow0);x.fillStyle=gr;x.fillRect(0,0,Wd,Hd)}
+  const sym=$("eg");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="${PA.acc}">${sym.innerHTML}</svg>`;
   try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();story?x.drawImage(im,Wd/2-160,150,320,240):x.drawImage(im,Wd/2-90,42,180,135)}catch(e){}
   try{await document.fonts.ready}catch(e){}if(story)x.translate(0,300);
   const HF='"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif',PF='"HayyakumAllah","IBM Plex Sans Arabic",sans-serif';
   const T=(s,X,Y,size,col,al,w,fam,dir)=>{x.font=(w||400)+" "+size+"px "+(fam||HF);x.fillStyle=col;x.textAlign=al||"center";x.direction=dir||(R?"rtl":"ltr");x.fillText(s,X,Y)};
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
   const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;
-  T(IL.t(nmOf(hc0)),Wd/2,255,62,"#edebe0","center",700);
-  T(updLabel(),Wd/2,305,30,"#c9c3ad","center",400,PF);
-  T(f(+V[1],nd(+V[1])),Wd/2,545,hc0==="G21"?205:230,"#b9a779","center",700,HF,"ltr");
-  T(IL.sub(f(+V[0],nd(+V[0]))),Wd/2,612,40,"#edebe0","center",400,PF);
+  T(IL.t(nmOf(hc0)),Wd/2,255,62,PA.ink,"center",700);
+  T(updLabel(),Wd/2,305,30,PA.sub,"center",400,PF);
+  T(f(+V[1],nd(+V[1])),Wd/2,545,hc0==="G21"?205:230,PA.acc,"center",700,HF,"ltr");
+  T(IL.sub(f(+V[0],nd(+V[0]))),Wd/2,612,40,PA.ink,"center",400,PF);
   const RR=["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3);
-  RR.forEach((k,i)=>{const top=668+i*130,v=val(k);x.fillStyle="rgba(237,235,224,.07)";rr(80,top,920,116,22);x.fill();x.strokeStyle="rgba(185,167,121,.28)";x.lineWidth=2;x.stroke();
-   T(IL.nm[k],R?960:120,top+72,46,"#edebe0",R?"right":"left",700);
+  RR.forEach((k,i)=>{const top=668+i*130,v=val(k);x.fillStyle=PA.card;rr(80,top,920,116,22);x.fill();x.strokeStyle=PA.line;x.lineWidth=2;x.stroke();
+   T(IL.nm[k],R?960:120,top+72,46,PA.ink,R?"right":"left",700);
    const cols=R?[[IL.buy,v[0],520],[IL.sell,v[1],240]]:[[IL.buy,v[0],600],[IL.sell,v[1],860]];
-   cols.forEach(q=>{T(q[0],q[2],top+40,26,"#c9c3ad","center",400,PF);T(f(+q[1],nd(+q[1])),q[2],top+98,58,"#b9a779","center",700,HF,"ltr")})});
+   cols.forEach(q=>{T(q[0],q[2],top+40,26,PA.sub,"center",400,PF);T(f(+q[1],nd(+q[1])),q[2],top+98,58,PA.acc,"center",700,HF,"ltr")})});
   if(S.fx){const it=[[IL.gi[0],"$"+f(1/S.fx.EUR,3)],[IL.gi[1],"₺"+f(S.fx.TRY,2)],[IL.gi[2],"$"+f(S.oz,0)]],cx=R?[820,540,260]:[260,540,820];
-   T(IL.gl,Wd/2,1094,28,"#c9c3ad","center",400,PF);
-   it.forEach((q,i)=>{x.strokeStyle="rgba(185,167,121,.45)";x.lineWidth=2;rr(cx[i]-130,1112,260,84,18);x.stroke();T(q[0],cx[i],1144,24,"#c9c3ad","center",400,PF);T(q[1],cx[i],1184,34,"#edebe0","center",700,PF,"ltr")})}
-  if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,"#b9a779","center",700)}
-  x.fillStyle="#054239";x.fillRect(0,Hd-140,Wd,140);x.fillStyle="#b9a779";x.fillRect(0,Hd-140,Wd,6);
+   T(IL.gl,Wd/2,1094,28,PA.sub,"center",400,PF);
+   it.forEach((q,i)=>{x.strokeStyle=PA.line;x.lineWidth=2;rr(cx[i]-130,1112,260,84,18);x.stroke();T(q[0],cx[i],1144,24,PA.sub,"center",400,PF);T(q[1],cx[i],1184,34,PA.ink,"center",700,PF,"ltr")})}
+  if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,PA.acc,"center",700)}
+  x.fillStyle=PA.band;x.fillRect(0,Hd-140,Wd,140);x.fillStyle=PA.bandTop;x.fillRect(0,Hd-140,Wd,6);
   const SITE="safwat987.github.io/syria-lira";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
   T(SITE,R?x0:x0+w1+30,Hd-56,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-54,46,"#b9a779",R?"right":"left",700);
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();

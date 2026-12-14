@@ -156,5 +156,9 @@
  "gm750": "18 karat: 75% pure gold. Harder than 21K and cheaper per gram; also common in Syria.",
  "gm916": "22 karat: 91.6% pure gold. Rare in Syria, more common in Turkey and the Gulf.",
  "gm999": "24 karat: 99.9% pure gold. Too soft for most jewellery, so you'll find it in bars and ounces.",
- "gtap": "Tap a number to see what it means"
+ "gtap": "Tap a number to see what it means",
+ "img_style": "Image style",
+ "img_dark": "Dark",
+ "img_light": "Light",
+ "img_gold": "Gold"
 }
