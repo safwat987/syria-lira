@@ -5,10 +5,18 @@ const { t } = Astro.props;
 ---
 <section class="goldb" id="goldsec"><div class="w">
   <span class="kk">{t.rates}</span><h2>{t.gold_prices}</h2>
+  <button type="button" class="g875" id="g875" aria-haspopup="dialog" aria-controls="gsh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>{t.g875}</button>
   <p class="sub" id="gSub"></p>
   <div class="grid" id="gold"></div>
   <div class="gcal"><h3>{t.price_your_gold}</h3>
    <div class="gcf"><div><label for="gg">{t.grams}</label><input id="gg" type="number" inputmode="decimal" value="10" min="0" step="0.1"></div><div><label for="gk">{t.karat}</label><select id="gk"><option value="G21">{t.k21k}</option><option value="G18">{t.k18k}</option><option value="G24">{t.k24k}</option></select></div></div>
    <div class="gout" id="gOut"></div></div>
 </div></section>
+<div class="gshd" id="gshd" hidden></div>
+<div class="gsh" id="gsh" role="dialog" aria-modal="true" aria-labelledby="gshH" hidden><div class="gshg" aria-hidden="true"></div>
+  <h3 id="gshH">{t.g875_h}</h3><p>{t.g875_p}</p>
+  <div class="gshm"><div class="on"><b>875</b><span>{t.k21s}</span></div><div><b>750</b><span>{t.k18s}</span></div><div><b>999</b><span>{t.k24s}</span></div></div>
+  <p class="gshs">{t.g875_s}</p>
+  <a class="gshl" href="gold-guide/">{t.g875_more}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+</div>
 
