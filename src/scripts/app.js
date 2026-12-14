@@ -134,7 +134,8 @@ $("cpl").onclick=async()=>{const u=location.origin+location.pathname+"?a="+encod
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
-  $("hUpd").textContent=(live?TX.live_rates:manual?"":TX.last_update)+updLabel();$("live").hidden=!live;
+  {const t=new Date(S.upd),ok=!S.updText&&!isNaN(t);if(!ok)$("hUpd").textContent=(live?TX.live_rates:manual?"":TX.last_update)+updLabel();else{const L=updLabel(),i=L.lastIndexOf(TX.x),hm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(t);
+   $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc(i>0?L.slice(0,i):L)}${RTL?" · بتوقيت دمشق":" · Damascus time"}</small>`}}$("live").hidden=!live;
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
   $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span></p></div>`).join("");
@@ -145,6 +146,8 @@ function render(){
   $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}${TX.h3_p_buy}${fk(+c[1])}${TX.sell_b}${fk(+c[2])}</b></p></div></div>`}).join("");
   shareLinks();conv();draw();remit();notesR();payR();goldC();oldC();mapR();tlineR();scrR();cardSpk();if(!$("pmod").hidden)posterR();
 }
+function tspk(c){const D=(window.SPK7&&SPK7[c]||[]).slice();if(D.length<3)return "";const v=val(c);if(v&&+v[1]>0)D[D.length-1]=+v[1];const lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=100,H=22,n=D.length-1,d=D[n]-D[0],col=d>0?"#ff8a96":d<0?"#6fd3a0":"#d6c89c";
+  return `<svg class="tsp" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${D.map((x,i)=>((RTL?W-i*W/n:i*W/n)).toFixed(1)+","+(H-(x-lo)/rg*H).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
 function hero(){
   const r=val(hc);
   $("hKick").textContent=TX.rateOf(HC[hc][0])+TX.in_damascus_market_sell;
@@ -155,13 +158,15 @@ function hero(){
    const tgt=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
    let m=null,bd=4.5*864e5;for(const p of (hc==="USD"?[...YEAR,...(h||[])]:(h||[]))){const df=Math.abs(Date.parse(p.d)-Date.parse(tgt));if(df<bd){bd=df;m=p}}
    if(m)ag.push([TX.same_day_last_month,dd(m.d),m.s]);
-   $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq";return `<div class="agi"><span>${x[0]}<small>${x[1]}</small></span><b>${fv(x[2])}</b><em class="${cl}">${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div>`}).join("")}
+   $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq",lo=Math.min(now,x[2])*.985,hi=Math.max(now,x[2]),w=v=>(28+72*(v-lo)/((hi-lo)||1)).toFixed(1);
+    return `<div class="agx ${cl}"><div class="agh"><span>${x[0]}<small>${x[1]}</small></span><em>${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div><div class="agr"><span>${RTL?"وقتها":"Then"}</span><i><u style="width:${w(x[2])}%"></u></i><b>${fv(x[2])}</b></div><div class="agr nw"><span>${RTL?"اليوم":"Today"}</span><i><u style="width:${w(now)}%"></u></i><b>${fv(now)}</b></div></div>`}).join("")}
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+TX.this_month;
     const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=260,H=60,n=D.length-1;
     const P=D.map((v,i)=>[RTL?W-i*(W/n):i*(W/n),H-(v-lo)/rg*H]);
-    sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="#b9a779" stroke-width="3" stroke-linejoin="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="#b9a779"/>`;sv.hidden=false}
+    const sc=m>0.05?"#ff8a96":m<-0.05?"#6fd3a0":"#d6c89c",pts=P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");$("spr").dataset.dir=m>0.05?"up":m<-0.05?"dn":"eq";
+    sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc}" stop-opacity=".35"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></linearGradient></defs><polygon points="${P[0][0].toFixed(1)},${H+6} ${pts} ${P[n][0].toFixed(1)},${H+6}" fill="url(#spg)"/><polyline points="${pts}" fill="none" stroke="${sc}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="${sc}"/>`;sv.hidden=false}
   else{bM.textContent="";sv.hidden=true}
-  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span><i class="${c==="G21"?"fg ing":"fg fg-"+c}" aria-hidden="true"></i>${HC[c][1]}${TX.span_span_class_tb}${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}${TX.b_i_i_sell}${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span></button>`).join("");
+  $("tiles").innerHTML=Object.keys(HC).filter(c=>val(c)).map(c=>`<button class="tl" data-c="${c}" aria-pressed="${c===hc}"><span><i class="${c==="G21"?"fg ing":"fg fg-"+c}" aria-hidden="true"></i>${HC[c][1]}${TX.span_span_class_tb}${c==="G21"?f(k(val(c)[0]),0):fk(val(c)[0])}${TX.b_i_i_sell}${c==="G21"?f(k(val(c)[1]),0):fk(val(c)[1])}</b></i></span>${tspk(c)}</button>`).join("");
 }
 $("tiles").addEventListener("click",e=>{const b=e.target.closest(".tl");if(!b)return;hc=b.dataset.c;hero()});
 function rateOf(c,sell){if(c==="SYP")return 1;if(!mk&&S.off[c])return c==="EUR"?offEur()[sell?1:0]:S.off[c][sell?1:0];return S.cur[c][sell?1:0]}
