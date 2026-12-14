@@ -749,7 +749,7 @@ section.dvd::after{content:"";position:absolute;top:-7px;left:50%;width:14px;hei
 @font-face{font-family:"HayyakumAllah";src:url("/syria-lira/fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-family:"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif}
 .city img{width:64px;height:64px;flex:none}
-.cpn{cursor:copy;-webkit-tap-highlight-color:transparent}
+.cpn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cpf{animation:cpf .5s ease-out}
 @keyframes cpf{30%{transform:scale(1.06)}}
 .cptst{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;color:#f3e6bd;direction:ltr;unicode-bidi:plaintext;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(0,38,35,.86);border:1px solid rgba(237,235,224,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .2s,transform .25s cubic-bezier(.3,1.3,.5,1)}
