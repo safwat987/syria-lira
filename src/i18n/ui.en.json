@@ -143,12 +143,18 @@
  "nav_week": "Weekly summary",
  "nav_archive": "Archive",
  "nav_embed": "Rate widget for your site",
- "g875": "What does 875 mean?",
+ "g875": "What do the numbers on gold mean?",
  "g875_h": "What does the number on gold mean?",
  "g875_p": "It's how many parts of pure gold in every 1000.",
  "g875_s": "In Syria a piece should also carry the local goldsmiths' association stamp.",
  "g875_more": "Full guide: units, invoice, and what to check before buying",
  "k21s": "21 karat",
  "k18s": "18 karat",
- "k24s": "24 karat"
+ "k24s": "24 karat",
+ "k22s": "22 karat",
+ "gm875": "21 karat: 87.5% pure gold. The most common in Syria, used for most jewellery and the gold lira.",
+ "gm750": "18 karat: 75% pure gold. Harder than 21K and cheaper per gram; also common in Syria.",
+ "gm916": "22 karat: 91.6% pure gold. Rare in Syria, more common in Turkey and the Gulf.",
+ "gm999": "24 karat: 99.9% pure gold. Too soft for most jewellery, so you'll find it in bars and ounces.",
+ "gtap": "Tap a number to see what it means"
 }

@@ -1,0 +1,54 @@
+---
+/** Gold unit + karat converter: g / mithqal / troy oz / kg, and the same pure gold expressed in 24/22/21/18K, valued at today's 21K price. */
+import type { Lang } from "../../i18n/ui";
+import { series } from "../../lib/data";
+interface Props { lang: Lang; id?: string }
+const { lang, id = "gc" } = Astro.props;
+const ar = lang === "ar";
+const g21 = series("G21").at(-1)!.v;
+const T = ar
+  ? { h: "محوّل الدهب: وحدات وعيارات", sub: "اكتب الوزن واختار الوحدة والعيار، وشوف قديش بيساوي بالوحدات التانية وبالعيارات التانية.", w: "الوزن", u: "الوحدة", k: "العيار", units: ["غرام", "مثقال (≈ 4.25 غ)", "أونصة (31.1 غ)", "كيلو"], short: ["غرام", "مثقال", "أونصة", "كيلو"], kar: "عيار", inU: "بالوحدات", inK: "نفس كمية الدهب الصافي بعيارات تانية", pure: "دهب صافي", val: "قيمتها التقريبية اليوم", syp: "ليرة جديدة", note: "القيمة على سعر مبيع عيار 21 بدمشق، محسوبة حسب نسبة الدهب الصافي. بلا أجرة صياغة.", g: "غ" }
+  : { h: "Gold converter: units and karats", sub: "Enter a weight, pick unit and karat, and see it in other units and other karats.", w: "Weight", u: "Unit", k: "Karat", units: ["Gram", "Mithqal (≈ 4.25 g)", "Troy ounce (31.1 g)", "Kilogram"], short: ["g", "mithqal", "oz", "kg"], kar: "", inU: "In other units", inK: "Same pure gold in other karats", pure: "pure gold", val: "Approx. value today", syp: "new SYP", note: "Valued at the Damascus 21K sell price, scaled by pure-gold content. Making charges not included.", g: "g" };
+---
+<div class="gcv" id={id}>
+  <h3 class="m-0! text-[20px]!">{T.h}</h3><p class="note mt-1! mb-3!">{T.sub}</p>
+  <div class="gcv-in">
+    <div><label for={id + "A"}>{T.w}</label><input id={id + "A"} type="number" inputmode="decimal" value="10" min="0" step="0.01"></div>
+    <div><label for={id + "U"}>{T.u}</label><select id={id + "U"}><option value="1">{T.units[0]}</option><option value="4.25">{T.units[1]}</option><option value="31.1035">{T.units[2]}</option><option value="1000">{T.units[3]}</option></select></div>
+    <div><label for={id + "K"}>{T.k}</label><select id={id + "K"}><option value="24">{ar ? "عيار 24" : "24K"}</option><option value="22">{ar ? "عيار 22" : "22K"}</option><option value="21" selected>{ar ? "عيار 21" : "21K"}</option><option value="18">{ar ? "عيار 18" : "18K"}</option></select></div>
+  </div>
+  <div class="gcv-val"><span>{T.val}</span><div class="flex flex-wrap items-baseline gap-x-2"><b data-o="val"></b><em class="not-italic text-[15px]" style="color:#c9c3ad">{T.syp}</em></div><small data-o="pure"></small></div>
+  <p class="gcv-h">{T.inU}</p><div class="gcv-u" data-o="u"></div>
+  <p class="gcv-h">{T.inK}</p><div class="gcv-k" data-o="k"></div>
+  <p class="note">{T.note}</p>
+</div>
+<style is:global>
+.gcv-in{display:grid;gap:10px;grid-template-columns:1.2fr 1.2fr 1fr}
+@media(max-width:520px){.gcv-in{grid-template-columns:1fr 1fr}.gcv-in>div:first-child{grid-column:1/-1}}
+.gcv-val{display:grid;gap:2px;margin-top:14px;padding:16px 18px;border-radius:18px;color:#edebe0;background:radial-gradient(120% 90% at 90% 0%,#0b5a4c,transparent 60%),#002623;border:1px solid rgba(185,167,121,.45)}
+.gcv-val span{font-size:13px;color:#c9c3ad}.gcv-val small{font-size:13px;color:#c9c3ad}
+.gcv-val b{font:700 clamp(30px,6vw,40px)/1.15 "HayyakumAllah",sans-serif;direction:ltr;unicode-bidi:isolate;text-align:start;background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+[dir=rtl] .gcv-val b{text-align:right}
+.gcv-h{margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--mut)}
+.gcv-u{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.gcv-u{grid-template-columns:1fr 1fr}}
+.gcv-u div,.gcv-k div{padding:10px 12px;border-radius:14px;background:var(--g2);display:grid;gap:1px}
+.gcv-u b,.gcv-k b{font:700 19px/1.2 "HayyakumAllah",sans-serif;direction:ltr;unicode-bidi:isolate;text-align:start}
+[dir=rtl] .gcv-u b,[dir=rtl] .gcv-k b{text-align:right}
+.gcv-u span,.gcv-k span{font-size:12px;color:var(--mut)}
+.gcv-k{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.gcv-k{grid-template-columns:1fr 1fr}}
+.gcv-k div.on{background:linear-gradient(135deg,rgba(243,217,153,.35),rgba(197,160,89,.25));box-shadow:0 0 0 1.5px #c5a059 inset}
+.gcv-k i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 10px/1 "HayyakumAllah",sans-serif;font-style:normal;color:#5a4a26;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e);margin-inline-end:6px;vertical-align:-6px}
+</style>
+<script is:inline define:vars={{ id, g21, T }}>
+(()=>{const R=document.getElementById(id),$=s=>document.getElementById(id+s),o=k=>R.querySelector(`[data-o=${k}]`);let p21=g21;
+const f=(v,d)=>v.toLocaleString("en-US",{maximumFractionDigits:d});
+const go=()=>{const a=Math.max(+$("A").value||0,0),u=+$("U").value,k=+$("K").value,g=a*u,pure=g*k/24;
+ o("val").textContent=f(pure/(21/24)*p21,0);o("pure").textContent=f(pure,3)+" "+T.g+" "+T.pure;
+ o("u").innerHTML=[[1,0],[4.25,1],[31.1035,2],[1000,3]].map(([m,i])=>`<div><b>${f(g/m,m>=1000?4:3)}</b><span>${T.short[i]}</span></div>`).join("");
+ o("k").innerHTML=[24,22,21,18].map(x=>`<div class="${x===k?"on":""}"><span><i>${x}</i>${T.kar?T.kar+" "+x+" · "+T.short[0]:x+"K · g"}</span><b>${f(pure*24/x,3)}</b></div>`).join("")};
+["A","U","K"].forEach(s=>$(s).addEventListener("input",go));go();
+fetch("https://liraty.com/api/v1/gold?city=damascus").then(r=>r.ok?r.json():null).then(j=>{const g=j&&(j.items||[]).find(i=>i.code==="G21");if(g&&+g.sell>0){p21=+g.sell;go()}}).catch(()=>{});
+})();
+</script>

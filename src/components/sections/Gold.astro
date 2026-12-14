@@ -15,7 +15,9 @@ const { t } = Astro.props;
 <div class="gshd" id="gshd" hidden></div>
 <div class="gsh" id="gsh" role="dialog" aria-modal="true" aria-labelledby="gshH" hidden><div class="gshg" aria-hidden="true"></div>
   <h3 id="gshH">{t.g875_h}</h3><p>{t.g875_p}</p>
-  <div class="gshm"><div class="on"><b>875</b><span>{t.k21s}</span></div><div><b>750</b><span>{t.k18s}</span></div><div><b>999</b><span>{t.k24s}</span></div></div>
+  <p class="gsht">{t.gtap}</p>
+  <div class="gshm" role="tablist">{[["875", t.k21s, t.gm875], ["750", t.k18s, t.gm750], ["916", t.k22s, t.gm916], ["999", t.k24s, t.gm999]].map((m, i) => <button type="button" role="tab" class={i === 0 ? "on" : undefined} aria-selected={i === 0 ? "true" : "false"} data-d={m[2]}><b>{m[0]}</b><span>{m[1]}</span></button>)}</div>
+  <p class="gshd2" id="gshD" aria-live="polite">{t.gm875}</p>
   <p class="gshs">{t.g875_s}</p>
   <a class="gshl" href="gold-guide/">{t.g875_more}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
 </div>
