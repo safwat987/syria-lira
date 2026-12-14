@@ -565,5 +565,12 @@ const C=["USD","EUR","G21","TRY","SAR","AED","GBP","G18","G24","JOD","QAR","KWD"
 const it=(c,r)=>{const g=c[0]==="G",v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
  return `<span class="ti"><i class="fg ${g?"ing":"fg-"+c}">${g?(c==="GLR"?"L":c.slice(1)):""}</i><span class="tn">${N[c]}</span><span class="tv">${LF(v,d)}</span>${Math.abs(ch)>=.05?`<span class="tc ${ch>0?"u":"d"}">${ch>0?"▲":"▼"} ${LF(Math.abs(ch),1)}%</span>`:""}</span>`};
 const fill=()=>{const S=LS(),rows=C.map(c=>[c,(c[0]==="G"?S.gold:S.cur)[c]]).filter(x=>x[1]&&+x[1][1]>0),k=JSON.stringify(rows);if(k===key)return;key=k;
- const g=rows.map(x=>it(x[0],x[1])).join("");R.innerHTML=g+g+g+g;requestAnimationFrame(()=>R.style.setProperty("--dur",Math.max(30,R.scrollWidth/2/45)+"s"))};
+ const g=rows.map(x=>it(x[0],x[1])).join("");R.innerHTML=g+g+g+g;run()};
+let A=null;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming().duration%1:0;if(A)A.cancel();
+ const w=R.scrollWidth/2;if(!w)return;const dur=Math.max(30,w/45)*1000;
+ A=R.animate([{transform:"translateX(0)"},{transform:`translateX(${RTL?50:-50}%)`}],{duration:dur,iterations:Infinity,easing:"linear"});A.currentTime=p*dur};
+const T=document.getElementById("tkr");T.addEventListener("mouseenter",()=>A&&A.pause());T.addEventListener("mouseleave",()=>A&&A.play());
+addEventListener("pageshow",()=>A&&A.play());document.addEventListener("visibilitychange",()=>{if(!document.hidden&&A)A.play()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(key)run()});
 fill();setInterval(fill,4000)})();

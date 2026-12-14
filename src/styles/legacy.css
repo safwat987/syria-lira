@@ -811,10 +811,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 /* v52 top ticker */
 .tkr{height:34px;overflow:hidden;background:linear-gradient(180deg,#001c1a,#002623);border-bottom:1px solid rgba(185,167,121,.35);color:#edebe0;font-size:13.5px}
 .tkr-v{height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tkr-r{display:flex;width:max-content;height:100%;animation:tkm var(--dur,60s) linear infinite}
-[dir=rtl] .tkr-r{animation-name:tkmr}
-.tkr:hover .tkr-r{animation-play-state:paused}
-@keyframes tkm{to{transform:translateX(-50%)}}@keyframes tkmr{to{transform:translateX(50%)}}
+.tkr-r{display:flex;width:max-content;height:100%;will-change:transform}
 .tkr .ti{display:flex;align-items:center;gap:6px;padding:0 16px;white-space:nowrap;position:relative}
 .tkr .ti::after{content:"";position:absolute;inset-inline-end:0;top:30%;bottom:30%;width:1px;background:rgba(185,167,121,.35)}
 .tkr .fg{width:17px;height:17px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(214,200,156,.55);flex:none}
@@ -823,4 +820,14 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .tkr .tv{direction:ltr;font-weight:700;font-variant-numeric:tabular-nums}
 .tkr .tc{direction:ltr;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}
 .tkr .tc.u{color:#ff8a80;background:rgba(200,40,40,.18)}.tkr .tc.d{color:#8fe0b5;background:rgba(29,122,79,.22)}
-@media (prefers-reduced-motion:reduce){.tkr-r{animation:none}.tkr{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.tkr-v{overflow-x:auto}}
+/* v53 mobile nav: logo + language/theme on one row, pound toggle full width under them */
+@media(max-width:640px){
+nav:not(.bnav) .w{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px 8px;padding-block:10px}
+nav:not(.bnav) .navr{display:contents}
+nav:not(.bnav) .logo{grid-column:1;grid-row:1;font-size:20px;min-width:0}
+nav:not(.bnav) .lang{grid-column:2;grid-row:1;justify-self:end}nav:not(.bnav) .thm{grid-column:3;grid-row:1}
+nav:not(.bnav) .seg{grid-column:1/-1;grid-row:2;display:flex}
+nav:not(.bnav) .seg button{flex:1;text-align:center;padding:8px 10px}
+nav:not(.bnav) .tnav{display:none}
+}
