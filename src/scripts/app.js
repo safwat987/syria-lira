@@ -607,7 +607,7 @@ if(tb){drawF();new MutationObserver(()=>drawF()).observe(tb,{childList:true});
  const sec=document.getElementById("fxsec");if(sec&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:"300px"}).observe(sec)}
 }
 
-/* v60: eagle draw, flip cards, market heat, tab icon arrow, night shop screen */
+/* v60: eagle draw, flip cards, market heat, night shop screen */
 {
 const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e;
 /* 3. eagle draws itself on first visit */
@@ -624,11 +624,7 @@ if(cs){addBk();new MutationObserver(addBk).observe(cs,{childList:true});
 const HT=[L("السوق هادي","Calm market"),L("السوق متحرك","Active market"),L("السوق مضطرب","Volatile market")];
 const heat=()=>{const u=window.LS&&window.LS().cur&&window.LS().cur.USD;if(!u)return;const ch=Math.abs(+u[2]||0),lv=ch<.3?0:ch<1?1:2,upd=document.querySelector(".hero .upd");if(!upd)return;let h=G("mht");if(!h){h=document.createElement("span");h.id="mht";upd.appendChild(h)}h.className="mht l"+lv;h.innerHTML=`<i></i>${HT[lv]}`};
 heat();{const hu=G("hUpd");if(hu)new MutationObserver(heat).observe(hu,{childList:true,subtree:true,characterData:true})}
-/* 6. tab icon arrow */
-const fav=()=>{const u=window.LS&&window.LS().cur&&window.LS().cur.USD;if(!u)return;const ch=+u[2]||0,im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.drawImage(im,0,0,64,64);if(ch){x.fillStyle=ch>0?"#c0392b":"#1e8a5a";x.beginPath();x.arc(46,46,17,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=3;x.stroke();x.fillStyle="#fff";x.beginPath();if(ch>0){x.moveTo(46,35);x.lineTo(55,50);x.lineTo(37,50)}else{x.moveTo(46,57);x.lineTo(55,42);x.lineTo(37,42)}x.fill()}
-  const d=c.toDataURL("image/png");document.querySelectorAll('link[rel="icon"]').forEach(l=>{l.href=d;l.type="image/png"})};const ic=document.querySelector('link[rel="icon"][type="image/png"]');im.src=ic?ic.href:"favicon.png"};
-fav();{const hu=G("hUpd");if(hu)new MutationObserver(()=>fav()).observe(hu,{childList:true})}
-/* 7. night shop screen */
+/* 6. night shop screen */
 const scr=G("scrm");if(scr){const DN=new Intl.DateTimeFormat(RTL?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",weekday:"long",day:"numeric",month:"long"});
  const night=()=>{const q=new URLSearchParams(location.search).get("night");const h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",hourCycle:"h23"}).format(new Date());const n=q?q==="1":(h>=18||h<6);scr.classList.toggle("nite",n);let d=G("scDate");if(!d){d=document.createElement("span");d.id="scDate";d.className="scd";const ck=G("scClock");ck&&ck.after(d)}d.textContent=DN.format(new Date())};
  new MutationObserver(()=>{if(!scr.hidden)night()}).observe(scr,{attributes:true,attributeFilter:["hidden"]});setInterval(()=>{if(!scr.hidden)night()},60000)}
