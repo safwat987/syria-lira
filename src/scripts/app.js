@@ -522,3 +522,27 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
  if(RM||!("IntersectionObserver" in window))return;
  ["#gold","#notes","#cards",".ct tbody","#other"].forEach(sel=>{const el=document.querySelector(sel);if(!el||el.dataset.stg)return;el.dataset.stg=1;el.classList.add("stw");
   new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();[...el.children].forEach((c,i)=>c.style.setProperty("--si",Math.min(i,8)));el.classList.remove("stw");el.classList.add("stg");setTimeout(()=>{el.classList.remove("stg")},1600)}},{threshold:.15,rootMargin:"0px 0px -8% 0px"}).observe(el)})})();
+
+// حركة ناعمة للأرقام لما تتبدّل الليرة الجديدة/القديمة
+(function(){const SEL="#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,.oout b";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const RX=/\d[\d,]*(\.\d+)?/;
+const num=t=>{const m=t.match(RX);return m?+m[0].replace(/,/g,""):NaN};
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#uNew,#uOld");if(!b||b.getAttribute("aria-pressed")==="true")return;
+ const before=[...document.querySelectorAll(SEL)].map(e=>num(e.textContent));
+ requestAnimationFrame(()=>{const els=[...document.querySelectorAll(SEL)];const t0=performance.now(),D=650;
+  els.forEach((e,i)=>{const t=e.textContent,m=t.match(RX);if(!m)return;const to=+m[0].replace(/,/g,""),fr=before[i];if(!(fr>0)||!(to>0)||fr===to)return;
+   const dec=m[1]?m[1].length-1:0,fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=null;
+   const st=n=>{if(last!==null&&e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);
+    const s=q<1?t.replace(m[0],fmt(Math.exp(Math.log(fr)+(Math.log(to)-Math.log(fr))*k))):t;
+    if(e.id==="hUsd"&&window.setBig)setBig(e,s);else e.textContent=s;last=e.textContent;if(q<1)requestAnimationFrame(st)};
+   requestAnimationFrame(st)})})},true)})();
+
+// نسخ السعر بكبسة
+(function(){const SEL="#hUsd,#res,#other td b,#gold .bs b,#cards .bs b,#cards .ofr b,.oout b";
+let tw=null,tm=0;const toast=v=>{if(!tw){tw=document.createElement("div");tw.className="cptst";tw.setAttribute("role","status");tw.setAttribute("aria-live","polite");document.body.appendChild(tw)}
+ tw.textContent=(RTL?"انتسخ ✓ ":"Copied ✓ ")+v;tw.classList.remove("on");void tw.offsetWidth;tw.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>tw.classList.remove("on"),1600)};
+const cp=v=>{if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(v);return new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=v;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?ok():no()}catch(e){no(e)}a.remove()})};
+const mark=()=>document.querySelectorAll(SEL).forEach(e=>{if(!e.dataset.cp){e.dataset.cp="1";e.title=RTL?"اكبس لتنسخ الرقم":"Tap to copy";e.classList.add("cpn")}});
+mark();new MutationObserver(()=>{if(!mark.q){mark.q=1;requestAnimationFrame(()=>{mark.q=0;mark()})}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",ev=>{const e=ev.target.closest&&ev.target.closest(SEL);if(!e||getSelection().toString())return;const m=e.textContent.match(/\d[\d,]*(\.\d+)?/);if(!m)return;
+ const v=m[0].replace(/,/g,"");cp(v).then(()=>{toast(m[0]);e.classList.remove("cpf");void e.offsetWidth;e.classList.add("cpf")}).catch(()=>{})})})();
