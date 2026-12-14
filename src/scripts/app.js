@@ -556,3 +556,14 @@ b.onclick=open;d.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape
 let y0=null;s.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});s.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)close();y0=null},{passive:true})})();
 (function(){const m=document.querySelector(".gshm"),d=document.getElementById("gshD");if(!m||!d)return;
 m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;m.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});d.textContent=b.dataset.d;d.style.animation="none";void d.offsetWidth;d.style.animation=""})})();
+
+/* v52 top ticker: sell rates scrolling above the nav, rebuilt when live data changes */
+(()=>{const R=document.getElementById("tkrR");if(!R||!window.LS)return;
+const N=RTL?{USD:"الدولار",EUR:"اليورو",TRY:"التركي",SAR:"الريال السعودي",AED:"الدرهم",GBP:"الإسترليني",JOD:"الدينار الأردني",QAR:"الريال القطري",KWD:"الدينار الكويتي",EGP:"المصري",IQD:"العراقي",CAD:"الكندي",SEK:"السويدي",CHF:"الفرنك",G21:"غرام 21",G18:"غرام 18",G24:"غرام 24",GLR:"الليرة الدهب"}
+ :{USD:"Dollar",EUR:"Euro",TRY:"Turkish lira",SAR:"Saudi riyal",AED:"UAE dirham",GBP:"Pound",JOD:"Jordan dinar",QAR:"Qatar riyal",KWD:"Kuwait dinar",EGP:"Egypt pound",IQD:"Iraq dinar",CAD:"Canada dollar",SEK:"Swedish krona",CHF:"Swiss franc",G21:"Gold 21K",G18:"Gold 18K",G24:"Gold 24K",GLR:"Gold lira"};
+const C=["USD","EUR","G21","TRY","SAR","AED","GBP","G18","G24","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF","GLR"];let key="";
+const it=(c,r)=>{const g=c[0]==="G",v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
+ return `<span class="ti"><i class="fg ${g?"ing":"fg-"+c}">${g?(c==="GLR"?"L":c.slice(1)):""}</i><span class="tn">${N[c]}</span><span class="tv">${LF(v,d)}</span>${Math.abs(ch)>=.05?`<span class="tc ${ch>0?"u":"d"}">${ch>0?"▲":"▼"} ${LF(Math.abs(ch),1)}%</span>`:""}</span>`};
+const fill=()=>{const S=LS(),rows=C.map(c=>[c,(c[0]==="G"?S.gold:S.cur)[c]]).filter(x=>x[1]&&+x[1][1]>0),k=JSON.stringify(rows);if(k===key)return;key=k;
+ const g=rows.map(x=>it(x[0],x[1])).join("");R.innerHTML=g+g+g+g;requestAnimationFrame(()=>R.style.setProperty("--dur",Math.max(30,R.scrollWidth/2/45)+"s"))};
+fill();setInterval(fill,4000)})();

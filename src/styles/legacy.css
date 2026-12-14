@@ -807,3 +807,20 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .gsht{font-size:13px!important;margin-top:10px!important;color:#b9b39d!important}
 .gshd2{min-height:3.2em;padding:12px 14px;border-radius:14px;background:rgba(237,235,224,.06);border:1px solid rgba(237,235,224,.12);color:#edebe0!important;font-size:15px;margin-bottom:12px!important;animation:gshf .25s ease}
 @keyframes gshf{from{opacity:.3}}
+
+/* v52 top ticker */
+.tkr{height:34px;overflow:hidden;background:linear-gradient(180deg,#001c1a,#002623);border-bottom:1px solid rgba(185,167,121,.35);color:#edebe0;font-size:13.5px}
+.tkr-v{height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tkr-r{display:flex;width:max-content;height:100%;animation:tkm var(--dur,60s) linear infinite}
+[dir=rtl] .tkr-r{animation-name:tkmr}
+.tkr:hover .tkr-r{animation-play-state:paused}
+@keyframes tkm{to{transform:translateX(-50%)}}@keyframes tkmr{to{transform:translateX(50%)}}
+.tkr .ti{display:flex;align-items:center;gap:6px;padding:0 16px;white-space:nowrap;position:relative}
+.tkr .ti::after{content:"";position:absolute;inset-inline-end:0;top:30%;bottom:30%;width:1px;background:rgba(185,167,121,.35)}
+.tkr .fg{width:17px;height:17px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(214,200,156,.55);flex:none}
+.tkr .fg.ing{display:grid;place-items:center;font:700 8px/1 HayyakumAllah,sans-serif;color:#5a4a26;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
+.tkr .tn{font-weight:700;color:#d6c89c}
+.tkr .tv{direction:ltr;font-weight:700;font-variant-numeric:tabular-nums}
+.tkr .tc{direction:ltr;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}
+.tkr .tc.u{color:#ff8a80;background:rgba(200,40,40,.18)}.tkr .tc.d{color:#8fe0b5;background:rgba(29,122,79,.22)}
+@media (prefers-reduced-motion:reduce){.tkr-r{animation:none}.tkr{overflow-x:auto}}
