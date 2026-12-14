@@ -956,10 +956,6 @@ nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;strok
 :root[data-theme=dark] nav .logo .eg{filter:drop-shadow(0 0 7px rgba(233,220,178,.55));animation:egmn 5s ease-in-out infinite}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo .eg{filter:drop-shadow(0 0 7px rgba(233,220,178,.55));animation:egmn 5s ease-in-out infinite}}
 @keyframes egmn{0%,100%{filter:drop-shadow(0 0 5px rgba(233,220,178,.4))}50%{filter:drop-shadow(0 0 12px rgba(233,220,178,.75))}}
-footer{overflow:hidden}
-footer .fsky{position:absolute;left:0;right:0;top:0;width:100%;height:clamp(60px,10vw,120px);color:#d6c89c;opacity:.14;transform:scaleY(-1);pointer-events:none;-webkit-mask:linear-gradient(0deg,#000 30%,transparent);mask:linear-gradient(0deg,#000 30%,transparent)}
-footer .fsky path,footer .fsky circle{fill:rgba(0,0,0,.25)}
-footer>.w{position:relative;z-index:1}
 @view-transition{navigation:auto}
 nav .logo{view-transition-name:logo}
 ::view-transition-old(root){animation:vtout .28s ease-in both}::view-transition-new(root){animation:vtin .38s cubic-bezier(.2,.8,.2,1) both}
