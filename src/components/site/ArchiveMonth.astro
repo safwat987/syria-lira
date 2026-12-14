@@ -15,7 +15,7 @@ const v = (x: string | undefined, d = 2) => (x && +x > 0 ? fmt(+x, d) : "—");
 const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
 ---
 <SubPage lang={lang} title={p.monthT(mn)} description={p.monthD(mn)} path={`archive/${m}/`}>
-<header class="sp-hero"><div class="w">
+<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
   <p class="sp-crumb"><a href={root}>{p.home}</a> · <a href={root + "archive/"}>{p.archive}</a> · {mn}</p>
   <h1>{p.monthH(mn)}</h1>
   <p class="sub">{dayName(st.first.d, lang)} – {dayName(st.last.d, lang)} · {usd.length} {p.days}</p>
