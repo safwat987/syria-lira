@@ -403,6 +403,16 @@ updB();
   box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});box.addEventListener("pointerleave",()=>set(0,0));
   let d=null;box.addEventListener("touchstart",e=>{const t=e.touches[0];d={x:t.clientX,y:t.clientY}},{passive:true});box.addEventListener("touchmove",e=>{if(!d)return;const t=e.touches[0];set(Math.max(-.6,Math.min(.6,(t.clientX-d.x)/250)),0)},{passive:true});box.addEventListener("touchend",()=>{d=null;set(0,0)})}else box.classList.add("up")}}
 }
+/* v66: live price pill */
+{const L=(a,e)=>RTL?a:e;
+/* 3. live pill when a price changes */
+{const pl=document.createElement("div");pl.className="dyn";pl.setAttribute("role","status");pl.setAttribute("aria-live","polite");pl.innerHTML=`<div class="dc"></div>`;document.body.appendChild(pl);let tm=0;
+ const NM={USD:L("الدولار","Dollar"),EUR:L("اليورو","Euro"),TRY:L("التركي","Lira TRY"),G21:L("دهب 21","Gold 21K")};
+ window.dynPill=(c,o,n)=>{const up=n>o,d=Math.abs(n-o),nd=c==="G21"?0:c==="TRY"?3:2;pl.querySelector(".dc").innerHTML=`<i class="fg ${c==="G21"?"ing":"fg-"+c}"></i><span class="dn1">${NM[c]}</span><b class="${up?"u":"d"}">${up?"▲":"▼"} ${f(k(d),nd)}</b><span class="dn2" dir="ltr">${f(k(n),nd)}</span>`;
+  pl.classList.remove("on","out");void pl.offsetWidth;pl.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>{pl.classList.add("out");setTimeout(()=>pl.classList.remove("on","out"),600)},4200);try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
+ const pv={};const chk=()=>{if(!live)return;const ch=[];for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(!r)continue;const n=+r[1];if(pv[c]!=null&&pv[c]!==n)ch.push([c,pv[c],n]);pv[c]=n}if(ch.length){const m=ch.find(x=>x[0]===hc)||ch[0];window.dynPill(...m)}};
+ const _r=render;render=function(){_r.apply(this,arguments);chk()};chk()}
+}
 }
 {/* ١ الرسم البياني بيرسم حالو */
 const chv=$("ch");let chSeen=false;
