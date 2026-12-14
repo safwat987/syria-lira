@@ -874,3 +874,5 @@ main>section:not(.dvd)+section:not(.dvd)>.w::before{content:"";position:absolute
 .hero .spr{margin-top:14px}
 /* v57 bigger hero price on phones */
 @media(max-width:640px){.hero .big{font-size:clamp(76px,23.5vw,100px)}}
+.hero .spr .bd{display:none!important}
+.hero .spr .spk{width:100%;flex:1}
