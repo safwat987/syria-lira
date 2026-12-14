@@ -992,7 +992,4 @@ nav .logo{view-transition-name:logo}
 .cxs .cxc{width:100%;height:auto;display:block;margin-bottom:12px}
 .cxs .cxgo{width:100%;justify-content:center}
 #other.cxon tr{cursor:pointer}#other.cxon tr:active{background:rgba(185,167,121,.12)}
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
-.bento .bc>details,.bento .bc>.shc{margin:0;height:100%}
-.bento .bc:has(details[open]){grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.hglow .mb{animation:none}#cards .c2{transform:none!important}}
