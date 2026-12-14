@@ -993,3 +993,21 @@ nav .logo{view-transition-name:logo}
 .cxs .cxgo{width:100%;justify-content:center}
 #other.cxon tr{cursor:pointer}#other.cxon tr:active{background:rgba(185,167,121,.12)}
 @media(prefers-reduced-motion:reduce){.hglow .mb{animation:none}#cards .c2{transform:none!important}}
+/* v65 keypad */
+#amt.kpi{caret-color:transparent;cursor:pointer}
+.kpd{position:fixed;inset:auto 0 0;z-index:90;background:rgba(250,248,240,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:26px 26px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+.kpd.on{transform:none}.kpd .gr{width:40px;height:5px;border-radius:9px;background:rgba(0,0,0,.18);margin:0 auto 10px}
+.kpv{display:flex;align-items:baseline;justify-content:space-between;padding:4px 6px 12px}.kpv b{font:700 40px "HayyakumAllah","Reem Kufi",sans-serif;color:#002623}.kpv .kpc{font-weight:700;color:#988561;font-family:system-ui,sans-serif}
+.kpq{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.kpq button{all:unset;text-align:center;padding:9px 0;border-radius:99px;background:rgba(185,167,121,.22);color:#5a4a22;font-weight:700;font-size:15px}
+.kpg{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpg button{all:unset;text-align:center;height:54px;line-height:54px;border-radius:16px;background:#fff;color:#002623;font:600 24px "HayyakumAllah",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.kpg button:active,.kpq button:active{transform:scale(.94);background:#edebe0}
+.kpok{all:unset;display:block;box-sizing:border-box;width:100%;text-align:center;margin-top:10px;padding:14px 0;border-radius:16px;background:linear-gradient(135deg,#054239,#002623);color:#edebe0;font-weight:700;font-size:17px}
+html[data-theme=dark] .kpd{background:rgba(8,30,27,.92)}html[data-theme=dark] .kpg button{background:#123a34;color:#edebe0}html[data-theme=dark] .kpv b{color:#edebe0}html[data-theme=dark] .kpq button{color:#e5d3a1}
+/* v65 3D map */
+.map.m3{perspective:1100px;perspective-origin:50% 20%}
+.m3 #map{transform-origin:50% 60%;transform:rotateX(0deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);filter:none;overflow:visible}
+.m3.up #map{transform:rotateX(var(--rx,38deg)) rotateZ(var(--rz,0deg))}
+.mx3 use{fill:#002e29;stroke:none}.mx3 use:nth-child(2){fill:#001d1a}.mx3 .msh{fill:rgba(0,20,18,.28);filter:blur(10px)}
+.land.l3{fill:url(#lnd3);stroke:#e5d3a1;stroke-width:2.2}
+.m3 .mc rect{filter:drop-shadow(0 6px 8px rgba(0,38,35,.28))}
+html[data-theme=dark] .mx3 use{fill:#00140f}
