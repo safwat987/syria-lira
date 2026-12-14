@@ -3,7 +3,17 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
-<footer><div class="w ft"><div class="fb"><svg class="eg" aria-hidden="true"><use href="#eg"/></svg><svg class="flag" aria-hidden="true"><use href="#fl"/></svg></div><div>
+<footer><svg class="fsky" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 118 C90 108 170 92 260 84 C360 75 420 58 520 52 C600 47 650 36 740 30 C830 24 900 34 980 46 C1060 58 1130 74 1200 82"/>
+<path d="M0 124 C120 118 220 110 330 104 C430 98 520 92 610 90" opacity=".55"/>
+<path d="M300 130 V112 H340 V104 H372 V112 H400 V130"/>
+<path d="M410 130 V96 h10 v-6 h6 v-28 h4 l3 -8 l3 8 h4 v28 h6 v6 h10 V130"/><path d="M420 96 h26 M426 78 h14" opacity=".7"/>
+<path d="M470 130 V100 H560 V130"/><path d="M480 100 a35 30 0 0 1 70 0"/><path d="M515 70 v-8"/><circle cx="515" cy="60" r="2.2"/>
+<path d="M575 130 V92 h8 v-34 h-3 l7 -16 l7 16 h-3 v34 h8 V130"/><path d="M583 74 h14" opacity=".7"/>
+<path d="M620 130 V114 H660 V108 H690 V130"/>
+<path d="M705 130 V104 a16 14 0 0 1 32 0 V130"/><path d="M721 90 v-6"/>
+<path d="M760 130 V116 H820 V130 M840 130 V110 H880 V130"/>
+</g></svg><div class="w ft"><div class="fb"><svg class="eg" aria-hidden="true"><use href="#eg"/></svg><svg class="flag" aria-hidden="true"><use href="#fl"/></svg></div><div>
   <p style="margin:0 0 6px">{t.k1_new_pound_100}</p>
   <p style="margin:0">{t.rates_from}<a href="https://liraty.com/">{t.liraty_liraty_com}</a>{t.official_rate_from_the}<a href="https://shaam.org/">{t.shaam}</a>{t.x_2}<a href="https://al-ain.com/">{t.al_ain}</a>{t.and}<a href="https://www.syria.tv/">{t.syria_tv}</a>{t.rates_are_indicative_only}</p>
   <p class="fl2"><a href={t.href} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><button type="button" data-go="pst">{t.shop_poster}</button><button type="button" data-go="inst">{t.install_the_app}</button><a href="usd/">{t.nav_usd}</a><a href="eur/">{t.nav_eur}</a><a href="try/">{t.nav_try}</a><a href="gold/">{t.nav_gold}</a><a href="week/">{t.nav_week}</a><a href="archive/">{t.nav_archive}</a><a href="embed/">{t.nav_embed}</a><a href="https://liraty.com/">{t.rate_source}</a><a href="#top">{t.back_to_top}</a></p>
