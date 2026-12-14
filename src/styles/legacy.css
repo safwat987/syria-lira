@@ -935,10 +935,8 @@ nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;strok
 .mht.l2 i{background:#e05a4f}.mht.l2 i::after{box-shadow:0 0 0 2px rgba(224,90,79,.6);animation-duration:.8s}
 @keyframes mhp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
 .scrm .scd{display:none;font-size:.45em;opacity:.75;color:#d6c89c}
-.scrm.nite{background:radial-gradient(80% 60% at 50% 0%,#0d2a26 0%,transparent 70%),#030b0a}
 .scrm.nite .sch{flex-wrap:wrap}
 .scrm.nite #scClock{font-size:2.3em;line-height:1;order:3;width:100%;text-align:center;margin-top:6px}
 .scrm.nite .scd{display:block;order:4;width:100%;text-align:center}
-.scrm.nite .sci{background:rgba(255,255,255,.035);border-color:rgba(185,167,121,.22)}
 @media(prefers-reduced-motion:reduce){.mht i::after{animation:none}}
 #cards .c2:has(.flb) h3{padding-inline-end:38px}#cards .flb{top:16px}
