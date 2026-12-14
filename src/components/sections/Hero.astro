@@ -3,9 +3,9 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
-<header class="hero" id="top"><div class="occ" id="occ" aria-hidden="true" hidden></div><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
+<header class="hero" id="top"><svg class="wm" aria-hidden="true"><use href="#eg"/></svg><div class="w">
   <div>
-    <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><p class="occg" id="occG" hidden></p><h1 class="kick" id="hKick">{t.us_dollar_in_damascus}</h1>
+    <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">{t.us_dollar_in_damascus}</h1>
     <div class="big"><span id="hUsd">155.25</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">{t.new_syp}</small></div><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
     <div class="spr" id="spr"><svg class="spk" id="spk" role="img" aria-label={t.price_over_the_last}></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label={t.choose_currency}></div>

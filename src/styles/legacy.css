@@ -912,18 +912,7 @@ section>.w>h2::after,.oldc h2::after{width:132px;height:12px;border-radius:0;bac
 [dir=rtl] section>.w>h2::after,[dir=rtl] .oldc h2::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cg transform='matrix(-1 0 0 1 132 0)'%3E%3Cg fill='none' stroke='%23b9a779' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1 6l6-5 6 5-6 5z'/%3E%3Cpath d='M9 6l6-5 6 5-6 5z'/%3E%3Cpath d='M17 6l6-5 6 5-6 5z'/%3E%3C/g%3E%3Ccircle cx='7' cy='6' r='1.3' fill='%23b9a779'/%3E%3Ccircle cx='23' cy='6' r='1.3' fill='%23b9a779'/%3E%3Cpath d='M33 6h97' stroke='url(%23g)' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='33' x2='130' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23b9a779'/%3E%3Cstop offset='1' stop-color='%23b9a779' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/svg%3E") no-repeat}
 @media(prefers-reduced-motion:reduce){.hero .sky .nt rect,#res .fdg,.offl:not(.ok)::before{animation:none}}
 .hero .sky .mn2{display:none}@media(min-width:900px){.hero .sky .mn1{display:none}.hero .sky .mn2{display:inline}}
-/* v60: occasions, eagle draw, flip cards, market heat, night shop screen */
-.occ{position:absolute;top:0;inset-inline-end:8px;width:min(40vw,220px);height:auto;pointer-events:none;z-index:1}
-.occ[hidden],.occg[hidden]{display:none}
-.occ svg{display:block;width:100%;height:auto;overflow:visible}
-.occ-eid{inset-inline:0;width:100%}.occ-eid svg{height:52px}
-.occ-ny{width:min(38vw,220px);opacity:.8}
-.occ .sw{transform-box:fill-box;transform-origin:50% 0;animation:osw 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.3s)}
-.occ g.sw:nth-of-type(2n){animation-delay:-1.4s}
-@keyframes osw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.occ .fl{animation:ofl 1.8s ease-in-out infinite}@keyframes ofl{0%,100%{opacity:1}50%{opacity:.55}}
-.occ .cf{animation:ocf 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.27s)}@keyframes ocf{0%,100%{opacity:.95}50%{opacity:.35}}
-.occg{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 12px;border-radius:99px;font:700 14px "HayyakumAllah",sans-serif;color:#002623;background:linear-gradient(135deg,#f3e7c2,#c9b88a 60%,#b9a779)}
+/* v60: eagle draw, flip cards, market heat, night shop screen */
 nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;stroke-dashoffset:9000;fill-opacity:0;animation:egdr 2.2s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes egdr{70%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}}
 #cards .c2{position:relative;cursor:pointer}
@@ -951,5 +940,5 @@ nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;strok
 .scrm.nite #scClock{font-size:2.3em;line-height:1;order:3;width:100%;text-align:center;margin-top:6px}
 .scrm.nite .scd{display:block;order:4;width:100%;text-align:center}
 .scrm.nite .sci{background:rgba(255,255,255,.035);border-color:rgba(185,167,121,.22)}
-@media(prefers-reduced-motion:reduce){.occ .sw,.occ .fl,.occ .cf,.mht i::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.mht i::after{animation:none}}
 #cards .c2:has(.flb) h3{padding-inline-end:38px}#cards .flb{top:16px}
