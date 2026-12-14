@@ -795,12 +795,15 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .gsh.on{transform:translate(-50%,0)}
 .gshg{width:42px;height:5px;border-radius:9px;background:rgba(237,235,224,.3);margin:0 auto 12px}
 .gsh h3{margin:0 0 4px;font-size:20px;color:#f3e6bd}.gsh p{margin:0;color:#c9c3ad;font-size:15px}
-.gshm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.gshm div{display:grid;justify-items:center;gap:2px;padding:12px 6px;border-radius:16px;background:rgba(237,235,224,.06);border:1px solid rgba(237,235,224,.14)}
-.gshm div.on{border-color:#c5a059;background:rgba(197,160,89,.14)}
-.gshm b{font:700 26px/1.1 "HayyakumAllah",sans-serif;background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gshm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}
+.gshm button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;padding:12px 4px;border-radius:16px;background:rgba(237,235,224,.06);border:1px solid rgba(237,235,224,.14);transition:background .2s,border-color .2s,transform .15s}.gshm button:active{transform:scale(.96)}.gshm button:focus-visible{outline:2px solid #c5a059;outline-offset:2px}
+.gshm button.on{border-color:#c5a059;background:rgba(197,160,89,.16);box-shadow:0 0 0 1px #c5a059 inset}
+.gshm b{font:700 clamp(20px,6vw,26px)/1.1 "HayyakumAllah",sans-serif;background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .gshm span{font-size:13px;color:#c9c3ad}
 .gsh .gshs{font-size:14px;margin-bottom:14px}
 .gshl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:14px;text-decoration:none;font-weight:700;color:#002623;background:linear-gradient(135deg,#f3d999,#c5a059 60%,#a8853f)}
 .gshl svg{width:20px;height:20px;flex:none}[dir=ltr] .gshl svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.gsh,.gshd{transition:none}}
+.gsht{font-size:13px!important;margin-top:10px!important;color:#b9b39d!important}
+.gshd2{min-height:3.2em;padding:12px 14px;border-radius:14px;background:rgba(237,235,224,.06);border:1px solid rgba(237,235,224,.12);color:#edebe0!important;font-size:15px;margin-bottom:12px!important;animation:gshf .25s ease}
+@keyframes gshf{from{opacity:.3}}

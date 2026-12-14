@@ -554,3 +554,5 @@ const open=()=>{last=document.activeElement;d.hidden=false;s.hidden=false;reques
 const close=()=>{d.classList.remove("on");s.classList.remove("on");setTimeout(()=>{d.hidden=true;s.hidden=true},320);last&&last.focus&&last.focus({preventScroll:true})};
 b.onclick=open;d.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden)close()});
 let y0=null;s.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});s.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)close();y0=null},{passive:true})})();
+(function(){const m=document.querySelector(".gshm"),d=document.getElementById("gshD");if(!m||!d)return;
+m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;m.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});d.textContent=b.dataset.d;d.style.animation="none";void d.offsetWidth;d.style.animation=""})})();
