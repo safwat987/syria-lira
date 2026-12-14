@@ -641,16 +641,10 @@ if(mc){tint();new MutationObserver(tint).observe(mc,{childList:true})}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.cpk,#tiles .tl,.chips button,.spb,.g875,.shb,.seg button,.seg2 button,.allc,.shr,.swap");if(!b)return;const cs=getComputedStyle(b);if(cs.position==="static")b.style.position="relative";b.classList.add("rph");const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="rpl";sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);const a=sp.animate([{transform:"scale(0)",opacity:.7},{transform:"scale(.75)",opacity:.5,offset:.55},{transform:"scale(1)",opacity:0}],{duration:650,easing:"ease-out"});a.onfinish=()=>sp.remove()},{passive:true});
 }
 
-/* v63 modern: mini price bar, mesh, spotlight, tilt, currency sheet, haptics, bento */
+/* v63 modern: mesh, spotlight, tilt, currency sheet, haptics, bento */
 {
 const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e,RMm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const S0=()=>window.LS&&window.LS()||{},FM=v=>window.LFK?window.LFK(v):v;
-/* 1. mini price bar */
-const mini=document.createElement("div");mini.className="mini";mini.setAttribute("aria-hidden","true");document.body.appendChild(mini);
-const miniR=()=>{const u=S0().cur&&S0().cur.USD,e=S0().cur&&S0().cur.EUR;if(!u)return;const ch=+u[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";mini.innerHTML=`<svg class="eg"><use href="#eg"/></svg><span class="mk">${L("الدولار","USD")}</span><b dir="ltr">${FM(+u[1])}</b><span class="pl ${cl}" dir="ltr">${ch>0?"▲":ch<0?"▼":""} ${Math.abs(ch).toFixed(2)}%</span>${e?`<span class="sep"></span><span class="mk">${L("اليورو","EUR")}</span><b dir="ltr">${FM(+e[1])}</b>`:""}`};
-miniR();{const hu=G("hUpd");if(hu)new MutationObserver(miniR).observe(hu,{childList:true,subtree:true})}
-mini.addEventListener("click",()=>scrollTo({top:0,behavior:RMm?"auto":"smooth"}));
-const bigEl=document.querySelector(".hero .big");let mOn=false;const mChk=()=>{if(!bigEl)return;const on=bigEl.getBoundingClientRect().bottom<0;if(on!==mOn){mOn=on;mini.classList.toggle("on",on);mini.setAttribute("aria-hidden",String(!on))}};addEventListener("scroll",mChk,{passive:true});mChk();
 /* 2. mesh blobs */
 const hg=document.querySelector(".hero .hglow");if(hg&&!hg.querySelector(".mb"))hg.insertAdjacentHTML("beforeend",'<i class="mb mb1"></i><i class="mb mb2"></i><i class="mb mb3"></i>');
 /* 3. spotlight border (desktop) */

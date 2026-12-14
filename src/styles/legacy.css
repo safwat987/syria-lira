@@ -966,14 +966,6 @@ nav .logo{view-transition-name:logo}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo .eg{--egf:url(#egMetal);position:relative;z-index:1}:root:not([data-theme=light]) nav .logo{position:relative}:root:not([data-theme=light]) nav .logo::before,:root:not([data-theme=light]) nav .logo::after{content:"";position:absolute;inset-inline-start:-6px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;pointer-events:none}:root:not([data-theme=light]) nav .logo::before{background:conic-gradient(from var(--ega),transparent 0 55%,rgba(233,220,178,.9) 75%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 96%,transparent 98%);animation:egr 4s linear infinite}:root:not([data-theme=light]) nav .logo::after{background:radial-gradient(closest-side,rgba(233,220,178,.16),transparent 75%)}}
 @media(prefers-reduced-motion:reduce){nav .logo::before{animation:none!important}}
 /* v63 modern */
-.mini{position:fixed;top:0;inset-inline:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:rgba(0,38,35,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(185,167,121,.28);color:#edebe0;font-size:13px;transform:translateY(-110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-.mini.on{transform:none}
-.mini .eg{width:22px;height:17px;color:#b9a779}
-.mini b{font:700 17px "HayyakumAllah",sans-serif;background:linear-gradient(180deg,#fbf3d6,#c9b88a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mini .mk{opacity:.75}
-.mini .sep{width:1px;height:16px;background:rgba(185,167,121,.35);margin-inline:4px}
-.mini .pl{font-size:11px;padding:2px 7px}
-@media(min-width:1000px){.mini{top:auto;bottom:18px;inset-inline:auto;left:50%;translate:-50% 0;border-radius:99px;border:1px solid rgba(185,167,121,.35);padding:8px 18px;transform:translateY(160%);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}.mini.on{transform:none}}
 .hglow .mb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;will-change:transform}
 .hglow .mb1{width:46vmax;height:46vmax;top:-12vmax;inset-inline-end:-8vmax;background:radial-gradient(closest-side,rgba(66,129,119,.55),transparent);animation:mb1 22s ease-in-out infinite alternate}
 .hglow .mb2{width:36vmax;height:36vmax;bottom:-14vmax;inset-inline-start:10%;background:radial-gradient(closest-side,rgba(185,167,121,.22),transparent);animation:mb2 26s ease-in-out infinite alternate}
@@ -1003,4 +995,4 @@ nav .logo{view-transition-name:logo}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
 .bento .bc>details,.bento .bc>.shc{margin:0;height:100%}
 .bento .bc:has(details[open]){grid-column:1/-1}
-@media(prefers-reduced-motion:reduce){.hglow .mb{animation:none}.mini{transition:none}#cards .c2{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hglow .mb{animation:none}#cards .c2{transform:none!important}}
