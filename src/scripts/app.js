@@ -641,7 +641,7 @@ if(mc){tint();new MutationObserver(tint).observe(mc,{childList:true})}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.cpk,#tiles .tl,.chips button,.spb,.g875,.shb,.seg button,.seg2 button,.allc,.shr,.swap");if(!b)return;const cs=getComputedStyle(b);if(cs.position==="static")b.style.position="relative";b.classList.add("rph");const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="rpl";sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);const a=sp.animate([{transform:"scale(0)",opacity:.7},{transform:"scale(.75)",opacity:.5,offset:.55},{transform:"scale(1)",opacity:0}],{duration:650,easing:"ease-out"});a.onfinish=()=>sp.remove()},{passive:true});
 }
 
-/* v63 modern: mesh, spotlight, tilt, currency sheet, haptics, bento */
+/* v63 modern: mesh, spotlight, tilt, currency sheet, haptics */
 {
 const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e,RMm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const S0=()=>window.LS&&window.LS()||{},FM=v=>window.LFK?window.LFK(v):v;
@@ -671,8 +671,4 @@ const ot=G("other");if(ot){ot.addEventListener("click",e=>{if(e.target.closest("
 window.openCx=open;
 /* 6. haptics */
 if("vibrate" in navigator&&!fine)document.addEventListener("pointerdown",e=>{if(e.target.closest(".btn,.cpk,#tiles .tl,.spb,.shb,.seg button,.seg2 button,.swap,.bnav a,#other tr"))try{navigator.vibrate(8)}catch(_){}},{passive:true});
-/* 7. bento (wide screens) */
-if(innerWidth>=1100){const ids=["remit","notesec"],secs=[G("remit"),G("notesec")];const mr=G("notesec")&&G("notesec").nextElementSibling,sp=document.querySelector("section.shops");if(mr)secs.push(mr);if(sp)secs.push(sp);
- if(secs.every(Boolean)&&secs.length===4){const bs=document.createElement("section");bs.className="bento-s";bs.style.paddingTop="0";bs.innerHTML='<div class="w"><div class="bento"></div></div>';secs[0].before(bs);const bx=bs.querySelector(".bento");
-  secs.forEach((sc,i)=>{const it=sc.querySelector("details.rdet,.shc");if(it){const cell=document.createElement("div");cell.className="bc bc"+i;if(sc.id)cell.id=sc.id;sc.removeAttribute("id");cell.appendChild(it);bx.appendChild(cell)}sc.hidden=true})}}
 }
