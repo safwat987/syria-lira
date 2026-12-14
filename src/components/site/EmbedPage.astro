@@ -1,0 +1,57 @@
+---
+/** "Add the rate to your site": pick currencies/theme, live preview, copy the iframe code. */
+import SubPage from "../../layouts/SubPage.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { P } from "../../i18n/pages";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar", p = P[lang], root = BASE + (ar ? "" : "en/");
+const T = ar
+  ? { t: "ضيف سعر الدولار لموقعك · ليرتنا", d: "ويدجت مجاني بسطر واحد: سعر الدولار واليورو والتركي والدهب بدمشق، بيتحدّث لحالو.", h1: "ضيف السعر لموقعك", sub: "ويدجت مجاني لأي موقع أو متجر أو مدونة. بيتحدّث لحالو كل 5 دقايق، وما بدو تسجيل.", cur: "العملات", th: "الشكل", dark: "غامق", light: "فاتح", lg: "اللغة", code: "الكود", copy: "انسخ الكود", ok: "انتسخ ✓", how: "حط الكود بمكان ما بدك ياه يبيّن بصفحتك (HTML). بيشتغل مع ووردبريس وشوبيفاي وبلوجر وأي موقع بيقبل iframe.", pv: "معاينة", names: { USD: "الدولار", EUR: "اليورو", TRY: "التركي", G21: "دهب 21" }, ttl: "سعر الدولار اليوم · ليرتنا" }
+  : { t: "Add the Syrian pound rate to your site · Liratna", d: "Free one-line widget: dollar, euro, lira and gold rates in Damascus, updating by itself.", h1: "Add the rate to your site", sub: "A free widget for any site, shop or blog. It updates itself every 5 minutes, no sign-up.", cur: "Currencies", th: "Style", dark: "Dark", light: "Light", lg: "Language", code: "Code", copy: "Copy code", ok: "Copied ✓", how: "Paste the code where you want it in your page's HTML. Works with WordPress, Shopify, Blogger and any site that allows an iframe.", pv: "Preview", names: { USD: "Dollar", EUR: "Euro", TRY: "Lira", G21: "Gold 21K" }, ttl: "Syrian pound rate today · Liratna" };
+const site = "https://safwat987.github.io" + BASE;
+---
+<SubPage lang={lang} title={T.t} description={T.d} path="embed/">
+<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · {T.h1}</p>
+  <h1>{T.h1}</h1><p class="sub">{T.sub}</p>
+</div></header>
+<main><section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1fr] items-start">
+  <div class="sp-card">
+    <span class="kk">{T.cur}</span>
+    <div class="flex flex-wrap gap-2 mb-4" id="eC">
+      {(["USD", "EUR", "TRY", "G21"] as const).map((c, i) => <label class="sp-chip cursor-pointer"><input type="checkbox" value={c} checked={i < 2} class="accent-[#054239]" /><i class={c === "G21" ? "fg ing" : "fg fg-" + c} aria-hidden="true"></i>{T.names[c]}</label>)}
+    </div>
+    <span class="kk">{T.th}</span>
+    <div class="flex flex-wrap gap-2 mb-4" id="eT">
+      <label class="sp-chip cursor-pointer"><input type="radio" name="th" value="dark" checked class="accent-[#054239]" />{T.dark}</label>
+      <label class="sp-chip cursor-pointer"><input type="radio" name="th" value="light" class="accent-[#054239]" />{T.light}</label>
+    </div>
+    <span class="kk">{T.lg}</span>
+    <div class="flex flex-wrap gap-2 mb-4" id="eL">
+      <label class="sp-chip cursor-pointer"><input type="radio" name="lg" value="ar" checked={ar} class="accent-[#054239]" />عربي</label>
+      <label class="sp-chip cursor-pointer"><input type="radio" name="lg" value="en" checked={!ar} class="accent-[#054239]" />English</label>
+    </div>
+    <span class="kk">{T.code}</span>
+    <textarea id="eX" readonly rows="5" dir="ltr" class="w-full mt-1 rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink);resize:vertical"></textarea>
+    <button type="button" id="eB" class="btn mt-3">{T.copy}</button>
+    <p class="note">{T.how}</p>
+  </div>
+  <div class="sp-card order-first lg:order-none">
+    <span class="kk">{T.pv}</span>
+    <div class="mt-2 p-4 rounded-2xl" style="background:repeating-conic-gradient(var(--g2) 0 25%,transparent 0 50%) 0 0/22px 22px"><iframe id="eF" title={T.ttl} style="width:100%;max-width:380px;border:0;display:block;margin-inline:auto" height="250"></iframe></div>
+  </div>
+</div></section></main>
+<style is:inline>#eC input,#eT input,#eL input{width:18px;height:18px;padding:0;margin:0;flex:none;min-height:0}#eC .sp-chip,#eT .sp-chip,#eL .sp-chip{white-space:nowrap;padding:8px 14px}</style>
+<script is:inline define:vars={{ base: BASE, site, ok: T.ok, copyT: T.copy, ttl: T.ttl }}>
+(()=>{const $=i=>document.getElementById(i),F=$("eF"),X=$("eX");let h=250;
+const opts=()=>{const c=[...document.querySelectorAll("#eC input:checked")].map(x=>x.value);return{c:c.length?c:["USD"],t:document.querySelector("#eT input:checked").value,l:document.querySelector("#eL input:checked").value}};
+const src=(o,abs)=>(abs?site:base)+"widget/?c="+o.c.join(",")+(o.t==="light"?"&t=light":"")+(o.l==="en"?"&l=en":"");
+const code=()=>{const o=opts();X.value=`<iframe src="${src(o,true)}" title="${ttl}" width="100%" height="${h}" style="max-width:380px;border:0" loading="lazy"></iframe>`};
+const upd=()=>{F.src=src(opts(),false);code()};
+addEventListener("message",e=>{if(e.source===F.contentWindow&&e.data&&e.data.liratna){h=Math.ceil(e.data.h);F.height=h;code()}});
+document.querySelectorAll("#eC input,#eT input,#eL input").forEach(i=>i.addEventListener("change",upd));
+$("eB").onclick=()=>{X.select();(navigator.clipboard?navigator.clipboard.writeText(X.value):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{$("eB").textContent=ok;setTimeout(()=>$("eB").textContent=copyT,1600)})};
+upd()})();
+</script>
+</SubPage>
