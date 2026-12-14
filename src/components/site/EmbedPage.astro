@@ -10,6 +10,10 @@ const T = ar
   ? { t: "ضيف سعر الدولار لموقعك · ليرتنا", d: "ويدجت مجاني بسطر واحد: سعر الدولار واليورو والتركي والدهب بدمشق، بيتحدّث لحالو.", h1: "ضيف السعر لموقعك", sub: "ويدجت مجاني لأي موقع أو متجر أو مدونة. بيتحدّث لحالو كل 5 دقايق، وما بدو تسجيل.", cur: "العملات", th: "الشكل", dark: "غامق", light: "فاتح", lg: "اللغة", code: "الكود", copy: "انسخ الكود", ok: "انتسخ ✓", how: "حط الكود بمكان ما بدك ياه يبيّن بصفحتك (HTML). بيشتغل مع ووردبريس وشوبيفاي وبلوجر وأي موقع بيقبل iframe.", pv: "معاينة", names: { USD: "الدولار", EUR: "اليورو", TRY: "التركي", G21: "دهب 21" }, ttl: "سعر الدولار اليوم · ليرتنا" }
   : { t: "Add the Syrian pound rate to your site · Liratna", d: "Free one-line widget: dollar, euro, lira and gold rates in Damascus, updating by itself.", h1: "Add the rate to your site", sub: "A free widget for any site, shop or blog. It updates itself every 5 minutes, no sign-up.", cur: "Currencies", th: "Style", dark: "Dark", light: "Light", lg: "Language", code: "Code", copy: "Copy code", ok: "Copied ✓", how: "Paste the code where you want it in your page's HTML. Works with WordPress, Shopify, Blogger and any site that allows an iframe.", pv: "Preview", names: { USD: "Dollar", EUR: "Euro", TRY: "Lira", G21: "Gold 21K" }, ttl: "Syrian pound rate today · Liratna" };
 const site = "https://safwat987.github.io" + BASE;
+const K = ar
+  ? { h: "شريط أسعار للبث", sub: "لقنوات يوتيوب والتلفزيونات المحلية: شريط أسعار متحرك بخلفية شفافة، بيتحدّث لحالو كل دقيقتين.", st: ["افتح OBS وضيف مصدر جديد من نوع Browser (متصفح).", "الصق الرابط تحت، وخلي العرض 1920 والارتفاع 90.", "اسحبو لأسفل الشاشة. خلص!"], opt: "بتقدر تغيّر بالرابط: <bdi dir=ltr>c=</bdi> للعملات، مثل <bdi dir=ltr>c=USD,G21</bdi> · <bdi dir=ltr>t=</bdi> للون: <bdi dir=ltr>dark</bdi> أو <bdi dir=ltr>light</bdi> أو <bdi dir=ltr>clear</bdi> · <bdi dir=ltr>s=</bdi> للسرعة (60 عادي) · <bdi dir=ltr>l=en</bdi> للإنكليزي.", cp: "انسخ الرابط", open: "افتح الشريط" }
+  : { h: "Broadcast ticker", sub: "For YouTube channels and local TV: a scrolling rate ticker on a transparent background, updating itself every 2 minutes.", st: ["In OBS, add a new Browser source.", "Paste the link below, set width 1920 and height 90.", "Drag it to the bottom of the screen. Done!"], opt: "Link options: c for currencies (USD,EUR,TRY,G21), t for style (dark, light or clear), s for speed (60 is normal), l=ar for Arabic.", cp: "Copy link", open: "Open ticker" };
+const tkUrl = site + "ticker/" + (ar ? "" : "?l=en");
 ---
 <SubPage lang={lang} title={T.t} description={T.d} path="embed/">
 <header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
@@ -41,8 +45,19 @@ const site = "https://safwat987.github.io" + BASE;
     <span class="kk">{T.pv}</span>
     <div class="mt-2 p-4 rounded-2xl" style="background:repeating-conic-gradient(var(--g2) 0 25%,transparent 0 50%) 0 0/22px 22px"><iframe id="eF" title={T.ttl} style="width:100%;max-width:380px;border:0;display:block;margin-inline:auto" height="250"></iframe></div>
   </div>
-</div></section></main>
+</div></section>
+<section id="ticker"><div class="w"><div class="sp-card">
+  <h2>{K.h}</h2><p class="note" style="margin-top:4px">{K.sub}</p>
+  <iframe title={K.h} src={BASE + "ticker/" + (ar ? "" : "?l=en")} style="width:100%;height:58px;border:0;display:block;border-radius:10px;margin:14px 0;background:transparent" loading="lazy"></iframe>
+  <ol style="margin:0 0 12px;padding-inline-start:20px;line-height:1.9">{K.st.map((x) => <li>{x}</li>)}</ol>
+  <input id="tkU" readonly value={tkUrl} dir="ltr" class="w-full rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink)" />
+  <div class="flex flex-wrap gap-2 mt-3"><button type="button" id="tkB" class="btn">{K.cp}</button><a class="btn" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)" href={tkUrl} target="_blank" rel="noopener">{K.open}</a></div>
+  <p class="note" set:html={K.opt}></p>
+</div></div></section></main>
 <style is:inline>#eC input,#eT input,#eL input{width:18px;height:18px;padding:0;margin:0;flex:none;min-height:0}#eC .sp-chip,#eT .sp-chip,#eL .sp-chip{white-space:nowrap;padding:8px 14px}</style>
+<script is:inline define:vars={{ ok: T.ok, cpT: K.cp }}>
+(()=>{const b=document.getElementById("tkB"),u=document.getElementById("tkU");if(b)b.onclick=()=>{u.select();(navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{b.textContent=ok;setTimeout(()=>b.textContent=cpT,1600)})}})();
+</script>
 <script is:inline define:vars={{ base: BASE, site, ok: T.ok, copyT: T.copy, ttl: T.ttl }}>
 (()=>{const $=i=>document.getElementById(i),F=$("eF"),X=$("eX");let h=250;
 const opts=()=>{const c=[...document.querySelectorAll("#eC input:checked")].map(x=>x.value);return{c:c.length?c:["USD"],t:document.querySelector("#eT input:checked").value,l:document.querySelector("#eL input:checked").value}};
