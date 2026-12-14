@@ -449,7 +449,7 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
  ["ch","tline"].forEach(id=>{const sv=document.getElementById(id);if(!sv)return;run(sv);new MutationObserver(()=>{if(sv.querySelector("polyline,polygon")||(id==="tline"&&!sv.querySelector("#tlg")))run(sv)}).observe(sv,{childList:true})});
  const secs=[...document.querySelectorAll("main>section")];let grp=-1;secs.forEach((s,i)=>{const major=!(s.getAttribute("style")||"").includes("padding-top:0");if(major)grp++;if(s.classList.contains("hero")||s.classList.contains("goldb"))return;if(grp%2===1)s.classList.add("alt");const pv=secs[i-1];if(major&&i>0&&pv&&!pv.classList.contains("hero")&&!pv.classList.contains("goldb"))s.classList.add("dvd")});
 }
-window.LS=()=>S;window.LF=f;
+window.LS=()=>S;window.LF=f;window.LH=()=>HIST;window.LFK=fk;
 }
 
 (function(){const t=document.getElementById("allc");if(t)t.addEventListener("click",()=>{const o=document.querySelector(".ct").classList.toggle("open");t.setAttribute("aria-expanded",o);t.textContent=o?t.dataset.l:t.dataset.m});
@@ -605,4 +605,27 @@ if(tb){drawF();new MutationObserver(()=>drawF()).observe(tb,{childList:true});
   const codes=[...tb.querySelectorAll(".shr")].map(b=>b.dataset.c).filter(c=>c!=="USD"&&c!=="EUR"&&c!=="TRY"||!F7[c]);
   await Promise.all(codes.map(async c=>{try{const ac=new AbortController();setTimeout(()=>ac.abort(),8000);const r=await fetch("https://liraty.com/api/v1/history?code="+c+"&city=damascus&range=7d",{signal:ac.signal});if(!r.ok)return;const h=await r.json(),byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(byDay).sort().map(d=>byDay[d]).slice(-7);if(a.length>=3)F7[c]=a}catch(_){}}));drawF()};
  const sec=document.getElementById("fxsec");if(sec&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:"300px"}).observe(sec)}
+}
+
+/* v60: eagle draw, flip cards, market heat, night shop screen */
+{
+const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e;
+/* 3. eagle draws itself on first visit */
+try{if(!localStorage.getItem("syp-eg1")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const e=document.querySelector("nav .logo .eg");if(e){e.classList.add("egd");setTimeout(()=>e.classList.remove("egd"),2600)}localStorage.setItem("syp-eg1","1")}}catch(_){}
+/* 4. flip USD/EUR cards */
+const cs=G("cards"),BK=[L("آخر 30 يوم","Last 30 days"),L("أعلى سعر","Highest"),L("أوطى سعر","Lowest"),L("المعدّل","Average"),L("اكبس لترجع","Tap to flip back"),L("اكبس لتشوف الشهر","Tap for the month")];
+const addBk=()=>{if(!cs)return;cs.querySelectorAll(".c2").forEach((el,i)=>{if(el.querySelector(".bk"))return;const code=i?"EUR":"USD",h=(window.LH&&window.LH()[code]||[]).slice(-30).map(p=>+p.s).filter(v=>v>0);if(h.length<3)return;
+  const hi=Math.max(...h),lo=Math.min(...h),av=h.reduce((a,b)=>a+b,0)/h.length,fm=v=>window.LFK(v);
+  el.insertAdjacentHTML("beforeend",`<div class="bk"><span class="kk">${BK[0]}</span><div class="bkr"><span>${BK[1]}</span><b class="up">${fm(hi)}</b></div><div class="bkr"><span>${BK[2]}</span><b class="dn">${fm(lo)}</b></div><div class="bkr"><span>${BK[3]}</span><b>${fm(av)}</b></div><small>${BK[4]}</small></div><button type="button" class="flb" aria-label="${BK[5]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg></button>`)})};
+if(cs){addBk();new MutationObserver(addBk).observe(cs,{childList:true});
+ cs.addEventListener("click",e=>{const c=e.target.closest(".c2");if(!c||!c.querySelector(".bk")||e.target.closest("a"))return;const RMf=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(RMf||!c.animate){c.classList.toggle("flp");return}const a=c.animate([{transform:"perspective(900px) rotateY(0)"},{transform:"perspective(900px) rotateY(90deg)"}],{duration:170,easing:"ease-in"});a.onfinish=()=>{c.classList.toggle("flp");c.animate([{transform:"perspective(900px) rotateY(-90deg)"},{transform:"perspective(900px) rotateY(0)"}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"})}})}
+/* 5. market heat */
+const HT=[L("السوق هادي","Calm market"),L("السوق متحرك","Active market"),L("السوق مضطرب","Volatile market")];
+const heat=()=>{const u=window.LS&&window.LS().cur&&window.LS().cur.USD;if(!u)return;const ch=Math.abs(+u[2]||0),lv=ch<.3?0:ch<1?1:2,upd=document.querySelector(".hero .upd");if(!upd)return;let h=G("mht");if(!h){h=document.createElement("span");h.id="mht";upd.appendChild(h)}h.className="mht l"+lv;h.innerHTML=`<i></i>${HT[lv]}`};
+heat();{const hu=G("hUpd");if(hu)new MutationObserver(heat).observe(hu,{childList:true,subtree:true,characterData:true})}
+/* 6. night shop screen */
+const scr=G("scrm");if(scr){const DN=new Intl.DateTimeFormat(RTL?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",weekday:"long",day:"numeric",month:"long"});
+ const night=()=>{const q=new URLSearchParams(location.search).get("night");const h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",hourCycle:"h23"}).format(new Date());const n=q?q==="1":(h>=18||h<6);scr.classList.toggle("nite",n);let d=G("scDate");if(!d){d=document.createElement("span");d.id="scDate";d.className="scd";const ck=G("scClock");ck&&ck.after(d)}d.textContent=DN.format(new Date())};
+ new MutationObserver(()=>{if(!scr.hidden)night()}).observe(scr,{attributes:true,attributeFilter:["hidden"]});setInterval(()=>{if(!scr.hidden)night()},60000)}
 }
