@@ -877,3 +877,5 @@ main>section:not(.dvd)+section:not(.dvd)>.w::before{content:"";position:absolute
 .hero .spr .bd{display:none!important}
 .hero .spr .spk{width:100%;flex:1}
 .hero .spr{display:none!important}
+.shs[hidden],.shd[hidden]{visibility:hidden!important;pointer-events:none}
+@media(max-width:420px){table.ct th,table.ct td{padding-inline:5px}table.ct .cn{white-space:normal;line-height:1.25}table.ct .shr{width:30px;height:30px}}
