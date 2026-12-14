@@ -547,3 +547,10 @@ const mark=()=>document.querySelectorAll(SEL).forEach(e=>{if(!e.dataset.cp){e.da
 mark();new MutationObserver(()=>{if(!mark.q){mark.q=1;requestAnimationFrame(()=>{mark.q=0;mark()})}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",ev=>{const e=ev.target.closest&&ev.target.closest(SEL);if(!e||getSelection().toString())return;const m=e.textContent.match(/\d[\d,]*(\.\d+)?/);if(!m)return;
  const v=m[0].replace(/,/g,"");cp(v).then(()=>{toast(m[0]);e.classList.remove("cpf");void e.offsetWidth;e.classList.add("cpf")}).catch(()=>{})})})();
+
+// شو يعني 875؟ لوحة الدمغات
+(function(){const b=document.getElementById("g875"),s=document.getElementById("gsh"),d=document.getElementById("gshd");if(!b||!s)return;let last=null;
+const open=()=>{last=document.activeElement;d.hidden=false;s.hidden=false;requestAnimationFrame(()=>{d.classList.add("on");s.classList.add("on")});setTimeout(()=>s.querySelector("a").focus({preventScroll:true}),300)};
+const close=()=>{d.classList.remove("on");s.classList.remove("on");setTimeout(()=>{d.hidden=true;s.hidden=true},320);last&&last.focus&&last.focus({preventScroll:true})};
+b.onclick=open;d.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!s.hidden)close()});
+let y0=null;s.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});s.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)close();y0=null},{passive:true})})();

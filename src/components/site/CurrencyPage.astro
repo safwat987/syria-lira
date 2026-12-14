@@ -74,6 +74,7 @@ const jsonld = {
     <span class="kk">{p.others}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "شوف كمان" : "See also"}</h2>
     <div class="flex flex-wrap gap-2">
       {others.map((o) => <a class="sp-chip" href={root + CUR[lang][o].slug + "/"}><i class={o === "G21" ? "fg ing" : "fg fg-" + o} aria-hidden="true"></i>{CUR[lang][o].name}</a>)}
+      {code === "G21" && <a class="sp-chip" href={root + "gold-guide/"} style="border-color:#c5a059"><i class="fg ing" aria-hidden="true"></i>{lang === "ar" ? "شو يعني 875؟ دليل الدمغات" : "What does 875 mean? Hallmark guide"}</a>}
       <a class="sp-chip" href={root + "week/"}>{p.week}</a>
       <a class="sp-chip" href={root}>{p.home}</a>
     </div>

@@ -1,0 +1,149 @@
+---
+/** Gold hallmarks guide: what the numbers on a piece mean, units, and what to check before buying (Syria). */
+import SubPage from "../../layouts/SubPage.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { P } from "../../i18n/pages";
+import { series, fmt } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar", p = P[lang], root = BASE + (ar ? "" : "en/");
+const g21 = series("G21").at(-1)!.v;
+const marks = [
+  { n: "875", k: 21, pct: "87.5", top: true },
+  { n: "750", k: 18, pct: "75", top: true },
+  { n: "916", k: 22, pct: "91.6", top: false },
+  { n: "999", k: 24, pct: "99.9", top: false },
+];
+const T = ar ? {
+  t: "دليل دمغات الدهب بسوريا: شو يعني 875 و750 · ليرتنا", d: "كيف تقرا الأرقام المحفورة على قطعة الدهب، دمغة جمعية الصاغة، الفرق بين الغرام والمثقال والأونصة، وشو لازم تتأكد منو قبل ما تشتري.",
+  crumb: "دليل الدهب", h1: "اقرا قطعة الدهب قبل ما تشتري", sub: "الأرقام المحفورة على القطعة بتحكيلك قديش فيها دهب صافي. هاد دليل قصير بيشرح الدمغات والوحدات، وشو لازم تطلب من الصايغ.",
+  k1: "الأرقام", h1b: "شو يعني الرقم المحفور؟", p1: "الرقم بيعني كم جزء دهب صافي بكل 1000 جزء من القطعة. الباقي معادن تانية (نحاس وفضة) بتقوّي الدهب.",
+  kar: "عيار", pure: "دهب صافي", common: "الأشهر بسوريا", where: "وين بتلاقيه؟", whereP: "عادةً من جوّا الخاتم أو الإسوارة، أو على قفل السلسلة، أو على قطعة معدن صغيرة معلّقة جنب القفل. منيح تستعمل عدسة مكبّرة أو كاميرا الموبايل.",
+  k2: "الدمغة", h2: "دمغة جمعية الصاغة", p2: [
+    "بسوريا، القطع بتندمغ عند جمعية الصاغة بكل محافظة، ولكل محافظة رمز خاص فيها.",
+    "الدهب المستورد إلو دمغة منفصلة، ولازم يطابق المواصفات السورية.",
+    "من آخر 2025، ممنوع بيع أي قطعة ما عليها دمغة الجمعية.",
+  ], note2: "ما منعرض شكل الدمغة الرسمية هون. اسأل الصايغ يفرجيك ياها على القطعة.",
+  k3: "الوحدات", h3: "غرام، مثقال، أونصة، ليرة", units: [
+    ["غرام", "1 غرام", "الوحدة يلي بتنحسب فيها الأسعار بسوريا."],
+    ["مثقال", "≈ 4.25 غرام", "وحدة تقليدية، وزنها بيختلف شوي بين منطقة ومنطقة. اسأل الصايغ قديش بيحسبو."],
+    ["أونصة", "31.1 غرام", "أونصة تروي، وفيها بيتسعّر الدهب الصافي عالمياً بالدولار."],
+    ["الليرة الدهب", "8 غرام عيار 21", "القطعة يلي منعرض سعرها بالموقع."],
+  ], calc: "حوّل الوزن", from: "الوزن", unit: "الوحدة", res: "يعني", val: "قيمتها التقريبية عيار 21",
+  k4: "قبل ما تشتري", h4: "شو لازم تتأكد منو", tips: [
+    ["الدمغة موجودة", "دوّر على الرقم ودمغة الجمعية. قطعة بلا دمغة ما لازم تنباع أصلاً."],
+    ["فاتورة كاملة", "لازم يكون فيها اسم المحل وعنوانه، ووصف القطعة ووزنها، وسعر الغرام، وأجرة الصياغة، والتاريخ، واسمك."],
+    ["أجرة الصياغة لحالها", "سعر الغرام شي، والأجرة شي تاني. اطلب يكتبهن منفصلين بالفاتورة."],
+    ["المستعمل مكتوب مستعمل", "القطعة المستعملة لازم تنكتب هيك بالفاتورة، وأجرتها ما بتزيد عن نص أجرة الجديد."],
+    ["القفل من نفس العيار", "ممنوع قفل عيار أقل من القطعة."],
+    ["وزن الحجار منفصل", "إذا فيها حجار أو زينة، وزنها لازم ينكتب عالتيكيت والفاتورة."],
+    ["السعر مو أعلى من النشرة", "ما بيحق للمحل يبيع بأعلى من سعر اليوم الرسمي."],
+  ],
+  src: "المصادر", disc: "هاد الدليل للمعلومات العامة. القواعد من قرارات الهيئة العامة لإدارة المعادن الثمينة كما نقلتها الصحافة، وممكن تتغيّر.",
+  goPrice: "أسعار الدهب اليوم", syp: "ليرة جديدة",
+} : {
+  t: "Syrian gold hallmarks guide: what 875 and 750 mean · Liratna", d: "How to read the numbers stamped on gold, the goldsmiths' association stamp, grams vs mithqal vs ounce, and what to check before you buy in Syria.",
+  crumb: "Gold guide", h1: "Read a gold piece before you buy", sub: "The number stamped on a piece tells you how much pure gold it holds. A short guide to hallmarks, units, and what to ask the jeweller for.",
+  k1: "Numbers", h1b: "What does the stamped number mean?", p1: "It is how many parts of pure gold are in every 1000 parts of the piece. The rest is other metals (copper, silver) that make it harder.",
+  kar: "karat", pure: "pure gold", common: "Most common in Syria", where: "Where to find it", whereP: "Usually inside a ring or bangle, on a chain's clasp, or on a small tag next to the clasp. A magnifier or your phone camera helps.",
+  k2: "The stamp", h2: "Goldsmiths' association stamp", p2: [
+    "In Syria, pieces are stamped by the goldsmiths' association of each governorate, and each governorate has its own mark.",
+    "Imported gold gets a separate stamp and must meet Syrian specifications.",
+    "Since late 2025, selling any piece without the association stamp is not allowed.",
+  ], note2: "We don't show the official stamp design here. Ask the jeweller to point it out on the piece.",
+  k3: "Units", h3: "Gram, mithqal, ounce, lira", units: [
+    ["Gram", "1 g", "The unit prices are quoted in across Syria."],
+    ["Mithqal", "≈ 4.25 g", "A traditional unit; its weight varies a little by region. Ask how the jeweller counts it."],
+    ["Ounce", "31.1 g", "The troy ounce, used to price pure gold worldwide in dollars."],
+    ["Gold lira", "8 g of 21K", "The coin whose price this site shows."],
+  ], calc: "Convert a weight", from: "Weight", unit: "Unit", res: "That is", val: "Approx. value at 21K",
+  k4: "Before you buy", h4: "What to check", tips: [
+    ["The stamp is there", "Look for the number and the association stamp. A piece without one shouldn't be on sale."],
+    ["A full invoice", "Shop name and address, the piece and its weight, the gram price, the making charge, the date and your name."],
+    ["Making charge listed apart", "Gram price and making charge are different things. Ask for both on the invoice."],
+    ["Used says used", "A used piece must be marked used on the invoice, and its making charge can't exceed half of a new one's."],
+    ["Clasp of the same karat", "A lower-karat clasp is not allowed."],
+    ["Stones weighed apart", "If it has stones or decoration, their weight must be on the tag and invoice."],
+    ["Not above the bulletin", "A shop may not sell above the official price of the day."],
+  ],
+  src: "Sources", disc: "General information only. Rules are from decisions of Syria's General Authority for Precious Metals Management as reported in the press, and may change.",
+  goPrice: "Gold prices today", syp: "new SYP",
+};
+const SRC: [string, string][] = [
+  ["https://www.enabbaladi.net/784066/", ar ? "عنب بلدي: بدءًا من الدمغة.. الحكومة تعالج فوضى الذهب (تشرين الثاني 2025)" : "Enab Baladi: the government tackles the gold market, starting with the stamp (Nov 2025)"],
+  ["https://www.alarabiya.net/aswaq/economy/2026/05/13/سوريا-تعلن-عن-ضوابط-جديدة-لبيع-الذهب-قرار-خاص-بالتسويق-الالكتروني", ar ? "العربية: ضوابط جديدة لبيع الذهب بسوريا (أيار 2026)" : "Al Arabiya: new rules for selling gold in Syria (May 2026)"],
+  ["https://www.aljazeera.net/ebusiness/2026/1/12/syria-decisions-regulate-gold-market", ar ? "الجزيرة: قراران لتنظيم سوق الذهب (كانون الثاني 2026)" : "Al Jazeera: two decisions to regulate the gold market (Jan 2026)"],
+  ["https://en.wikipedia.org/wiki/Mithkal", ar ? "ويكيبيديا: المثقال" : "Wikipedia: Mithqal"],
+];
+const css = `
+.gs-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}@media(max-width:420px){.gs-grid{grid-template-columns:1fr 1fr;gap:12px}.gs-st{width:110px;height:62px}}
+.gs-m{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;padding:18px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.gs-m.top{border-color:#c5a059;box-shadow:0 0 0 1px #c5a059 inset}
+.gs-m .tag{position:absolute;top:-10px;inset-inline-start:12px}
+.gs-st{width:132px;height:74px}
+.gs-m b{font-size:20px}.gs-m small{color:var(--mut)}
+.gs-bar{width:100%;height:8px;border-radius:99px;background:var(--g2);overflow:hidden}.gs-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f3d999,#c5a059,#8e6b2e)}
+.gs-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gs-ul li{display:flex;gap:12px;align-items:flex-start}
+.gs-ul li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;transform:rotate(45deg);background:linear-gradient(135deg,#f3d999,#c5a059,#8e6b2e);border-radius:2px}
+.gs-un{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.gs-un div{padding:14px 16px;border-radius:16px;background:var(--g2)}
+.gs-un b{display:block;font-size:17px}.gs-un .w{font:700 22px/1.3 "HayyakumAllah",sans-serif;color:var(--g3);display:block}
+:root[data-theme=dark] .gs-un .w{color:var(--gold)}
+.gs-un p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.gs-tips{counter-reset:t;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gs-tips div{counter-increment:t;position:relative;padding:16px 16px 16px 16px;padding-inline-start:58px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.gs-tips div::before{content:counter(t);position:absolute;inset-inline-start:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 "HayyakumAllah",sans-serif;color:#3d3014;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
+.gs-tips b{display:block;margin-bottom:3px}.gs-tips p{margin:0;font-size:14px;color:var(--mut)}
+.gs-cv{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.gs-src{font-size:14px;margin:0;padding-inline-start:18px}.gs-src a{color:var(--g3)}
+`;
+---
+<SubPage lang={lang} title={T.t} description={T.d} path="gold-guide/" active="gold">
+<style is:inline set:html={css}></style>
+<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · <a href={root + "gold/"}>{ar ? "الدهب" : "Gold"}</a> · {T.crumb}</p>
+  <div class="sp-tl"><i class="fg ing fgL" aria-hidden="true">875</i><h1>{T.h1}</h1></div>
+  <p class="sub" style="max-width:60ch">{T.sub}</p>
+</div></header>
+<main>
+<section><div class="w">
+  <span class="kk">{T.k1}</span><h2>{T.h1b}</h2><p class="sub" style="max-width:62ch">{T.p1}</p>
+  <div class="gs-grid mt-4">{marks.map((m) => <div class={"gs-m" + (m.top ? " top" : "")}>
+    {m.top && <span class="sp-badge tag" style="font-size:11px;padding:3px 9px">{T.common}</span>}
+    <svg class="gs-st" viewBox="0 0 132 74" aria-hidden="true"><defs><linearGradient id={"gg" + m.n} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0c9"/><stop offset=".45" stop-color="#d9c084"/><stop offset="1" stop-color="#9c7b3c"/></linearGradient></defs>
+      <rect x="2" y="2" width="128" height="70" rx="35" fill={`url(#gg${m.n})`} stroke="#8e6b2e" stroke-width="1.5"/><rect x="9" y="9" width="114" height="56" rx="28" fill="none" stroke="rgba(90,70,30,.45)" stroke-dasharray="2 3"/>
+      <text x="66" y="48" text-anchor="middle" font-family="HayyakumAllah,sans-serif" font-weight="700" font-size="32" fill="#5a4320" style="paint-order:stroke" stroke="rgba(255,255,255,.35)" stroke-width="1">{m.n}</text></svg>
+    <b>{T.kar} {m.k}</b><small>{m.pct}% {T.pure}</small>
+    <div class="gs-bar" aria-hidden="true"><i style={`width:${m.pct}%`}></i></div>
+  </div>)}</div>
+  <div class="sp-card mt-5"><b>{T.where}</b><p class="m-0! mt-1!" style="color:var(--mut)">{T.whereP}</p></div>
+</div></section>
+<section style="padding-top:0"><div class="w [display:grid] gap-5 lg:grid-cols-2 items-start">
+  <div class="sp-card"><span class="kk">{T.k2}</span><h2 class="text-[24px]! mb-3!">{T.h2}</h2>
+    <ul class="gs-ul">{T.p2.map((x) => <li>{x}</li>)}</ul><p class="note">{T.note2}</p></div>
+  <div class="sp-card"><span class="kk">{T.k3}</span><h2 class="text-[24px]! mb-3!">{T.h3}</h2>
+    <div class="gs-un">{T.units.map((u) => <div><b>{u[0]}</b><span class="w">{u[1]}</span><p>{u[2]}</p></div>)}</div>
+    <h3 class="mt-5! mb-2! text-[18px]!">{T.calc}</h3>
+    <div class="gs-cv"><div><label for="gvA">{T.from}</label><input id="gvA" type="number" inputmode="decimal" value="1" min="0" step="0.1"></div>
+      <div><label for="gvU">{T.unit}</label><select id="gvU"><option value="1">{T.units[0][0]}</option><option value="4.25">{T.units[1][0]}</option><option value="31.1035">{T.units[2][0]}</option><option value="8">{T.units[3][0]}</option></select></div></div>
+    <div class="out mt-3"><span>{T.res}</span><b id="gvR" style="font:700 28px/1.2 HayyakumAllah,sans-serif">1</b></div>
+    <p class="note" id="gvV"></p>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <span class="kk">{T.k4}</span><h2>{T.h4}</h2>
+  <div class="gs-tips mt-3">{T.tips.map((x) => <div><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
+  <div class="flex flex-wrap gap-2 mt-5"><a class="sp-chip" href={root + "gold/"}><i class="fg ing" aria-hidden="true"></i>{T.goPrice}</a><a class="sp-chip" href={root + "#goldsec"}>{p.home}</a></div>
+</div></section>
+<section style="padding-top:0"><div class="w"><div class="sp-card">
+  <span class="kk">{T.src}</span><ol class="gs-src">{SRC.map((s) => <li><a href={s[0]} target="_blank" rel="noopener">{s[1]}</a></li>)}</ol>
+  <p class="note">{T.disc}</p>
+</div></div></section>
+</main>
+<script is:inline define:vars={{ g21, ar, syp: T.syp, val: T.val }}>
+(()=>{const A=document.getElementById("gvA"),U=document.getElementById("gvU"),R=document.getElementById("gvR"),V=document.getElementById("gvV");
+const f=(v,d)=>v.toLocaleString("en-US",{maximumFractionDigits:d});
+const go=()=>{const g=(+A.value||0)*(+U.value);R.textContent=f(g,2)+(ar?" غرام":" g");V.textContent=val+": "+f(g*g21,0)+" "+syp};A.oninput=go;U.onchange=go;go()})();
+</script>
+</SubPage>
