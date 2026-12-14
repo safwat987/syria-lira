@@ -25,7 +25,7 @@ function holis(){const t=day;let soonSet=false;
  $("hl").innerHTML=list.map(h=>{const end=R.add(h.d,h.days-1),past=end<t,now=t>=h.d&&t<=end,n=R.diff(t,h.d);let cls=past?"past":now?"now":"",tg=past?TX.passed:now?TX.today:dl(n);
   if(!past&&!now&&!soonSet){cls="soon";soonSet=true}
   const d=new Date(h.d+"T12:00:00Z");
-  return `<li class="${cls}"><div class="dd"><b>${d.getUTCDate()}</b><small>${TX.monShort(R,d)}</small></div><h4>${h[TX.L]}${h.est&&h.d>t?TX.span_class_est_expected_2:""}</h4><p>${R[TX.DAY][d.getUTCDay()]}${h.days>1?" · "+h.days+TX.days:""}${TX.note(h)?" · "+h["note_"+TX.L]:""}</p><span class="tg">${tg}</span></li>`}).join("")}
+  return `<li class="${cls}"><div class="dd"><b>${d.getUTCDate()}</b><small>${TX.monShort(R,d)}</small></div><h3>${h[TX.L]}${h.est&&h.d>t?TX.span_class_est_expected_2:""}</h3><p>${R[TX.DAY][d.getUTCDay()]}${h.days>1?" · "+h.days+TX.days:""}${TX.note(h)?" · "+h["note_"+TX.L]:""}</p><span class="tg">${tg}</span></li>`}).join("")}
 const NM={fajr:TX.fajr,sunrise:TX.sunrise,dhuhr:TX.dhuhr,asr:TX.asr,maghrib:TX.maghrib,isha:TX.isha};
 let PT=null,ptDay="";
 function prayers(){if(!window.adhan)return;const t=day;if(ptDay!==t){ptDay=t;const a=window.adhan,c=new a.Coordinates(33.5138,36.2765),p=a.CalculationMethod.MuslimWorldLeague();p.madhab=a.Madhab.Shafi;

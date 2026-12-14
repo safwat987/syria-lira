@@ -23,7 +23,7 @@
 .hl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .hl li{display:grid;grid-template-columns:76px 1fr auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
 .hl .dd{grid-row:1/3;text-align:center;border-radius:12px;background:var(--g2);padding:6px 0}.hl .dd b{display:block;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:28px;line-height:1.1}.hl .dd small{font-size:12px;color:var(--mut)}
-.hl h4{margin:0;font-size:17px}.hl p{margin:0;font-size:13px;color:var(--mut);grid-column:2}
+.hl h3{margin:0;font-size:17px}.hl p{margin:0;font-size:13px;color:var(--mut);grid-column:2}
 .hl .tg{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--g2);color:var(--mut);white-space:nowrap}
 .hl li.soon .tg{background:var(--gold);color:#002623}.hl li.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}.hl li.now .tg{background:var(--g3);color:#edebe0}
 .hl li.past{opacity:.5}.hl li.past .tg{background:none}

@@ -322,7 +322,7 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .shs.on{transform:translateY(0)}
 @media(min-width:700px){.shs{bottom:24px;border-radius:26px;border-bottom:1px solid rgba(237,235,224,.16)}}
 .shs .gr{width:40px;height:5px;border-radius:9px;background:rgba(237,235,224,.3);margin:0 auto 14px}
-.shs h4{margin:0 0 4px;font-size:18px;color:#edebe0}.shs p{margin:0 0 18px;color:#c9c3ad;font-size:14px}
+.shs .hh{margin:0 0 4px;font-size:18px;color:#edebe0}.shs p{margin:0 0 18px;color:#c9c3ad;font-size:14px}
 .shs .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
 .shs .g>*{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:7px;font-size:12px;color:#edebe0;text-align:center;padding:4px 0;border-radius:14px;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1)}
 .shs .g>[hidden]{display:none}
@@ -501,7 +501,7 @@ html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,f
 .cpk.pk{animation:cpk .45s ease-out}
 @keyframes cpk{0%{transform:scale(.96);box-shadow:0 0 0 0 rgba(185,167,121,.55)}60%{transform:scale(1.01)}100%{transform:none;box-shadow:0 0 0 10px rgba(185,167,121,0)}}
 .cps{max-height:78vh;display:flex;flex-direction:column}
-.cps .cph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cps .cph h4{margin:0}
+.cps .cph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cps .cph .hh{margin:0}
 .cps .cpx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(237,235,224,.2);background:rgba(255,255,255,.06);color:#edebe0;font-size:15px;cursor:pointer}
 .cps .cpq{width:100%;min-height:46px;border-radius:14px;border:1px solid rgba(185,167,121,.45);background:rgba(255,255,255,.07);color:#edebe0;padding:8px 14px;font:inherit;font-size:16px;margin-bottom:10px}
 .cps .cpq::placeholder{color:#a9a48f}
@@ -831,3 +831,9 @@ nav:not(.bnav) .seg{grid-column:1/-1;grid-row:2;display:flex}
 nav:not(.bnav) .seg{padding:2px}nav:not(.bnav) .seg button{flex:1;text-align:center;padding:4px 10px;min-height:0;font-size:13px;line-height:1.6}
 nav:not(.bnav) .tnav{display:none}
 }
+/* v54 sub-page top bar on mobile: logo + language + theme on one row (logo already goes home) */
+@media(max-width:640px){
+nav:not(.bnav) .backr{grid-column:2;grid-row:1;justify-self:end;padding:5px 11px;font-size:13px}
+nav:not(.bnav) .navr>.backr:first-child{display:none}
+}
+.shs .hh,.cps .cph .hh{font-weight:700}
