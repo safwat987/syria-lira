@@ -404,7 +404,7 @@ if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new Intersect
 {const r=$("res");let mine="",prevV=null,raf=0;const parse=t=>{const m=/^([\d,]+(?:\.\d+)?)(.*)$/.exec(t);return m?{v:+m[1].replace(/,/g,""),d:(m[1].split(".")[1]||"").length,s:m[2]}:null};
  const st=parse(r.textContent);if(st)prevV=st.v;
  new MutationObserver(()=>{const t=r.textContent;if(t===mine)return;const p=parse(t);if(!p||prevV===null||RM||p.v===prevV){if(p)prevV=p.v;return}cancelAnimationFrame(raf);const a=prevV,b=p.v,t0=performance.now(),D=380,fm=new Intl.NumberFormat("en-US",{minimumFractionDigits:p.d,maximumFractionDigits:p.d});prevV=b;
-  const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);mine=fm.format(a+(b-a)*e)+p.s;if(k>=1)mine=t;r.textContent=mine;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}).observe(r,{childList:true,characterData:true,subtree:true})}
+  const step=n=>{const k=Math.min(1,Math.max(0,performance.now()-t0)/D),e=1-Math.pow(1-k,3);mine=fm.format(a+(b-a)*e)+p.s;if(k>=1)mine=t;r.textContent=mine;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}).observe(r,{childList:true,characterData:true,subtree:true})}
 }
 {
 const ch=$("ch"),host=ch&&ch.closest(".w");let gW=null;
@@ -480,7 +480,7 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
  els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
   const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t,from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}const t0=performance.now(),D=from!=null?1700:e.id==="hUsd"?900:700;
-  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl,SEEN.t)};requestAnimationFrame(st)})};
+  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl,SEEN.t)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت
@@ -541,7 +541,7 @@ let G=0;document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.tar
  requestAnimationFrame(()=>{if(g!==G)return;const els=[...document.querySelectorAll(SEL)];const t0=performance.now(),D=650;
   els.forEach((e,i)=>{const t=e.textContent,m=t.match(RX);if(!m)return;const to=+m[0].replace(/,/g,""),fr=before[i];if(!(fr>0)||!(to>0)||fr===to)return;
    const dec=m[1]?m[1].length-1:0,fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=null;
-   const st=n=>{if(g!==G||e.textContent!==(last===null?t:last))return;const q=Math.min(1,(n-t0)/D),k=1-Math.pow(1-q,3);
+   const st=n=>{if(g!==G||e.textContent!==(last===null?t:last))return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);
     const s=q<1?t.replace(m[0],fmt(Math.exp(Math.log(fr)+(Math.log(to)-Math.log(fr))*k))):t;
     if(e.id==="hUsd"&&window.setBig)setBig(e,s);else e.textContent=s;last=e.textContent;if(q<1)requestAnimationFrame(st)};
    requestAnimationFrame(st)})})},true)})();
