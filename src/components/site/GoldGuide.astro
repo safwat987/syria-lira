@@ -4,10 +4,10 @@ import SubPage from "../../layouts/SubPage.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { P } from "../../i18n/pages";
 import { series, fmt } from "../../lib/data";
+import GoldConverter from "./GoldConverter.astro";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === "ar", p = P[lang], root = BASE + (ar ? "" : "en/");
-const g21 = series("G21").at(-1)!.v;
 const marks = [
   { n: "875", k: 21, pct: "87.5", top: true },
   { n: "750", k: 18, pct: "75", top: true },
@@ -124,13 +124,9 @@ const css = `
     <ul class="gs-ul">{T.p2.map((x) => <li>{x}</li>)}</ul><p class="note">{T.note2}</p></div>
   <div class="sp-card"><span class="kk">{T.k3}</span><h2 class="text-[24px]! mb-3!">{T.h3}</h2>
     <div class="gs-un">{T.units.map((u) => <div><b>{u[0]}</b><span class="w">{u[1]}</span><p>{u[2]}</p></div>)}</div>
-    <h3 class="mt-5! mb-2! text-[18px]!">{T.calc}</h3>
-    <div class="gs-cv"><div><label for="gvA">{T.from}</label><input id="gvA" type="number" inputmode="decimal" value="1" min="0" step="0.1"></div>
-      <div><label for="gvU">{T.unit}</label><select id="gvU"><option value="1">{T.units[0][0]}</option><option value="4.25">{T.units[1][0]}</option><option value="31.1035">{T.units[2][0]}</option><option value="8">{T.units[3][0]}</option></select></div></div>
-    <div class="out mt-3"><span>{T.res}</span><b id="gvR" style="font:700 28px/1.2 HayyakumAllah,sans-serif">1</b></div>
-    <p class="note" id="gvV"></p>
   </div>
 </div></section>
+<section style="padding-top:0" id="conv"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>
 <section style="padding-top:0"><div class="w">
   <span class="kk">{T.k4}</span><h2>{T.h4}</h2>
   <div class="gs-tips mt-3">{T.tips.map((x) => <div><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
@@ -141,9 +137,4 @@ const css = `
   <p class="note">{T.disc}</p>
 </div></div></section>
 </main>
-<script is:inline define:vars={{ g21, ar, syp: T.syp, val: T.val }}>
-(()=>{const A=document.getElementById("gvA"),U=document.getElementById("gvU"),R=document.getElementById("gvR"),V=document.getElementById("gvV");
-const f=(v,d)=>v.toLocaleString("en-US",{maximumFractionDigits:d});
-const go=()=>{const g=(+A.value||0)*(+U.value);R.textContent=f(g,2)+(ar?" غرام":" g");V.textContent=val+": "+f(g*g21,0)+" "+syp};A.oninput=go;U.onchange=go;go()})();
-</script>
 </SubPage>

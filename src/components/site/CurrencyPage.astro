@@ -1,6 +1,7 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
+import GoldConverter from "./GoldConverter.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { CUR, P, dayName } from "../../i18n/pages";
 import { series, stats, fmt, dp, usdBuy, type Code } from "../../lib/data";
@@ -63,6 +64,7 @@ const jsonld = {
     </div>
   </div>
 </div></section>
+{code === "G21" && <section style="padding-top:0"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>}
 <section style="padding-top:0"><div class="w [display:grid] gap-5 lg:grid-cols-[1.4fr_1fr] items-start">
   <div class="sp-card">
     <span class="kk">{p.archive}</span><h2 class="text-[24px]! mb-3!">{p.last14}</h2>
