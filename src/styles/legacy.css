@@ -887,3 +887,28 @@ main>section:not(.dvd)+section:not(.dvd)>.w::before{content:"";position:absolute
 .ld nav .logo .eg{animation:egsh 1.6s ease-in-out infinite}
 @keyframes egsh{0%,100%{filter:none}50%{filter:drop-shadow(0 0 8px rgba(233,220,178,.85)) brightness(1.35)}}
 @media (prefers-reduced-motion:reduce){.ld nav .logo .eg{animation:none}}
+/* v59 graphics 2 */
+.hero .sky .nt{display:none}
+:root[data-theme=dark] .hero .sky .nt{display:inline}:root[data-theme=dark] .hero .sky{opacity:.36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .sky .nt{display:inline}:root:not([data-theme=light]) .hero .sky{opacity:.36}}
+.hero .sky .nt rect{animation:wlit 4s ease-in-out infinite}.hero .sky .nt rect:nth-child(3n){animation-delay:-1.3s}.hero .sky .nt rect:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes wlit{0%,100%{opacity:1}50%{opacity:.45}}
+#gold .c .gil{position:absolute;inset-inline-end:12px;top:12px;width:44px;height:44px;opacity:.6;pointer-events:none;transition:opacity .3s,transform .3s}
+#gold .c:hover .gil{opacity:.9;transform:translateY(-2px) rotate(-4deg)}
+@media(max-width:700px){#gold .c .gil{width:30px;height:30px;inset-inline-end:8px;top:10px;opacity:.55}}
+.ct td:nth-child(4){white-space:nowrap}
+.ct .fx7{display:block;width:54px;height:20px;margin:0 auto 3px;overflow:visible}
+.ct .fx7 polyline{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct .fx7.up polyline{stroke:#c0392b}.ct .fx7.dn polyline{stroke:#1e8a5a}.ct .fx7.eq polyline{stroke:#988561}
+.ct .fx7.up circle{fill:#c0392b}.ct .fx7.dn circle{fill:#1e8a5a}.ct .fx7.eq circle{fill:#988561}
+@media(max-width:420px){.ct .fx7{width:44px}}
+#res span.fdw,#res span.fdg{font-size:inherit;color:inherit}
+#res .fdw{display:inline-block;unicode-bidi:isolate}
+#res .fdg{display:inline-block;animation:fdg .42s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes fdg{0%{transform:perspective(200px) rotateX(-90deg) translateY(-30%);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+.offl:not(.ok)::before{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#0e6a59,#043a32 75%) ;box-shadow:inset 0 0 0 1.5px rgba(214,200,156,.6);-webkit-mask:none;mask:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23e9dcb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 30a7 7 0 0 1 .8-13.9A9 9 0 0 1 32 15a6.5 6.5 0 0 1 2 12.7'/%3E%3Cpath d='M18 34l-1.5 4M25 34l-1.5 4M32 32l-1.5 4' stroke='%2394c8b6'/%3E%3Cpath d='M9 9l30 30' stroke='%23d6c89c'/%3E%3C/svg%3E"),radial-gradient(circle at 30% 25%,#0e6a59,#043a32 75%);background-size:30px,cover;background-position:center;background-repeat:no-repeat;animation:offfl 3s ease-in-out infinite}
+@keyframes offfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+section>.w>h2::after,.oldc h2::after{width:132px;height:12px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cg fill='none' stroke='%23b9a779' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1 6l6-5 6 5-6 5z'/%3E%3Cpath d='M9 6l6-5 6 5-6 5z'/%3E%3Cpath d='M17 6l6-5 6 5-6 5z'/%3E%3C/g%3E%3Ccircle cx='7' cy='6' r='1.3' fill='%23b9a779'/%3E%3Ccircle cx='23' cy='6' r='1.3' fill='%23b9a779'/%3E%3Cpath d='M33 6h97' stroke='url(%23g)' stroke-width='1.6' stroke-linecap='round'/%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='33' x2='130' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23b9a779'/%3E%3Cstop offset='1' stop-color='%23b9a779' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/svg%3E") no-repeat}
+[dir=rtl] section>.w>h2::after,[dir=rtl] .oldc h2::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cg transform='matrix(-1 0 0 1 132 0)'%3E%3Cg fill='none' stroke='%23b9a779' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1 6l6-5 6 5-6 5z'/%3E%3Cpath d='M9 6l6-5 6 5-6 5z'/%3E%3Cpath d='M17 6l6-5 6 5-6 5z'/%3E%3C/g%3E%3Ccircle cx='7' cy='6' r='1.3' fill='%23b9a779'/%3E%3Ccircle cx='23' cy='6' r='1.3' fill='%23b9a779'/%3E%3Cpath d='M33 6h97' stroke='url(%23g)' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='33' x2='130' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23b9a779'/%3E%3Cstop offset='1' stop-color='%23b9a779' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/svg%3E") no-repeat}
+@media(prefers-reduced-motion:reduce){.hero .sky .nt rect,#res .fdg,.offl:not(.ok)::before{animation:none}}
+.hero .sky .mn2{display:none}@media(min-width:900px){.hero .sky .mn1{display:none}.hero .sky .mn2{display:inline}}
