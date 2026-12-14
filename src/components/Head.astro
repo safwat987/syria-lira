@@ -5,8 +5,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const m = meta[lang];
 const SITE = "https://safwat987.github.io" + BASE;
-const fontsCss =
-  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap";
 ---
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,5 +34,5 @@ const fontsCss =
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href={fontsCss} rel="stylesheet">
+<link rel="preload" href={BASE + "fonts/HayyakumAllah-Regular.woff2"} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={BASE + "fonts/HayyakumAllah-Bold.woff2"} as="font" type="font/woff2" crossorigin>
