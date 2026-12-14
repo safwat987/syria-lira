@@ -113,13 +113,14 @@ function tlineR(){const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-
  [0,3,6,9].forEach(m=>{const d="2026-"+String(m+1).padStart(2,"0")+"-01";if(fr(d)<.97)g+=`<text x="${X(d)}" y="${H-8}" text-anchor="middle">${MO[m]}</text>`});
  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g;
  $("tlist").innerHTML=ev.map((e,n)=>`<li class="${e[3]||""}"><i>${n+1}</i><div><time>${e[3]==="now"?TX.now:dd(e[0])}</time><b>${e[1]}</b>${e[4]!=null?`<span class="big">${fk(e[4])}</span><small>${unit()}${TX.per_dollar_market_small}`:`<span>${e[2]}</span>`}</div></li>`).join("")}
+const pfl=c=>c==="G21"?'<i class="fg ing pfg" aria-hidden="true">21</i>':`<i class="fg pfg fg-${c}" aria-hidden="true"></i>`;
 function posterR(){const rows=[["USD",TX.us_dollar_3,S.cur.USD],["EUR",TX.euro_4,S.cur.EUR],["TRY",TX.turkish_lira_3,S.cur.TRY],["SAR",TX.saudi_riyal_2,S.cur.SAR],["G21",TX.gold_21k_per_gram,S.gold.G21]].filter(r=>r[2]);
- $("poster").innerHTML=`${TX.div_class_pt_svg}${updLabel()}${TX.market_rate_in_new}${rows.map(r=>`<tr><td>${r[1]}</td><td>${f(+r[2][0],r[0]==="G21"?0:dg(+r[2][0]))}</td><td>${f(+r[2][1],r[0]==="G21"?0:dg(+r[2][1]))}</td></tr>`).join("")}</tbody></table>
+ $("poster").innerHTML=`${TX.div_class_pt_svg}${updLabel()}${TX.market_rate_in_new}${rows.map(r=>`<tr><td>${pfl(r[0])}${r[1].replace(/[$€₺]/g,"").trim()}</td><td>${f(+r[2][0],r[0]==="G21"?0:dg(+r[2][0]))}</td><td>${f(+r[2][1],r[0]==="G21"?0:dg(+r[2][1]))}</td></tr>`).join("")}</tbody></table>
  <div class="pf">${qrSvg()}${TX.div_b_scan_for}`}
 $("pst").onclick=()=>{posterR();$("pmod").hidden=false;document.body.classList.add("pr");$("pPr").focus()};
 $("pX").onclick=()=>{$("pmod").hidden=true;document.body.classList.remove("pr")};$("pPr").onclick=()=>window.print();
-function scrR(){if($("scrm").hidden)return;const rows=[[TX.dollar_2,S.cur.USD,2],[TX.euro_4,S.cur.EUR,2],[TX.lira_2,S.cur.TRY,3],[TX.gold_21k,S.gold.G21,0]];
- $("scG").innerHTML=rows.map(r=>`<div class="sci"><span>${r[0]}${TX.span_div_i_buy}${f(+r[1][0],r[2])}${TX.b_div_div_i}${f(+r[1][1],r[2])}</b></div></div>`).join("");
+function scrR(){if($("scrm").hidden)return;const rows=[[TX.dollar_2,S.cur.USD,2,"USD"],[TX.euro_4,S.cur.EUR,2,"EUR"],[TX.lira_2,S.cur.TRY,3,"TRY"],[TX.gold_21k,S.gold.G21,0,"G21"]];
+ $("scG").innerHTML=rows.map(r=>`<div class="sci"><span>${pfl(r[3])}${r[0].replace(/[$€₺]/g,"").trim()}${TX.span_div_i_buy}${f(+r[1][0],r[2])}${TX.b_div_div_i}${f(+r[1][1],r[2])}</b></div></div>`).join("");
  $("scU").textContent=(live?TX.live:"")+updLabel()}
 const tick=()=>{$("scClock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
 $("scr").onclick=()=>{$("scrm").hidden=false;scrR();tick();try{$("scrm").requestFullscreen&&$("scrm").requestFullscreen().catch(()=>{})}catch(e){}$("scX").focus()};
