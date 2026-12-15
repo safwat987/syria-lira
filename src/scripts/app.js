@@ -436,12 +436,6 @@ updB();
   th.forEach(t=>{const b=t.querySelector(".srt");if(!b)return;const on=b.dataset.k===key&&dir;b.classList.toggle("on",!!on);b.classList.toggle("up",on&&dir>0);t.setAttribute("aria-sort",on?(dir>0?"ascending":"descending"):"none")})};
  document.querySelector(".ct thead").addEventListener("click",e=>{const b=e.target.closest(".srt");if(!b)return;if(key!==b.dataset.k){key=b.dataset.k;dir=-1}else dir=dir===-1?1:dir===1?0:-1;if(!dir)key=null;apply(true)});
  const _r=render;render=function(){_r.apply(this,arguments);if(key)apply(false)}}}
-/* 5. skyline depth */
-{const sk=document.querySelector(".hero .sky");if(sk&&!RM){const g=sk.querySelector(":scope>g");if(g){const ps=[...g.children],back=document.createElementNS("http://www.w3.org/2000/svg","g"),front=document.createElementNS("http://www.w3.org/2000/svg","g");back.setAttribute("class","skb");front.setAttribute("class","skf");
- ps.forEach((p,i)=>(i<2?back:front).appendChild(p));g.append(back,front);
- const far=document.createElementNS("http://www.w3.org/2000/svg","g");far.setAttribute("class","skz");far.innerHTML=`<path d="M120 130 V118 a14 12 0 0 1 28 0 V130 M180 130 V110 h6 v-14 l3 -6 l3 6 v14 h6 V130 M960 130 V116 a12 10 0 0 1 24 0 V130 M1010 130 V106 h5 v-16 l3 -7 l3 7 v16 h5 V130 M1060 130 V120 H1110 V130"/>`;g.prepend(far);
- const hero=document.querySelector(".hero");let tk=0;const up=()=>{tk=0;const y=Math.min(scrollY,hero.offsetHeight);far.style.transform=`translateY(${(y*.05).toFixed(1)}px)`;back.style.transform=`translateY(${(y*.12).toFixed(1)}px)`;front.style.transform=`translateY(${(-y*.08).toFixed(1)}px) scale(${(1+y*.0004).toFixed(4)})`};
- addEventListener("scroll",()=>{if(!tk&&scrollY<1200)tk=requestAnimationFrame(up)},{passive:true});up()}}}
 /* 2. theme follows Damascus sunset when the user has not chosen */
 {const sun=d=>{const n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),rad=Math.PI/180,lat=33.51,lon=36.29,dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*rad,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
   const H=Math.acos((Math.sin(-.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad,noon=720-4*lon-eot,d0=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());return[d0+(noon-4*H)*6e4,d0+(noon+4*H)*6e4]};
