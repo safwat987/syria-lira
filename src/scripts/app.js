@@ -899,5 +899,5 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   const icons=()=>document.querySelectorAll(".hic:not(.drw)").forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.querySelectorAll("svg *").forEach(p=>p.setAttribute("pathLength","1"));h.classList.add("drw");io.observe(h)});
   const nums=()=>document.querySelectorAll("#cards .bs b,#gold .bs b,#other td b,#notes .bn2 b").forEach(b=>{if(b.dataset.bz)return;b.dataset.bz=1;const r=b.getBoundingClientRect();if(r.top<innerHeight||!r.height)return;b.classList.add("bz");io.observe(b)});
   setTimeout(()=>{icons();nums()},400);setTimeout(nums,2500);
-  const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd")}}catch(e){}}
+  const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd");setTimeout(()=>eg.classList.remove("egd"),3300)}}catch(e){}}
 }
