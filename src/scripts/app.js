@@ -420,7 +420,7 @@ updB();
  const box=document.createElement("div");box.className="cva";box.hidden=true;$("cpl").before(bt);bt.after(box);
  const LIST=["SYP","USD","EUR","TRY","SAR","AED","GBP","JOD","G21"];
  const fill=()=>{if(box.hidden)return;const a=parseFloat($("amt").value)||0,fr=$("from").value,syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);
-  box.innerHTML=`<p class="cvh">${f(a,a%1?2:0)} ${fr==="SYP"?unit():NAMES[fr][0]} ${L("بتساوي:","is worth:")}</p>`+LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<i class="fg fsy"></i>';nd=0}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
+  box.innerHTML=`<p class="cvh">${f(a,a%1?2:0)} ${fr==="SYP"?unit():NAMES[fr][0]} ${L("بتساوي:","is worth:")}</p>`+LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<svg class="fg fsy" aria-hidden="true"><use href="#fl"/></svg>';nd=old?0:2}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
    return `<div class="cvr" style="--i:${i}">${ic}<span>${nm}</span><b dir="ltr">${f(v,nd)}</b></div>`}).join("")};
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
  for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}new MutationObserver(()=>fill()).observe($("res"),{childList:true,characterData:true,subtree:true});for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
@@ -453,6 +453,25 @@ updB();
    toast.classList.remove("on");void toast.offsetWidth;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),4500)}};
  setTimeout(()=>chk(!q),q?1500:0);setInterval(()=>chk(false),60000)}
 }
+/* v69: first-visit tour */
+{const L=(a,e)=>RTL?a:e,TKY="syp-tour1",force=/[?&]tour=1/.test(location.search);let seen=false;try{seen=!!localStorage.getItem(TKY)}catch(e){}
+ if((!seen||force)&&window.self===window.top){const coarse=matchMedia("(pointer:coarse)").matches;
+  const ST=[["#hUsd",L("اكبس على أي رقم بالموقع لتنسخه، وبعدين الزقه بالواتس","Tap any number on the site to copy it")],
+   ["#tiles",L("من هون بتبدّل بين الدولار واليورو والتركي والدهب","Switch between dollar, euro, lira and gold here")],
+   ["#amt",coarse?L("اكبس عالمبلغ بتطلعلك لوحة أرقام، وتحت النتيجة فيك تشوفه بكل العملات","Tap the amount for a keypad; below the result see it in every currency"):L("اكتب المبلغ، وتحت النتيجة فيك تشوفه بكل العملات","Type an amount; below the result see it in every currency")],
+   [".ct .srt",L("اكبس هون لترتّب العملات حسب السعر أو حسب تغيّر اليوم","Tap to sort currencies by price or today's change")],
+   ["#thm",L("الموقع بيصير ليلي لحالو مع غياب الشمس بدمشق، ومن هون بتختار بإيدك","Night mode follows Damascus sunset; pick it yourself here")]];
+  const run=()=>{const steps=ST.filter(s=>{const e=document.querySelector(s[0]);return e&&e.getClientRects().length});if(!steps.length)return;
+   const ov=document.createElement("div");ov.className="tour";ov.innerHTML=`<div class="tsp"></div><div class="tbb" role="dialog" aria-live="polite"><p class="tbt"></p><div class="tbf"><span class="tdt">${steps.map(()=>"<i></i>").join("")}</span><button type="button" class="tsk">${L("تخطّي","Skip")}</button><button type="button" class="tnx"></button></div></div>`;document.body.appendChild(ov);
+   const sp=ov.querySelector(".tsp"),bb=ov.querySelector(".tbb");let i=0;
+   const end=()=>{try{localStorage.setItem(TKY,"1")}catch(e){}ov.classList.remove("on");setTimeout(()=>ov.remove(),350);removeEventListener("resize",place);removeEventListener("scroll",place)};
+   const place=()=>{const e=document.querySelector(steps[i][0]);if(!e)return;const r=e.getBoundingClientRect(),p=8;sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px`;
+    const bw=Math.min(320,innerWidth-24),below=r.bottom+p+14+150<innerHeight;bb.style.width=bw+"px";bb.style.left=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2))+"px";bb.style.top=(below?r.bottom+p+14:Math.max(12,r.top-p-14-bb.offsetHeight))+"px";bb.classList.toggle("up",!below)};
+   const go=n=>{i=n;if(i>=steps.length){end();return}const e=document.querySelector(steps[i][0]);ov.querySelector(".tbt").textContent=steps[i][1];ov.querySelectorAll(".tdt i").forEach((d,j)=>d.classList.toggle("on",j===i));ov.querySelector(".tnx").textContent=i===steps.length-1?L("يلا نبلّش","Got it"):L("التالي","Next");
+    const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-180)e.scrollIntoView({block:"center",behavior:"smooth"});bb.classList.remove("in");setTimeout(()=>{place();bb.classList.add("in")},r.top<80||r.bottom>innerHeight-180?450:60)};
+   ov.querySelector(".tnx").onclick=()=>go(i+1);ov.querySelector(".tsk").onclick=end;ov.addEventListener("click",e=>{if(e.target===ov)go(i+1)});addEventListener("keydown",function k(e){if(!ov.isConnected){removeEventListener("keydown",k);return}if(e.key==="Escape")end()});
+   addEventListener("resize",place);addEventListener("scroll",place,{passive:true});requestAnimationFrame(()=>ov.classList.add("on"));go(0)};
+  setTimeout(()=>{if(document.documentElement.classList.contains("ld"))setTimeout(run,1500);else run()},2200)}}
 }
 {/* ١ الرسم البياني بيرسم حالو */
 const chv=$("ch");let chSeen=false;
