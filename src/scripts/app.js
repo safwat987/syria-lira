@@ -398,7 +398,7 @@ updB();
  const df=document.createElementNS(NS,"defs");df.innerHTML=`<linearGradient id="lnd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9a8d"/><stop offset=".55" stop-color="#2f6f62"/><stop offset="1" stop-color="#054239"/></linearGradient>`;df.insertAdjacentHTML("beforeend",`<path id="landP" d="${land.getAttribute("d")}"/>`);mp.prepend(df);
  const ex=document.createElementNS(NS,"g");ex.setAttribute("class","mx3");ex.setAttribute("aria-hidden","true");let h=`<use href="#landP" class="msh" transform="translate(10 34)"/>`;for(let i=16;i>=1;i--)h+=`<use href="#landP" transform="translate(0 ${i*1.2})" style="--i:${i}"/>`;ex.innerHTML=h;land.before(ex);land.classList.add("l3");
  const box=mp.parentNode;box.classList.add("m3");
- const set=(x,y)=>{mp.style.setProperty("--rx",(38-y*14).toFixed(1)+"deg");mp.style.setProperty("--rz",(x*-10).toFixed(1)+"deg")};
+ const set=(x,y)=>{mp.style.setProperty("--rx",(8-y*6).toFixed(1)+"deg");mp.style.setProperty("--rz",(x*-10).toFixed(1)+"deg")};
  if(!RM){new IntersectionObserver(es=>{if(es[0].isIntersecting)box.classList.add("up")},{threshold:.3}).observe(box);
   box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});box.addEventListener("pointerleave",()=>set(0,0));
   let d=null;box.addEventListener("touchstart",e=>{const t=e.touches[0];d={x:t.clientX,y:t.clientY}},{passive:true});box.addEventListener("touchmove",e=>{if(!d)return;const t=e.touches[0];set(Math.max(-.6,Math.min(.6,(t.clientX-d.x)/250)),0)},{passive:true});box.addEventListener("touchend",()=>{d=null;set(0,0)})}else box.classList.add("up")}}

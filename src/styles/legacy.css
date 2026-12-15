@@ -1006,7 +1006,7 @@ html[data-theme=dark] .kpd{background:rgba(8,30,27,.92)}html[data-theme=dark] .k
 /* v65 3D map */
 .map.m3{perspective:1100px;perspective-origin:50% 20%}
 .m3 #map{transform-origin:50% 60%;transform:rotateX(0deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);filter:none;overflow:visible}
-.m3.up #map{transform:rotateX(var(--rx,38deg)) rotateZ(var(--rz,0deg))}
+.m3.up #map{transform:rotateX(var(--rx,8deg)) rotateZ(var(--rz,0deg))}
 .mx3 use{fill:#002e29;stroke:none}.mx3 use:nth-child(2){fill:#001d1a}.mx3 .msh{fill:rgba(0,20,18,.28);filter:blur(10px)}
 .land.l3{fill:url(#lnd3);stroke:#e5d3a1;stroke-width:2.2}
 .m3 .mc rect{filter:drop-shadow(0 6px 8px rgba(0,38,35,.28))}
