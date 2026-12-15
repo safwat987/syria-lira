@@ -1127,3 +1127,9 @@ section.alt{display:flow-root}
 @keyframes tpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tpn.on{animation:none}.mtabs .mtpill{transition:none}}
 #mclk{padding:0}
+/* v76 market tabs auto-advance progress */
+.mtabs .mtpill{overflow:hidden}
+.mtabs .mtpill::after{content:"";position:absolute;left:14%;right:14%;bottom:3px;height:2px;border-radius:2px;background:rgba(233,220,178,.85);transform:scaleX(0);transform-origin:right center}
+[dir=ltr] .mtabs .mtpill::after{transform-origin:left center}
+.mtabs.auto .mtpill::after{animation:mtprog var(--st,5.5s) linear forwards}
+@keyframes mtprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
