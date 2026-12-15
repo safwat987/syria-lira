@@ -1194,3 +1194,11 @@ svg.eg.egd{stroke:#e9dcb2;stroke-width:12;stroke-dasharray:13000;stroke-dashoffs
 .bz{filter:blur(7px);opacity:.25;transform:translateY(4px)}
 .bz.bzin{filter:none;opacity:1;transform:none;transition:filter .9s ease,opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]{animation:none}svg.eg.egd{animation:none;stroke-dashoffset:0;fill-opacity:1;stroke-width:0}.bz{filter:none;opacity:1;transform:none}.hic.drw svg *{stroke-dashoffset:0}}
+/* v81 dark mode: hero closer to the page green */
+:root[data-theme=dark] .hero{background:radial-gradient(120% 70% at 85% 0%,#03382f 0%,transparent 60%),linear-gradient(180deg,#002520,#001a17)}
+:root[data-theme=dark] .hglow .aur{opacity:.42}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:radial-gradient(120% 70% at 85% 0%,#03382f 0%,transparent 60%),linear-gradient(180deg,#002520,#001a17)}:root:not([data-theme=light]) .hglow .aur{opacity:.42}}
+:root[data-theme=dark] .hero .hglow::before{opacity:.35}:root[data-theme=dark] .hero .hglow::after{opacity:.6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .hglow::before{opacity:.35}:root:not([data-theme=light]) .hero .hglow::after{opacity:.6}}
+:root[data-theme=dark] .hero .mb{opacity:.3!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .mb{opacity:.3!important}}
