@@ -866,4 +866,12 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   tl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)sel(bs.indexOf(b))});
   tl.addEventListener("keydown",e=>{const i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");let n=-1;const fw=document.documentElement.dir==="rtl"?"ArrowLeft":"ArrowRight",bw=document.documentElement.dir==="rtl"?"ArrowRight":"ArrowLeft";
    if(e.key===fw)n=(i+1)%bs.length;else if(e.key===bw)n=(i+bs.length-1)%bs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=bs.length-1;if(n>=0){e.preventDefault();sel(n,true)}});
-  place();addEventListener("resize",()=>requestAnimationFrame(place));if(document.fonts)document.fonts.ready.then(place)}}
+  place();addEventListener("resize",()=>requestAnimationFrame(place));if(document.fonts)document.fonts.ready.then(place);
+  /* v76 auto-advance so people notice the tabs: while the section is on screen, stops for good on any interaction or after 2 rounds */
+  const sec=document.getElementById("mkt"),RMx=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(sec&&!RMx&&"IntersectionObserver" in window){let tm=0,vis=false,done=false,steps=0;const STEP=5500;
+   const stopA=()=>{done=true;clearTimeout(tm);tl.classList.remove("auto")};
+   const arm=()=>{clearTimeout(tm);if(done||!vis){tl.classList.remove("auto");return}tl.classList.remove("auto");void tl.offsetWidth;tl.style.setProperty("--st",STEP+"ms");tl.classList.add("auto");
+    tm=setTimeout(()=>{if(done||!vis)return;const i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");sel((i+1)%bs.length);steps++;if(steps>=bs.length*2)stopA();else arm()},STEP)};
+   new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==vis){vis=v;arm()}},{threshold:.55}).observe(sec);
+   sec.addEventListener("pointerdown",stopA,{passive:true});sec.addEventListener("keydown",stopA);sec.addEventListener("wheel",e=>{if(e.target.closest(".mtp svg"))stopA()},{passive:true})}}}
