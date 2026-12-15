@@ -901,9 +901,8 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   setTimeout(()=>{icons();nums()},400);setTimeout(nums,2500);
   const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd");setTimeout(()=>eg.classList.remove("egd"),3300)}}catch(e){}}
 }
-/* v82 aesthetics: footer wordmark, bottom-nav icon pop, press tilt, table cascade (result roll is CSS on the existing digit flip) */
+/* v82 aesthetics: bottom-nav icon pop, press tilt, table cascade (result roll is CSS on the existing digit flip) */
 {const D=document,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,AR=D.documentElement.lang!=="en";
- const ft=D.querySelector("footer");if(ft&&!ft.querySelector(".fwm3"))ft.insertAdjacentHTML("beforeend",`<span class="fwm3" aria-hidden="true">${AR?"ليرتنا":"Liratna"}</span>`);
  if(!RM){
   D.querySelectorAll(".bnav a").forEach(a=>{const s=a.querySelector("svg");if(!s)return;s.querySelectorAll("*").forEach(p=>p.setAttribute("pathLength","1"));a.addEventListener("click",()=>{s.classList.remove("bpop");void s.getBoundingClientRect();s.classList.add("bpop")})});
   const TS="#cards .c2,#gold .c,#tiles .tl,.shc,.sp-card";let cur=null;
