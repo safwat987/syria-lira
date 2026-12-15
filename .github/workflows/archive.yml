@@ -1,7 +1,17 @@
 name: أرشيف الأسعار اليومي
 on:
+  # GitHub's cron is often hours late or skipped, so try several times in the evening.
+  # The guard step runs the job once per evening (Damascus 19:00-03:00) and skips the rest.
   schedule:
     - cron: "0 17 * * *"   # 8 المسا بتوقيت دمشق
+    - cron: "35 17 * * *"
+    - cron: "20 18 * * *"
+    - cron: "5 19 * * *"
+    - cron: "50 19 * * *"
+    - cron: "40 20 * * *"
+    - cron: "30 21 * * *"
+    - cron: "20 22 * * *"
+    - cron: "10 23 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,33 +20,62 @@ permissions:
 jobs:
   archive:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
+      - name: مرة وحدة بالليلة
+        id: g
+        run: |
+          H=$(TZ=Asia/Damascus date +%H); D=$(TZ=Asia/Damascus date -d '-3 hours' +%F)
+          echo "day=$D" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$(cat public/data/posted.txt 2>/dev/null)" = "$D" ]; then echo "already done for $D"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$H" -ge 19 ] || [ "$H" -lt 3 ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; else echo "outside the evening window ($H)"; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.g.outputs.skip != 'true'
         with:
           python-version: "3.12"
-      - run: python scripts/archive.py
-      - run: |
+      - if: steps.g.outputs.skip != 'true'
+        run: python scripts/archive.py
+      - if: steps.g.outputs.skip != 'true'
+        run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0
           pip install -q pillow fonttools brotli
           python scripts/og.py
-      - run: |
+      - if: steps.g.outputs.skip != 'true'
+        run: |
           git config user.name "liratna-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/data/daily.csv public/og.png public/en/og.png
           git diff --cached --quiet || git commit -m "أرشيف سعر $(date -u +%F)"
           git push
       - name: نشر عالتيليغرام
+        if: steps.g.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/tg.py
       - name: الملخص الأسبوعي (الجمعة بس)
+        if: steps.g.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/tg_week.py
+      - name: علّم إنو انعمل الليلة
+        if: steps.g.outputs.skip != 'true'
+        run: |
+          git pull -q --rebase || true
+          echo "${{ steps.g.outputs.day }}" > public/data/posted.txt
+          git add public/data/posted.txt
+          git diff --cached --quiet || git commit -qm "نشر ليلة ${{ steps.g.outputs.day }}"
+          git push
+  hourly:
+    needs: archive
+    if: needs.archive.outputs.skip != 'true'
+    uses: ./.github/workflows/hourly.yml
   # commits made by this workflow don't trigger other workflows, so publish the new image and data here
   deploy:
     needs: archive
+    if: needs.archive.outputs.skip != 'true'
     uses: ./.github/workflows/deploy.yml

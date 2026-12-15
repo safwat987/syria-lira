@@ -1,8 +1,11 @@
 name: أرشيف ساعي لساعة السوق
 on:
+  # hourly.py also pulls the whole day's points (range=1d), so a late or skipped run loses nothing
   schedule:
     - cron: "7 * * * *"
+    - cron: "37 */3 * * *"
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: write
 concurrency:
@@ -29,6 +32,6 @@ jobs:
           fi
           python scripts/hourly.py ../d/hourly.csv
           cd ../d
-          git add hourly.csv
+          git add hourly.csv latest.json gold.json 2>/dev/null || git add hourly.csv
           git diff --cached --quiet || git commit -qm "سعر الساعة $(date -u +%FT%H:%M)"
           git push -q origin data
