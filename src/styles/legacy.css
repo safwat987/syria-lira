@@ -1011,3 +1011,11 @@ html[data-theme=dark] .kpd{background:rgba(8,30,27,.92)}html[data-theme=dark] .k
 .land.l3{fill:url(#lnd3);stroke:#e5d3a1;stroke-width:2.2}
 .m3 .mc rect{filter:drop-shadow(0 6px 8px rgba(0,38,35,.28))}
 html[data-theme=dark] .mx3 use{fill:#00140f}
+/* v66 live pill */
+.dyn{position:fixed;top:10px;left:50%;z-index:120;transform:translate(-50%,-70px);pointer-events:none}
+.dyn .dc{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 10px;border-radius:99px;background:linear-gradient(135deg,#054239,#002623 70%);color:#edebe0;border:1px solid rgba(229,211,161,.55);font-size:15px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,38,35,.35),0 0 0 4px rgba(185,167,121,.12),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;max-width:36px;opacity:.0}
+.dyn .dc>*{opacity:0;transition:opacity .25s .35s}
+.dyn.on{animation:dynIn .5s cubic-bezier(.3,1.4,.5,1) forwards}.dyn.on .dc{animation:dynW .7s .25s cubic-bezier(.3,1.25,.5,1) forwards}.dyn.on .dc>*{opacity:1}
+.dyn.out{animation:dynOut .5s ease forwards}.dyn.out .dc{max-width:36px;transition:max-width .3s}.dyn.out .dc>*{opacity:0;transition-delay:0s}
+@keyframes dynIn{to{transform:translate(-50%,0)}}@keyframes dynW{0%{max-width:36px;opacity:1}100%{max-width:420px;opacity:1}}@keyframes dynOut{from{transform:translate(-50%,0)}to{transform:translate(-50%,-70px)}}
+.dyn .fg{width:24px;height:24px;border-radius:50%;flex:none;background-size:cover}.dyn .dn1{font-weight:700}.dyn b{font-size:13px;padding:2px 8px;border-radius:99px}.dyn b.u{color:#ffb1ba;background:rgba(194,58,73,.28)}.dyn b.d{color:#9ff0c4;background:rgba(47,158,99,.28)}.dyn .dn2{font:700 17px "HayyakumAllah",sans-serif;background:linear-gradient(180deg,#f7e8b8,#b9a779);-webkit-background-clip:text;background-clip:text;color:transparent}.dyn .fg{box-shadow:0 0 0 2px rgba(229,211,161,.6)}
