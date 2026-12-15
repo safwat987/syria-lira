@@ -3,10 +3,9 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
-<section id="mclk" hidden><div class="w">
-  <span class="kk">{t.mc_k}</span><h2 class="mch"><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>{t.mc_h}</h2>
+<div class="tpn" id="mclk" role="tabpanel" aria-labelledby="mtb1"><h2 class="mch"><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>{t.mc_h}</h2>
   <p class="sub" id="mcS">{t.mc_s}</p>
   <div class="mcw"><svg id="mcv" viewBox="-175 -175 350 350" role="img" aria-label={t.mc_h}></svg>
   <p class="mctip" id="mcT" aria-live="polite"></p>
   <div class="mclg"><span><i style="background:var(--mc0)"></i>{t.mc_quiet}</span><span><i style="background:var(--mc1)"></i>{t.mc_mid}</span><span><i style="background:var(--mc3)"></i>{t.mc_hot}</span></div></div>
-</div></section>
+</div>

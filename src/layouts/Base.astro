@@ -31,7 +31,7 @@ const BUILD = (g.__LIRATNA_BUILD__ ??= new Date().toISOString().replace(/\D/g, "
 <slot />
 <Fragment set:html={autoUpdate.replace("__BV__", BUILD)} />
 <script is:inline>(function(){var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;if(fine)return;var V="vibrate" in navigator,lb=null;
-var SEL=".btn,.cpk,#tiles .tl,.spb,.shb,.seg button,.seg2 button,.swap,#swap,.bnav a,#other tr,summary,.srt,.cvab,#thm,.cps li,.shs .sha,.shs button";
+var SEL=".btn,.cpk,#tiles .tl,.spb,.shb,.seg button,.seg2 button,.swap,#swap,.bnav a,#other tr,summary,.srt,.cvab,#thm,.mtabs button,.cps li,.shs .sha,.shs button";
 function ios(){try{if(!lb){lb=document.createElement("label");lb.setAttribute("aria-hidden","true");lb.style.display="none";var i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;lb.appendChild(i);document.body.appendChild(lb)}lb.click()}catch(e){}}
 window.HAP=function(ms){if(V){try{navigator.vibrate(ms||8)}catch(e){}}else ios()};
 if(V)document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(SEL))HAP(8)},{passive:true});

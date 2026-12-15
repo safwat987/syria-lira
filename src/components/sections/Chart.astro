@@ -2,9 +2,14 @@
 import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
+import MarketClock from "./MarketClock.astro";
+import CityMap from "./CityMap.astro";
 ---
-<section><div class="w">
-  <span class="kk">{t.price_trend}</span><h2 id="chT">{t.us_dollar}</h2>
+<section id="mkt" class="mkt"><div class="w">
+  <span class="kk">{t.mkt_k}</span>
+  <div class="mtabs" role="tablist" aria-label={t.mkt_k}><button type="button" role="tab" id="mtb0" aria-selected="true" aria-controls="tp0">{t.mkt_t0}</button><button type="button" role="tab" id="mtb1" aria-selected="false" aria-controls="mclk" tabindex="-1">{t.mkt_t1}</button><button type="button" role="tab" id="mtb2" aria-selected="false" aria-controls="tp2" tabindex="-1">{t.mkt_t2}</button><i class="mtpill" aria-hidden="true"></i></div>
+  <div class="mtp">
+  <div class="tpn on" id="tp0" role="tabpanel" aria-labelledby="mtb0"><h2 id="chT">{t.us_dollar}</h2>
   <p class="sub" id="chS"></p>
   <div class="tools">
     <div class="chips" role="group" aria-label={t.chart_currency}>
@@ -18,5 +23,9 @@ const { t } = Astro.props;
   </div>
   <div class="chart"><svg id="ch" role="img" aria-label={t.sell_price_chart}></svg><div id="tip" class="tip" hidden></div></div>
   <p class="note" id="chN"></p>
+  </div>
+  <MarketClock t={t} />
+  <CityMap t={t} />
+  </div>
 </div></section>
 
