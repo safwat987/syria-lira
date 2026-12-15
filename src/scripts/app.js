@@ -875,3 +875,20 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
     tm=setTimeout(()=>{if(done||!vis)return;const i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");sel((i+1)%bs.length);steps++;if(steps>=bs.length*2)stopA();else arm()},STEP)};
    new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==vis){vis=v;arm()}},{threshold:.55}).observe(sec);
    sec.addEventListener("pointerdown",stopA,{passive:true});sec.addEventListener("keydown",stopA);sec.addEventListener("wheel",e=>{if(e.target.closest(".mtp svg"))stopA()},{passive:true})}}}
+/* v77 aesthetics: aurora layer, odometer on live price change, shared-element names for page transitions */
+{const D=document;const hg=D.querySelector(".hero .hglow");if(hg&&!hg.querySelector(".aur"))hg.insertAdjacentHTML("afterbegin",'<div class="aur"></div>');
+ const RMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const odo=(el,from,to)=>{if(RMo||!el)return;const ft=String(from),tt=String(to);const i=tt.lastIndexOf("."),ip=i>0?tt.slice(0,i):tt,fp=i>0?tt.slice(i):"";
+  const fi=ft.lastIndexOf("."),fip=fi>0?ft.slice(0,fi):ft,ffp=fi>0?ft.slice(fi):"";
+  const cx=document.createElement("canvas").getContext("2d"),cs=getComputedStyle(el),frE=el.querySelector(".fr"),fcs=frE?getComputedStyle(frE):cs;
+  const wOf=(ch,fr)=>{const c=fr?fcs:cs;cx.font=c.fontWeight+" "+c.fontSize+" "+c.fontFamily;return cx.measureText(ch).width+(parseFloat(c.letterSpacing)||0)};
+  const col=(newS,oldS,fr)=>{const pad=Math.max(newS.length,oldS.length),n=newS.padStart(pad," "),o=oldS.padStart(pad," ");let h="";
+   for(let k=0;k<pad;k++){const a=n[k],b=o[k];if(a===" ")continue;if(/\d/.test(a)){const s=/\d/.test(b)?+b:0;h+=`<span class="od" style="width:${wOf(a,fr).toFixed(1)}px"><span class="odr" style="--s:${s};--e:${a};--dl:${k*45}ms">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span></span>`}else h+=`<span class="odc">${a}</span>`}return h};
+  el.classList.add("odo");el.innerHTML=col(ip,fip,false)+(fp?`<span class="fr">${col(fp,ffp.padEnd(fp.length,"0"),true)}</span>`:"");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo","go");window.setBig(el,tt)},1500)};
+ window.ODO=odo;
+ const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
+  new MutationObserver(()=>{if(busy||e.classList.contains("odo"))return;const t=e.textContent,c=window.LHC&&window.LHC();
+   if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
+  const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
+  D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}

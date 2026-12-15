@@ -20,7 +20,7 @@ const lead = lang === "ar"
   : `The dollar went ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% this week, from ${fmt(usd.s!.first.v)} to ${fmt(usd.s!.last.v)} new SYP.`;
 ---
 <SubPage lang={lang} title={p.weekT} description={p.weekD} path="week/">
-<header class="sp-hero"><div class="hglow" aria-hidden="true"></div><div class="w">
+<header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
   <p class="sp-crumb"><a href={root}>{p.home}</a> · {p.week}</p>
   <h1>{p.weekH}</h1>
   <p class="sub">{p.weekSub(dayName(from, lang), dayName(to, lang))}</p>
