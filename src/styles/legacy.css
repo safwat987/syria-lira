@@ -1202,3 +1202,28 @@ svg.eg.egd{stroke:#e9dcb2;stroke-width:12;stroke-dasharray:13000;stroke-dashoffs
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .hglow::before{opacity:.35}:root:not([data-theme=light]) .hero .hglow::after{opacity:.6}}
 :root[data-theme=dark] .hero .mb{opacity:.3!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .mb{opacity:.3!important}}
+/* v82 aesthetics 1: converter result digits roll like an odometer */
+#res .fdw{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.15}
+#res .fdw .fdg{animation:fdroll .6s cubic-bezier(.2,.9,.25,1.15) var(--d) both}
+@keyframes fdroll{0%{transform:translateY(110%);filter:blur(1.5px)}100%{transform:none;filter:none}}
+/* v82 aesthetics 2: big wordmark at the bottom of the footer */
+footer .fwm3{display:block;text-align:center;font:700 clamp(84px,24vw,260px)/.9 "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;margin:18px auto 0;max-width:1100px;position:relative;z-index:1;background:linear-gradient(180deg,rgba(185,167,121,.26),rgba(185,167,121,.02) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none;overflow:hidden;white-space:nowrap}
+footer:has(.fwm3){overflow:hidden}
+/* v82 aesthetics 3: bottom nav icon pops and redraws on tap */
+.bnav a svg.bpop{animation:bpop .55s cubic-bezier(.3,1.6,.5,1)}
+.bnav a svg.bpop *{stroke-dasharray:1;animation:bdraw .6s ease-out both}
+@keyframes bpop{0%{transform:scale(1)}35%{transform:scale(.78) rotate(-8deg)}70%{transform:scale(1.18) rotate(4deg)}100%{transform:none}}
+@keyframes bdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* v82 aesthetics 4: cards tilt under the finger */
+.ptl{transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}
+.ptl.pton{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.985)!important;transition:transform .12s ease-out!important}
+/* v82 aesthetics 5: currency table rows cascade in */
+#other.cas0 tr:not(.more){opacity:0;transform:translateY(10px)}
+#other.cas1 tr:not(.more){opacity:1;transform:none;transition:opacity .5s ease calc(var(--i)*55ms),transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms)}
+#other.cas1 tr .fg{animation:fgb .6s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*55ms + 120ms) both}
+@keyframes fgb{0%{transform:scale(.4)}100%{transform:none}}
+/* v82 aesthetics 6: warm paper background in light mode */
+:root[data-theme=light] body{background:radial-gradient(140% 70% at 50% 0%,#fdfbf4 0%,transparent 60%),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(152,133,97,.14) 100%),linear-gradient(180deg,#f7f3e8,#efe9d9)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) body{background:radial-gradient(140% 70% at 50% 0%,#fdfbf4 0%,transparent 60%),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(152,133,97,.14) 100%),linear-gradient(180deg,#f7f3e8,#efe9d9)}}
+@media(prefers-reduced-motion:reduce){#res .fdw .fdg,.bnav a svg.bpop,.bnav a svg.bpop *,#other.cas1 tr .fg{animation:none}#other.cas0 tr{opacity:1!important;transform:none!important}.ptl.pton{transform:none!important}}
+footer:has(.fwm3) .fwm{display:none}
