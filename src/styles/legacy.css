@@ -1133,3 +1133,36 @@ section.alt{display:flow-root}
 [dir=ltr] .mtabs .mtpill::after{transform-origin:left center}
 .mtabs.auto .mtpill::after{animation:mtprog var(--st,5.5s) linear forwards}
 @keyframes mtprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* v77 aesthetics 1: grain */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.15 0 0 0 0 0.14 0 0 0 1.1 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+.hglow{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+/* v77 aesthetics 2: aurora */
+.hglow .aur{position:absolute;inset:-35% -25%;pointer-events:none;background:conic-gradient(from 210deg at 55% 45%,transparent 0deg,rgba(47,158,99,.34) 35deg,rgba(66,129,119,.42) 75deg,rgba(185,167,121,.26) 120deg,transparent 165deg,rgba(15,106,89,.38) 235deg,rgba(185,167,121,.14) 290deg,transparent 330deg);filter:blur(64px) saturate(135%);opacity:.75;mix-blend-mode:screen;animation:aur 38s linear infinite;will-change:transform}
+.hglow .aur::after{content:"";position:absolute;left:10%;right:10%;top:38%;height:18%;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(127,214,162,.28),rgba(233,220,178,.22),transparent);filter:blur(30px);transform:skewY(-8deg);animation:aurb 14s ease-in-out infinite alternate}
+@keyframes aur{to{transform:rotate(360deg)}}
+@keyframes aurb{from{transform:translateX(-12%) skewY(-8deg)}to{transform:translateX(12%) skewY(6deg)}}
+@media(prefers-reduced-motion:reduce){.hglow .aur,.hglow .aur::after{animation:none}}
+/* v77 aesthetics 3: odometer */
+#hUsd.odo{-webkit-text-fill-color:initial}
+#hUsd.odo{white-space:nowrap}#hUsd.odo .od{display:inline-block;text-align:center;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
+#hUsd.odo .odr{display:flex;flex-direction:column;transform:translateY(calc(var(--s) * -1em))}
+#hUsd.odo.go .odr{transform:translateY(calc(var(--e) * -1em));transition:transform 1.1s cubic-bezier(.2,1.1,.3,1) var(--dl)}
+#hUsd.odo .odr span,#hUsd.odo .odc{display:block;height:1em;line-height:1em;color:#e9dcb2;-webkit-text-fill-color:#e9dcb2;background:none}
+#hUsd.odo .odc{display:inline-block;vertical-align:top}
+#hUsd.odo .fr .od,#hUsd.odo .fr .odc{font-size:inherit}
+/* v77 aesthetics 4: liquid glass bottom nav (Chromium) */
+@media(max-width:999px){
+ html.lqg .bnav{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(0,38,35,.74);-webkit-backdrop-filter:blur(3px) saturate(190%);backdrop-filter:url(#lqg) blur(3px) saturate(190%) brightness(1.04);border:1px solid rgba(255,255,255,.22);box-shadow:inset 1.5px 1.5px 0 -0.5px rgba(255,255,255,.55),inset -1px -1px 0 -0.5px rgba(255,255,255,.25),inset 0 0 18px rgba(255,255,255,.06),0 12px 32px -6px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.12)}
+ html.lqg .bnav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 30% -20%,rgba(255,255,255,.22),transparent 55%)}
+}
+/* v77 aesthetics 5: shared-element page transitions */
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1,.4,1)}
+::view-transition-old(*):only-child,::view-transition-new(*):only-child{animation-duration:.3s}
+.sp-glass[data-cur=USD]{view-transition-name:cd-USD}.sp-glass[data-cur=EUR]{view-transition-name:cd-EUR}.sp-glass[data-cur=TRY]{view-transition-name:cd-TRY}.sp-glass[data-cur=G21]{view-transition-name:cd-G21}
+.sp-glass[data-cur=USD] [data-k=sell]{view-transition-name:px-USD}.sp-glass[data-cur=EUR] [data-k=sell]{view-transition-name:px-EUR}.sp-glass[data-cur=TRY] [data-k=sell]{view-transition-name:px-TRY}.sp-glass[data-cur=G21] [data-k=sell]{view-transition-name:px-G21}
+/* v77 aesthetics 6: layered shadows */
+:root{--lsh:0 0 0 1px rgba(185,167,121,.16),0 1px 1px rgba(0,38,35,.04),0 2px 4px rgba(0,38,35,.04),0 6px 12px -2px rgba(0,38,35,.06),0 18px 36px -12px rgba(0,38,35,.14),inset 0 1px 0 rgba(255,255,255,.85)}
+:root[data-theme=dark]{--lsh:0 0 0 1px rgba(185,167,121,.12),0 1px 2px rgba(0,0,0,.25),0 4px 10px -2px rgba(0,0,0,.25),0 18px 40px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--lsh:0 0 0 1px rgba(185,167,121,.12),0 1px 2px rgba(0,0,0,.25),0 4px 10px -2px rgba(0,0,0,.25),0 18px 40px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}}
+.rdet,.oldc,.gcal,#gold .c,#cards .c2,.ct,.shops .shc,.rc2{box-shadow:var(--lsh)!important}
+.rdet:hover,#cards .c2:hover,#gold .c:hover{box-shadow:var(--lsh),0 26px 50px -18px rgba(0,38,35,.22)!important}
