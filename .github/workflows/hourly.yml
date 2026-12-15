@@ -1,0 +1,34 @@
+name: أرشيف ساعي لساعة السوق
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hourly
+  cancel-in-progress: false
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: سجّل السعر بفرع data
+        run: |
+          git config user.name "liratna-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q origin data
+            git worktree add -B data ../d origin/data
+          else
+            git worktree add --detach ../d
+            (cd ../d && git checkout -q --orphan data && git rm -rfq .)
+          fi
+          python scripts/hourly.py ../d/hourly.csv
+          cd ../d
+          git add hourly.csv
+          git diff --cached --quiet || git commit -qm "سعر الساعة $(date -u +%FT%H:%M)"
+          git push -q origin data

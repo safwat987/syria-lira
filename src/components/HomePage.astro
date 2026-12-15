@@ -10,6 +10,8 @@ import Gold from "./sections/Gold.astro";
 import Chart from "./sections/Chart.astro";
 import CityMap from "./sections/CityMap.astro";
 import Remit from "./sections/Remit.astro";
+import Zakat from "./sections/Zakat.astro";
+import MarketClock from "./sections/MarketClock.astro";
 import Notes from "./sections/Notes.astro";
 import ManualRates from "./sections/ManualRates.astro";
 import Shops from "./sections/Shops.astro";
@@ -40,8 +42,10 @@ const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? a
 <OldPrice t={t} />
 <Gold t={t} />
 <Chart t={t} />
+<MarketClock t={t} />
 <CityMap t={t} />
 <Remit t={t} />
+<Zakat t={t} />
 <Notes t={t} />
 <ManualRates t={t} />
 <Shops t={t} />
