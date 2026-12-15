@@ -857,3 +857,13 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    const tick=n=>{if(stop){try{rec.stop()}catch(e){}return}const t=(n-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)requestAnimationFrame(tick);else rec.stop()};requestAnimationFrame(tick)};
  }}
 }
+/* v75 market tabs: chart | market clock | map in one section */
+{const tl=document.querySelector(".mtabs");
+ if(tl){const bs=[...tl.querySelectorAll("button")],pill=tl.querySelector(".mtpill"),ps=bs.map(b=>document.getElementById(b.getAttribute("aria-controls")));
+  const place=()=>{const b=bs.find(x=>x.getAttribute("aria-selected")==="true");if(b&&pill){pill.style.width=b.offsetWidth+"px";pill.style.transform=`translateX(${b.offsetLeft}px)`}};
+  const sel=(i,focus)=>{bs.forEach((b,j)=>{const on=j===i;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(ps[j])ps[j].classList.toggle("on",on)});place();const mv=ps[i]&&ps[i].querySelector("#mcv");if(mv){mv.classList.remove("in");requestAnimationFrame(()=>requestAnimationFrame(()=>mv.classList.add("in")))}if(focus)bs[i].focus();
+   dispatchEvent(new Event("resize"))};
+  tl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)sel(bs.indexOf(b))});
+  tl.addEventListener("keydown",e=>{const i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");let n=-1;const fw=document.documentElement.dir==="rtl"?"ArrowLeft":"ArrowRight",bw=document.documentElement.dir==="rtl"?"ArrowRight":"ArrowLeft";
+   if(e.key===fw)n=(i+1)%bs.length;else if(e.key===bw)n=(i+bs.length-1)%bs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=bs.length-1;if(n>=0){e.preventDefault();sel(n,true)}});
+  place();addEventListener("resize",()=>requestAnimationFrame(place));if(document.fonts)document.fonts.ready.then(place)}}

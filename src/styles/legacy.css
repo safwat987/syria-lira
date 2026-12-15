@@ -1115,3 +1115,15 @@ section.alt{display:flow-root}
 .vac button,.vac a{font:inherit;font-size:14px;font-weight:700;border-radius:99px;padding:9px 20px;border:1.5px solid #b9a779;background:transparent;color:#edebe0;text-decoration:none;cursor:pointer}
 .vac .vsh{background:linear-gradient(180deg,#d6c79b,#b9a779);color:#002623;border-color:transparent}
 .vx{position:absolute;top:-12px;inset-inline-end:-12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(237,235,224,.3);background:#054239;color:#edebe0;font-size:16px;cursor:pointer}
+/* v75 market tabs */
+.mtabs{position:relative;display:flex;gap:2px;margin:6px 0 16px;padding:4px;border-radius:99px;background:rgba(185,167,121,.13);border:1px solid rgba(185,167,121,.22);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:99px;color:var(--mut,#6b746f);cursor:pointer;white-space:nowrap;transition:color .25s}
+.mtabs button[aria-selected=true]{color:#edebe0}
+.mtabs .mtpill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:linear-gradient(150deg,#0b5a4c,#054239);box-shadow:0 4px 12px -4px rgba(0,38,35,.5),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .35s cubic-bezier(.3,1.2,.5,1),width .35s cubic-bezier(.3,1.2,.5,1)}
+.mtp{position:relative}
+.tpn:not(.on){position:absolute;top:0;left:0;right:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.tpn.on{animation:tpin .35s ease-out}
+@keyframes tpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tpn.on{animation:none}.mtabs .mtpill{transition:none}}
+#mclk{padding:0}

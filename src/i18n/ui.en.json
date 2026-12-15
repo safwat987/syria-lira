@@ -180,5 +180,9 @@
  "mc_quiet": "Quiet",
  "mc_mid": "Medium",
  "mc_hot": "Busy",
- "share_video": "Status video"
+ "share_video": "Status video",
+ "mkt_k": "Market",
+ "mkt_t0": "Chart",
+ "mkt_t1": "Market clock",
+ "mkt_t2": "Map"
 }
