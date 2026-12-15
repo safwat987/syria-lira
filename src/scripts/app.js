@@ -420,10 +420,10 @@ updB();
  const box=document.createElement("div");box.className="cva";box.hidden=true;$("cpl").before(bt);bt.after(box);
  const LIST=["SYP","USD","EUR","TRY","SAR","AED","GBP","JOD","G21"];
  const fill=()=>{if(box.hidden)return;const a=parseFloat($("amt").value)||0,fr=$("from").value,syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);
-  box.innerHTML=LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<i class="fg fsy"></i>';nd=0}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
+  box.innerHTML=`<p class="cvh">${f(a,a%1?2:0)} ${fr==="SYP"?unit():NAMES[fr][0]} ${L("بتساوي:","is worth:")}</p>`+LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<i class="fg fsy"></i>';nd=0}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
    return `<div class="cvr" style="--i:${i}">${ic}<span>${nm}</span><b dir="ltr">${f(v,nd)}</b></div>`}).join("")};
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
- for(const id of["amt","from","to"])$(id).addEventListener("input",fill);for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
+ for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}new MutationObserver(()=>fill()).observe($("res"),{childList:true,characterData:true,subtree:true});for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
  const _r=render;render=function(){_r.apply(this,arguments);fill()}}}
 /* 4. sortable currency table with FLIP */
 {const tb=$("other"),th=document.querySelectorAll(".ct thead th");if(tb&&th.length>3){let key=null,dir=0;
