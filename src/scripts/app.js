@@ -892,17 +892,12 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
-/* v80 graphics: time of day hero, gold foil, drawing icons, eagle draw, blur-in numbers */
+/* v80 graphics: drawing icons, eagle draw, blur-in numbers (rotating tile edge is CSS) */
 {const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,D=document.documentElement;
- const tod=()=>{const q=new URLSearchParams(location.search).get("tod");if(q){D.dataset.tod=q;return}const h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",hour12:false}).format(new Date())%24;D.dataset.tod=h>=5&&h<9?"dawn":h>=9&&h<16?"day":h>=16&&h<19?"dusk":"night"};tod();setInterval(tod,6e5);
- const foil=()=>document.querySelectorAll("#gold .c").forEach(c=>{if(!c.querySelector(":scope>.foil"))c.insertAdjacentHTML("afterbegin",'<span class="foil" aria-hidden="true"></span>')});foil();
- if(!RM){let tilt=null,raf=0;const upd=()=>{raf=0;document.querySelectorAll("#gold .c").forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=tilt!==null?tilt:Math.min(1,Math.max(0,(r.top+r.height/2)/innerHeight));c.style.setProperty("--fx",p.toFixed(3))})};
-  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("deviceorientation",e=>{if(e.gamma==null)return;tilt=Math.min(1,Math.max(0,(e.gamma+30)/60));if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
  if(!RM&&"IntersectionObserver"in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add(e.target.classList.contains("hic")?"on":"bzin");io.unobserve(e.target)}),{rootMargin:"0px 0px -12% 0px"});
   const icons=()=>document.querySelectorAll(".hic:not(.drw)").forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.querySelectorAll("svg *").forEach(p=>p.setAttribute("pathLength","1"));h.classList.add("drw");io.observe(h)});
   const nums=()=>document.querySelectorAll("#cards .bs b,#gold .bs b,#other td b,#notes .bn2 b").forEach(b=>{if(b.dataset.bz)return;b.dataset.bz=1;const r=b.getBoundingClientRect();if(r.top<innerHeight||!r.height)return;b.classList.add("bz");io.observe(b)});
   setTimeout(()=>{icons();nums()},400);setTimeout(nums,2500);
   const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd")}}catch(e){}}
- {const g=document.getElementById("gold");if(g)new MutationObserver(()=>{if([...g.querySelectorAll(".c")].some(c=>!c.querySelector(":scope>.foil")))foil()}).observe(g,{childList:true,subtree:true})}
 }
