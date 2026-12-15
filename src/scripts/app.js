@@ -71,7 +71,7 @@ const TK="syp-theme";
 function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
  const dark=t?t==="dark":(()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}})();
  $("thm").textContent=dark?"☀":"☾";$("thm").setAttribute("aria-pressed",dark)}
-try{setTheme(localStorage.getItem(TK))}catch(e){setTheme(null)}
+try{setTheme(localStorage.getItem(TK)||(window.SUNT&&SUNT()))}catch(e){setTheme(null)}
 $("thm").onclick=()=>{const dark=$("thm").getAttribute("aria-pressed")==="true",t=dark?"light":"dark";try{localStorage.setItem(TK,t)}catch(e){}const go=()=>setTheme(t);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else{document.documentElement.classList.add("thx");go();setTimeout(()=>document.documentElement.classList.remove("thx"),450)}};
 
 let shc="SAR";
@@ -412,6 +412,46 @@ updB();
   pl.classList.remove("on","out");void pl.offsetWidth;pl.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>{pl.classList.add("out");setTimeout(()=>pl.classList.remove("on","out"),600)},4200);try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
  const pv={};const chk=()=>{if(!live)return;const ch=[];for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(!r)continue;const n=+r[1];if(pv[c]!=null&&pv[c]!==n)ch.push([c,pv[c],n]);pv[c]=n}if(ch.length){const m=ch.find(x=>x[0]===hc)||ch[0];window.dynPill(...m)}};
  const _r=render;render=function(){_r.apply(this,arguments);chk()};chk()}
+}
+/* v67: convert-all, table sort, skyline depth, sunset theme */
+{const L=(a,e)=>RTL?a:e,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 3. convert into every currency */
+{const out=$("res")&&$("res").closest(".out");if(out){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>${L("شوف المبلغ بكل العملات","See it in every currency")}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+ const box=document.createElement("div");box.className="cva";box.hidden=true;$("cpl").before(bt);bt.after(box);
+ const LIST=["SYP","USD","EUR","TRY","SAR","AED","GBP","JOD","G21"];
+ const fill=()=>{if(box.hidden)return;const a=parseFloat($("amt").value)||0,fr=$("from").value,syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);
+  box.innerHTML=LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<i class="fg fsy"></i>';nd=0}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
+   return `<div class="cvr" style="--i:${i}">${ic}<span>${nm}</span><b dir="ltr">${f(v,nd)}</b></div>`}).join("")};
+ bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
+ for(const id of["amt","from","to"])$(id).addEventListener("input",fill);for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
+ const _r=render;render=function(){_r.apply(this,arguments);fill()}}}
+/* 4. sortable currency table with FLIP */
+{const tb=$("other"),th=document.querySelectorAll(".ct thead th");if(tb&&th.length>3){let key=null,dir=0;
+ const mk=(i,k)=>{const t=th[i];t.innerHTML=`<button type="button" class="srt" data-k="${k}">${t.textContent}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="a1" d="m8 10 4-4 4 4"/><path class="a2" d="m8 14 4 4 4-4"/></svg></button>`;t.setAttribute("aria-sort","none")};mk(2,"s");mk(3,"c");
+ const val=(tr,k)=>{const c=tr.querySelector(".shr")&&tr.querySelector(".shr").dataset.c,r=S.cur[c];return r?(k==="s"?+r[1]:+r[2]||0):0};
+ const apply=anim=>{const rows=[...tb.children];const first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top]));
+  let ord=rows.slice();if(key&&dir)ord.sort((a,b)=>(val(a,key)-val(b,key))*dir);else{const o=ORDER;ord.sort((a,b)=>o.indexOf(a.querySelector(".shr").dataset.c)-o.indexOf(b.querySelector(".shr").dataset.c))}
+  ord.forEach((r,i)=>{tb.appendChild(r);r.classList.toggle("more",i>5)});
+  if(anim&&!RM)ord.forEach(r=>{const d=first.get(r)-r.getBoundingClientRect().top;if(d&&r.animate)r.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"})});
+  th.forEach(t=>{const b=t.querySelector(".srt");if(!b)return;const on=b.dataset.k===key&&dir;b.classList.toggle("on",!!on);b.classList.toggle("up",on&&dir>0);t.setAttribute("aria-sort",on?(dir>0?"ascending":"descending"):"none")})};
+ document.querySelector(".ct thead").addEventListener("click",e=>{const b=e.target.closest(".srt");if(!b)return;if(key!==b.dataset.k){key=b.dataset.k;dir=-1}else dir=dir===-1?1:dir===1?0:-1;if(!dir)key=null;apply(true)});
+ const _r=render;render=function(){_r.apply(this,arguments);if(key)apply(false)}}}
+/* 5. skyline depth */
+{const sk=document.querySelector(".hero .sky");if(sk&&!RM){const g=sk.querySelector(":scope>g");if(g){const ps=[...g.children],back=document.createElementNS("http://www.w3.org/2000/svg","g"),front=document.createElementNS("http://www.w3.org/2000/svg","g");back.setAttribute("class","skb");front.setAttribute("class","skf");
+ ps.forEach((p,i)=>(i<2?back:front).appendChild(p));g.append(back,front);
+ const far=document.createElementNS("http://www.w3.org/2000/svg","g");far.setAttribute("class","skz");far.innerHTML=`<path d="M120 130 V118 a14 12 0 0 1 28 0 V130 M180 130 V110 h6 v-14 l3 -6 l3 6 v14 h6 V130 M960 130 V116 a12 10 0 0 1 24 0 V130 M1010 130 V106 h5 v-16 l3 -7 l3 7 v16 h5 V130 M1060 130 V120 H1110 V130"/>`;g.prepend(far);
+ const hero=document.querySelector(".hero");let tk=0;const up=()=>{tk=0;const y=Math.min(scrollY,hero.offsetHeight);far.style.transform=`translateY(${(y*.05).toFixed(1)}px)`;back.style.transform=`translateY(${(y*.12).toFixed(1)}px)`;front.style.transform=`translateY(${(-y*.08).toFixed(1)}px) scale(${(1+y*.0004).toFixed(4)})`};
+ addEventListener("scroll",()=>{if(!tk&&scrollY<1200)tk=requestAnimationFrame(up)},{passive:true});up()}}}
+/* 2. theme follows Damascus sunset when the user has not chosen */
+{const sun=d=>{const n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),rad=Math.PI/180,lat=33.51,lon=36.29,dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*rad,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const H=Math.acos((Math.sin(-.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad,noon=720-4*lon-eot,d0=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());return[d0+(noon-4*H)*6e4,d0+(noon+4*H)*6e4]};
+ const q=new URLSearchParams(location.search).get("sun");let last=null,toast=null;
+ const chk=first=>{let saved=null;try{saved=localStorage.getItem(TK)}catch(e){}if(saved)return;const now=new Date(),[r,s]=sun(now),night=q?q==="night":(now<r||now>=s),t=night?"dark":"light";if(t===last)return;const was=last;last=t;
+  const go=()=>setTheme(t);if(first||!document.startViewTransition||RM)go();else document.startViewTransition(go);
+  if(!first&&was||q){if(!toast){toast=document.createElement("div");toast.className="suntst";toast.setAttribute("role","status");document.body.appendChild(toast)}const hm=x=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(x);
+   toast.innerHTML=night?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>${L("غابت الشمس بدمشق ("+hm(s)+")، صار الموقع ليلي","Sunset in Damascus ("+hm(s)+"), night mode on")}`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>${L("طلعت الشمس بدمشق، رجع الموقع نهاري","Sunrise in Damascus, day mode on")}`;
+   toast.classList.remove("on");void toast.offsetWidth;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),4500)}};
+ setTimeout(()=>chk(!q),q?1500:0);setInterval(()=>chk(false),60000)}
 }
 }
 {/* ١ الرسم البياني بيرسم حالو */

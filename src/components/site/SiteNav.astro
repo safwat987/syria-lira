@@ -21,7 +21,7 @@ const p = P[lang];
 <script is:inline>
 (()=>{const TK="syp-theme",b=document.getElementById("thm"),r=document.documentElement;
 const set=t=>{if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");const dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;b.textContent=dark?"☀":"☾";b.setAttribute("aria-pressed",dark)};
-try{set(localStorage.getItem(TK))}catch(e){set(null)}
+try{set(localStorage.getItem(TK)||(window.SUNT&&SUNT()))}catch(e){set(null)}
 b.onclick=()=>{const cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";try{localStorage.setItem(TK,n)}catch(e){}set(n)};
 const f=()=>r.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f()})();
 </script>
