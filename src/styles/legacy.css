@@ -1040,3 +1040,4 @@ html[data-theme=dark] .cvr b{color:#e5d3a1}
 /* v67 sunset toast */
 .suntst{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,20px);opacity:0;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#054239,#002623);color:#edebe0;border:1px solid rgba(229,211,161,.5);font-size:14px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,38,35,.35);transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
 .suntst.on{opacity:1;transform:translate(-50%,0)}.suntst svg{width:18px;height:18px;fill:#e5d3a1;stroke:#e5d3a1;stroke-width:1.6;stroke-linecap:round;flex:none}
+.cva .cvh{grid-column:1/-1;margin:0 0 2px;font-size:14px;font-weight:700;color:var(--mut)}
