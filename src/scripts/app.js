@@ -755,5 +755,5 @@ sd.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)
 const ot=G("other");if(ot){ot.addEventListener("click",e=>{if(e.target.closest(".shr,a,button"))return;const tr=e.target.closest("tr"),b=tr&&tr.querySelector(".shr");if(b)open(b.dataset.c)});ot.classList.add("cxon")}
 window.openCx=open;
 /* 6. haptics */
-if("vibrate" in navigator&&!fine)document.addEventListener("pointerdown",e=>{if(e.target.closest(".btn,.cpk,#tiles .tl,.spb,.shb,.seg button,.seg2 button,.swap,.bnav a,#other tr"))try{navigator.vibrate(8)}catch(_){}},{passive:true});
+/* haptics now in Base.astro (window.HAP, Android + iOS 18) */
 }
