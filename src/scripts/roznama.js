@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),R=window.RZ;
 const TK="syp-theme";
 function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");const dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;$("thm").textContent=dark?"☀":"☾";$("thm").setAttribute("aria-pressed",dark)}
-try{setTheme(localStorage.getItem(TK))}catch(e){setTheme(null)}
+try{setTheme(localStorage.getItem(TK)||(window.SUNT&&SUNT()))}catch(e){setTheme(null)}
 $("thm").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";try{localStorage.setItem(TK,n)}catch(e){}setTheme(n)};
 const tf=new Intl.DateTimeFormat("en-GB",{timeZone:R.TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
 const hm=new Intl.DateTimeFormat("en-GB",{timeZone:R.TZ,hour:"2-digit",minute:"2-digit",hour12:false});
