@@ -892,3 +892,12 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
+/* v80 graphics: drawing icons, eagle draw, blur-in numbers (rotating tile edge is CSS) */
+{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,D=document.documentElement;
+ if(!RM&&"IntersectionObserver"in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add(e.target.classList.contains("hic")?"on":"bzin");io.unobserve(e.target)}),{rootMargin:"0px 0px -12% 0px"});
+  const icons=()=>document.querySelectorAll(".hic:not(.drw)").forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.querySelectorAll("svg *").forEach(p=>p.setAttribute("pathLength","1"));h.classList.add("drw");io.observe(h)});
+  const nums=()=>document.querySelectorAll("#cards .bs b,#gold .bs b,#other td b,#notes .bn2 b").forEach(b=>{if(b.dataset.bz)return;b.dataset.bz=1;const r=b.getBoundingClientRect();if(r.top<innerHeight||!r.height)return;b.classList.add("bz");io.observe(b)});
+  setTimeout(()=>{icons();nums()},400);setTimeout(nums,2500);
+  const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd")}}catch(e){}}
+}
