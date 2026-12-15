@@ -31,7 +31,7 @@ let old=false,mk=true,cc="USD",rg="M",hc="USD";
 const HC={USD:[TX.us_dollar_2,TX.dollar],EUR:[TX.euro_2,TX.euro_3],TRY:[TX.turkish_lira_2,TX.lira],G21:[TX.k21k_gold_gram,TX.gold_21k]};
 const val=c=>c==="G21"?S.gold.G21:S.cur[c];
 const $=id=>document.getElementById(id);
-const f=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d??2,minimumFractionDigits:0});
+const _NF={},f=(n,d)=>{d=d??2;return (_NF[d]||(_NF[d]=new Intl.NumberFormat("en-US",{maximumFractionDigits:d,minimumFractionDigits:0}))).format(n)};
 const k=n=>old?n*100:n;
 const dg=n=>{const v=Math.abs(k(n));return old||v>=1000?(v<10?2:0):(v<1?4:v<10?3:2)};
 const fk=n=>f(k(n),dg(n));
@@ -272,7 +272,10 @@ const chRO=new ResizeObserver(()=>draw());chRO.observe($("ch"));
 async function loadLive(){
   if(manual)return;
   const API="https://liraty.com/api/v1/";
-  const get=u=>{const c=new AbortController();setTimeout(()=>c.abort(),8000);return fetch(API+u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
+  const fj=(url,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
+  /* liraty first; if it fails, our own copy (saved by the hourly job on the data branch) */
+  const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/";
+  const get=u=>fj(API+u,8000).catch(()=>fj(MIR+(u.startsWith("gold")?"gold.json":"latest.json")+"?t="+Math.floor(Date.now()/6e5),8000));
   try{
     const [L,G]=await Promise.all([get("latest?city=damascus"),get("gold?city=damascus")]);
     const cur={};for(const r of L.rates||[])if(NAMES[r.code])cur[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
@@ -456,7 +459,7 @@ updB();
    [".ct .srt",L("اكبس هون لترتّب العملات حسب السعر أو حسب تغيّر اليوم","Tap to sort currencies by price or today's change")],
    ["#thm",L("الموقع بيصير ليلي لحالو مع غياب الشمس بدمشق، ومن هون بتختار بإيدك","Night mode follows Damascus sunset; pick it yourself here")]];
   const run=()=>{const steps=ST.filter(s=>{const e=document.querySelector(s[0]);return e&&e.getClientRects().length});if(!steps.length)return;
-   const ov=document.createElement("div");ov.className="tour";ov.innerHTML=`<div class="tsp"></div><div class="tbb" role="dialog" aria-live="polite"><p class="tbt"></p><div class="tbf"><span class="tdt">${steps.map(()=>"<i></i>").join("")}</span><button type="button" class="tsk">${L("تخطّي","Skip")}</button><button type="button" class="tnx"></button></div></div>`;document.body.appendChild(ov);
+   const ov=document.createElement("div");ov.className="tour";ov.innerHTML=`<div class="tsp"></div><div class="tbb" role="dialog" aria-live="polite" aria-label="${document.documentElement.lang==="en"?"Quick tour":"جولة سريعة"}"><p class="tbt"></p><div class="tbf"><span class="tdt">${steps.map(()=>"<i></i>").join("")}</span><button type="button" class="tsk">${L("تخطّي","Skip")}</button><button type="button" class="tnx"></button></div></div>`;document.body.appendChild(ov);
    const sp=ov.querySelector(".tsp"),bb=ov.querySelector(".tbb");let i=0;
    const end=()=>{try{localStorage.setItem(TKY,"1")}catch(e){}ov.classList.remove("on");setTimeout(()=>ov.remove(),350);removeEventListener("resize",place);removeEventListener("scroll",place)};
    const place=()=>{const e=document.querySelector(steps[i][0]);if(!e)return;const r=e.getBoundingClientRect(),p=8;sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px`;
@@ -700,7 +703,7 @@ if(tb){drawF();new MutationObserver(()=>drawF()).observe(tb,{childList:true});
 {
 const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e;
 /* 3. eagle draws itself on first visit */
-try{if(!localStorage.getItem("syp-eg1")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const e=document.querySelector("nav .logo .eg");if(e){e.classList.add("egd");setTimeout(()=>e.classList.remove("egd"),2600)}localStorage.setItem("syp-eg1","1")}}catch(_){}
+
 /* 4. flip USD/EUR cards */
 const cs=G("cards"),BK=[L("آخر 30 يوم","Last 30 days"),L("أعلى سعر","Highest"),L("أوطى سعر","Lowest"),L("المعدّل","Average"),L("اكبس لترجع","Tap to flip back"),L("اكبس لتشوف الشهر","Tap for the month")];
 const addBk=()=>{if(!cs)return;cs.querySelectorAll(".c2").forEach((el,i)=>{if(el.querySelector(".bk"))return;const code=i?"EUR":"USD",h=(window.LH&&window.LH()[code]||[]).slice(-30).map(p=>+p.s).filter(v=>v>0);if(h.length<3)return;
@@ -892,13 +895,12 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
-/* v80 graphics: drawing icons, eagle draw, blur-in numbers (rotating tile edge is CSS) */
+/* v80 graphics: drawing icons, eagle draw (rotating tile edge is CSS) */
 {const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,D=document.documentElement;
  if(!RM&&"IntersectionObserver"in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add(e.target.classList.contains("hic")?"on":"bzin");io.unobserve(e.target)}),{rootMargin:"0px 0px -12% 0px"});
   const icons=()=>document.querySelectorAll(".hic:not(.drw)").forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.querySelectorAll("svg *").forEach(p=>p.setAttribute("pathLength","1"));h.classList.add("drw");io.observe(h)});
-  const nums=()=>document.querySelectorAll("#cards .bs b,#gold .bs b,#other td b,#notes .bn2 b").forEach(b=>{if(b.dataset.bz)return;b.dataset.bz=1;const r=b.getBoundingClientRect();if(r.top<innerHeight||!r.height)return;b.classList.add("bz");io.observe(b)});
-  setTimeout(()=>{icons();nums()},400);setTimeout(nums,2500);
+  setTimeout(icons,400);
   const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd");setTimeout(()=>eg.classList.remove("egd"),3300)}}catch(e){}}
 }
 /* v82 aesthetics: bottom-nav icon pop, press tilt, table cascade (result roll is CSS on the existing digit flip) */
@@ -912,3 +914,5 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   const ot=D.getElementById("other");if(ot&&"IntersectionObserver"in window){const r=ot.getBoundingClientRect();if(r.top>innerHeight){const prep=()=>ot.querySelectorAll("tr").forEach((tr,i)=>tr.style.setProperty("--i",Math.min(i,12)));prep();ot.classList.add("cas0");
    const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();prep();ot.classList.add("cas1");setTimeout(()=>ot.classList.remove("cas0","cas1"),1800)},{rootMargin:"0px 0px -15% 0px"});io.observe(ot)}}
  }}
+/* v83 speed: pause hero background animations when the hero is off screen */
+{const hs=document.querySelectorAll(".hero,.sp-hero,.rzh");if("IntersectionObserver"in window&&hs.length){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("hoff",!e.isIntersecting)));hs.forEach(h=>io.observe(h))}}

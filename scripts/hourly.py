@@ -49,6 +49,15 @@ except Exception as e:  # keep going with the latest rate
     print("history failed:", e)
 
 latest = get("latest?city=damascus")
+# mirror for the site: if liraty is down, the page reads these copies from the data branch
+d = os.path.dirname(os.path.abspath(PATH))
+with open(os.path.join(d, "latest.json"), "w", encoding="utf-8") as f:
+    json.dump(latest, f, ensure_ascii=False)
+try:
+    with open(os.path.join(d, "gold.json"), "w", encoding="utf-8") as f:
+        json.dump(get("gold?city=damascus"), f, ensure_ascii=False)
+except Exception as e:
+    print("gold failed:", e)
 usd = {r["code"]: r for r in latest.get("rates", [])}["USD"]
 ts = norm(latest.get("updated_at")) or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 if ts not in rows:

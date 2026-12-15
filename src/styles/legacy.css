@@ -913,7 +913,7 @@ section>.w>h2::after,.oldc h2::after{width:132px;height:12px;border-radius:0;bac
 @media(prefers-reduced-motion:reduce){.hero .sky .nt rect,#res .fdg,.offl:not(.ok)::before{animation:none}}
 .hero .sky .mn2{display:none}@media(min-width:900px){.hero .sky .mn1{display:none}.hero .sky .mn2{display:inline}}
 /* v60: eagle draw, flip cards, market heat, night shop screen */
-nav .logo .eg.egd{stroke:currentColor;stroke-width:6;stroke-dasharray:9000;stroke-dashoffset:9000;fill-opacity:0;animation:egdr 2.2s cubic-bezier(.5,0,.3,1) forwards}
+
 @keyframes egdr{70%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}}
 #cards .c2{position:relative;cursor:pointer}
 #cards .c2 .bk{display:none}
@@ -1190,10 +1190,7 @@ body{position:relative;z-index:0}
 svg.eg.egd{stroke:#e9dcb2;stroke-width:12;stroke-dasharray:13000;stroke-dashoffset:13000;fill-opacity:0;animation:egdr 2.2s cubic-bezier(.5,0,.3,1) forwards,egfl .9s 1.7s ease forwards}
 @keyframes egdr{to{stroke-dashoffset:0}}
 @keyframes egfl{to{fill-opacity:1;stroke-width:0}}
-/* v80 graphics 6: numbers come out of a blur */
-.bz{filter:blur(7px);opacity:.25;transform:translateY(4px)}
-.bz.bzin{filter:none;opacity:1;transform:none;transition:filter .9s ease,opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]{animation:none}svg.eg.egd{animation:none;stroke-dashoffset:0;fill-opacity:1;stroke-width:0}.bz{filter:none;opacity:1;transform:none}.hic.drw svg *{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]{animation:none}svg.eg.egd{animation:none;stroke-dashoffset:0;fill-opacity:1;stroke-width:0}.hic.drw svg *{stroke-dashoffset:0}}
 /* v81 dark mode: hero closer to the page green */
 :root[data-theme=dark] .hero{background:radial-gradient(120% 70% at 85% 0%,#03382f 0%,transparent 60%),linear-gradient(180deg,#002520,#001a17)}
 :root[data-theme=dark] .hglow .aur{opacity:.42}
@@ -1223,3 +1220,11 @@ svg.eg.egd{stroke:#e9dcb2;stroke-width:12;stroke-dasharray:13000;stroke-dashoffs
 :root[data-theme=light] body{background:radial-gradient(140% 70% at 50% 0%,#fdfbf4 0%,transparent 60%),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(152,133,97,.14) 100%),linear-gradient(180deg,#f7f3e8,#efe9d9)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) body{background:radial-gradient(140% 70% at 50% 0%,#fdfbf4 0%,transparent 60%),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(152,133,97,.14) 100%),linear-gradient(180deg,#f7f3e8,#efe9d9)}}
 @media(prefers-reduced-motion:reduce){#res .fdw .fdg,.bnav a svg.bpop,.bnav a svg.bpop *,#other.cas1 tr .fg{animation:none}#other.cas0 tr{opacity:1!important;transform:none!important}.ptl.pton{transform:none!important}}
+
+/* v83 speed: skip rendering of far-down sections until they are near the screen */
+main>section.rv:not(:first-child):not(#mkt){content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* v83 a11y: bigger tap area for small text buttons without changing their look */
+.lnk,.ct .srt{position:relative}
+.lnk::before,.ct .srt::before{content:"";position:absolute;inset:-10px -6px}
+/* v83 speed: hero background animations pause while the hero is off screen */
+.hoff .aur,.hoff .aur::after,.hoff .mb,.hoff.hglow::before,.hoff.hglow::after,.hoff .hglow::before,.hoff .hglow::after{animation-play-state:paused!important}

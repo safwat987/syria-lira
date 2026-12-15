@@ -3,7 +3,7 @@ import type { RZ } from "../../i18n/rz";
 interface Props { t: RZ }
 const { t } = Astro.props;
 ---
-<header class="rzh"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
+<header class="rzh"><h1 class="vh">{t.page_h1}</h1><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
   <div>
     <p class="kick" style="margin:0 0 10px;color:#c9c3ad">{t.time_in_damascus}</p>
     <div class="clk" id="clk">--:--<small id="sec"></small></div>
