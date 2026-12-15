@@ -1,0 +1,17 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+const money: [string, string, number][] = [["zSyp", t.zk_syp, 0], ["zUsd", t.zk_usd, 0], ["zEur", t.zk_eur, 0], ["zTry", t.zk_try, 0]];
+const gold: [string, string, number][] = [["zG21", t.zk_g21, 0], ["zG18", t.zk_g18, 0], ["zG24", t.zk_g24, 0], ["zGlr", t.zk_glr, 0]];
+---
+<section id="zakat" style="padding-top:0"><div class="w"><details class="rdet zk"><summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><span class="sx"><b>{t.zk_t}</b><small>{t.zk_s}</small></span></summary>
+<div class="zkb">
+ <h3>{t.zk_money}</h3>
+ <div class="zkg">{money.map(([id, l, v]) => <label class="zf"><span>{l}</span><input id={id} type="number" inputmode="decimal" min="0" value={v} /></label>)}</div>
+ <h3>{t.zk_gold}</h3>
+ <div class="zkg">{gold.map(([id, l, v]) => <label class="zf"><span>{l}</span><input id={id} type="number" inputmode="decimal" min="0" step="0.1" value={v} /></label>)}</div>
+ <div class="zkm"><div class="zkt"><span id="zTot"></span><span id="zNis"></span></div><div class="zkbar"><i id="zBar"></i></div></div>
+ <div class="zkr" id="zRes" aria-live="polite"></div>
+ <p class="note">{t.zk_note}</p>
+</div></details></div></section>

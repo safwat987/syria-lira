@@ -608,7 +608,7 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
  /* ٤ أيقونات العناوين */
  const P=(d)=>`<span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
  const IC=['<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>','<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>','<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>','<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>','<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>','<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>','<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>','<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>','<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>'];
- const hs=[...D.querySelectorAll("h2")].filter(h=>!h.closest(".modal,#imod,#smod,dialog"));
+ const hs=[...D.querySelectorAll("h2")].filter(h=>!h.closest(".modal,#imod,#smod,dialog,#mclk"));
  hs.slice(0,IC.length).forEach((h,i)=>{if(h.querySelector(".hic")||h.closest(".shops,.shc"))return;h.insertAdjacentHTML("afterbegin",P(IC[i]));h.classList.add("hih")});
  /* ٥ لمعة الدهب */
  const gs=D.getElementById("gold");if(gs&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){gs.classList.add("shn");o.disconnect()}},{threshold:.3}).observe(gs);
@@ -756,4 +756,104 @@ const ot=G("other");if(ot){ot.addEventListener("click",e=>{if(e.target.closest("
 window.openCx=open;
 /* 6. haptics */
 /* haptics now in Base.astro (window.HAP, Android + iOS 18) */
+}
+/* v74 zakat calculator, market activity clock, animated status video */
+{const D=document,G=id=>D.getElementById(id),RT=D.documentElement.dir==="rtl",L=(a,e)=>RT?a:e,S=()=>window.LS&&window.LS()||{};
+const n2=(v,d=0)=>(+v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),sl=(o,c)=>o&&o[c]&&+o[c][1]||0,by=(o,c)=>o&&o[c]&&+o[c][0]||0;
+const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(onLive.t);onLive.t=setTimeout(fn,400)}).observe(h,{childList:true,characterData:true,subtree:true})};
+/* zakat */
+{const ids=["zSyp","zUsd","zEur","zTry","zG21","zG18","zG24","zGlr"];
+ if(G("zRes")){const nv=id=>Math.max(0,parseFloat(G(id).value)||0);
+  try{const sv=JSON.parse(localStorage.getItem("syp-zk1")||"null");if(sv)ids.forEach(i=>{if(sv[i]!=null&&sv[i]!=="")G(i).value=sv[i]})}catch(e){}
+  const zk=()=>{const s=S(),c=s.cur||{},g=s.gold||{},g24=sl(g,"G24"),g21=sl(g,"G21"),usd=sl(c,"USD");if(!g24||!usd||!g21)return;
+   const t=nv("zSyp")+nv("zUsd")*usd+nv("zEur")*sl(c,"EUR")+nv("zTry")*sl(c,"TRY")+nv("zG21")*g21+nv("zG18")*sl(g,"G18")+nv("zG24")*g24+nv("zGlr")*8*g21;
+   const nis=85*g24,ok=t>=nis&&t>0,u=L(" ل.س"," SYP");
+   G("zTot").textContent=L("مجموع مالك: ","Your total: ")+n2(t)+u;G("zNis").textContent=L("النصاب: ","Nisab: ")+n2(nis)+u;
+   const b=G("zBar");b.style.width=Math.min(100,t/nis*100)+"%";b.classList.toggle("ok",ok);
+   const r=G("zRes");
+   if(ok){const z=t*.025;r.innerHTML=`<small>${L("زكاتك هالسنة","Your zakat this year")}</small><div class="zbig">${n2(z)}<span>${u}</span></div><div class="zsub">${L("يعني تقريباً ","About ")}${n2(z/usd,2)}${L(" دولار"," USD")} · ${n2(z/g21,2)} ${L("غرام عيار 21","g of 21K gold")}</div>`}
+   else r.innerHTML=`<small>${L("ما عليك زكاة هالسنة","No zakat due this year")}</small><div class="zbig zsm">${L("ناقصك ","Short by ")}${n2(nis-t)}<span>${u}</span></div><div class="zsub">${L("لتوصل للنصاب، يعني تقريباً ","to reach the nisab, about ")}${n2((nis-t)/usd)}${L(" دولار"," USD")}</div>`;
+   try{const o={};ids.forEach(i=>o[i]=G(i).value);localStorage.setItem("syp-zk1",JSON.stringify(o))}catch(e){}};
+  ids.forEach(i=>G(i).addEventListener("input",zk));zk();onLive(zk)}}
+/* market activity clock */
+{const sec=G("mclk"),sv=G("mcv");
+ if(sec&&sv){const hf=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",hourCycle:"h23"}),df=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"});
+  const pt=(r,a)=>[+(r*Math.sin(a)).toFixed(2),+(-r*Math.cos(a)).toFixed(2)],hh=h=>String(h).padStart(2,"0")+":00";
+  const part=h=>RT?(h<5?"بالليل":h<12?"الصبح":h<15?"الضهر":h<18?"العصر":"المسا"):(h<5?"at night":h<12?"in the morning":h<17?"in the afternoon":"in the evening");
+  const drawC=(A,nd)=>{const ready=nd>=3,mx=Math.max(...A,1e-9),now=+hf.format(new Date());
+   const col=v=>{if(!ready)return "var(--mcq)";const t=v/mx;return t<.25?"var(--mc0)":t<.55?"var(--mc1)":t<.8?"var(--mc2)":"var(--mc3)"};
+   let g=`<circle class="mco" r="152"/><circle class="mcc" r="58"/>`;
+   A.forEach((v,h)=>{const a0=h/24*2*Math.PI+.022,a1=(h+1)/24*2*Math.PI-.022,r0=64,r1=ready?64+14+(v/mx)*72:64+14+(h%3)*4;
+    const [x0,y0]=pt(r0,a0),[x1,y1]=pt(r1,a0),[x2,y2]=pt(r1,a1),[x3,y3]=pt(r0,a1);
+    g+=`<path class="mcs${h===now?" now":""}" data-h="${h}" style="--d:${h*25}ms" d="M${x0},${y0}L${x1},${y1}A${r1},${r1} 0 0 1 ${x2},${y2}L${x3},${y3}A${r0},${r0} 0 0 0 ${x0},${y0}Z" fill="${col(v)}"/>`});
+   for(const h of [0,6,12,18]){const [x,y]=pt(164,h/24*2*Math.PI);g+=`<text class="mcl" x="${x}" y="${y+4}" text-anchor="middle">${hh(h)}</text>`}
+   if(ready){const top=A.indexOf(Math.max(...A));g+=`<text class="mck" y="-15" text-anchor="middle">${L("أنشط ساعة","Busiest hour")}</text><text class="mcn" y="9" text-anchor="middle" direction="ltr">${hh(top)}</text><text class="mck" y="28" text-anchor="middle">${part(top)}</text>`}
+   else g+=`<text class="mck" y="-4" text-anchor="middle">${L("عم نجمع","Collecting")}</text><text class="mck" y="14" text-anchor="middle">${L("الأسعار","data")}</text>`;
+   sv.innerHTML=g;
+   const tip=G("mcT"),show=h=>{tip.innerHTML=`<span dir="ltr">${hh(h)} – ${hh((h+1)%24)}</span> · `+(ready?L("متوسط الحركة ","average move ")+n2(A[h],2)+L(" ل.س"," SYP"):L("لسا ما في بيانات كافية","not enough data yet"))+(h===now?L(" · هلق"," · now"):"")};
+   tip.textContent=ready?L("مرّق أو اكبس على أي ساعة","Hover or tap an hour"):L(`عم نسجّل السعر كل ساعة، والساعة بتصير جاهزة بعد كم يوم (جمعنا ${nd} من 3 أيام).`,`We record the rate every hour; the clock is ready after a few days (${nd} of 3 days so far).`);
+   sv.querySelectorAll(".mcs").forEach(p=>{p.addEventListener("mouseenter",()=>show(+p.dataset.h));p.addEventListener("click",()=>show(+p.dataset.h))});
+   if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sv.classList.add("in");io.disconnect()}},{threshold:.3});io.observe(sv)}else sv.classList.add("in")};
+  fetch("https://raw.githubusercontent.com/safwat987/syria-lira/data/hourly.csv",{cache:"no-cache"}).then(r=>r.ok?r.text():"").catch(()=>"").then(tx=>{
+   const rows=(tx||"").trim().split("\n").slice(1).map(l=>l.split(",")).map(a=>({t:Date.parse(a[0]),s:+a[2]})).filter(p=>p.t&&p.s>0).sort((a,b)=>a.t-b.t);
+   const sum=Array(24).fill(0),days=new Set();
+   for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i];if(b.t===a.t||b.t-a.t>3*36e5)continue;const d=new Date(b.t);sum[+hf.format(d)]+=Math.abs(b.s-a.s);days.add(df.format(d))}
+   for(const p of rows)days.add(df.format(new Date(p.t)));
+   const nd=days.size;sec.hidden=false;drawC(sum.map(v=>v/Math.max(1,nd)),nd)})}}
+/* animated status video */
+{const vb=G("vid");
+ if(vb&&window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream){vb.hidden=false;
+  const W=720,H=1280,ez=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3),bk=t=>{t=Math.min(1,Math.max(0,t));const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  const FF='HayyakumAllah,"IBM Plex Sans Arabic",sans-serif',base=(D.querySelector('link[rel="manifest"]')||{}).href||location.href;
+  const MOA=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],DYA=["الأحد","الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت"];
+  const dateStr=()=>{const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+   const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);return RT?DYA[wd]+" "+(+p.day)+" "+MOA[+p.month-1]+" "+p.year:new Date().toLocaleDateString("en-GB",{timeZone:"Asia/Damascus",weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+  const rr=(x,y,w,h,r,c)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  let busy=false;
+  vb.onclick=async()=>{if(busy)return;busy=true;const shd=G("shd");if(shd)shd.click();
+   const s=S(),c=s.cur||{},g=s.gold||{};if(!sl(c,"USD")){busy=false;return}
+   const md=D.createElement("div");md.className="vmod";md.setAttribute("role","dialog");md.setAttribute("aria-modal","true");
+   md.innerHTML=`<div class="vbox"><button class="vx" aria-label="${L("سكّر","Close")}">✕</button><canvas width="${W}" height="${H}"></canvas><p class="vst">${L("عم نجهّز الفيديو…","Making the video…")}</p><div class="vac" hidden></div></div>`;
+   D.body.append(md);requestAnimationFrame(()=>md.classList.add("on"));
+   let url="",stop=false;const close=()=>{stop=true;md.classList.remove("on");setTimeout(()=>{md.remove();if(url)URL.revokeObjectURL(url)},300);busy=false};
+   md.querySelector(".vx").onclick=close;md.addEventListener("click",e=>{if(e.target===md)close()});
+   const cv=md.querySelector("canvas"),x=cv.getContext("2d");
+   try{await Promise.all([D.fonts.load("700 60px HayyakumAllah"),D.fonts.load("400 30px HayyakumAllah")])}catch(e){}
+   const eg=new Image();eg.src=new URL("assets/og-eagle.png",base).href;await new Promise(r=>{eg.onload=eg.onerror=r});
+   const usd=sl(c,"USD"),ub=by(c,"USD"),ch=c.USD&&+c.USD[2]||0,ds=dateStr();
+   const rows=[["EUR",L("اليورو","Euro"),2],["TRY",L("التركي","Turkish lira"),3],["G21",L("غرام 21","21K gram"),0]].map(([k,n,d])=>{const o=k==="G21"?g:c;return [n,by(o,k),sl(o,k),d]}).filter(r=>r[2]);
+   const T=(tx,X,Y,font,fill,al,dir)=>{x.font=font;x.fillStyle=fill;x.textAlign=al||"center";x.direction=dir||(RT?"rtl":"ltr");x.fillText(tx,X,Y)};
+   const frame=t=>{x.save();x.globalAlpha=1;
+    let bg=x.createRadialGradient(W/2,H*.28,20,W/2,H*.28,H*.75);bg.addColorStop(0,"#0f6a59");bg.addColorStop(.4,"#054239");bg.addColorStop(1,"#002623");x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const a=k=>Math.min(1,Math.max(0,k));
+    let p=bk((t-.1)/.8);if(eg.naturalWidth&&t>.1){const ew=300,eh=ew*eg.naturalHeight/eg.naturalWidth;x.globalAlpha=a((t-.1)/.5);x.drawImage(eg,W/2-ew*(.9+.1*p)/2,70-24*(1-p),ew*(.9+.1*p),eh*(.9+.1*p))}
+    x.globalAlpha=a((t-.5)/.5);T(L("ليرتنا","Liratna"),W/2,355,"700 34px "+FF,"#b9a779");
+    x.globalAlpha=a((t-.65)/.5);T(ds,W/2,400,"400 24px "+FF,"#c9c3ad");
+    x.globalAlpha=a((t-.9)/.5);T(L("الدولار اليوم · مبيع","US dollar today · sell"),W/2,490-14*(1-ez((t-.9)/.5)),"400 32px "+FF,"#dcd6c2");
+    if(t>1.05){const q=ez((t-1.05)/1),sc=.6+.4*bk((t-1.05)/.7);x.globalAlpha=a((t-1.05)/.3);x.save();x.translate(W/2,600);x.scale(sc,sc);
+     const gr=x.createLinearGradient(0,-110,0,10);gr.addColorStop(0,"#fff7dc");gr.addColorStop(.45,"#e2d4a6");gr.addColorStop(1,"#b9a779");T(n2(usd*q,2),0,0,"700 150px "+FF,gr,"center","ltr");x.restore()}
+    x.globalAlpha=a((t-2.1)/.5);if(ub)T(L("شراء ","Buy ")+n2(ub,2),W/2,665,"400 28px "+FF,"#c9c3ad");
+    if(ch){x.globalAlpha=a((t-2.3)/.5);const up=ch>0,tx=(up?"▲ ":"▼ ")+n2(Math.abs(ch),1)+"% "+L("عن مبارح","vs yesterday");x.font="400 24px "+FF;const w=x.measureText(tx).width+40;
+     rr(W/2-w/2,690,w,44,22,x);x.fillStyle=up?"rgba(206,17,38,.18)":"rgba(47,158,99,.2)";x.fill();x.strokeStyle=up?"rgba(255,140,150,.45)":"rgba(127,214,162,.4)";x.lineWidth=2;x.stroke();T(tx,W/2,720,"400 24px "+FF,up?"#ffb3ba":"#7fd6a2")}
+    rows.forEach((r,i)=>{const st=2.6+i*.25,q=bk((t-st)/.55);if(t<st)return;x.globalAlpha=a((t-st)/.3);const y=785+i*112,dx=(RT?-1:1)*-60*(1-q);
+     rr(56+dx,y,W-112,94,26,x);x.fillStyle="rgba(237,235,224,.08)";x.fill();x.strokeStyle="rgba(237,235,224,.16)";x.lineWidth=2;x.stroke();
+     T(r[0],RT?W-90+dx:90+dx,y+58,"700 32px "+FF,"#edebe0",RT?"right":"left");
+     T((r[1]?L("شراء ","Buy ")+n2(r[1],r[3])+"  ·  ":"")+L("مبيع ","Sell ")+n2(r[2],r[3]),RT?90+dx:W-90+dx,y+58,"400 27px "+FF,"#dcd6c2",RT?"left":"right")});
+    if(t>3.6){const q=ez((t-3.6)/.6),y=H-110*q;x.globalAlpha=1;x.fillStyle="#054239";x.fillRect(0,y,W,110);x.fillStyle="#b9a779";x.fillRect(0,y,W,3);
+     T(L("ليرتنا","Liratna")+" · safwat987.github.io/syria-lira",W/2,y+66,"400 27px "+FF,"#edebe0")}
+    if(t>4.2&&t<5.4){const q=(t-4.2)/1.2,sx=-W+q*W*2.4;x.globalAlpha=1;const sh=x.createLinearGradient(sx,0,sx+W*.6,H*.3);sh.addColorStop(0,"rgba(255,255,255,0)");sh.addColorStop(.5,"rgba(255,255,255,.14)");sh.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sh;x.fillRect(0,0,W,H)}
+    x.restore()};
+   const mt=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+   const st=cv.captureStream(30),rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:5e6}:{videoBitsPerSecond:5e6}),ck=[];
+   rec.ondataavailable=e=>{if(e.data&&e.data.size)ck.push(e.data)};
+   rec.onstop=()=>{if(stop)return;const ty=(rec.mimeType||mt||"video/webm").split(";")[0],ext=ty.includes("mp4")?"mp4":"webm",blob=new Blob(ck,{type:ty});url=URL.createObjectURL(blob);
+    const nm="liratna-"+new Date().toISOString().slice(0,10)+"."+ext,file=new File([blob],nm,{type:ty});
+    md.querySelector(".vst").textContent=L("الفيديو جاهز","Your video is ready");const ac=md.querySelector(".vac");ac.hidden=false;
+    const cs=navigator.canShare&&navigator.canShare({files:[file]});
+    ac.innerHTML=(cs?`<button class="vsh">${L("شارك","Share")}</button>`:"")+`<a class="vdl${cs?"":" vsh"}" href="${url}" download="${nm}">${L("نزّل الفيديو","Download")}</a>`;
+    const b=ac.querySelector("button.vsh");if(b)b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});
+    let t1=performance.now();const loop=n=>{if(stop||!D.body.contains(md))return;frame(((n-t1)/1000)%7.5);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+   frame(0);rec.start(200);const t0=performance.now(),DUR=6.2;
+   const tick=n=>{if(stop){try{rec.stop()}catch(e){}return}const t=(n-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)requestAnimationFrame(tick);else rec.stop()};requestAnimationFrame(tick)};
+ }}
 }
