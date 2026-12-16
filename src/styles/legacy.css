@@ -1242,3 +1242,11 @@ main>section.rv:not(:first-child):not(#mkt){content-visibility:auto;contain-intr
  .scf{font-size:min(1.5vw,2.4vh)}
  .scf .qr{width:min(8vw,11vh)}
 }
+
+/* v85 banknote motifs */
+.note2.bn2 .nwm{width:34%}
+.note2.bn2 .nwm svg.nmt{width:96%;height:96%;opacity:.62;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.note2.bn2 .nwm{top:auto;bottom:10px;transform:none;aspect-ratio:1/1;width:30%}
+.note2.bn2 .nwm{top:29%;bottom:auto;height:52%;width:auto;aspect-ratio:1/1;inset-inline-end:16px}
+.note2.bn2 .nb{max-width:70%}.note2.bn2 .m{font-size:12px;line-height:1.35}
+.note2.bn2 .nwm{height:46%;top:30%}
