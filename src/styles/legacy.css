@@ -1242,3 +1242,32 @@ main>section.rv:not(:first-child):not(#mkt){content-visibility:auto;contain-intr
  .scf{font-size:min(1.5vw,2.4vh)}
  .scf .qr{width:min(8vw,11vh)}
 }
+
+/* v85 banknote motifs */
+.note2.bn2 .nwm{width:34%}
+.note2.bn2 .nwm svg.nmt{width:96%;height:96%;opacity:.62;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.note2.bn2 .nwm{top:auto;bottom:10px;transform:none;aspect-ratio:1/1;width:30%}
+.note2.bn2 .nwm{top:29%;bottom:auto;height:52%;width:auto;aspect-ratio:1/1;inset-inline-end:16px}
+.note2.bn2 .nb{max-width:70%}.note2.bn2 .m{font-size:12px;line-height:1.35}
+.note2.bn2 .nwm{height:46%;top:30%}
+/* v85 graphics: chart pulse, compact nav, curved bands, wheat sprigs, hero reflection */
+#ch .pulse{pointer-events:none;opacity:0;transition:opacity .35s}
+#ch .pulse.on{opacity:1}
+@media(min-width:1000px){
+nav:not(.bnav) .w{transition:padding .35s ease}
+nav:not(.bnav) .logo{transition:font-size .35s ease}
+nav:not(.bnav) .logo .eg{transition:transform .35s ease;transform-origin:center}
+.glsc nav:not(.bnav) .w{padding-block:5px}
+.glsc nav:not(.bnav) .logo{font-size:18px}
+.glsc nav:not(.bnav) .logo .eg{transform:scale(.84)}
+}
+section.alt{background:none;position:relative;isolation:isolate}
+section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;background:light-dark(rgba(185,167,121,.1),rgba(237,235,224,.035));border-radius:50% 50% 50% 50%/clamp(22px,4vw,52px)}
+.wsp{position:absolute;pointer-events:none;width:clamp(84px,14vw,130px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;z-index:-1}
+.goldb,.conv{isolation:isolate}
+.goldb>.wsp{color:#d6c89c;opacity:.2;top:56px;inset-inline-end:6px}
+.conv>.wsp{color:#b9a779;opacity:.26;top:12px;inset-inline-end:8px}
+:root[data-theme=dark] .conv>.wsp{color:#d6c89c;opacity:.16}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .conv>.wsp{color:#d6c89c;opacity:.16}}
+html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transparent 58%,rgba(0,0,0,.2))}
+@media(prefers-reduced-motion:reduce){#ch .pulse{display:none}}
