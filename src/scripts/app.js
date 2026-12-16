@@ -917,3 +917,23 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
  }}
 /* v83 speed: pause hero background animations when the hero is off screen */
 {const hs=document.querySelectorAll(".hero,.sp-hero,.rzh");if("IntersectionObserver"in window&&hs.length){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("hoff",!e.isIntersecting)));hs.forEach(h=>io.observe(h))}}
+/* v85 graphics */
+(function(){
+const NS="http://www.w3.org/2000/svg";
+// wheat sprig
+const sp='<path d="M50 96V20"/>'+[30,40,50,60,70].map(y=>`<path d="M50 ${y}c-7-1-11-7-11-13 7 1 11 7 11 13zM50 ${y}c7-1 11-7 11-13-7 1-11 7-11 13z"/>`).join("")+'<path d="M50 20V6M44 22l-5-13M56 22l5-13"/>';
+const addSp=el=>{if(!el||el.querySelector(":scope>.wsp"))return;const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 100 100");s.setAttribute("class","wsp");s.setAttribute("aria-hidden","true");s.innerHTML=sp;el.prepend(s)};
+addSp(document.getElementById("goldsec"));addSp(document.querySelector(".conv"));
+// curved bands
+const crv=()=>document.querySelectorAll("section.alt").forEach(s=>{if(!s.querySelector(":scope>.crv")){const i=document.createElement("i");i.className="crv";i.setAttribute("aria-hidden","true");s.prepend(i)}});
+crv();setTimeout(crv,1500);setTimeout(crv,4000);
+// chart light pulse
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const ch=document.getElementById("ch");if(!ch)return;let vis=false,busy=false;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.3}).observe(ch);
+function run(){if(!vis||busy||document.hidden)return;const ln=ch.querySelector(".cln");if(!ln||!ln.getTotalLength)return;let L;try{L=ln.getTotalLength()}catch(e){return}if(!L)return;
+busy=true;let g=ch.querySelector(".pulse");if(!g){g=document.createElementNS(NS,"g");g.setAttribute("class","pulse");g.innerHTML='<circle r="12" fill="#b9a779" opacity=".22"/><circle r="6" fill="#d6c89c" opacity=".6"/><circle r="3" fill="#fff" stroke="#988561" stroke-width="1"/>';ch.append(g)}
+const t0=performance.now(),D=1700;g.classList.add("on");
+(function step(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;let p;try{p=ln.getPointAtLength(e*L)}catch(x){busy=false;return}g.setAttribute("transform",`translate(${p.x},${p.y})`);if(k<1)requestAnimationFrame(step);else{g.classList.remove("on");busy=false}})(t0)}
+setTimeout(run,2500);setInterval(run,6500);
+})();
