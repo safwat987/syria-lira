@@ -1263,11 +1263,6 @@ nav:not(.bnav) .logo .eg{transition:transform .35s ease;transform-origin:center}
 }
 section.alt{background:none;position:relative;isolation:isolate}
 section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;background:light-dark(rgba(185,167,121,.1),rgba(237,235,224,.035));border-radius:50% 50% 50% 50%/clamp(22px,4vw,52px)}
-.wsp{position:absolute;pointer-events:none;width:clamp(84px,14vw,130px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;z-index:-1}
 .goldb,.conv{isolation:isolate}
-.goldb>.wsp{color:#d6c89c;opacity:.2;top:56px;inset-inline-end:6px}
-.conv>.wsp{color:#b9a779;opacity:.26;top:12px;inset-inline-end:8px}
-:root[data-theme=dark] .conv>.wsp{color:#d6c89c;opacity:.16}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .conv>.wsp{color:#d6c89c;opacity:.16}}
 html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transparent 58%,rgba(0,0,0,.2))}
 @media(prefers-reduced-motion:reduce){#ch .pulse{display:none}}

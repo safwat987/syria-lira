@@ -920,10 +920,6 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
 /* v85 graphics */
 (function(){
 const NS="http://www.w3.org/2000/svg";
-// wheat sprig
-const sp='<path d="M50 96V20"/>'+[30,40,50,60,70].map(y=>`<path d="M50 ${y}c-7-1-11-7-11-13 7 1 11 7 11 13zM50 ${y}c7-1 11-7 11-13-7 1-11 7-11 13z"/>`).join("")+'<path d="M50 20V6M44 22l-5-13M56 22l5-13"/>';
-const addSp=el=>{if(!el||el.querySelector(":scope>.wsp"))return;const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 100 100");s.setAttribute("class","wsp");s.setAttribute("aria-hidden","true");s.innerHTML=sp;el.prepend(s)};
-addSp(document.getElementById("goldsec"));addSp(document.querySelector(".conv"));
 // curved bands
 const crv=()=>document.querySelectorAll("section.alt").forEach(s=>{if(!s.querySelector(":scope>.crv")){const i=document.createElement("i");i.className="crv";i.setAttribute("aria-hidden","true");s.prepend(i)}});
 crv();setTimeout(crv,1500);setTimeout(crv,4000);
