@@ -1298,3 +1298,11 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .logo svg.lm{width:46px;height:58px;margin:-3px 0}
 .logo .lwm{font-size:32px}
 @media(max-width:700px){.logo svg.lm{width:40px;height:51px;margin:-4px 0}.logo .lwm{font-size:26px}}
+/* lockup v3 (18 Dec): no flag for now, text sits on the mark's diamond, 963 in the mark's gold */
+.logo .lf{display:none}
+.logo{gap:4px}
+.logo svg.lm{width:52px;height:60px;margin:-4px 0}
+.logo .lwm{font-size:34px;transform:translateY(6px)}
+.logo .lwm b{background:linear-gradient(90deg,#f0e2b4,#d6c89c 50%,#a8935f);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .logo .lwm b{color:transparent}
+@media(max-width:700px){.logo svg.lm{width:44px;height:51px;margin:-4px 0}.logo .lwm{font-size:28px;transform:translateY(5px)}}
