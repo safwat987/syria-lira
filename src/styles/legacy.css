@@ -1266,3 +1266,6 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 .goldb,.conv{isolation:isolate}
 html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transparent 58%,rgba(0,0,0,.2))}
 @media(prefers-reduced-motion:reduce){#ch .pulse{display:none}}
+
+/* v86 theme icon svg */
+.thm svg{display:block;width:18px;height:18px}@media(max-width:440px){.thm svg{width:16px;height:16px}}
