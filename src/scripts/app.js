@@ -71,7 +71,7 @@ $("oa").addEventListener("input",oldC);
 const TK="syp-theme";
 function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
  const dark=t?t==="dark":(()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}})();
- $("thm").textContent=dark?"☀":"☾";$("thm").setAttribute("aria-pressed",dark)}
+ $("thm").innerHTML=dark?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';$("thm").setAttribute("aria-pressed",dark)}
 try{setTheme(localStorage.getItem(TK)||(window.SUNT&&SUNT()))}catch(e){setTheme(null)}
 $("thm").onclick=()=>{const dark=$("thm").getAttribute("aria-pressed")==="true",t=dark?"light":"dark";try{localStorage.setItem(TK,t)}catch(e){}const go=()=>setTheme(t);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else{document.documentElement.classList.add("thx");go();setTimeout(()=>document.documentElement.classList.remove("thx"),450)}};
 
