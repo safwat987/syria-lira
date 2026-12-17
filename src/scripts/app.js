@@ -1,3 +1,5 @@
+/* perf: draw the chart and the story only when they come near the screen (or after 5s) */
+window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L,V41D=TX.V41D;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 {
@@ -100,7 +102,7 @@ function mapR(){let g="";for(const c of S.cities){const p=CPX[c[0]];if(!p)contin
  let lx=s==="r"?p[0]+12*Z:s==="l"?p[0]-12*Z-w:p[0]-w/2,ly=s==="b"?p[1]+14*Z:p[1]-17*Z;lx=Math.max(4,Math.min(600-w-4,lx));
  g+=`<g class="mc${c[0]==="damascus"?" dm":""}"><circle class="mpu" cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/><circle cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/><rect x="${lx}" y="${ly}" width="${w}" height="${34*Z}" rx="${10*Z}"/><text x="${lx+w/2}" y="${ly+23*Z}" text-anchor="middle" style="font-size:${15*Z}px">${esc(nm)} <tspan>${fk(+c[2])}</tspan></text></g>`}
  $("mapc").innerHTML=g}
-function tlineR(){const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
+function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
  const today=new Date().toISOString().slice(0,10),last=all[all.length-1];if(S.cur.USD&&S.cur.USD[1]>0&&today>last.d)all.push({d:today,s:S.cur.USD[1]});
  let lo=all[0],hi=all[0];for(const p of all){if(p.s<lo.s)lo=p;if(p.s>hi.s)hi=p}
  const nw=all[all.length-1],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1]+" "+d.slice(0,4);
@@ -168,7 +170,7 @@ function hero(){
    $("hAgo").innerHTML=ag.map(x=>{const pc=(now/x[2]-1)*100,cl=pc>0.05?"up":pc<-0.05?"dn":"eq",lo=Math.min(now,x[2])*.985,hi=Math.max(now,x[2]),w=v=>(28+72*(v-lo)/((hi-lo)||1)).toFixed(1);
     return `<div class="agx ${cl}"><div class="agh"><span>${x[0]}<small>${x[1]}</small></span><em>${pc>0?"▲":pc<0?"▼":"●"} ${f(Math.abs(pc),1)}%</em></div><div class="agr"><span>${RTL?"وقتها":"Then"}</span><i><u style="width:${w(x[2])}%"></u></i><b>${fv(x[2])}</b></div><div class="agr nw"><span>${RTL?"اليوم":"Today"}</span><i><u style="width:${w(now)}%"></u></i><b>${fv(now)}</b></div></div>`}).join("")}
   if(h&&h.length>5){const m=(h[h.length-1].s/h[0].s-1)*100;bM.className="bdg "+(m>0?"up":m<0?"dn":"eq");bM.textContent=(m>0?"▲ ":m<0?"▼ ":"● ")+f(Math.abs(m),1)+TX.this_month;
-    const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,H=60,n=D.length-1,bb=sv.getBoundingClientRect(),W=bb.width>0&&bb.height>0?Math.max(160,Math.round(bb.width/bb.height*72)-12):260;
+    const D=h.slice(-7).map(x=>x.s),lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,H=60,n=D.length-1,bb={width:0,height:0}/* .hero .spr is hidden since v56: skip the layout read */,W=bb.width>0&&bb.height>0?Math.max(160,Math.round(bb.width/bb.height*72)-12):260;
     const P=D.map((v,i)=>[RTL?W-i*(W/n):i*(W/n),H-(v-lo)/rg*H]);
     const sc=m>0.05?"#ff8a96":m<-0.05?"#6fd3a0":"#d6c89c",pts=P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");$("spr").dataset.dir=m>0.05?"up":m<-0.05?"dn":"eq";
     sv.setAttribute("viewBox","-6 -6 "+(W+12)+" "+(H+12));sv.innerHTML=`<defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc}" stop-opacity=".35"/><stop offset="1" stop-color="${sc}" stop-opacity="0"/></linearGradient></defs><polygon points="${P[0][0].toFixed(1)},${H+6} ${pts} ${P[n][0].toFixed(1)},${H+6}" fill="url(#spg)"/><polyline points="${pts}" fill="none" stroke="${sc}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[n][0].toFixed(1)}" cy="${P[n][1].toFixed(1)}" r="5" fill="${sc}"/>`;sv.hidden=false}
@@ -190,7 +192,7 @@ function conv(){
 }
 const DAY={};
 function series(){if(rg==="Y")return YEAR;if(rg==="D"&&DAY[cc])return DAY[cc];return HIST[cc]}
-function draw(){
+function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   const sv=$("ch"),W=sv.clientWidth||700,Ht=300,P={t:28,b:30,l:14,r:56};
   const D=series(),v=D.map(x=>k(x.s)),T=D.map(x=>Date.parse(x.d));
   let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
@@ -506,7 +508,7 @@ if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new Intersect
 }
 {
 const ch=$("ch"),host=ch&&ch.closest(".w");let gW=null;
-if(host){gW=document.createElement("div");gW.className="v41g";gW.innerHTML=`<div class="v41c gauge"><span class="kk">${V41L[1]}</span><h3>${V41L[0]}</h3><svg class="gsv" viewBox="0 0 240 150" aria-hidden="true"></svg><p class="gtx"></p></div><div class="v41c heat"><h3>${V41L[7]}</h3><p class="sub">${V41L[8]}</p><div class="hm"></div><div class="hlg"><span><i class="h-dn3"></i>${V41L[9]}</span><span><i class="h-eq"></i>${V41L[10]}</span><span><i class="h-up3"></i>${V41L[11]}</span></div></div>`;
+if(0&&host){/* gauge+heatmap removed 14 Dec: not built any more */gW=document.createElement("div");gW.className="v41g";gW.innerHTML=`<div class="v41c gauge"><span class="kk">${V41L[1]}</span><h3>${V41L[0]}</h3><svg class="gsv" viewBox="0 0 240 150" aria-hidden="true"></svg><p class="gtx"></p></div><div class="v41c heat"><h3>${V41L[7]}</h3><p class="sub">${V41L[8]}</p><div class="hm"></div><div class="hlg"><span><i class="h-dn3"></i>${V41L[9]}</span><span><i class="h-eq"></i>${V41L[10]}</span><span><i class="h-up3"></i>${V41L[11]}</span></div></div>`;
  const after=$("chN")||ch;after.after(gW)}
 const gauge=()=>{if(!gW)return;const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").map(p=>k(p.s));const now=k(+S.cur.USD[1]);all.push(now);const lo=Math.min(...all),hi=Math.max(...all),fr=hi>lo?(now-lo)/(hi-lo):.5;
  const R=96,cx=120,cy=120,pt=a=>[cx+R*Math.cos(Math.PI*(1-a)),cy-R*Math.sin(Math.PI*(1-a))];const [x0,y0]=pt(0),[x1,y1]=pt(1);
@@ -550,7 +552,7 @@ window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LF
  const tn=[...document.querySelectorAll(".tnav a")];const set=i=>{bn.forEach((x,j)=>x.classList.toggle("on",j===i));const h=bn[i]&&bn[i].getAttribute("href");tn.forEach(x=>x.classList.toggle("on",x.getAttribute("href")===h))};
  const upd=()=>{rq=0;if(Date.now()<lock)return;const y=innerWidth>=1000?120:innerHeight*.35;let k=0,bt=-1e9;tg.forEach((s,i)=>{const t=s?s.getBoundingClientRect().top:1e9;if(t<=y&&t>bt){bt=t;k=i}});set(k)};
  addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
- bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(i===0)scrollTo({top:0,behavior:"smooth"});else if(s)s.scrollIntoView({behavior:"smooth",block:"start"});set(i);lock=Date.now()+900;setTimeout(upd,950)}));upd()})();
+ bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(i===0)scrollTo({top:0,behavior:"smooth"});else if(s)s.scrollIntoView({behavior:"smooth",block:"start"});set(i);lock=Date.now()+900;setTimeout(upd,950)}));requestAnimationFrame(upd)})();
 /* ٣ كبسولة منزلقة بالشريط السفلي */
 (function(){const bn=document.querySelector(".bnav");if(!bn)return;const p=document.createElement("span");p.className="bpill";p.setAttribute("aria-hidden","true");bn.prepend(p);bn.classList.add("hasp");
  const mv=()=>{const a=bn.querySelector("a.on");if(!a){p.style.opacity=0;return}const br=bn.getBoundingClientRect(),r=a.getBoundingClientRect();p.style.opacity=1;p.style.width=r.width+"px";p.style.height=r.height+"px";p.style.transform=`translate(${r.left-br.left-bn.clientLeft}px,${r.top-br.top-bn.clientTop}px)`};
@@ -563,7 +565,7 @@ document.querySelectorAll(".fl2 [data-go]").forEach(x=>x.addEventListener("click
 if(document.getElementById("inst").hidden){const fi=document.querySelector('.fl2 [data-go="inst"]');if(fi)fi.hidden=true}
 
 // زجاج: الشريط الفوقاني بيصير شفاف وقت تنزل، ولمعة المربعات بتلحق الماوس
-(function(){const h=document.documentElement;const f=()=>h.classList.toggle('glsc',scrollY>10);addEventListener('scroll',f,{passive:true});f();
+(function(){const h=document.documentElement;const f=()=>h.classList.toggle('glsc',scrollY>10);addEventListener('scroll',f,{passive:true});requestAnimationFrame(f);
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tl');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 
 // الأرقام بتعد مرة وحدة وقت تفتح الصفحة
@@ -679,7 +681,7 @@ const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming()
 const T=document.getElementById("tkr");T.addEventListener("mouseenter",()=>A&&A.pause());T.addEventListener("mouseleave",()=>A&&A.play());
 addEventListener("pageshow",()=>A&&A.play());document.addEventListener("visibilitychange",()=>{if(!document.hidden&&A)A.play()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(key)run()});
-fill();setInterval(fill,4000)})();
+requestAnimationFrame(()=>setTimeout(fill,0));setInterval(fill,4000)})();
 
 /* v59 graphics 2: skyline in share image, gold drawings, 7-day lines in currency table */
 {

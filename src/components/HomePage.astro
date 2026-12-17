@@ -22,13 +22,13 @@ import { useUI, BASE, type Lang } from "../i18n/ui";
 import { series } from "../lib/data";
 import appAr from "../i18n/app-ar.js?raw";
 import appEn from "../i18n/app-en.js?raw";
-import app from "../scripts/app.js?raw";
+import { APP_V } from "../lib/assets";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useUI(lang);
 /* One inline script, as before: the language table (T, RTL) followed by the shared page code. */
 const spk7 = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) => [c, series(c).slice(-7).map((p) => p.v)]));
-const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? appAr : appEn) + app + "\n";
+const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? appAr : appEn) + "\n";
 ---
 <Base lang={lang}>
 <Nav t={t} />
@@ -53,4 +53,5 @@ const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? a
 <Footer t={t} />
 <script is:inline src={BASE + "rz.js"} defer></script>
 <script is:inline set:html={script}></script>
+<script is:inline src={BASE + "app.js?v=" + APP_V}></script>
 </Base>
