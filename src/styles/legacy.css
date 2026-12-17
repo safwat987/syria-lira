@@ -1274,8 +1274,8 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .thm svg{width:26px;height:26px}@media(max-width:440px){.thm svg{width:24px;height:24px}}
 
 /* Lira963 animated mark (18 Dec 2026) */
-.logo svg.lm{width:40px;height:40px;flex:none;overflow:visible;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}
-.logo .lwm{font-weight:700;letter-spacing:.2px}.logo .lwm b{color:#b9a779;font-weight:700}
+.logo svg.lm{width:38px;height:48px;margin:-6px 0;flex:none;overflow:visible;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}
+.logo .lwm{font-weight:700;letter-spacing:.2px;font-size:1.3em;line-height:1}.logo .lwm b{color:#b9a779;font-weight:700}
 :root[data-theme=light] .logo .lwm b{color:#988561}
 .lm .lb,.lm .lc{opacity:0}.lm .sp{stroke-dasharray:1;stroke-dashoffset:1}.lm .sh{opacity:0}
 .lm.play{animation:lmpop 3.6s both;transform-origin:50% 55%}
