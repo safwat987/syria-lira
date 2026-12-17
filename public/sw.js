@@ -6,6 +6,8 @@ self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET"||u.origin!==location.origin)return; // أسعار ليرتي دايماً من الشبكة
   if(u.pathname.endsWith("version.txt"))return; // فحص النسخة دايماً من الشبكة
+  // ملفات التنسيق والكود المختومة بـ ?v= ما بتتغير أبداً: من الذاكرة أول، وإذا مو موجودة من الشبكة
+  if(u.searchParams.has("v")&&/\.(css|js)$/.test(u.pathname)){e.respondWith(caches.open(C).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
   const nv=e.request.mode==="navigate";
   e.respondWith((nv?fetch(u.href,{cache:"no-cache"}):fetch(e.request)).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)));
 });
