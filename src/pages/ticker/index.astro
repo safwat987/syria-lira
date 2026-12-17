@@ -49,7 +49,7 @@ ${FLAGS}
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ليرتنا · شريط الأسعار</title>
+<title>ليرة 963 · شريط الأسعار</title>
 <style is:inline set:html={css}></style>
 </head>
 <body>
@@ -57,11 +57,11 @@ ${FLAGS}
 <div class="tk" id="tk"></div>
 <script is:inline define:vars={{ snap }}>
 (()=>{const q=new URLSearchParams(location.search),en=q.get("l")==="en",H=document.documentElement,t=q.get("t");
-if(en){H.lang="en";H.dir="ltr";document.title="Liratna · rate ticker"}if(t==="light")H.classList.add("lt");if(t==="clear")H.classList.add("cl");
+if(en){H.lang="en";H.dir="ltr";document.title="Lira963 · rate ticker"}if(t==="light")H.classList.add("lt");if(t==="clear")H.classList.add("cl");
 const ALL=["USD","EUR","TRY","G21"];let cs=(q.get("c")||ALL.join(",")).toUpperCase().split(",").filter(c=>ALL.includes(c));if(!cs.length)cs=ALL;
 const sp=Math.min(200,Math.max(10,+q.get("s")||60));
-const T=en?{n:{USD:"US Dollar",EUR:"Euro",TRY:"Turkish Lira",G21:"Gold 21K /g"},b:"Buy",s:"Sell",site:"Liratna",note:"New Syrian pound · Damascus market · liratna"}
- :{n:{USD:"الدولار",EUR:"اليورو",TRY:"الليرة التركية",G21:"غرام دهب 21"},b:"شراء",s:"مبيع",site:"ليرتنا",note:"بالليرة السورية الجديدة · سوق دمشق · ليرتنا"};
+const T=en?{n:{USD:"US Dollar",EUR:"Euro",TRY:"Turkish Lira",G21:"Gold 21K /g"},b:"Buy",s:"Sell",site:"Lira963",note:"New Syrian pound · Damascus market · Lira963"}
+ :{n:{USD:"الدولار",EUR:"اليورو",TRY:"الليرة التركية",G21:"غرام دهب 21"},b:"شراء",s:"مبيع",site:"ليرة 963",note:"بالليرة السورية الجديدة · سوق دمشق · ليرة 963"};
 const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits:d?Math.min(d,2):0,maximumFractionDigits:d});
 const tk=document.getElementById("tk");let live=false,D={};
 for(const c of ALL)D[c]={s:snap[c].s,b:snap[c].b,p:snap[c].p};

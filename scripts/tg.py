@@ -39,7 +39,7 @@ b = uuid.uuid4().hex
 body = b""
 for k, v in (("chat_id", chat), ("caption", cap)):
     body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
-body += f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"liratna.png\"\r\nContent-Type: image/png\r\n\r\n".encode()
+body += f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"lira963.png\"\r\nContent-Type: image/png\r\n\r\n".encode()
 body += open("public/og.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
 req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=body,
                              headers={"Content-Type": f"multipart/form-data; boundary={b}"})

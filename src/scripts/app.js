@@ -287,7 +287,7 @@ async function loadLive(){
     S.cur=cur;if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();document.documentElement.classList.remove("ld");
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");
     try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
@@ -833,7 +833,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
     let bg=x.createRadialGradient(W/2,H*.28,20,W/2,H*.28,H*.75);bg.addColorStop(0,"#0f6a59");bg.addColorStop(.4,"#054239");bg.addColorStop(1,"#002623");x.fillStyle=bg;x.fillRect(0,0,W,H);
     const a=k=>Math.min(1,Math.max(0,k));
     let p=bk((t-.1)/.8);if(eg.naturalWidth&&t>.1){const ew=300,eh=ew*eg.naturalHeight/eg.naturalWidth;x.globalAlpha=a((t-.1)/.5);x.drawImage(eg,W/2-ew*(.9+.1*p)/2,70-24*(1-p),ew*(.9+.1*p),eh*(.9+.1*p))}
-    x.globalAlpha=a((t-.5)/.5);T(L("ليرتنا","Liratna"),W/2,355,"700 34px "+FF,"#b9a779");
+    x.globalAlpha=a((t-.5)/.5);T(L("ليرة 963","Lira963"),W/2,355,"700 34px "+FF,"#b9a779");
     x.globalAlpha=a((t-.65)/.5);T(ds,W/2,400,"400 24px "+FF,"#c9c3ad");
     x.globalAlpha=a((t-.9)/.5);T(L("الدولار اليوم · مبيع","US dollar today · sell"),W/2,490-14*(1-ez((t-.9)/.5)),"400 32px "+FF,"#dcd6c2");
     if(t>1.05){const q=ez((t-1.05)/1),sc=.6+.4*bk((t-1.05)/.7);x.globalAlpha=a((t-1.05)/.3);x.save();x.translate(W/2,600);x.scale(sc,sc);
@@ -846,14 +846,14 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
      T(r[0],RT?W-90+dx:90+dx,y+58,"700 32px "+FF,"#edebe0",RT?"right":"left");
      T((r[1]?L("شراء ","Buy ")+n2(r[1],r[3])+"  ·  ":"")+L("مبيع ","Sell ")+n2(r[2],r[3]),RT?90+dx:W-90+dx,y+58,"400 27px "+FF,"#dcd6c2",RT?"left":"right")});
     if(t>3.6){const q=ez((t-3.6)/.6),y=H-110*q;x.globalAlpha=1;x.fillStyle="#054239";x.fillRect(0,y,W,110);x.fillStyle="#b9a779";x.fillRect(0,y,W,3);
-     T(L("ليرتنا","Liratna")+" · safwat987.github.io/syria-lira",W/2,y+66,"400 27px "+FF,"#edebe0")}
+     T(L("ليرة 963","Lira963")+" · safwat987.github.io/syria-lira",W/2,y+66,"400 27px "+FF,"#edebe0")}
     if(t>4.2&&t<5.4){const q=(t-4.2)/1.2,sx=-W+q*W*2.4;x.globalAlpha=1;const sh=x.createLinearGradient(sx,0,sx+W*.6,H*.3);sh.addColorStop(0,"rgba(255,255,255,0)");sh.addColorStop(.5,"rgba(255,255,255,.14)");sh.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sh;x.fillRect(0,0,W,H)}
     x.restore()};
    const mt=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
    const st=cv.captureStream(30),rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:5e6}:{videoBitsPerSecond:5e6}),ck=[];
    rec.ondataavailable=e=>{if(e.data&&e.data.size)ck.push(e.data)};
    rec.onstop=()=>{if(stop)return;const ty=(rec.mimeType||mt||"video/webm").split(";")[0],ext=ty.includes("mp4")?"mp4":"webm",blob=new Blob(ck,{type:ty});url=URL.createObjectURL(blob);
-    const nm="liratna-"+new Date().toISOString().slice(0,10)+"."+ext,file=new File([blob],nm,{type:ty});
+    const nm="lira963-"+new Date().toISOString().slice(0,10)+"."+ext,file=new File([blob],nm,{type:ty});
     md.querySelector(".vst").textContent=L("الفيديو جاهز","Your video is ready");const ac=md.querySelector(".vac");ac.hidden=false;
     const cs=navigator.canShare&&navigator.canShare({files:[file]});
     ac.innerHTML=(cs?`<button class="vsh">${L("شارك","Share")}</button>`:"")+`<a class="vdl${cs?"":" vsh"}" href="${url}" download="${nm}">${L("نزّل الفيديو","Download")}</a>`;

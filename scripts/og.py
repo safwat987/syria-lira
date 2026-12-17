@@ -44,19 +44,19 @@ def draw(lang):
     im = base(); dr = ImageDraw.Draw(im)
     B = lambda s: font("HayyakumAllah-Bold", s)
     R = lambda s: font("HayyakumAllah-Regular", s)
-    eg = Image.open(P("assets", "og-eagle.png")); eg = eg.resize((96, int(96 * eg.height / eg.width)))
+    eg = Image.open(P("assets", "og-mark.png")).convert("RGBA").resize((80, 80))  # Lira963 mark
     fl = Image.open(P("assets", "og-flag.png")).resize((66, 44))
     dirn = "rtl" if ar else "ltr"
     x0 = 1200 - 70 if ar else 70           # text edge
     anc = "r" if ar else "l"
     # header: eagle + name
     if ar:
-        im.paste(eg, (x0 - eg.width, 46), eg)
-        dr.text((x0 - eg.width - 18, 82), "ليرتنا", font=B(48), fill=CREAM, anchor="rm", direction=dirn)
+        im.paste(eg, (x0 - eg.width, 42), eg)
+        dr.text((x0 - eg.width - 18, 82), "ليرة 963", font=B(48), fill=CREAM, anchor="rm", direction=dirn)
         im.paste(fl, (70, 60))
     else:
-        im.paste(eg, (x0, 46), eg)
-        dr.text((x0 + eg.width + 18, 82), "Liratna", font=B(48), fill=CREAM, anchor="lm")
+        im.paste(eg, (x0, 42), eg)
+        dr.text((x0 + eg.width + 18, 82), "Lira963", font=B(48), fill=CREAM, anchor="lm")
         im.paste(fl, (1200 - 70 - 66, 60))
     date = f"{DAY_AR[d.weekday()]} {d.day} {MO_AR[d.month-1]} {d.year}" if ar else d.strftime("%A %-d %B %Y")
     kick = "سعر الدولار بدمشق، السوق الموازية" if ar else "US dollar in Damascus, market rate"

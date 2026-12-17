@@ -1272,3 +1272,19 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 
 /* v87 3d theme icons */
 .thm svg{width:26px;height:26px}@media(max-width:440px){.thm svg{width:24px;height:24px}}
+
+/* Lira963 animated mark (18 Dec 2026) */
+.logo svg.lm{width:40px;height:40px;flex:none;overflow:visible;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}
+.logo .lwm{font-weight:700;letter-spacing:.2px}.logo .lwm b{color:#b9a779;font-weight:700}
+:root[data-theme=light] .logo .lwm b{color:#988561}
+.lm .lb,.lm .lc{opacity:0}.lm .sp{stroke-dasharray:1;stroke-dashoffset:1}.lm .sh{opacity:0}
+.lm.play{animation:lmpop 3.6s both;transform-origin:50% 55%}
+.lm.play .lb{animation:lmb 3.6s both}.lm.play .lc{animation:lmc 3.6s both}.lm.play .la{animation:lma 3.6s both}.lm.play .sp{animation:lmsp 3.6s both}.lm.play .sh{animation:lmsh 3.6s both}
+@keyframes lmpop{0%{transform:scale(.86)}9%,30%{transform:scale(1)}34%{transform:scale(.94)}38%,63%{transform:scale(1)}67%{transform:scale(.94)}72%{transform:scale(1.05)}80%,100%{transform:scale(1)}}
+@keyframes lmb{0%{opacity:0}8%,32%{opacity:1}38%,100%{opacity:0}}
+@keyframes lmc{0%,31%{opacity:0}37%,63%{opacity:1}69%,100%{opacity:0}}
+@keyframes lmsp{0%,36%{stroke-dashoffset:1}52%,100%{stroke-dashoffset:0}}
+@keyframes lma{0%,62%{opacity:0}70%,100%{opacity:1}}
+@keyframes lmsh{0%,70%{opacity:0;transform:translateX(-130px)}74%,92%{opacity:1}92%{transform:translateX(130px)}96%,100%{opacity:0;transform:translateX(130px)}}
+@media(prefers-reduced-motion:reduce){.lm.play,.lm.play *{animation:none!important}}
+.logo:has(svg.lm)::before{display:none}
