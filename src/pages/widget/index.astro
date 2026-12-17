@@ -37,7 +37,7 @@ ${FLAGS}
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ليرتنا · ويدجت السعر</title>
+<title>ليرة 963 · ويدجت السعر</title>
 <style is:inline set:html={css}></style>
 </head>
 <body>
@@ -45,10 +45,10 @@ ${FLAGS}
 <div class="wg" id="wg"></div>
 <script is:inline define:vars={{ snap, base: BASE }}>
 (()=>{const q=new URLSearchParams(location.search),en=q.get("l")==="en",H=document.documentElement;
-if(en){H.lang="en";H.dir="ltr";document.title="Liratna · rate widget"}if(q.get("t")==="light")H.classList.add("lt");
+if(en){H.lang="en";H.dir="ltr";document.title="Lira963 · rate widget"}if(q.get("t")==="light")H.classList.add("lt");
 const ALL=["USD","EUR","TRY","G21"];let cs=(q.get("c")||"USD,EUR").toUpperCase().split(",").filter(c=>ALL.includes(c));if(!cs.length)cs=["USD"];
-const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{G21:"per gram"},b:"Buy",s:"Sell",live:"● Live",saved:"Saved rate",more:"Full rates →",site:"Liratna",up:"Updated",unit:"New SYP"}
- :{n:{USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"},u:{G21:"الغرام"},b:"شراء",s:"مبيع",live:"● مباشر",saved:"آخر سعر محفوظ",more:"كل الأسعار ←",site:"ليرتنا",up:"آخر تحديث",unit:"بالليرة الجديدة"};
+const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{G21:"per gram"},b:"Buy",s:"Sell",live:"● Live",saved:"Saved rate",more:"Full rates →",site:"Lira963",up:"Updated",unit:"New SYP"}
+ :{n:{USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"},u:{G21:"الغرام"},b:"شراء",s:"مبيع",live:"● مباشر",saved:"آخر سعر محفوظ",more:"كل الأسعار ←",site:"ليرة 963",up:"آخر تحديث",unit:"بالليرة الجديدة"};
 const url=base+(en?"en/":"")+"?utm_source=widget";
 const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});
 const draw=(D,live,t)=>{const w=document.getElementById("wg");
