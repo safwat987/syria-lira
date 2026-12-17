@@ -1269,3 +1269,6 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 
 /* v86 theme icon svg */
 .thm svg{display:block;width:18px;height:18px}@media(max-width:440px){.thm svg{width:16px;height:16px}}
+
+/* v87 3d theme icons */
+.thm svg{width:26px;height:26px}@media(max-width:440px){.thm svg{width:24px;height:24px}}
