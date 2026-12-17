@@ -1293,3 +1293,8 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .fb .egm{width:54px;height:68px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
 .sch .egm{width:.95em;height:1.2em;vertical-align:middle}
 #ptr .pc svg.egm{width:20px;height:25px;fill:#b9a779}
+/* lockup option 1 (18 Dec): mark as tall as the whole wordmark */
+.logo{gap:12px}
+.logo svg.lm{width:46px;height:58px;margin:-3px 0}
+.logo .lwm{font-size:32px}
+@media(max-width:700px){.logo svg.lm{width:40px;height:51px;margin:-4px 0}.logo .lwm{font-size:26px}}
