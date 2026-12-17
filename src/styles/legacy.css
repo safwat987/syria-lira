@@ -1288,3 +1288,8 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 @keyframes lmsh{0%,70%{opacity:0;transform:translateX(-130px)}74%,92%{opacity:1}92%{transform:translateX(130px)}96%,100%{opacity:0;transform:translateX(130px)}}
 @media(prefers-reduced-motion:reduce){.lm.play,.lm.play *{animation:none!important}}
 .logo:has(svg.lm)::before{display:none}
+/* Lira963 mark replaces every eagle (18 Dec) */
+.egm{color:#b9a779;fill:currentColor;flex:none}
+.fb .egm{width:54px;height:68px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.sch .egm{width:.95em;height:1.2em;vertical-align:middle}
+#ptr .pc svg.egm{width:20px;height:25px;fill:#b9a779}
