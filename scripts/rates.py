@@ -97,7 +97,14 @@ def build(out_dir, with_history=True):
     P = lambda n: os.path.join(out_dir, n)
     now = datetime.now(timezone.utc)
 
-    L = lir("latest?city=damascus")
+    try:
+        L = lir("latest?city=damascus")
+    except Exception as e:  # Liraty down: keep our last USD rate and still refresh global rates and gold
+        print("liraty latest failed:", e)
+        if not os.path.exists(P("latest.json")):
+            raise
+        L = json.load(open(P("latest.json"), encoding="utf-8"))
+        with_history = False
     usd = next(r for r in L["rates"] if r["code"] == "USD")
     ub, us, chU = float(usd["buy"]), float(usd["sell"]), float(usd.get("change_pct") or 0)
 
