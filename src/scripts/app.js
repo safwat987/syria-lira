@@ -231,7 +231,7 @@ async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;cons
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
   const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;
   T(IL.t(nmOf(hc0)),Wd/2,255,62,PA.ink,"center",700);
-  T(updLabel(),Wd/2,305,30,PA.sub,"center",400,PF);
+  {const L=updLabel();if(!R)T(L,Wd/2,305,30,PA.sub,"center",400,PF);else{/* Safari shifts bidi runs in RTL canvas text: lay out word by word */x.font="400 30px "+PF;x.fillStyle=PA.sub;x.textAlign="right";x.direction="rtl";const ws=L.split(" ").filter(Boolean),sp=x.measureText(" ").width,wd=ws.map(w=>x.measureText(w).width),tot=wd.reduce((a,b)=>a+b,0)+sp*(ws.length-1);let cx=Wd/2+tot/2;ws.forEach((w,i)=>{x.fillText(w,cx,305);cx-=wd[i]+sp})}}
   T(f(+V[1],nd(+V[1])),Wd/2,545,hc0==="G21"?205:230,PA.acc,"center",700,HF,"ltr");
   T(IL.sub(f(+V[0],nd(+V[0]))),Wd/2,612,40,PA.ink,"center",400,PF);
   const RR=["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3);
