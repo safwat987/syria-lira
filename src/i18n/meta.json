@@ -59,7 +59,7 @@
   "description": "سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق، سعر السوق والمصرف المركزي، يتحدث كل 5 دقايق.",
   "canonical": "https://safwat987.github.io/syria-lira/",
   "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"ليرة 963\", \"alternateName\": \"Lira963\", \"url\": \"https://safwat987.github.io/syria-lira/\", \"inLanguage\": \"ar\"}, {\"@type\": \"WebPage\", \"name\": \"ليرة 963\", \"url\": \"https://safwat987.github.io/syria-lira/\", \"inLanguage\": \"ar\", \"description\": \"سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق.\", \"about\": {\"@type\": \"Thing\", \"name\": \"Syrian pound\"}}]}",
-  "appTitle": "ليرة 963",
+  "appTitle": "Lira963",
   "ogLocale": "ar_SY",
   "ogSite": "ليرة 963",
   "ogTitle": "ليرة 963: سعر الليرة السورية اليوم",
