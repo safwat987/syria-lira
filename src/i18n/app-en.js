@@ -105,7 +105,7 @@ var TX={
  turkish_lira_3:"Turkish lira ₺",
  saudi_riyal_2:"Saudi riyal",
  gold_21k_per_gram:"Gold 21K, per gram",
- div_class_pt_svg:"<div class=\"pt\"><svg class=\"eg\"><use href=\"#eg\"/></svg><div><h1>Exchange rates today in Damascus</h1><p>",
+ div_class_pt_svg:"<div class=\"pt\"><svg class=\"egm\" viewBox=\"24 2 152 192\"><use href=\"#lmk\"/></svg><div><h1>Exchange rates today in Damascus</h1><p>",
  market_rate_in_new:" · market rate in new Syrian pounds</p></div></div>\n <table><thead><tr><th></th><th>Buy</th><th>Sell</th></tr></thead><tbody>",
  div_b_scan_for:"<div><b>Scan for live rates</b><span dir=\"ltr\">safwat987.github.io/syria-lira/en</span><em>Lira963 · indicative rates only</em></div></div>",
  dollar_2:"Dollar $",
