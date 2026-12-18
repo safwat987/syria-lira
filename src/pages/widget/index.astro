@@ -59,7 +59,7 @@ const draw=(D,live,t)=>{const w=document.getElementById("wg");
  try{parent.postMessage({liratna:1,h:w.offsetHeight+2},"*")}catch(e){}};
 const D0={};for(const c of ALL)D0[c]={s:snap[c].s,b:snap[c].b};const d0=snap.USD.d;
 draw(D0,false,new Date(d0+"T12:00:00").toLocaleDateString(en?"en-GB":"ar-SY-u-nu-latn",{day:"numeric",month:"long"}));
-const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return j}).catch(()=>fj(API+u));
+const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 const tm=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleTimeString(en?"en-GB":"ar-SY-u-nu-latn",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
 const load=()=>Promise.all([get("latest?city=damascus").catch(()=>null),cs.includes("G21")?get("gold?city=damascus").catch(()=>null):null]).then(([L,G])=>{
  if(!L&&!G)return;const D={...D0};let t="";

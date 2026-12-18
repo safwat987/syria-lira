@@ -4,6 +4,7 @@ on:
   # every 15 minutes: rates.py builds our own rate files (Liraty only for the USD rate); hourly.py once an hour
   schedule:
     - cron: "*/15 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
   workflow_call:
 permissions:
