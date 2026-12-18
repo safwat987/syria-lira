@@ -52,24 +52,26 @@ const NMOT={10:'<path d="M30 40c0-12 9-20 20-20s20 8 20 20c0 11-9 19-20 19s-20-8
 const NT=[[500,TX.house_sparrow_and_wheat,"#6e4a2a","#9a7040",TX.brown_and_gold],[200,TX.olive_tree_and_arabian,"#4f6b2a","#6f8a3a",TX.olive_green],[100,TX.cotton_flower_and_rhim,"#5e3a82","#8a5aa8",TX.purple_and_pink],[50,TX.citrus,"#b85a1c","#df8a35",TX.orange],[25,TX.mulberry_tree_and_swallow,"#1f4c8a","#3a72b8",TX.royal_blue],[10,TX.damask_rose_and_butterfly,"#b23e5c","#d9728a",TX.pink_and_light_red]];
 let ntc="USD";
 function notesR(){const r=+S.cur[ntc][1],sy=ntc==="USD"?"$":"€";$("notes").innerHTML=NT.map(n=>`<div class="note2 bn2" style="--n1:${n[2]};--n2:${n[3]}"><span class="nfr" aria-hidden="true"></span><span class="nwm" aria-hidden="true"><svg class="nmt" viewBox="0 0 100 100">${NMOT[n[0]]||""}</svg></span><b class="nc nc1">${n[0]}</b><b class="nc nc2" aria-hidden="true">${n[0]}</b><div class="nb"><div class="m">${n[1]}</div><div class="c">${n[4]}</div></div><div class="u">≈ ${sy}${f(n[0]/r,2)}</div></div>`).join("")}
-function payR(){let a=Math.floor(+$("amt2").value||0),t=0;const out=[];for(const n of NT){const c=Math.floor(a/n[0]);if(c){out.push([n,c]);t+=c;a-=c*n[0]}}
+let pOld=false;
+function payR(){const raw=Math.max(+$("amt2").value||0,0),nv=pOld?raw/100:raw;let a=Math.floor(nv),t=0;{const pc=$("pcv");pc.hidden=!pOld;if(pOld)pc.innerHTML=TX.pcv_a+"<b>"+f(nv,nv<100?2:0)+"</b>"+TX.pcv_b+" <bdi dir=\"ltr\">≈ $"+f(nv/S.cur.USD[1],2)+"</bdi>"}const out=[];for(const n of NT){const c=Math.floor(a/n[0]);if(c){out.push([n,c]);t+=c;a-=c*n[0]}}
  $("cnt").textContent=t===0?"—":t===1?TX.k1_note:TX.plNotes(t);
  $("stk").innerHTML=out.map(([n,c])=>`<div class="sr"><span class="chip" style="background:${n[2]};border:1px solid rgba(185,167,121,.5)">${n[0]}</span><span class="bar">${"<i></i>".repeat(Math.min(c,20))}</span><b>× ${c}</b></div>`).join("");
  $("rest").textContent=a?TX.leftOver(a)+TX.pounds_left_over_there:"";}
 $("vU").onclick=()=>{ntc="USD";$("vU").setAttribute("aria-pressed",true);$("vE").setAttribute("aria-pressed",false);notesR()};
 $("vE").onclick=()=>{ntc="EUR";$("vE").setAttribute("aria-pressed",true);$("vU").setAttribute("aria-pressed",false);notesR()};
 $("amt2").addEventListener("input",payR);
+for(const [id,o] of [["pN",false],["pO",true]])$(id).onclick=()=>{if(pOld===o)return;const v=+$("amt2").value||0;pOld=o;$("amt2").value=o?Math.round(v*100):Math.round(v/100);$("pN").setAttribute("aria-pressed",!o);$("pO").setAttribute("aria-pressed",o);payR()};
 
 function goldC(){const g=Math.max(+$("gg").value||0,0),r=S.gold[$("gk").value];if(!r){$("gOut").innerHTML="";return}const u=S.cur.USD[1];
  const box=(t,p)=>`<div class="gb"><span>${t}</span><b>${f(k(p*g),0)} <small>${unit()}</small></b><em><bdi dir="ltr">≈ $${f(p*g/u,0)}</bdi></em></div>`;
  $("gOut").innerHTML=box(TX.if_you_buy,+r[1])+box(TX.if_you_sell,+r[0]);}
 $("gg").addEventListener("input",goldC);$("gk").addEventListener("change",goldC);
-function oldC(){const o=Math.max(+$("oa").value||0,0),n=o/100;
+function oldC(){if(!$("oa"))return;const o=Math.max(+$("oa").value||0,0),n=o/100;
  $("oOut").innerHTML=`${TX.p_that_is_p}${f(n,n<100?2:0)}${TX.b_span_new_syp}${f(n/S.cur.USD[1],2)}</i><i>≈ €${f(n/S.cur.EUR[1],2)}</i></div>`+onbR(n);}
 function onbR(n){let a=Math.floor(n);if(a<10)return "";const out=[];for(const t of NT){const c=Math.floor(a/t[0]);if(c){out.push([t,c]);a-=c*t[0]}}
  return `<div class="onb"><p>${OBL.pay}</p><div class="onr">${out.map(([t,c])=>`<span class="onc"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})">${t[0]}</i><em>× ${c}</em></span>`).join("")}</div>${a?`<small>${OBL.rest(a)}</small>`:""}</div>`}
 const OBL={pay:TX.pay_it_with_the,rest:a=>TX.plus+a+TX.pounds_in_change};
-$("oa").addEventListener("input",oldC);
+$("oa")&&$("oa").addEventListener("input",oldC);
 const TK="syp-theme";
 function setTheme(t){const r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
  const dark=t?t==="dark":(()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}})();
