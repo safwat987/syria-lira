@@ -1344,3 +1344,6 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 @keyframes lpsw{0%,62%{background-position:100% 0,0 0}86%,100%{background-position:0% 0,0 0}}
 @keyframes lpsw2{0%,55%{background-position:100% 0,0 0}90%,100%{background-position:0% 0,0 0}}
 @media(prefers-reduced-motion:reduce){.logo .lwm .lp{animation:none}}
+
+.pcv{margin:8px 0 0;color:#c9c3ad;font-size:15px}.pcv b{color:#d6c89c;font-weight:700}
+:root[data-theme=light] .pcv{color:#5b5750}:root[data-theme=light] .pcv b{color:#7a6a40}

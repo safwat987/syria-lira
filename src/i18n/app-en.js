@@ -77,6 +77,8 @@ var TX={
  damask_rose_and_butterfly:"Damask rose and butterfly",
  pink_and_light_red:"Pink and light red",
  k1_note:"1 note",
+ pcv_a:"That is ",
+ pcv_b:" new SYP",
  pounds_left_over_there:" pounds left over. There is no note smaller than 10, so that is paid in coins.",
  if_you_buy:"If you buy",
  if_you_sell:"If you sell",

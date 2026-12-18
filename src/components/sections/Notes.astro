@@ -12,7 +12,9 @@ const { t } = Astro.props;
 <div>
 <h3 style="margin:0 0 6px">{t.how_to_pay_an}</h3>
 <p class="sub" style="margin-bottom:12px">{t.enter_any_amount_in}</p>
+<div class="seg2" role="group" aria-label={t.amount} style="margin-bottom:12px"><button id="pN" aria-pressed="true">{t.new_pound}</button><button id="pO" aria-pressed="false">{t.old_pound}</button></div>
 <label for="amt2">{t.amount}</label><input id="amt2" type="number" inputmode="numeric" value="1385" min="0">
+<p class="pcv" id="pcv" hidden></p>
 <p class="note" id="rest"></p>
 </div>
 <div class="tot">

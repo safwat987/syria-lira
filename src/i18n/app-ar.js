@@ -77,6 +77,8 @@ var TX={
  damask_rose_and_butterfly:"الوردة الشامية والفراشة",
  pink_and_light_red:"زهري وأحمر فاتح",
  k1_note:"ورقة وحدة",
+ pcv_a:"يعني ",
+ pcv_b:" ليرة جديدة",
  pounds_left_over_there:" ليرة، وما في ورقة أصغر من 10، فبتنحسب فراطة.",
  if_you_buy:"إذا بدك تشتري",
  if_you_sell:"إذا بدك تبيع",
