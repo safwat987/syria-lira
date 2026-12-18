@@ -1,16 +1,11 @@
-"""يحفظ سعر اليوم من ليرتي بملف data/daily.csv (سطر واحد لكل يوم)."""
-import csv, json, os, urllib.request
-API = "https://liraty.com/api/v1/"
+"""يحفظ سعر اليوم بملف data/daily.csv (سطر واحد لكل يوم). الدولار من ليرتي، والباقي محسوب من الأسعار العالمية (rates.py)."""
+import csv, os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rates import build
 PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "daily.csv")
 COLS = ["date", "usd_buy", "usd_sell", "eur_sell", "try_sell", "sar_sell", "aed_sell", "g21_sell", "official_usd_sell"]
 
-def get(path):
-    req = urllib.request.Request(API + path, headers={"User-Agent": "liratna-archive"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
-
-latest = get("latest?city=damascus")
-gold = get("gold?city=damascus")
+latest, gold = build(tempfile.mkdtemp(), with_history=False)
 rates = {r["code"]: r for r in latest.get("rates", [])}
 g = {i["code"]: i for i in gold.get("items", [])}
 row = {

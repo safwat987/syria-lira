@@ -1,9 +1,9 @@
 name: أرشيف ساعي لساعة السوق
 on:
   # hourly.py also pulls the whole day's points (range=1d), so a late or skipped run loses nothing
+  # every 15 minutes: rates.py builds our own rate files (Liraty only for the USD rate); hourly.py once an hour
   schedule:
-    - cron: "7 * * * *"
-    - cron: "37 */3 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -30,8 +30,11 @@ jobs:
             git worktree add --detach ../d
             (cd ../d && git checkout -q --orphan data && git rm -rfq .)
           fi
-          python scripts/hourly.py ../d/hourly.csv
+          if [ "$(date -u +%M)" -lt 15 ] || [ "${{ github.event_name }}" != "schedule" ] || [ ! -f ../d/hourly.csv ]; then
+            python scripts/hourly.py ../d/hourly.csv || echo "hourly.csv skipped"
+          fi
+          python scripts/rates.py ../d
           cd ../d
-          git add hourly.csv latest.json gold.json 2>/dev/null || git add hourly.csv
-          git diff --cached --quiet || git commit -qm "سعر الساعة $(date -u +%FT%H:%M)"
+          git add -A hourly.csv latest.json gold.json h30.json h1d.json gx.json 2>/dev/null || git add -A .
+          git diff --cached --quiet || git commit -qm "أسعار $(date -u +%FT%H:%M)"
           git push -q origin data
