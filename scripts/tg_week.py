@@ -24,7 +24,7 @@ def line(flag, name, col, nd=2):
 L = ["📊 أسبوعك بالليرة", f"من {day(rows[0]['date'])} لـ {day(rows[-1]['date'])}", ""]
 for x in (line("🇺🇸", "الدولار", "usd_sell"), line("🇪🇺", "اليورو", "eur_sell"), line("🇹🇷", "التركي", "try_sell", 3), line("🟡", "دهب 21", "g21_sell")):
     if x: L.append(x)
-L += ["", "مبيع بالليرة الجديدة، سوق دمشق", "الملخص الكامل: https://safwat987.github.io/syria-lira/week/"]
+L += ["", "مبيع بالليرة الجديدة، سوق دمشق", "الملخص الكامل: https://www.lira963.com/week/"]
 text = "\n".join(L)
 print(text)
 if not tok or not chat:

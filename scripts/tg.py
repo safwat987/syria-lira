@@ -33,7 +33,7 @@ else:
 if last.get("eur_sell"): L.append(f"🇪🇺 اليورو: مبيع {num(last['eur_sell'])}{chg('eur_sell')}")
 if last.get("try_sell"): L.append(f"🇹🇷 التركي: مبيع {num(last['try_sell'], 3)}{chg('try_sell')}")
 if last.get("g21_sell"): L.append(f"🟡 دهب 21: مبيع {num(last['g21_sell'])}{chg('g21_sell')}")
-L += ["", "الأسعار بالليرة الجديدة", "كل العملات والحاسبة: https://safwat987.github.io/syria-lira/"]
+L += ["", "الأسعار بالليرة الجديدة", "كل العملات والحاسبة: https://www.lira963.com/"]
 cap = "\n".join(L)
 b = uuid.uuid4().hex
 body = b""

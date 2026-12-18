@@ -6,7 +6,7 @@
 ## التشغيل على جهازك
 ```sh
 npm install
-npm run dev      # http://localhost:4321/syria-lira/
+npm run dev      # http://localhost:4321/
 npm run build    # الموقع الجاهز بمجلد dist/
 ```
 
