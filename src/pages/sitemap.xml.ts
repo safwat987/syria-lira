@@ -4,7 +4,7 @@ import { months } from "../lib/data";
 const SITE = "https://safwat987.github.io/syria-lira/";
 const paths: [string, string, string][] = [
   ["", "hourly", "1.0"], ["usd/", "hourly", "0.9"], ["eur/", "hourly", "0.8"], ["try/", "hourly", "0.7"], ["gold/", "hourly", "0.8"],
-  ["week/", "daily", "0.7"], ["archive/", "daily", "0.6"], ["roznama/", "daily", "0.6"], ["embed/", "monthly", "0.4"], ["gold-guide/", "monthly", "0.6"],
+  ["week/", "daily", "0.7"], ["archive/", "daily", "0.6"], ["roznama/", "daily", "0.6"], ["embed/", "monthly", "0.4"], ["sources/", "monthly", "0.4"], ["gold-guide/", "monthly", "0.6"],
   ...months().map((m): [string, string, string] => [`archive/${m}/`, "daily", "0.5"]),
 ];
 

@@ -1,0 +1,86 @@
+---
+/** Where every number on the site comes from, and how the computed ones are worked out. Linked from every footer. */
+import SubPage from "../../layouts/SubPage.astro";
+import { BASE, type Lang } from "../../i18n/ui";
+import { P } from "../../i18n/pages";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar", p = P[lang], root = BASE + (ar ? "" : "en/");
+type Src = { ic: string; h: string; what: string; from: [string, string][]; how?: string; f?: string };
+const T = ar ? {
+  t: "مصادر الأسعار وكيف منحسبها · ليرة 963", d: "من وين بتجي أسعار الدولار والعملات والدهب بموقع ليرة 963، وكيف منحسبها، وكل قديش بتتحدّث.",
+  crumb: "مصادر الأسعار", h1: "مصادر الأسعار", sub: "كل رقم بالموقع، من وين جاي وكيف انحسب. منحب تكون الصورة واضحة.",
+  k: "المصادر", kHow: "التحديث", how: [
+    ["كل 15 دقيقة", "مهمة تلقائية بتجيب سعر الدولار والأسعار العالمية، وبتحسب كل شي، وبتحفظه بملف عنا. الموقع بيقرا من هالملف."],
+    ["الشراء والمبيع", "كل عملة إلها سعر شراء وسعر مبيع، محسوبين من شراء ومبيع الدولار."],
+    ["التغيّر اليومي", "منقارن مع سعر مبارح: حركة الدولار بالسوق مع حركة العملة عالمياً."],
+  ],
+  disc: "الأسعار للاسترشاد فقط، ومو عرض بيع أو شراء. السعر عند الصرّاف أو الصايغ ممكن يختلف شوي. قبل أي عملية كبيرة، اسأل أكتر من مكان.",
+  goHome: "رجوع للأسعار", formula: "المعادلة",
+} : {
+  t: "Rate sources and how we compute them · Lira963", d: "Where Lira963 gets the dollar, currency and gold prices, how the computed ones are worked out, and how often they update.",
+  crumb: "Rate sources", h1: "Rate sources", sub: "Where every number on the site comes from and how it is worked out.",
+  k: "Sources", kHow: "Updates", how: [
+    ["Every 15 minutes", "An automatic job fetches the dollar rate and global rates, computes everything and saves it to our own file. The site reads that file."],
+    ["Buy and sell", "Every currency has a buy and a sell price, computed from the dollar's buy and sell."],
+    ["Daily change", "Compared with yesterday: the dollar's market move combined with the currency's global move."],
+  ],
+  disc: "Rates are indicative only, not an offer to buy or sell. An exchanger's or jeweller's price may differ a little. Before a large deal, ask more than one place.",
+  goHome: "Back to rates", formula: "Formula",
+};
+const S: Src[] = ar ? [
+  { ic: "$", h: "سعر الدولار بالسوق", what: "سعر شراء ومبيع الدولار بالسوق الموازية بدمشق، وأسعار المدن، وحركة الدولار خلال اليوم وآخر شهر.", from: [["https://liraty.com/", "ليرتي (liraty.com)"]] },
+  { ic: "€", h: "باقي العملات", what: "اليورو، الليرة التركية، الريال السعودي، الدرهم، الجنيه الإسترليني وباقي العملات.", from: [["https://github.com/fawazahmed0/exchange-api", "أسعار الصرف العالمية: Exchange API (بيانات مفتوحة)"]], f: "سعر العملة بالليرة = سعر الدولار بالسوق ÷ (كم وحدة من العملة بالدولار عالمياً)" },
+  { ic: "g", h: "الدهب", what: "غرام عيار 24 و21 و18، والأونصة، والليرة الدهب (8 غرام عيار 21).", from: [["https://github.com/fawazahmed0/exchange-api", "سعر أونصة الدهب العالمي: Exchange API"]], f: "غرام عيار 21 = (سعر الأونصة بالدولار ÷ 31.1) × 21/24 × سعر الدولار بالسوق" },
+  { ic: "م", h: "السعر الرسمي", what: "سعر الدولار الرسمي من نشرة مصرف سورية المركزي، عن طريق ليرتي.", from: [["https://t.me/SyCBOS", "مصرف سورية المركزي"], ["https://liraty.com/", "ليرتي"]] },
+  { ic: "%", h: "الأسعار العالمية بالصورة", what: "يورو مقابل دولار، ودولار مقابل ليرة تركية، بالشريط تحت صورة المشاركة.", from: [["https://www.frankfurter.app/", "البنك المركزي الأوروبي عن طريق Frankfurter"]] },
+  { ic: "↺", h: "أسعار الأشهر الماضية", what: "قبل ما يبلّش أرشيفنا اليومي، قراءة وحدة بكل شهر من التقارير الصحفية.", from: [["https://shaam.org/", "شام"], ["https://al-ain.com/", "العين"], ["https://www.syria.tv/", "تلفزيون سوريا"]] },
+] : [
+  { ic: "$", h: "Dollar market rate", what: "Buy and sell price of the dollar on the parallel market in Damascus, city prices, and the dollar's moves during the day and the last month.", from: [["https://liraty.com/", "Liraty (liraty.com)"]] },
+  { ic: "€", h: "Other currencies", what: "Euro, Turkish lira, Saudi riyal, dirham, pound sterling and the other currencies.", from: [["https://github.com/fawazahmed0/exchange-api", "Global exchange rates: Exchange API (open data)"]], f: "Rate in SYP = dollar market rate ÷ (units of the currency per 1 USD globally)" },
+  { ic: "g", h: "Gold", what: "24K, 21K and 18K per gram, the ounce, and the gold lira (8 g of 21K).", from: [["https://github.com/fawazahmed0/exchange-api", "Global gold ounce price: Exchange API"]], f: "21K gram = (ounce price in USD ÷ 31.1) × 21/24 × dollar market rate" },
+  { ic: "C", h: "Official rate", what: "The official dollar rate from the Central Bank of Syria bulletin, via Liraty.", from: [["https://t.me/SyCBOS", "Central Bank of Syria"], ["https://liraty.com/", "Liraty"]] },
+  { ic: "%", h: "Global rates on the image", what: "EUR/USD and USD/TRY on the strip under the share image.", from: [["https://www.frankfurter.app/", "European Central Bank via Frankfurter"]] },
+  { ic: "↺", h: "Past months", what: "Before our daily archive started, one reading a month from press reports.", from: [["https://shaam.org/", "Shaam"], ["https://al-ain.com/", "Al-Ain"], ["https://www.syria.tv/", "Syria TV"]] },
+];
+const css = `
+.src-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.src-c{padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.src-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.src-h i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 "HayyakumAllah",sans-serif;font-style:normal;color:#3d3014;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
+.src-h b{font-size:18px}
+.src-c p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.src-f{font-size:13px;padding:10px 12px;border-radius:12px;background:var(--g2);margin:0 0 10px}
+.src-f span{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.src-l{display:flex;flex-wrap:wrap;gap:6px}
+.src-l a{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--g3);text-decoration:none}
+:root[data-theme=dark] .src-l a{color:var(--gold)}
+.src-how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.src-how div{padding:14px 16px;border-radius:16px;background:var(--g2)}.src-how b{display:block;margin-bottom:3px}.src-how p{margin:0;font-size:14px;color:var(--mut)}
+`;
+---
+<SubPage lang={lang} title={T.t} description={T.d} path="sources/">
+<style is:inline set:html={css}></style>
+<header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
+  <p class="sp-crumb"><a href={root}>{p.home}</a> · {T.crumb}</p>
+  <div class="sp-tl"><h1>{T.h1}</h1></div>
+  <p class="sub" style="max-width:60ch">{T.sub}</p>
+</div></header>
+<main>
+<section><div class="w">
+  <span class="kk">{T.k}</span>
+  <div class="src-g mt-3">{S.map((s) => <div class="src-c">
+    <div class="src-h"><i aria-hidden="true">{s.ic}</i><b>{s.h}</b></div>
+    <p>{s.what}</p>
+    {s.f && <p class="src-f"><span>{T.formula}</span>{s.f}</p>}
+    <div class="src-l">{s.from.map((x) => <a href={x[0]} target="_blank" rel="noopener">{x[1]}</a>)}</div>
+  </div>)}</div>
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <span class="kk">{T.kHow}</span>
+  <div class="src-how mt-3">{T.how.map((x) => <div><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
+  <p class="note mt-4">{T.disc}</p>
+  <div class="flex flex-wrap gap-2 mt-4"><a class="sp-chip" href={root}>{T.goHome}</a></div>
+</div></section>
+</main>
+</SubPage>
