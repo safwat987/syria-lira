@@ -1,4 +1,12 @@
 /* perf: draw the chart and the story only when they come near the screen (or after 5s) */
+/* rates: our own files, rebuilt every 15 min on GitHub (USD from Liraty, everything else computed from global rates).
+   Liraty is asked directly only when our files fail or are more than 3 hours old. */
+window.R963=(()=>{const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/";
+const fj=(u,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms||8000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})},bk=()=>"?t="+Math.floor(Date.now()/3e5);
+const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
+ if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return j});
+ return fj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p}})};
+return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L,V41D=TX.V41D;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
@@ -220,7 +228,7 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   sv.onpointermove=mv;sv.onpointerdown=mv;sv.onpointerleave=()=>{$("hv").setAttribute("visibility","hidden");$("tip").hidden=true};
 }
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return TX.dayText(U,E,S,f)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
-function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://liraty.com/")+"&text="+t}
+function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://safwat987.github.io/syria-lira/")+"&text="+t}
 async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
   const IL={rtl:TX.false,t:n=>TX.rateOf(n)+TX.in_damascus,sub:b=>TX.sell_in_new_syp+b,buy:TX.buy_2,sell:TX.sell_2,nm:{USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},gl:TX.world_markets,gi:[TX.eur_usd,TX.usd_try,TX.gold_ounce],all:TX.all_currencies_and_gold,brand:TX.liratna,src:TX.data_liraty_liraty_com};
   const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d"),R=IL.rtl;
@@ -276,11 +284,7 @@ for(const id of["amt","from","to"])$(id).addEventListener("input",conv);
 const chRO=new ResizeObserver(()=>draw());chRO.observe($("ch"));
 async function loadLive(){
   if(manual)return;
-  const API="https://liraty.com/api/v1/";
-  const fj=(url,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
-  /* liraty first; if it fails, our own copy (saved by the hourly job on the data branch) */
-  const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/";
-  const get=u=>fj(API+u,8000).catch(()=>fj(MIR+(u.startsWith("gold")?"gold.json":"latest.json")+"?t="+Math.floor(Date.now()/6e5),8000));
+  const get=window.R963;
   try{
     const [L,G]=await Promise.all([get("latest?city=damascus"),get("gold?city=damascus")]);
     const cur={};for(const r of L.rates||[])if(NAMES[r.code])cur[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
@@ -700,7 +704,7 @@ const tb=document.getElementById("other");const drawF=()=>{if(!tb)return;tb.quer
 if(tb){drawF();new MutationObserver(()=>drawF()).observe(tb,{childList:true});
  const go=async()=>{if(asked||location.protocol==="file:"||window.self!==window.top&&!/github\.io|localhost/.test(location.host))return;asked=true;
   const codes=[...tb.querySelectorAll(".shr")].map(b=>b.dataset.c).filter(c=>c!=="USD"&&c!=="EUR"&&c!=="TRY"||!F7[c]);
-  await Promise.all(codes.map(async c=>{try{const ac=new AbortController();setTimeout(()=>ac.abort(),8000);const r=await fetch("https://liraty.com/api/v1/history?code="+c+"&city=damascus&range=7d",{signal:ac.signal});if(!r.ok)return;const h=await r.json(),byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(byDay).sort().map(d=>byDay[d]).slice(-7);if(a.length>=3)F7[c]=a}catch(_){}}));drawF()};
+  await Promise.all(codes.map(async c=>{try{const h=await window.R963("history?code="+c+"&city=damascus&range=7d"),byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(byDay).sort().map(d=>byDay[d]).slice(-7);if(a.length>=3)F7[c]=a}catch(_){}}));drawF()};
  const sec=document.getElementById("fxsec");if(sec&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:"300px"}).observe(sec)}
 }
 
@@ -756,7 +760,7 @@ let last=null;const fill=(c,arr)=>{const r=S0().cur&&S0().cur[c];if(!r)return;co
  sh.innerHTML=`<div class="gr" aria-hidden="true"></div><div class="cxh"><i class="fg fg-${c}"></i><div><p class="hh" role="heading" aria-level="2">${nmOf(c)} <span class="cd">${c}</span></p><small>${CL[7]}</small></div></div><div class="cxbs"><div><span>${CL[0]}</span><b dir="ltr">${FM(+r[0])}</b></div><div><span>${CL[1]}</span><b dir="ltr">${FM(+r[1])}</b></div></div>${v.length>2?`<p class="cxl">${CL[2]}</p>`+spark(v,440,120):""}${st}<button type="button" class="btn cxgo">${CL[6]}</button>`;
  sh.querySelector(".cxgo").onclick=()=>{close();const fr=G("from");if(fr){fr.value=c;fr.dispatchEvent(new Event("change",{bubbles:true}))}const cv=G("conv");cv&&cv.scrollIntoView({behavior:RMm?"auto":"smooth",block:"center"})}};
 const open=c=>{last=document.activeElement;const f7=window.F7&&window.F7[c];fill(c,f7);sd.hidden=false;sh.hidden=false;requestAnimationFrame(()=>{sd.classList.add("on");sh.classList.add("on")});document.documentElement.classList.add("shon");
- fetch("https://liraty.com/api/v1/history?code="+c+"&city=damascus&range=30d").then(r=>r.ok?r.json():null).then(h=>{if(!h||sh.hidden)return;const by={};for(const p of h.points||[])by[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(by).sort().map(d=>by[d]);if(a.length>2)fill(c,a)}).catch(()=>{})};
+ window.R963("history?code="+c+"&city=damascus&range=30d").then(h=>{if(!h||sh.hidden)return;const by={};for(const p of h.points||[])by[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(by).sort().map(d=>by[d]);if(a.length>2)fill(c,a)}).catch(()=>{})};
 const close=()=>{sd.classList.remove("on");sh.classList.remove("on");document.documentElement.classList.remove("shon");setTimeout(()=>{sd.hidden=true;sh.hidden=true},320);last&&last.focus&&last.focus({preventScroll:true})};
 sd.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
 {let y0=null;sh.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;sh.style.transition="none"},{passive:true});sh.addEventListener("touchmove",e=>{if(y0==null)return;sh.style.transform="translateY("+Math.max(0,e.touches[0].clientY-y0)+"px)"},{passive:true});sh.addEventListener("touchend",e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;y0=null;sh.style.transition="";sh.style.transform="";if(d>80)close()})}

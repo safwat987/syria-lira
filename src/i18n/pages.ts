@@ -36,7 +36,7 @@ export const P = {
     monthT: (m: string) => `سعر الدولار بسوريا ${m} · ليرة 963`, monthD: (m: string) => `سعر الدولار والعملات بدمشق لكل يوم من ${m}، مع أعلى وأقل سعر.`,
     monthH: (m: string) => `سعر الدولار ${m}`, daily: "يومي", oneA: "نقطة وحدة", days: "يوم",
     week: "الملخص الأسبوعي", weekT: "ملخص الأسبوع: سعر الدولار والليرة بسوريا · ليرة 963", weekD: "شو صار بالدولار واليورو والدهب بدمشق خلال آخر 7 أيام: أعلى وأقل سعر والتغيّر.",
-    weekH: "أسبوعك بالليرة", weekSub: (a: string, b: string) => `من ${a} لـ ${b}`, rose: "طلع", fell: "نزل", flat: "ما تغيّر", bestBuy: "أرخص يوم للدولار", source: "الأسعار من ليرتي (liraty.com)، سوق دمشق.",
+    weekH: "أسبوعك بالليرة", weekSub: (a: string, b: string) => `من ${a} لـ ${b}`, rose: "طلع", fell: "نزل", flat: "ما تغيّر", bestBuy: "أرخص يوم للدولار", source: "سعر الدولار من ليرتي (liraty.com)، والباقي محسوب من الأسعار العالمية. سوق دمشق.",
   },
   en: {
     home: "Today's rates", buy: "Buy", sell: "Sell", today: "Today", updated: "Updated", live: "Live", saved: "Last saved rate",
@@ -47,6 +47,6 @@ export const P = {
     monthT: (m: string) => `US dollar rate in Syria, ${m} · Lira963`, monthD: (m: string) => `Daily dollar and currency rates in Damascus for ${m}, with the high and low.`,
     monthH: (m: string) => `Dollar rate, ${m}`, daily: "daily", oneA: "one point", days: "days",
     week: "Weekly summary", weekT: "This week: US dollar and Syrian pound · Lira963", weekD: "What the dollar, euro and gold did in Damascus over the last 7 days: high, low and change.",
-    weekH: "Your week in pounds", weekSub: (a: string, b: string) => `${a} to ${b}`, rose: "up", fell: "down", flat: "no change", bestBuy: "Cheapest day for the dollar", source: "Rates from Liraty (liraty.com), Damascus market.",
+    weekH: "Your week in pounds", weekSub: (a: string, b: string) => `${a} to ${b}`, rose: "up", fell: "down", flat: "no change", bestBuy: "Cheapest day for the dollar", source: "USD rate from Liraty (liraty.com); the rest computed from global rates. Damascus market.",
   },
 } as const;
