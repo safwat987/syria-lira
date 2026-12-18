@@ -745,8 +745,8 @@ section.dvd::before{content:"";position:absolute;top:0;left:50%;width:min(560px,
 section.dvd::after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 6 34 20 20 34 6 20Z' fill='%23b9a779'/%3E%3Cpath d='M20 13 27 20 20 27 13 20Z' fill='%23002623' opacity='.85'/%3E%3Cpath d='M20 16.5 23.5 20 20 23.5 16.5 20Z' fill='%23d6c89c'/%3E%3C/svg%3E") center/contain no-repeat}
 .hero::before,.goldb::before,footer .ft::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 6 34 20 20 34 6 20Z' fill='%23b9a779'/%3E%3Cpath d='M20 13 27 20 20 27 13 20Z' fill='%23002623' opacity='.85'/%3E%3Cpath d='M20 16.5 23.5 20 20 23.5 16.5 20Z' fill='%23d6c89c'/%3E%3C/svg%3E")!important}
 .scroll{overflow-x:auto}
-@font-face{font-family:"HayyakumAllah";src:url("/syria-lira/fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"HayyakumAllah";src:url("/syria-lira/fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HayyakumAllah";src:url("/fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"HayyakumAllah";src:url("/fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-family:"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif}
 .city img{width:64px;height:64px;flex:none}
 .cpn{cursor:pointer;-webkit-tap-highlight-color:transparent}

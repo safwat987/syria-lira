@@ -92,7 +92,7 @@ def draw(lang):
             x = bx[2] + 16
     dr.text((x0, 572), date, font=R(28), fill=MUT, anchor=anc + "m", direction=dirn)
     other = 70 if ar else 1130
-    dr.text((other, 572), "safwat987.github.io/syria-lira" + ("" if ar else "/en"), font=R(26), fill=MUT, anchor=("lm" if ar else "rm"))
+    dr.text((other, 572), "lira963.com" + ("" if ar else "/en"), font=R(26), fill=MUT, anchor=("lm" if ar else "rm"))
     return im
 
 draw("ar").save(P("og.png"), optimize=True)

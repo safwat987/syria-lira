@@ -228,7 +228,7 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   sv.onpointermove=mv;sv.onpointerdown=mv;sv.onpointerleave=()=>{$("hv").setAttribute("visibility","hidden");$("tip").hidden=true};
 }
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return TX.dayText(U,E,S,f)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
-function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://safwat987.github.io/syria-lira/")+"&text="+t}
+function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://www.lira963.com/")+"&text="+t}
 async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
   const IL={rtl:TX.false,t:n=>TX.rateOf(n)+TX.in_damascus,sub:b=>TX.sell_in_new_syp+b,buy:TX.buy_2,sell:TX.sell_2,nm:{USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},gl:TX.world_markets,gi:[TX.eur_usd,TX.usd_try,TX.gold_ounce],all:TX.all_currencies_and_gold,brand:TX.liratna,src:TX.data_liraty_liraty_com};
   const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d"),R=IL.rtl;
@@ -255,7 +255,7 @@ async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;cons
   if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,PA.acc,"center",700)}
   x.fillStyle=PA.band;x.fillRect(0,Hd-140,Wd,140);{const sk=document.querySelectorAll(".hero .sky path,.hero .sky circle");if(sk.length&&window.Path2D){const sc=Wd/1200;x.save();x.translate(0,Hd-130*sc+2);x.scale(sc,sc);x.strokeStyle="#d6c89c";x.lineWidth=1.8/sc*1.4;x.lineCap="round";x.lineJoin="round";
  sk.forEach(e=>{if(e.closest(".nt"))return;const op=+(e.getAttribute("opacity")||1);x.globalAlpha=.26*op;if(e.tagName==="circle"){x.beginPath();x.arc(+e.getAttribute("cx"),+e.getAttribute("cy"),+e.getAttribute("r"),0,7);x.stroke()}else x.stroke(new Path2D(e.getAttribute("d")))});x.restore()}}x.fillStyle=PA.bandTop;x.fillRect(0,Hd-140,Wd,6);
-  const SITE="safwat987.github.io/syria-lira";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
+  const SITE="lira963.com";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
   T(SITE,R?x0:x0+w1+30,Hd-56,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-54,46,"#b9a779",R?"right":"left",700);
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
@@ -702,7 +702,7 @@ const tb=document.getElementById("other");const drawF=()=>{if(!tb)return;tb.quer
   const W=54,H=18,lo=Math.min(...v),hi=Math.max(...v),pts=v.map((y,i)=>(i*W/(v.length-1)).toFixed(1)+","+(hi>lo?(H-2-(y-lo)/(hi-lo)*(H-4)).toFixed(1):H/2)).join(" "),cl=v[v.length-1]>v[0]?"up":v[v.length-1]<v[0]?"dn":"eq",key=c+pts;
   if(sv&&sv.dataset.k===key)return;if(sv)sv.remove();td.insertAdjacentHTML("afterbegin",`<svg class="fx7 ${cl}" data-k="${key}" viewBox="-2 -2 ${W+4} ${H+4}" aria-hidden="true"><polyline points="${pts}"/><circle cx="${W}" cy="${pts.split(" ").pop().split(",")[1]}" r="2.2"/></svg>`)})};
 if(tb){drawF();new MutationObserver(()=>drawF()).observe(tb,{childList:true});
- const go=async()=>{if(asked||location.protocol==="file:"||window.self!==window.top&&!/github\.io|localhost/.test(location.host))return;asked=true;
+ const go=async()=>{if(asked||location.protocol==="file:"||window.self!==window.top&&!/github\.io|lira963\.com|localhost/.test(location.host))return;asked=true;
   const codes=[...tb.querySelectorAll(".shr")].map(b=>b.dataset.c).filter(c=>c!=="USD"&&c!=="EUR"&&c!=="TRY"||!F7[c]);
   await Promise.all(codes.map(async c=>{try{const h=await window.R963("history?code="+c+"&city=damascus&range=7d"),byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]=+p.sell;const a=Object.keys(byDay).sort().map(d=>byDay[d]).slice(-7);if(a.length>=3)F7[c]=a}catch(_){}}));drawF()};
  const sec=document.getElementById("fxsec");if(sec&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:"300px"}).observe(sec)}
@@ -852,7 +852,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
      T(r[0],RT?W-90+dx:90+dx,y+58,"700 32px "+FF,"#edebe0",RT?"right":"left");
      T((r[1]?L("شراء ","Buy ")+n2(r[1],r[3])+"  ·  ":"")+L("مبيع ","Sell ")+n2(r[2],r[3]),RT?90+dx:W-90+dx,y+58,"400 27px "+FF,"#dcd6c2",RT?"left":"right")});
     if(t>3.6){const q=ez((t-3.6)/.6),y=H-110*q;x.globalAlpha=1;x.fillStyle="#054239";x.fillRect(0,y,W,110);x.fillStyle="#b9a779";x.fillRect(0,y,W,3);
-     T(L("ليرة 963","Lira963")+" · safwat987.github.io/syria-lira",W/2,y+66,"400 27px "+FF,"#edebe0")}
+     T(L("ليرة 963","Lira963")+" · lira963.com",W/2,y+66,"400 27px "+FF,"#edebe0")}
     if(t>4.2&&t<5.4){const q=(t-4.2)/1.2,sx=-W+q*W*2.4;x.globalAlpha=1;const sh=x.createLinearGradient(sx,0,sx+W*.6,H*.3);sh.addColorStop(0,"rgba(255,255,255,0)");sh.addColorStop(.5,"rgba(255,255,255,.14)");sh.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sh;x.fillRect(0,0,W,H)}
     x.restore()};
    const mt=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
