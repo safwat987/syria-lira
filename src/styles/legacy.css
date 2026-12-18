@@ -1323,3 +1323,9 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 @keyframes lmgl3{0%,80%{filter:none}85%{filter:brightness(1.7) drop-shadow(0 0 6px rgba(255,240,200,.6))}92%,100%{filter:none}}
 @keyframes lmodo{from{transform:translateY(0)}to{transform:translateY(-10em)}}
 @media(prefers-reduced-motion:reduce){.logo .lwm.roll .od i,.logo .lwm.play .od{animation:none}}
+/* footer lockup = header lockup (18 Dec) */
+.fb{display:flex;flex-direction:row;align-items:center;gap:6px}
+.fb .flag{display:none}
+.fb .egm{fill:url(#lmA);width:52px;height:60px}
+.fwm2{font:700 34px/1 "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;color:#edebe0;transform:translateY(6px)}
+.fwm2 b{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
