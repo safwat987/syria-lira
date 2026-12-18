@@ -70,7 +70,7 @@ const item=c=>{const r=D[c],d=snap[c].dp;let ch="";if(r.p&&r.s){const x=(r.s-r.p
  return `<div class="it"><i class="fg ${c==="G21"?"ing":"fg-"+c}">${c==="G21"?"21":""}</i><span class="nm">${T.n[c]}</span>`+
  (r.b?`<span class="lb">${T.b}</span><span class="n">${fm(r.b,d)}</span>`:"")+`<span class="lb">${T.s}</span><span class="n s">${fm(r.s,d)}</span>${ch}</div>`};
 const draw=()=>{const g=`<div class="grp">${cs.map(item).join("")}<span class="st">${T.note}</span></div>`;
- tk.innerHTML=`<div class="br"><i class="lv${live?"":" off"}"></i><svg viewBox="24 2 152 192" aria-hidden="true" fill="#002623"><use href="#lmk"/></svg>${T.site}<span class="tm" id="tm">${clock()}</span></div><div class="vp"><div class="rl">${g}${g}${g}${g}</div></div>`;
+ tk.innerHTML=`<div class="br"><i class="lv${live?"":" off"}"></i><svg viewBox="0 0 152 192" aria-hidden="true" fill="#002623"><use href="#lmk"/></svg>${T.site}<span class="tm" id="tm">${clock()}</span></div><div class="vp"><div class="rl">${g}${g}${g}${g}</div></div>`;
  const rl=tk.querySelector(".rl");requestAnimationFrame(()=>{rl.style.setProperty("--dur",(rl.scrollWidth/2/sp)+"s")})};
 draw();setInterval(()=>{const e=document.getElementById("tm");if(e)e.textContent=clock()},10000);
 const API="https://liraty.com/api/v1/",get=u=>fetch(API+u).then(r=>{if(!r.ok)throw 0;return r.json()});

@@ -52,7 +52,7 @@ const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{
 const url=base+(en?"en/":"")+"?utm_source=widget";
 const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});
 const draw=(D,live,t)=>{const w=document.getElementById("wg");
- w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="24 2 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:T.saved}</span></div>`+
+ w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:T.saved}</span></div>`+
  cs.map(c=>{const r=D[c]||{};return `<div class="rw"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}<small>${T.u[c]||T.unit}</small></div>`+
   (r.b?`<div class="v"><i>${T.b}</i><b>${fm(r.b,snap[c].dp)}</b></div>`:"<div></div>")+`<div class="v s"><i>${T.s}</i><b>${fm(r.s,snap[c].dp)}</b></div></div>`}).join("")+
  `<div class="ft"><span>${t?T.up+" "+t:""}</span><a href="${url}" target="_blank" rel="noopener">${T.more}</a></div>`;
