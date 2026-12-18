@@ -3,8 +3,9 @@
    Liraty is asked directly only when our files fail or are more than 3 hours old. */
 window.R963=(()=>{const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/";
 const fj=(u,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms||8000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})},bk=()=>"?t="+Math.floor(Date.now()/3e5);
+/* our file if it is fresh (< 3 h); if it is older, try Liraty, and if that fails too, still show ours rather than nothing */
 const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
- if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return j});
+ if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return j.built_at&&Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u,6000).catch(()=>j)});
  return fj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p}})};
 return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();

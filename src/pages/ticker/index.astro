@@ -73,7 +73,7 @@ const draw=()=>{const g=`<div class="grp">${cs.map(item).join("")}<span class="s
  tk.innerHTML=`<div class="br"><i class="lv${live?"":" off"}"></i><svg viewBox="0 0 152 192" aria-hidden="true" fill="#002623"><use href="#lmk"/></svg>${T.site}<span class="tm" id="tm">${clock()}</span></div><div class="vp"><div class="rl">${g}${g}${g}${g}</div></div>`;
  const rl=tk.querySelector(".rl");requestAnimationFrame(()=>{rl.style.setProperty("--dur",(rl.scrollWidth/2/sp)+"s")})};
 draw();setInterval(()=>{const e=document.getElementById("tm");if(e)e.textContent=clock()},10000);
-const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return j}).catch(()=>fj(API+u));
+const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 const load=()=>Promise.all([get("latest?city=damascus").catch(()=>null),cs.includes("G21")?get("gold?city=damascus").catch(()=>null):null]).then(([L,G])=>{
  if(!L&&!G)return;let k=JSON.stringify(D);
  if(L)for(const r of L.rates||[])if(ALL.includes(r.code)&&+r.sell>0)D[r.code]={...D[r.code],s:+r.sell,b:+r.buy||null};

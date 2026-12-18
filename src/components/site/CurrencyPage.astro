@@ -89,7 +89,7 @@ let rate=+q("sell").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
 const A=document.getElementById("cA"),R=document.getElementById("cR");
 const conv=()=>{const a=+A.value||0;R.textContent=fm(a*rate,code==="G21"?0:2)};A.addEventListener("input",conv);
-const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return j}).catch(()=>fj(API+u));
+const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 (code==="G21"?get("gold?city=damascus").then(j=>(j.items||[]).find(i=>i.code==="G21")&&{r:(j.items||[]).find(i=>i.code==="G21"),t:j.updated_at}):get("latest?city=damascus").then(j=>({r:(j.rates||[]).find(x=>x.code===code),t:j.updated_at})))
 .then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){q("buy").textContent=fm(+o.r.buy,d);q("buyw").hidden=false}
  const ch=+o.r.change_pct||0,c=q("ch");c.className="pl "+(ch>0?"up":ch<0?"dn":"");c.textContent=(ch>0?"▲ ":ch<0?"▼ ":"")+fm(Math.abs(ch),2)+"%";
