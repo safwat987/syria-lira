@@ -1329,3 +1329,10 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .fb .egm{fill:url(#lmA);width:52px;height:60px}
 .fwm2{font:700 34px/1 "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;color:#edebe0;transform:translateY(6px)}
 .fwm2 b{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* shop screen + poster: new mark, no eagle */
+.sch .scl{display:inline-flex;align-items:center;gap:.12em}
+.sch .egm{fill:url(#lmP);width:1.25em;height:1.45em}
+.sch .fwm2{font-size:1em;transform:translateY(.14em)}
+.poster .pt .egm{width:74px;height:93px;fill:url(#lmP);flex:none}
+@media print{.poster .pt .egm{fill:#988561}}
