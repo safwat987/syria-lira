@@ -1347,3 +1347,6 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 
 .pcv{margin:8px 0 0;color:#c9c3ad;font-size:15px}.pcv b{color:#d6c89c;font-weight:700}
 :root[data-theme=light] .pcv{color:#5b5750}:root[data-theme=light] .pcv b{color:#7a6a40}
+.poster .pt{padding-top:12px}
+.poster .pt .egm{margin-inline-start:6px}
+@media(max-width:600px){.poster .pt .egm{width:56px;height:70px}}
