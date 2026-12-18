@@ -1,0 +1,29 @@
+name: "تيليغرام: صورة وتنظيف"
+# Run by hand only. Sets the channel photo and/or deletes old posts.
+on:
+  workflow_dispatch:
+    inputs:
+      photo:
+        description: "غيّر صورة القناة"
+        type: boolean
+        default: true
+      clean:
+        description: "احذف كل المنشورات القديمة"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DO_PHOTO: ${{ inputs.photo && '1' || '0' }}
+          DO_CLEAN: ${{ inputs.clean && '1' || '0' }}
+        run: python scripts/tg_admin.py
