@@ -1310,7 +1310,7 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .logo .lwm b{display:inline-flex;background:none;color:inherit}
 .logo .lwm .od{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top}
 .logo .lwm .od i{display:flex;flex-direction:column;font-style:normal;transform:translateY(-10em)}
-.logo .lwm .od i span{display:block;height:1em;background:linear-gradient(90deg,#f0e2b4,#d6c89c 50%,#a8935f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .lwm .od i span{display:block;height:1em;background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo .lwm.roll .od i{animation:lmodo 2.2s cubic-bezier(.2,.8,.2,1) both}
 .logo .lwm.roll .od:nth-child(2) i{animation-duration:2.6s}
 .logo .lwm.roll .od:nth-child(3) i{animation-duration:3s}
