@@ -34,3 +34,8 @@ npm run build    # الموقع الجاهز بمجلد dist/
 
 ## شروط ليرتي
 الواجهة مجانية، حد 60 طلب بالدقيقة لكل جهاز، ولازم نذكر «ليرتي (liraty.com)» مع رابط. الموقع عم يذكرها تحت.
+
+## License
+
+Copyright (c) 2026 Safwat Hakeem. All rights reserved. See [LICENSE](LICENSE).
+جميع الحقوق محفوظة.

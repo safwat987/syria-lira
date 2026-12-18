@@ -17,5 +17,6 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
     "typescript": "^6.0.3"
-  }
+  },
+  "license": "UNLICENSED"
 }
