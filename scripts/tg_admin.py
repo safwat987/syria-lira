@@ -51,7 +51,16 @@ if os.environ.get("DO_CLEAN", "1") == "1":
         r = call("deleteMessages", {"chat_id": chat, "message_ids": list(range(s, min(s + 100, top + 1)))})
         if r.get("ok"):
             done += 1
-        else:
-            print("الحذف", s, "-", s + 99, ":", r.get("description")); ok = False
-    print("دفعات الحذف اللي نجحت:", done)
+            continue
+        # one message in the batch can't go (e.g. the "channel created" notice): go one by one
+        gone, stuck = 0, []
+        for i in range(s, min(s + 100, top + 1)):
+            d = call("deleteMessage", {"chat_id": chat, "message_id": i})
+            if d.get("ok"):
+                gone += 1
+            elif "not found" not in (d.get("description") or ""):
+                stuck.append(i)
+        print("الحذف", s, "-", s + 99, ": واحدة واحدة، انحذف", gone, "| ما انحذف:", stuck[:20], len(stuck))
+        done += 1
+    print("دفعات الحذف اللي خلصت:", done)
 sys.exit(0 if ok else 1)
