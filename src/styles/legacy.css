@@ -1336,3 +1336,11 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .sch .fwm2{font-size:1em;transform:translateY(.14em)}
 .poster .pt .egm{width:74px;height:93px;fill:url(#lmP);flex:none}
 @media print{.poster .pt .egm{fill:#988561}}
+
+/* pearl "Lira" + light sweep (option 4) */
+.lp{font-style:normal;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 100% 0/300% 100% no-repeat,linear-gradient(180deg,#fff 0%,#f3f0e6 45%,#d3ccb6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .lwm.roll .lp{animation:lpsw2 3s ease both}
+.logo .lwm.play .lp{animation:lpsw 3.6s ease both}
+@keyframes lpsw{0%,62%{background-position:100% 0,0 0}86%,100%{background-position:0% 0,0 0}}
+@keyframes lpsw2{0%,55%{background-position:100% 0,0 0}90%,100%{background-position:0% 0,0 0}}
+@media(prefers-reduced-motion:reduce){.logo .lwm .lp{animation:none}}

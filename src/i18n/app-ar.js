@@ -105,7 +105,7 @@ var TX={
  turkish_lira_3:"الليرة التركية ₺",
  saudi_riyal_2:"الريال السعودي",
  gold_21k_per_gram:"غرام الدهب عيار 21",
- div_class_pt_svg:"<div class=\"pt\"><svg class=\"egm\" viewBox=\"24 2 152 192\"><use href=\"#lmk\"/></svg><div><h1>سعر الصرف اليوم في دمشق</h1><p>",
+ div_class_pt_svg:"<div class=\"pt\"><svg class=\"egm\" viewBox=\"0 0 152 192\"><use href=\"#lmk\"/></svg><div><h1>سعر الصرف اليوم في دمشق</h1><p>",
  market_rate_in_new:" · سعر السوق بالليرة الجديدة</p></div></div>\n <table><thead><tr><th></th><th>شراء</th><th>مبيع</th></tr></thead><tbody>",
  div_b_scan_for:"<div><b>امسح الرمز وشوف السعر المباشر</b><span dir=\"ltr\">safwat987.github.io/syria-lira</span><em>ليرة 963 · الأسعار للاسترشاد</em></div></div>",
  dollar_2:"الدولار $",
