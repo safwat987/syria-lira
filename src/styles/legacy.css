@@ -1306,3 +1306,20 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .logo .lwm b{background:linear-gradient(90deg,#f0e2b4,#d6c89c 50%,#a8935f);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme=light] .logo .lwm b{color:transparent}
 @media(max-width:700px){.logo svg.lm{width:44px;height:51px;margin:-4px 0}.logo .lwm{font-size:28px;transform:translateY(5px)}}
+/* 963 odometer (18 Dec): rolls with the mark */
+.logo .lwm b{display:inline-flex;background:none;color:inherit}
+.logo .lwm .od{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top}
+.logo .lwm .od i{display:flex;flex-direction:column;font-style:normal;transform:translateY(-10em)}
+.logo .lwm .od i span{display:block;height:1em;background:linear-gradient(90deg,#f0e2b4,#d6c89c 50%,#a8935f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .lwm.roll .od i{animation:lmodo 2.2s cubic-bezier(.2,.8,.2,1) both}
+.logo .lwm.roll .od:nth-child(2) i{animation-duration:2.6s}
+.logo .lwm.roll .od:nth-child(3) i{animation-duration:3s}
+/* every minute: a glint runs across 963 when the mark shines */
+.logo .lwm.play .od{animation:lmgl 3.6s both}
+.logo .lwm.play .od:nth-child(2){animation-name:lmgl2}
+.logo .lwm.play .od:nth-child(3){animation-name:lmgl3}
+@keyframes lmgl{0%,72%{filter:none}77%{filter:brightness(1.7) drop-shadow(0 0 6px rgba(255,240,200,.6))}84%,100%{filter:none}}
+@keyframes lmgl2{0%,76%{filter:none}81%{filter:brightness(1.7) drop-shadow(0 0 6px rgba(255,240,200,.6))}88%,100%{filter:none}}
+@keyframes lmgl3{0%,80%{filter:none}85%{filter:brightness(1.7) drop-shadow(0 0 6px rgba(255,240,200,.6))}92%,100%{filter:none}}
+@keyframes lmodo{from{transform:translateY(0)}to{transform:translateY(-10em)}}
+@media(prefers-reduced-motion:reduce){.logo .lwm.roll .od i,.logo .lwm.play .od{animation:none}}
