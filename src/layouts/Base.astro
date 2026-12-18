@@ -26,6 +26,7 @@ const GOATCOUNTER = "";
 {Astro.slots.has("head") ? <slot name="head" /> : headHtml ? <Fragment set:html={headHtml} /> : <Head lang={lang} />}
 <style is:inline set:html={SITE_CSS + pageCss}></style>
 {GOATCOUNTER && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
+<!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "41b6ff7f6fae4977a0188b649227a07c"}'></script>
 </head>
 <body>
 <Fragment set:html={symbols} />
