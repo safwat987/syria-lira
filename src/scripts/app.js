@@ -551,6 +551,38 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
  ["ch","tline"].forEach(id=>{const sv=document.getElementById(id);if(!sv)return;run(sv);new MutationObserver(()=>{if(sv.querySelector("polyline,polygon")||(id==="tline"&&!sv.querySelector("#tlg")))run(sv)}).observe(sv,{childList:true})});
  const secs=[...document.querySelectorAll("main>section")];let grp=-1;secs.forEach((s,i)=>{const major=!(s.getAttribute("style")||"").includes("padding-top:0");if(major)grp++;if(s.classList.contains("hero")||s.classList.contains("goldb"))return;if(grp%2===1)s.classList.add("alt");const pv=secs[i-1];if(major&&i>0&&pv&&!pv.classList.contains("hero")&&!pv.classList.contains("goldb"))s.classList.add("dvd")});
 }
+/* v99 hero scrub chart: drag a finger along the 30-day line to see each day's price */
+{const _h9=hero;hero=function(){_h9();try{hScrub()}catch(_){}};
+ const hsv=(c,v)=>c==="G21"?f(k(v),0):fk(v);
+ function hScrub(){const box=$("hsc"),sv=$("hscv");if(!box||!sv)return;const c=hc,r=val(c);
+  const D=(HIST[c]||[]).filter(p=>+p.s>0).slice(-30).map(p=>({d:p.d,s:+p.s}));
+  if(r&&+r[1]>0){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
+  if(D.length<5){box.hidden=true;return}box.hidden=false;
+  const W=300,H=80,PD=7,vs=D.map(p=>p.s),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=D.length-1;
+  const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PD+(H-2*PD)*(1-(v-lo)/rg);
+  const ln=D.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.s).toFixed(1)).join("");
+  sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".38"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path d="${ln}" fill="none" stroke="#e5d3a1" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
+  box._d={D,X,Y,W,H,c};
+  const dt=box.querySelector(".hsd");dt.style.left=(X(n)/W*100)+"%";dt.style.top=(Y(D[n].s)/H*100)+"%";
+  if(box._on)return;box._on=1;
+  const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,act=false,li=-1;
+  const show=e=>{const o=box._d;if(!o)return;const rc=sv.getBoundingClientRect();let q=(e.clientX-rc.left)/rc.width;q=Math.max(0,Math.min(1,q));if(RTL)q=1-q;
+   const i=Math.round(q*(o.D.length-1)),p=o.D[i];if(!sav){window.SCRUB=true;sav=[big.innerHTML,kk.textContent,hb.textContent];box.classList.add("on")}
+   const x=o.X(i)/o.W*100,y=o.Y(p.s)/o.H*100;const l=sv.querySelector(".hsl");l.setAttribute("x1",o.X(i));l.setAttribute("x2",o.X(i));
+   dt.style.left=x+"%";dt.style.top=y+"%";tip.style.left=Math.max(12,Math.min(88,x))+"%";
+   const ds=+p.d.slice(8,10)+" "+MO[+p.d.slice(5,7)-1],last=o.D[o.D.length-1].s,ch=(p.s-last)/last*100,isT=i===o.D.length-1;
+   tip.textContent=isT?(RTL?"اليوم":"Today"):ds;
+   if(i!==li){li=i;window.setBig(big,hsv(o.c,p.s));kk.textContent=TX.rateOf(HC[o.c][0])+(isT?TX.in_damascus_market_sell:(RTL?" يوم ":" on ")+ds);
+    hb.textContent=isT?(RTL?"سعر اليوم":"Today's rate"):(RTL?"الفرق عن اليوم ":"vs today ")+(ch>0?"+":"")+f(ch,2)+"%";if(navigator.vibrate)try{navigator.vibrate(4)}catch(_){}}};
+  const end=()=>{act=false;li=-1;if(!sav)return;big.innerHTML=sav[0];kk.textContent=sav[1];hb.textContent=sav[2];sav=null;box.classList.remove("on");
+   const o=box._d;if(o){const n=o.D.length-1;dt.style.left=(o.X(n)/o.W*100)+"%";dt.style.top=(o.Y(o.D[n].s)/o.H*100)+"%"}setTimeout(()=>{window.SCRUB=false},50)};
+  const area=box.querySelector(".hsw");
+  area.addEventListener("pointerdown",e=>{act=true;try{area.setPointerCapture(e.pointerId)}catch(_){}show(e)});
+  area.addEventListener("pointermove",e=>{if(act||e.pointerType==="mouse")show(e)});
+  area.addEventListener("pointerup",end);area.addEventListener("pointercancel",end);area.addEventListener("pointerleave",()=>{if(!act)end()});
+ }
+ try{hScrub()}catch(_){}
+}
 window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LFK=fk;
 }
 
@@ -619,10 +651,18 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
  /* ٣ توهّج بيتنفّس */
  const hero=D.querySelector(".hero");if(hero){const g=D.createElement("div");g.className="hglow";g.setAttribute("aria-hidden","true");hero.prepend(g)}
  /* ٤ أيقونات العناوين */
- const P=(d)=>`<span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
- const IC=['<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>','<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>','<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>','<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>','<path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>','<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>','<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>','<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>','<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>'];
- const hs=[...D.querySelectorAll("h2")].filter(h=>!h.closest(".modal,#imod,#smod,dialog,#mclk"));
- hs.slice(0,IC.length).forEach((h,i)=>{if(h.querySelector(".hic")||h.closest(".shops,.shc"))return;h.insertAdjacentHTML("afterbegin",P(IC[i]));h.classList.add("hih")});
+ /* v99 one icon set (thin gold line), picked by section, not by order: sections load lazily */
+ const NI={calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+  coins:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/><path d="M9 6.5v5M7.5 8h3"/>',
+  gold:'<path d="M2.5 19l2.5-6h14l2.5 6z"/><path d="M7 13l2-5h6l2 5"/><path d="M10 5.5l.8-2M14 5.5l-.8-2M12 5V2.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  chart:'<path d="M3 20h18"/><path d="M4 16l4.5-5 4 3L20 6"/><path d="M15.5 6H20v4.5"/>'};
+ const P=(d)=>`<span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+ const MAP=[["#conv h2","calc"],["section:has(#cards) h2","tag"],["#fxsec h2","coins"],["#goldsec h2","gold"],["#mclk h2","clock"],["#tp2 h2","pin"],["section.story h2","chart"]];
+ const setIc=()=>{for(const[sel,k]of MAP){let h;try{h=D.querySelector(sel)}catch(_){continue}if(!h||h.dataset.ic===k||h.closest(".modal,#imod,#smod,dialog"))continue;h.dataset.ic=k;const o=h.querySelector(".hic");if(o)o.remove();h.insertAdjacentHTML("afterbegin",P(NI[k]));h.classList.add("hih")}};
+ setIc();{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;setIc()})}).observe(D.querySelector("main")||D.body,{childList:true,subtree:true})}
  /* ٥ لمعة الدهب */
  const gs=D.getElementById("gold");if(gs&&"IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){gs.classList.add("shn");o.disconnect()}},{threshold:.3}).observe(gs);
  /* ٦ فوتر */
@@ -901,7 +941,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo","go");window.setBig(el,tt)},1500)};
  window.ODO=odo;
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
-  new MutationObserver(()=>{if(busy||e.classList.contains("odo"))return;const t=e.textContent,c=window.LHC&&window.LHC();
+  new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo"))return;const t=e.textContent,c=window.LHC&&window.LHC();
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
