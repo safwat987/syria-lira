@@ -942,3 +942,12 @@ const t0=performance.now(),D=1700;g.classList.add("on");
 (function step(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;let p;try{p=ln.getPointAtLength(e*L)}catch(x){busy=false;return}g.setAttribute("transform",`translate(${p.x},${p.y})`);if(k<1)requestAnimationFrame(step);else{g.classList.remove("on");busy=false}})(t0)}
 setTimeout(run,2500);setInterval(run,6500);
 })();
+
+/* pause hero glow animations when off-screen or while scrolling (smoother scroll on Android) */
+(function(){const D=document;let seen=new WeakSet(),vis=new Map(),scr=false,t=0;
+ const ap=()=>D.querySelectorAll(".hglow").forEach(g=>g.classList.toggle("hgp",scr||vis.get(g)===false));
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));ap()}):null;
+ const watch=()=>{if(io)D.querySelectorAll(".hglow").forEach(g=>{if(!seen.has(g)){seen.add(g);io.observe(g)}})};
+ watch();setTimeout(watch,1500);setTimeout(watch,5000);
+ addEventListener("scroll",()=>{if(!scr){scr=true;ap()}clearTimeout(t);t=setTimeout(()=>{scr=false;ap()},180)},{passive:true});
+})();
