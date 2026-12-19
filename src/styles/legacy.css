@@ -1356,3 +1356,24 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 
 /* smooth scroll on phones: pause hero glow animations while off-screen or while scrolling */
 .hglow.hgp,.hglow.hgp *,.hglow.hgp::before,.hglow.hgp::after,.hglow.hgp *::after{animation-play-state:paused!important}
+
+/* v99 Damascus skyline (style A: thin gold line) */
+.hero .sky{opacity:.5}.hero .sky .qs{opacity:.5}
+:root[data-theme=dark] .hero .sky{opacity:.55}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .sky{opacity:.55}}
+/* v99 hero scrub chart */
+.hsc{margin-top:14px;max-width:560px}
+.hsw{position:relative;height:84px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.hsw svg{display:block;width:100%;height:100%;overflow:visible}
+.hsl{stroke:#edebe0;stroke-opacity:.55;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
+.hsc.on .hsl{opacity:1}
+.hsd{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#f3e6bd;box-shadow:0 0 0 2px #002623,0 0 12px rgba(243,230,189,.7);pointer-events:none}
+.hst{position:absolute;top:-30px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:99px;font-size:12.5px;color:#edebe0;background:rgba(0,38,35,.92);border:1px solid rgba(185,167,121,.5);opacity:0;transition:opacity .15s;pointer-events:none}
+.hsc.on .hst{opacity:1}
+.hsh{margin:4px 0 0;font-size:12px;color:#9fb5ae;text-align:center}
+.hsc.on .hsh{visibility:hidden}
+/* v99 icon set: dark green badge, thin gold line (same on light and dark pages) */
+.hic{color:#e5d3a1;background:radial-gradient(circle at 30% 25%,#0e6a59,#043a32 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 1px rgba(185,167,121,.55),0 4px 10px -4px rgba(0,38,35,.5)}
+:root[data-theme=dark] .hic{background:radial-gradient(circle at 30% 25%,rgba(243,230,189,.18),rgba(185,167,121,.06));box-shadow:0 0 0 1px rgba(185,167,121,.5)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hic{background:radial-gradient(circle at 30% 25%,rgba(243,230,189,.18),rgba(185,167,121,.06));box-shadow:0 0 0 1px rgba(185,167,121,.5)}}
+.hic svg{width:19px;height:19px}.si svg{stroke-width:1.6}

@@ -3,7 +3,7 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
-<section id="notesec" style="padding-top:0"><div class="w"><details class="rdet"><summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><span class="sx"><b>{t.the_new_banknotes}</b><small>{t.the_six_notes_their}</small></span></summary><div style="margin-top:14px">
+<section id="notesec" style="padding-top:0"><div class="w"><details class="rdet"><summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="sx"><b>{t.the_new_banknotes}</b><small>{t.the_six_notes_their}</small></span></summary><div style="margin-top:14px">
 <p class="sub" style="margin-bottom:12px">{t.k6_notes_since_january}</p>
 <div class="seg2" role="group" aria-label={t.value_in} style="margin-bottom:14px"><button id="vU" aria-pressed="true">{t.in_dollars}</button><button id="vE" aria-pressed="false">{t.in_euros}</button></div>
 <div class="notes" id="notes"></div>
