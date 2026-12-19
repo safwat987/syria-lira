@@ -23,7 +23,7 @@ const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming()
 const fill=()=>{const rows=C.filter(c=>D[c]&&+D[c][1]>0),k=JSON.stringify(rows.map(c=>D[c]));if(k===key)return;key=k;const g=rows.map(it).join("");R.innerHTML=g+g+g+g;run()};
 fill();const T=R.closest(".tkr");T.addEventListener("mouseenter",()=>A&&A.pause());T.addEventListener("mouseleave",()=>A&&A.play());
 addEventListener("pageshow",()=>A&&A.play());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
-const MIR="https://raw.githubusercontent.com/safwat987/syria-lira/data/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
+const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 const load=()=>Promise.all([get("latest?city=damascus").catch(()=>null),get("gold?city=damascus").catch(()=>null)]).then(([L,G])=>{
  const n={...D};if(L)for(const r of L.rates||[])if(N[r.code]&&+r.sell>0)n[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
  if(G)for(const x of G.items||[])if(N[x.code]&&+x.sell>0)n[x.code]=[+x.buy,+x.sell,+x.change_pct||0];D=n;fill()});
