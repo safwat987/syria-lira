@@ -26,6 +26,11 @@ def chg(k):
     p = (b - a) / a * 100
     return f" {'▲' if p > 0 else '▼'} {abs(p):.1f}%"
 L = [f"💵 سعر الليرة السورية بدمشق", f"{DY[d.weekday()]} {d.day} {MO[d.month-1]} {d.year}", ""]
+try:  # سطر "شو صار اليوم"، وإذا صار فيه أي غلط منكمّل بدونو
+    sys.path.insert(0, os.path.dirname(__file__)); import series, summary
+    L += ["📝 " + summary.summary(series.load(upto=last["date"])), ""]
+except Exception as e:
+    print("ما انعمل الملخص:", e)
 if last.get("usd_buy"):
     L.append(f"🇺🇸 الدولار: شراء {num(last['usd_buy'])} · مبيع {num(last['usd_sell'])}{chg('usd_sell')}")
 else:
