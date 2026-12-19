@@ -1,0 +1,22 @@
+# تجربة يدوية: بيتأكد من مفتاح Facebook وبينشر صورة سعر اليوم على الصفحة بس (ما بيلمس Telegram).
+name: تجربة Facebook
+on:
+  workflow_dispatch:
+jobs:
+  fb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: انشر على Facebook
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "scripts"); import fb
+          ok = fb.post("public/og.png", "💵 سعر الليرة السورية اليوم\nكل العملات والحاسبة: https://www.lira963.com/")
+          sys.exit(0 if ok else 1)
+          PY
