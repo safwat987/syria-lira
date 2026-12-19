@@ -10,11 +10,13 @@ interface Props {
   /** Whether the other language has the same page. */
   hasAlt?: boolean;
   jsonld?: object;
+  /** Share image path under the site root, e.g. "og/usd.png" (per language). */
+  ogImage?: string;
 }
-const { lang, title, description, path, hasAlt = true, jsonld } = Astro.props;
+const { lang, title, description, path, hasAlt = true, jsonld, ogImage = "og.png" } = Astro.props;
 const SITE = "https://www.lira963.com" + BASE;
 const url = (l: Lang) => SITE + (l === "en" ? "en/" : "") + path;
-const og = SITE + (lang === "en" ? "en/" : "") + "og.png";
+const og = SITE + (lang === "en" ? "en/" : "") + ogImage;
 ---
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
