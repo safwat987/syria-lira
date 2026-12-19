@@ -1,7 +1,7 @@
 /* perf: draw the chart and the story only when they come near the screen (or after 5s) */
 /* rates: our own files, rebuilt every 15 min on GitHub (USD from Liraty, everything else computed from global rates).
    Liraty is asked directly only when our files fail or are more than 3 hours old. */
-window.R963=(()=>{const MIR="https://lira963-data.safwat-sandbox.workers.dev/",API="https://liraty.com/api/v1/";
+window.R963=(()=>{const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/";
 const fj=(u,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms||8000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})},bk=()=>"?t="+Math.floor(Date.now()/3e5);
 /* our file if it is fresh (< 3 h); if it is older, try Liraty, and if that fails too, still show ours rather than nothing */
 const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
@@ -807,7 +807,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    tip.textContent=ready?L("مرّق أو اكبس على أي ساعة","Hover or tap an hour"):L(`عم نسجّل السعر كل ساعة، والساعة بتصير جاهزة بعد كم يوم (جمعنا ${nd} من 3 أيام).`,`We record the rate every hour; the clock is ready after a few days (${nd} of 3 days so far).`);
    sv.querySelectorAll(".mcs").forEach(p=>{p.addEventListener("mouseenter",()=>show(+p.dataset.h));p.addEventListener("click",()=>show(+p.dataset.h))});
    if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sv.classList.add("in");io.disconnect()}},{threshold:.3});io.observe(sv)}else sv.classList.add("in")};
-  fetch("https://lira963-data.safwat-sandbox.workers.dev/hourly.csv",{cache:"no-cache"}).then(r=>r.ok?r.text():"").catch(()=>"").then(tx=>{
+  fetch("https://data.lira963.com/hourly.csv",{cache:"no-cache"}).then(r=>r.ok?r.text():"").catch(()=>"").then(tx=>{
    const rows=(tx||"").trim().split("\n").slice(1).map(l=>l.split(",")).map(a=>({t:Date.parse(a[0]),s:+a[2]})).filter(p=>p.t&&p.s>0).sort((a,b)=>a.t-b.t);
    const sum=Array(24).fill(0),days=new Set();
    for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i];if(b.t===a.t||b.t-a.t>3*36e5)continue;const d=new Date(b.t);sum[+hf.format(d)]+=Math.abs(b.s-a.s);days.add(df.format(d))}
