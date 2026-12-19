@@ -25,6 +25,7 @@ else: s1 = f"الدولار {'طلع' if p > 0 else 'نزل'} {abs(p):.1f}% با
 cap = "\n".join([f"📊 أسبوعك بالليرة، من {week_img.day(a)} لـ {week_img.day(b)}", s1, "",
                  "مبيع بالليرة الجديدة، سوق دمشق", "الملخص الكامل: https://www.lira963.com/week/"])
 print(cap)
+import fb; fb.post(img, cap)  # Facebook (إذا في إعدادات)
 if not tok or not chat:
     print("ما في إعدادات تيليغرام، ما نشرنا شي (الصورة بـ", img, ")"); sys.exit(0)
 bd = uuid.uuid4().hex; body = b""

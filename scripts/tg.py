@@ -40,6 +40,7 @@ if last.get("try_sell"): L.append(f"🇹🇷 التركي: مبيع {num(last['t
 if last.get("g21_sell"): L.append(f"🟡 دهب 21: مبيع {num(last['g21_sell'])}{chg('g21_sell')}")
 L += ["", "الأسعار بالليرة الجديدة", "كل العملات والحاسبة: https://www.lira963.com/"]
 cap = "\n".join(L)
+sys.path.insert(0, os.path.dirname(__file__)); import fb; fb.post("public/og.png", cap)  # Facebook (إذا في إعدادات)، ما بيأثر على تيليغرام
 b = uuid.uuid4().hex
 body = b""
 for k, v in (("chat_id", chat), ("caption", cap)):
