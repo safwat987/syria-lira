@@ -1,6 +1,8 @@
-# كل جمعة: بينشر ملخص آخر 7 أيام على قناة تيليغرام (نفس سرّين tg.py).
-# بأي يوم تاني ما بيعمل شي، إلا إذا انحط FORCE_WEEKLY=1.
-import csv, json, os, re, sys, urllib.request, urllib.parse, datetime
+# كل جمعة: بينشر صورة ملخص آخر 7 أيام على قناة تيليغرام (نفس سرّين tg.py).
+# بأي يوم تاني ما بيعمل شي، إلا إذا انحط FORCE_WEEKLY=1. بدون سرّين بيرسم الصورة وبيطبع الكلام بس.
+import csv, datetime, json, os, re, sys, urllib.request, uuid
+sys.path.insert(0, os.path.dirname(__file__))
+import series, week_img
 tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", tok)
 tok = m.group(0) if m else re.sub(r"\s+", "", tok)
@@ -10,27 +12,28 @@ if chat and not chat.startswith("@") and not chat.lstrip("-").isdigit():
 damascus = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
 if damascus.weekday() != 4 and os.environ.get("FORCE_WEEKLY") != "1":
     print("مو جمعة، ما في ملخص أسبوعي اليوم"); sys.exit(0)
-rows = [r for r in csv.DictReader(open("public/data/daily.csv", encoding="utf-8")) if r.get("usd_sell")][-7:]
-MO = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"]
-day = lambda s: (lambda d: f"{d.day} {MO[d.month-1]}")(datetime.date.fromisoformat(s))
-num = lambda v, nd=2: f"{v:,.0f}" if v >= 1000 else f"{v:,.{nd}f}".rstrip("0").rstrip(".")
-def line(flag, name, col, nd=2):
-    pts = [(r["date"], float(r[col])) for r in rows if r.get(col)]
-    if len(pts) < 2: return None
-    a, b = pts[0][1], pts[-1][1]; p = (b - a) / a * 100
-    lo = min(pts, key=lambda x: x[1]); hi = max(pts, key=lambda x: x[1])
-    arrow = "▲" if p > 0.05 else "▼" if p < -0.05 else "▬"
-    return f"{flag} {name}: {num(b, nd)} {arrow} {abs(p):.1f}%\n    أقل {num(lo[1], nd)} ({day(lo[0])}) · أعلى {num(hi[1], nd)} ({day(hi[0])})"
-L = ["📊 أسبوعك بالليرة", f"من {day(rows[0]['date'])} لـ {day(rows[-1]['date'])}", ""]
-for x in (line("🇺🇸", "الدولار", "usd_sell"), line("🇪🇺", "اليورو", "eur_sell"), line("🇹🇷", "التركي", "try_sell", 3), line("🟡", "دهب 21", "g21_sell")):
-    if x: L.append(x)
-L += ["", "مبيع بالليرة الجديدة، سوق دمشق", "الملخص الكامل: https://www.lira963.com/week/"]
-text = "\n".join(L)
-print(text)
+rows = [r for r in csv.DictReader(open("public/data/daily.csv", encoding="utf-8")) if r.get("usd_sell")]
+S = series.load(upto=rows[-1]["date"])
+img = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "week.png")
+a, b = week_img.draw(S, img)
+DAY = ["الاتنين", "التلاتا", "الأربعا", "الخميس", "الجمعة", "السبت", "الأحد"]
+usd = week_img.week(S["USD"], S["USD"][-1][0]); v0, v1 = usd[0][1], usd[-1][1]; p = (v1 - v0) / v0 * 100
+hi = max(usd, key=lambda x: x[1])
+f = week_img.fmt
+if abs(p) < 0.05: s1 = f"الدولار ما تغيّر تقريباً بالأسبوع، وسكّر على {f(v1)}."
+else: s1 = f"الدولار {'طلع' if p > 0 else 'نزل'} {abs(p):.1f}% بالأسبوع لـ {f(v1)}، وأعلى سعر كان {f(hi[1])} يوم {DAY[datetime.date.fromisoformat(hi[0]).weekday()]}."
+cap = "\n".join([f"📊 أسبوعك بالليرة، من {week_img.day(a)} لـ {week_img.day(b)}", s1, "",
+                 "مبيع بالليرة الجديدة، سوق دمشق", "الملخص الكامل: https://www.lira963.com/week/"])
+print(cap)
 if not tok or not chat:
-    print("ما في إعدادات تيليغرام، ما نشرنا شي"); sys.exit(0)
-req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage",
-    data=urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "false"}).encode())
+    print("ما في إعدادات تيليغرام، ما نشرنا شي (الصورة بـ", img, ")"); sys.exit(0)
+bd = uuid.uuid4().hex; body = b""
+for k, v in (("chat_id", chat), ("caption", cap)):
+    body += f"--{bd}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+body += f"--{bd}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"week.png\"\r\nContent-Type: image/png\r\n\r\n".encode()
+body += open(img, "rb").read() + f"\r\n--{bd}--\r\n".encode()
+req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=body,
+                             headers={"Content-Type": f"multipart/form-data; boundary={bd}"})
 try:
     r = json.load(urllib.request.urlopen(req, timeout=30))
     print("انبعت الملخص" if r.get("ok") else f"ما انبعت: {r.get('description')}"); sys.exit(0 if r.get("ok") else 1)
