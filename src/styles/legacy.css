@@ -1357,10 +1357,6 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 /* smooth scroll on phones: pause hero glow animations while off-screen or while scrolling */
 .hglow.hgp,.hglow.hgp *,.hglow.hgp::before,.hglow.hgp::after,.hglow.hgp *::after{animation-play-state:paused!important}
 
-/* v99 Damascus skyline (style A: thin gold line) */
-.hero .sky{opacity:.5}.hero .sky .qs{opacity:.5}
-:root[data-theme=dark] .hero .sky{opacity:.55}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .sky{opacity:.55}}
 /* v99 hero scrub chart */
 .hsc{margin-top:14px;max-width:560px}
 .hsw{position:relative;height:84px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
