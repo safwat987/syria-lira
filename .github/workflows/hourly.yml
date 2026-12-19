@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "*/15 * * * *"
     - cron: "7,37 * * * *"
+  # The Cloudflare Worker lira963-data dispatches this every 15 minutes (GitHub's own cron often runs hours late).
   workflow_dispatch:
   workflow_call:
 permissions:
