@@ -24,7 +24,7 @@ const jsonld = {
   about: { "@type": "ExchangeRateSpecification", currency: code === "G21" ? "XAU" : code, currentExchangeRate: { "@type": "UnitPriceSpecification", price: last.v, priceCurrency: "SYP" } },
 };
 ---
-<SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld} active={code === "G21" ? "gold" : undefined}>
+<SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld} ogImage={"og/" + c.slug + ".png"} active={code === "G21" ? "gold" : undefined}>
 <header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w [display:grid] gap-6 md:grid-cols-[1.1fr_1fr] items-center">
   <div>
     <p class="sp-crumb"><a href={root}>{p.home}</a> · {c.name}</p>
