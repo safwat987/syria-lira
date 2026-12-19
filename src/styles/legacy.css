@@ -1353,3 +1353,6 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 
 /* Telegram channel pill under the hero share row */
 .tgc{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(185,167,121,.3);color:#d6c89c;text-decoration:none;font-size:13px;transition:background .2s,border-color .2s}.tgc:hover{background:rgba(237,235,224,.12);border-color:rgba(185,167,121,.6)}.tgc:focus-visible{outline:2px solid var(--gold)}.tgc .ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d6c89c,#988561);color:#002623}
+
+/* smooth scroll on phones: pause hero glow animations while off-screen or while scrolling */
+.hglow.hgp,.hglow.hgp *,.hglow.hgp::before,.hglow.hgp::after,.hglow.hgp *::after{animation-play-state:paused!important}
