@@ -37,14 +37,16 @@ const tip = JSON.stringify(P.map((q, i) => [+q[0].toFixed(1), +q[1].toFixed(1), 
 ---
 <div class="lcw" data-pts={tip} data-w={W} data-h={H} data-t={padT} data-b={H - padB}>
 <svg class="lc" id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style="width:100%;height:auto;display:block;direction:ltr">
-  <defs><linearGradient id={id + "g"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".38"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs>
-  {ticks.map((v) => <g><line x1={rtl ? pe : ax} x2={rtl ? W - ax : W - pe} y1={Y(v)} y2={Y(v)} stroke="var(--line)" /><text x={lx} y={Y(v) + 4} text-anchor={rtl ? "start" : "end"} font-size="15" fill="var(--mut)">{fmt(v, dp)}</text></g>)}
+  <defs><linearGradient id={id + "g"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".5"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id={id + "l"} x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--lc1,#b9a779)"/><stop offset="1" style="stop-color:var(--lc2,#2f8f78)"/></linearGradient></defs>
+  {ticks.map((v) => <g><line x1={rtl ? pe : ax} x2={rtl ? W - ax : W - pe} y1={Y(v)} y2={Y(v)} stroke="var(--line)" stroke-dasharray="2 6" /><text x={lx} y={Y(v) + 5} text-anchor={rtl ? "start" : "end"} font-size="17" font-weight="600" fill="var(--mut)">{fmt(v, dp)}</text></g>)}
   <path class="ar" d={area} fill={`url(#${id}g)`} />
-  <path class="ln" pathLength="1" d={line} fill="none" stroke="var(--lcs, #054239)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-  {last && <circle class="lp" cx={last[0]} cy={last[1]} r="5" fill="#b9a779" stroke="var(--card)" stroke-width="2.5" />}
+  <path class="ln" pathLength="1" d={line} fill="none" stroke={`url(#${id}l)`} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  {last && <circle cx={last[0]} cy={last[1]} r="13" fill="#b9a779" opacity=".25" />}
+  {last && <circle class="lp" cx={last[0]} cy={last[1]} r="6.5" fill="#b9a779" stroke="var(--card)" stroke-width="2.5" />}
 </svg>
 </div>
 <style is:global>
-  :root[data-theme=dark] .lc{--lcs:#b9a779}
-  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lcs:#b9a779}}
+  :root[data-theme=dark] .lc{--lcs:#b9a779;--lc2:#b9a779}
+  .lc .ln{filter:drop-shadow(0 3px 5px rgba(47,143,120,.4))}
+  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lcs:#b9a779;--lc2:#b9a779}}
 </style>
