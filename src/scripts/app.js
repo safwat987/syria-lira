@@ -775,7 +775,8 @@ if(cs){addBk();new MutationObserver(addBk).observe(cs,{childList:true});
   if(RMf||!c.animate){c.classList.toggle("flp");return}const a=c.animate([{transform:"perspective(900px) rotateY(0)"},{transform:"perspective(900px) rotateY(90deg)"}],{duration:170,easing:"ease-in"});a.onfinish=()=>{c.classList.toggle("flp");c.animate([{transform:"perspective(900px) rotateY(-90deg)"},{transform:"perspective(900px) rotateY(0)"}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"})}})}
 /* 5. market heat */
 const HT=[L("السوق هادي","Calm market"),L("السوق متحرك","Active market"),L("السوق مضطرب","Volatile market")];
-const heat=()=>{const u=window.LS&&window.LS().cur&&window.LS().cur.USD;if(!u)return;const ch=Math.abs(+u[2]||0),lv=ch<.3?0:ch<1?1:2,upd=document.querySelector(".hero .upd");if(!upd)return;let h=G("mht");if(!h){h=document.createElement("span");h.id="mht";upd.appendChild(h)}h.className="mht l"+lv;h.innerHTML=`<i></i>${HT[lv]}`};
+const MI=['<path d="M4 14c3-4 5-4 8 0s5 4 8 0"/>','<path d="M3 15l4-5 4 4 4-7 4 5"/>','<path d="M13 3L5 13h6l-1 8 8-11h-6z"/>'];
+const heat=()=>{const u=window.LS&&window.LS().cur&&window.LS().cur.USD;if(!u)return;const ch=Math.abs(+u[2]||0),lv=ch<.3?0:ch<1?1:2,upd=document.querySelector(".hero .upd");if(!upd)return;let h=G("mht");if(!h){h=document.createElement("span");h.id="mht";upd.appendChild(h)}h.className="mht l"+lv;h.innerHTML=`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${MI[lv]}</svg></i>${HT[lv]}`};
 heat();{const hu=G("hUpd");if(hu)new MutationObserver(heat).observe(hu,{childList:true,subtree:true,characterData:true})}
 /* 6. night shop screen */
 const scr=G("scrm");if(scr){const DN=new Intl.DateTimeFormat(RTL?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",weekday:"long",day:"numeric",month:"long"});
