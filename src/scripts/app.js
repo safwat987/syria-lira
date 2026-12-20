@@ -153,6 +153,9 @@ $("cpl").onclick=async()=>{const u=location.origin+location.pathname+"?a="+encod
  try{await navigator.clipboard.writeText(tx+"\n"+u);$("cplN").textContent=TX.link_copied}catch(e){$("cplN").textContent=u}};
 /* The Central Bank publishes no bulletin on Friday and Saturday (Syrian weekend): say so, so the official rate doesn't look stuck. */
 function offWk(){const w=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Damascus",weekday:"short"}).format(new Date());return w==="Fri"||w==="Sat"?`<small class="obd">${TX.off_last_thu}</small>`:""}
+/* USDT strip under the dollar and euro cards: our USD market price x the world USDT/USD rate (latest.json, fallback 0.9985). */
+function usdtRow(){const r=+S.ut>0.9&&+S.ut<1.1?+S.ut:0.9985,U=S.cur.USD;if(!U)return"";const b=U[0]*r,s=U[1]*r;
+ return `<div class="c ut"><div class="utn"><i class="fg utic" aria-hidden="true">₮</i><div><b class="utt">${RTL?"تيثر":"Tether"} <span dir="ltr">USDT</span></b><small>${RTL?"دولار رقمي":"Digital dollar"}</small></div></div><div class="bs"><div>${RTL?"شراء":"Buy"}<b>${fk(b)}</b></div><div>${RTL?"مبيع":"Sell"}<b>${fk(s)}</b></div></div></div>`}
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
@@ -160,7 +163,7 @@ function render(){
    $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc(i>0?L.slice(0,i):L)}${RTL?" · بتوقيت دمشق":" · Damascus time"}</small>`}}$("live").hidden=!live;
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
-  $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span>${offWk()}</p></div>`).join("");
+  $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span>${offWk()}</p></div>`).join("")+usdtRow();
   $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td><button class="shr" data-c="${c}${TX.aria_label_share}${NAMES[c][0]}${TX.rate_button_td_tr}`}).join("");
   $("gSub").textContent=TX.damascus_in+unit()+TX.world_ounce_price+f(S.oz,0)+".";
   $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c].replace(" (","<small>").replace(")","</small>")}${TX.h3_div_class_bs}${f(k(+g[0]),0)}${TX.b_div_div_sell}${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
@@ -295,11 +298,11 @@ async function loadLive(){
     const cur={};for(const r of L.rates||[])if(NAMES[r.code])cur[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
     if(!cur.USD||!cur.EUR)throw 0;
     const ratio=(cur.EUR[0]+cur.EUR[1])/(cur.USD[0]+cur.USD[1]);
-    S.cur=cur;if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
+    S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
     S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");
-    try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx}))}catch(e){}
+    try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx,ut:S.ut}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
     const dmf=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
