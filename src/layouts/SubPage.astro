@@ -6,9 +6,13 @@ import SiteNav from "../components/site/SiteNav.astro";
 import SiteFooter from "../components/site/SiteFooter.astro";
 import SiteBottomNav from "../components/site/SiteBottomNav.astro";
 import type { Lang } from "../i18n/ui";
+import { BASE } from "../i18n/ui";
 interface Props { lang: Lang; title: string; description: string; path: string; hasAlt?: boolean; jsonld?: object; active?: "gold"; ogImage?: string }
 const { lang, title, description, path, hasAlt = true, jsonld, active, ogImage } = Astro.props;
 const css = `
+/* Same font, but no fallback-then-swap: the swap re-wrapped the hero title on phones (layout shift). */
+@font-face{font-family:"HayyakumAllah";src:url("${BASE}fonts/HayyakumAllah-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"HayyakumAllah";src:url("${BASE}fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:block}
 .sp-hero{overflow:hidden;background:var(--g) radial-gradient(120% 70% at 85% 0%,#0b5a4c 0%,transparent 60%);color:#edebe0;padding-block:30px 46px;border-bottom:4px solid var(--gold);position:relative}
 .sp-hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 10px}
 .sp-hero .sub{color:#c9c3ad;margin:0}
