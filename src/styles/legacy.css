@@ -1617,3 +1617,9 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .big .dlt.up{background:linear-gradient(180deg,rgba(214,76,94,.34),rgba(194,58,73,.14))!important;border-color:rgba(255,140,155,.4)!important;color:#ffc9d0!important}
 .big .dlt.dn{background:linear-gradient(180deg,rgba(79,209,139,.3),rgba(79,209,139,.1))!important;border-color:rgba(120,230,170,.42)!important;color:#b4f5d0!important}
 .hbuy{display:inline-flex!important;align-items:center!important;gap:8px!important;margin-top:6px!important;padding:3px 14px!important;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(185,167,121,.3)!important;color:#e9dcb2!important;font-size:15px!important}
+
+/* graphics 55-56: market chips capsule, chart note */
+#mkt .chips{gap:0!important;padding:3px!important;border-radius:999px!important;background:rgba(127,127,127,.1)!important;border:1px solid rgba(185,167,121,.35)!important;width:max-content!important;flex-wrap:nowrap!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
+#mkt .chips button{border:0!important;min-height:36px!important;padding:4px 16px!important;background:transparent!important;transition:background .25s,color .25s,box-shadow .25s!important}
+#mkt .chips button[aria-pressed=true]{background:linear-gradient(180deg,#e2d4a4,#b9a779)!important;color:#05302a!important;font-weight:700!important;box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55)!important}
+.mkt .note{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;border-radius:12px!important;background:rgba(185,167,121,.1)!important;border-inline-start:3px solid #b9a779!important;font-size:13px!important}
