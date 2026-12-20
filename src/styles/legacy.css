@@ -1391,3 +1391,14 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 .hero .upd:has(#hUpd:empty){min-height:30.8px}
 @media(max-width:520px){.hero .upd:has(#hUpd:empty){min-height:64.8px}}
 #conv h2{min-height:34px}
+
+/* USDT strip */
+#cards .ut{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+#cards .ut .utn{display:flex;align-items:center;gap:10px;min-width:0}
+#cards .ut .utic{background:#26a17b;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}
+#cards .ut .utt{display:block;font-size:16px;color:var(--ink)}
+#cards .ut small{display:block;font-size:12px;color:var(--mut)}
+#cards .ut .bs{display:flex;gap:18px;margin:0}
+#cards .ut .bs div{font-size:12px}
+#cards .ut .bs b{font-size:20px}
+@media(min-width:620px){#cards{grid-template-columns:1fr 1fr}}

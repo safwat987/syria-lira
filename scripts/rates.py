@@ -56,8 +56,9 @@ def fx_for(day):
 
 def slim(u):
     out = {c: u[c.lower()] for c in CODES if u.get(c.lower())}
-    if u.get("xau"):
-        out["xau"] = u["xau"]
+    for k in ("xau", "usdt"):
+        if u.get(k):
+            out[k] = u[k]
     return out
 
 
@@ -140,6 +141,8 @@ def build(out_dir, with_history=True):
     for c in CODES:
         if c in cur:
             rates.append({"code": c, "buy": round(ub / cur[c], 6), "sell": round(us / cur[c], 6), "change_pct": ch(cur[c], prev.get(c, cur[c]))})
+    if cur.get("usdt"):  # Tether: world USDT/USD rate x our USD market price (no local premium data)
+        rates.append({"code": "USDT", "buy": round(ub / cur["usdt"], 4), "sell": round(us / cur["usdt"], 4), "change_pct": ch(cur["usdt"], prev.get("usdt", cur["usdt"]))})
     built = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     latest = {"updated_at": L.get("updated_at"), "built_at": built, "fx_date": fdate, "unit": L.get("unit", "new"),
               "city": "damascus", "official": L.get("official"), "usd_by_city": L.get("usd_by_city"), "rates": rates,
