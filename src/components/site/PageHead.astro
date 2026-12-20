@@ -51,6 +51,7 @@ const og = SITE + (lang === "en" ? "en/" : "") + ogImage;
 <meta property="og:image" content={og}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={title.split(" · ")[0]}>
 <meta name="twitter:card" content="summary_large_image">
 {crumbs && <script type="application/ld+json" is:inline set:html={JSON.stringify(crumbs)}></script>}
 {jsonld && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)}></script>}
