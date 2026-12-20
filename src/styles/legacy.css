@@ -1555,3 +1555,11 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .gcal label{color:#d6c89c!important;font-weight:600!important}
 .gcal .gb{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01))!important}
 #allc,#allc.btn{background:linear-gradient(180deg,#fffdf6,#f3ebd3)!important;border:1px solid #b9a779!important;color:#05423a!important;font-weight:700!important;border-radius:99px!important;padding:10px 24px!important;box-shadow:0 4px 10px rgba(120,95,30,.18),inset 0 1px 0 #fff!important}
+
+/* round 10: map glow, warm image modal, market clock ring */
+#map{background:radial-gradient(ellipse 72% 62% at 50% 48%,rgba(66,129,119,.26),rgba(66,129,119,.08) 55%,rgba(66,129,119,0) 78%)!important;border-radius:28px!important}
+:root[data-theme=light] .mbox{background:linear-gradient(180deg,#fffdf6,#f6eed8)!important;border-top:4px solid #b9a779!important;box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 #fff!important}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .mbox{background:linear-gradient(180deg,#fffdf6,#f6eed8)!important;border-top:4px solid #b9a779!important;box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 #fff!important}}
+#mcv .mco{stroke:rgba(185,167,121,.65)!important;stroke-dasharray:2 6!important;stroke-linecap:round!important;stroke-width:2!important}
+#mcv .mcc{fill:rgba(185,167,121,.16)!important;stroke:#b9a779!important;stroke-width:2!important;filter:drop-shadow(0 0 8px rgba(185,167,121,.35))!important}
+#mcv .mcs{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))!important}
