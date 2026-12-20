@@ -1563,3 +1563,12 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 #mcv .mco{stroke:rgba(185,167,121,.65)!important;stroke-dasharray:2 6!important;stroke-linecap:round!important;stroke-width:2!important}
 #mcv .mcc{fill:rgba(185,167,121,.16)!important;stroke:#b9a779!important;stroke-width:2!important;filter:drop-shadow(0 0 8px rgba(185,167,121,.35))!important}
 #mcv .mcs{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))!important}
+
+/* round 11: desktop hover effects */
+@media(hover:hover){.c2,.tl{transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s!important}
+.c2:hover{transform:translateY(-5px)!important;box-shadow:0 0 0 1px #e6dab6,0 18px 36px rgba(120,95,30,.24)!important}
+.tl:hover{transform:translateY(-3px)!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important}}
+@media(hover:hover){#fxsec tbody tr{transition:transform .2s!important}
+#fxsec tbody tr:hover{transform:scale(1.012)!important;filter:drop-shadow(0 6px 10px rgba(120,95,30,.2))!important}
+#fxsec tbody tr:hover td{background:#f3e7c2!important}
+#fxsec tbody .fg{transition:transform .25s!important}#fxsec tbody tr:hover .fg{transform:scale(1.18) rotate(-6deg)!important}}
