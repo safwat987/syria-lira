@@ -1587,3 +1587,15 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .sp-card.grid-cols-2>div{background:light-dark(#faf4e2,rgba(255,255,255,.05))!important;border:1px solid light-dark(#e6dab6,rgba(185,167,121,.3))!important;border-top:3px solid #b9a779!important;border-radius:14px!important;padding:12px 14px!important;box-shadow:0 4px 12px light-dark(rgba(120,95,30,.1),rgba(0,0,0,.25)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.1))!important}
 .sp-card.grid-cols-2>div:nth-child(3){border-top-color:#2f8f78!important}
 .sp-card.grid-cols-2>div:nth-child(4){border-top-color:#c04a5a!important}
+
+/* graphics 47: market-heat pill with glowing icon */
+.mht{padding:4px 14px 4px 5px!important;gap:9px!important;font-weight:600!important;background:rgba(0,0,0,.2)!important}
+.mht i{width:24px!important;height:24px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.mht i::after{inset:0!important}
+.mht i svg{width:14px!important;height:14px!important;position:relative!important;z-index:1!important}
+.mht.l0 i{background:linear-gradient(145deg,#6fe0a2,#2f9d68)!important;color:#06382a!important}
+.mht.l1 i{background:linear-gradient(145deg,#f6d36e,#d19a22)!important;color:#4a3300!important}
+.mht.l2 i{background:linear-gradient(145deg,#ff8b7c,#d23f33)!important;color:#fff!important;box-shadow:0 0 14px rgba(224,90,79,.7)!important}
+.mht.l2{border-color:rgba(240,120,108,.5)!important;color:#ffd9d4!important}
+.mht.l1{color:#fbe6a8!important}
+.mht.l0{color:#c9f3dc!important}
