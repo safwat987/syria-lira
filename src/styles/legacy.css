@@ -667,7 +667,7 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 .mtip .mtd.up{color:#ff9aa5;background:rgba(194,58,73,.22)}.mtip .mtd.dn{color:#9fe3bf;background:rgba(47,158,99,.22)}
 /* ٧ وميض الجدول */
 #other td b.tfu{animation:tfu 1.8s ease-out}#other td b.tfd{animation:tfd 1.8s ease-out}
-#other td b{border-radius:6px;padding:1px 4px;margin:-1px -4px}
+#other td b,#otherU td b{border-radius:6px;padding:1px 4px;margin:-1px -4px}
 @keyframes tfu{0%,30%{background:rgba(194,58,73,.28);color:#c23a49}}
 @keyframes tfd{0%,30%{background:rgba(47,158,99,.28);color:#2f9e63}}
 @media(prefers-reduced-motion:reduce){.stw>*{opacity:1}.stg>*,details.opn>*,#other td b.tfu,#other td b.tfd{animation:none}}
@@ -1393,13 +1393,6 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 @media(max-width:520px){.hero .upd:has(#hUpd:empty){min-height:64.8px}}
 #conv h2{min-height:34px}
 
-/* USDT strip */
-#cards .ut{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
-#cards .ut .utn{display:flex;align-items:center;gap:10px;min-width:0}
-#cards .ut .utic{background:#26a17b;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}
-#cards .ut .utt{display:block;font-size:16px;color:var(--ink)}
-#cards .ut small{display:block;font-size:12px;color:var(--mut)}
-#cards .ut .bs{display:flex;gap:18px;margin:0}
-#cards .ut .bs div{font-size:12px}
-#cards .ut .bs b{font-size:20px}
-@media(min-width:620px){#cards{grid-template-columns:1fr 1fr}}
+/* USDT row in the currencies table */
+#otherU .utic{background:#26a17b;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}
+#otherU .ut-t{font-size:10px;padding:1px 7px;margin-inline-start:6px}
