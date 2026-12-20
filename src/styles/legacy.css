@@ -1394,5 +1394,5 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 #conv h2{min-height:34px}
 
 /* USDT row in the currencies table */
-#otherU .utic{background:#26a17b;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}
+.fg-USDT{background:#26a17b!important;background-image:none!important;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}.fg-USDT::before{content:"₮"}
 #otherU .ut-t{font-size:10px;padding:1px 7px;margin-inline-start:6px}
