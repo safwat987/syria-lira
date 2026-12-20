@@ -35,6 +35,7 @@ if last.get("usd_buy"):
     L.append(f"🇺🇸 الدولار: شراء {num(last['usd_buy'])} · مبيع {num(last['usd_sell'])}{chg('usd_sell')}")
 else:
     L.append(f"🇺🇸 الدولار: مبيع {num(last['usd_sell'])}{chg('usd_sell')}")
+if last.get("usdt_sell"): L.append(f"💲 USDT: مبيع {num(last['usdt_sell'])}{chg('usdt_sell')}")
 if last.get("eur_sell"): L.append(f"🇪🇺 اليورو: مبيع {num(last['eur_sell'])}{chg('eur_sell')}")
 if last.get("try_sell"): L.append(f"🇹🇷 التركي: مبيع {num(last['try_sell'], 3)}{chg('try_sell')}")
 if last.get("g21_sell"): L.append(f"🟡 دهب 21: مبيع {num(last['g21_sell'])}{chg('g21_sell')}")

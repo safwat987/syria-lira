@@ -3,7 +3,7 @@ import csv, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rates import build
 PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "daily.csv")
-COLS = ["date", "usd_buy", "usd_sell", "eur_sell", "try_sell", "sar_sell", "aed_sell", "g21_sell", "official_usd_sell"]
+COLS = ["date", "usd_buy", "usd_sell", "eur_sell", "try_sell", "sar_sell", "aed_sell", "g21_sell", "official_usd_sell", "usdt_sell"]
 
 latest, gold = build(tempfile.mkdtemp(), with_history=False)
 rates = {r["code"]: r for r in latest.get("rates", [])}
@@ -16,6 +16,7 @@ row = {
     "try_sell": round(rates["TRY"]["sell"], 4),
     "sar_sell": round(rates["SAR"]["sell"], 2),
     "aed_sell": round(rates["AED"]["sell"], 2),
+    "usdt_sell": round(rates["USDT"]["sell"], 2) if "USDT" in rates else "",
     "g21_sell": round(g["G21"]["sell"]) if "G21" in g else "",
     "official_usd_sell": (latest.get("official") or {}).get("sell", ""),
 }
