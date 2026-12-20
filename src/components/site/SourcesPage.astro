@@ -17,6 +17,12 @@ const T = ar ? {
   ],
   disc: "الأسعار للاسترشاد فقط، ومو عرض بيع أو شراء. السعر عند الصرّاف أو الصايغ ممكن يختلف شوي. قبل أي عملية كبيرة، اسأل أكتر من مكان.",
   goHome: "رجوع للأسعار", formula: "المعادلة",
+  kCalc: "كيف منحسب الأسعار", calc: [
+    ["الدولار", "سعر الشراء والمبيع بالسوق منجيبه جاهز من ليرتي، ومعه السعر الرسمي وأسعار المدن. هاد الرقم الوحيد يلّي ما منحسبه نحنا."],
+    ["باقي العملات", "منضرب سعر الدولار بالسوق بسعر العملة مقابل الدولار عالمياً. مثلاً إذا الدولار 150 ليرة واليورو عالمياً 1.17 دولار، اليورو ≈ 175 ليرة. وكل 15 دقيقة منعيد الحساب."],
+    ["الدهب", "سعر الأونصة العالمي بالدولار ÷ 31.1 غرام، × نسبة العيار (21 من 24 للعيار 21)، × سعر الدولار بالسوق."],
+    ["الليرة الجديدة", "كل الأسعار بالليرة الجديدة: 100 ليرة قديمة = 1 ليرة جديدة. بدك القديمة؟ اضرب الرقم بـ 100، أو استعمل أداة «عندك سعر بالليرة القديمة؟» بالصفحة الرئيسية."],
+  ],
 } : {
   t: "Rate sources and how we compute them · Lira963", d: "Where Lira963 gets the dollar, currency and gold prices, how the computed ones are worked out, and how often they update.",
   crumb: "Rate sources", h1: "Rate sources", sub: "Where every number on the site comes from and how it is worked out.",
@@ -27,6 +33,12 @@ const T = ar ? {
   ],
   disc: "Rates are indicative only, not an offer to buy or sell. An exchanger's or jeweller's price may differ a little. Before a large deal, ask more than one place.",
   goHome: "Back to rates", formula: "Formula",
+  kCalc: "How we calculate prices", calc: [
+    ["Dollar", "The market buy and sell price comes ready from Liraty, along with the official rate and city prices. It is the only number we don't compute ourselves."],
+    ["Other currencies", "We multiply the dollar market rate by the currency's global rate against the dollar. For example, if the dollar is 150 SYP and the euro is 1.17 USD globally, the euro ≈ 175 SYP. Recomputed every 15 minutes."],
+    ["Gold", "Global ounce price in USD ÷ 31.1 grams, × karat purity (21/24 for 21K), × the dollar market rate."],
+    ["New lira", "All prices are in new Syrian pounds: 100 old pounds = 1 new pound. Want old pounds? Multiply by 100, or use the “Got a price in old pounds?” tool on the home page."],
+  ],
 };
 const S: Src[] = ar ? [
   { ic: "$", h: "سعر الدولار بالسوق", what: "سعر شراء ومبيع الدولار بالسوق الموازية بدمشق، وأسعار المدن، وحركة الدولار خلال اليوم وآخر شهر.", from: [["https://liraty.com/", "ليرتي (liraty.com)"]] },
@@ -56,6 +68,10 @@ const css = `
 .src-l a{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--g3);text-decoration:none}
 :root[data-theme=dark] .src-l a{color:var(--gold)}
 .src-how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.src-calc{display:grid;gap:10px;counter-reset:st}
+.src-calc div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.src-calc div:before{counter-increment:st;content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#3d3014;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
+.src-calc b{display:block;margin-bottom:2px}.src-calc p{margin:0;font-size:14px;color:var(--mut)}
 .src-how div{padding:14px 16px;border-radius:16px;background:var(--g2)}.src-how b{display:block;margin-bottom:3px}.src-how p{margin:0;font-size:14px;color:var(--mut)}
 `;
 ---
@@ -68,6 +84,10 @@ const css = `
 </div></header>
 <main>
 <section><div class="w">
+  <span class="kk">{T.kCalc}</span>
+  <div class="src-calc mt-3">{T.calc.map((x) => <div><span><b>{x[0]}</b><p>{x[1]}</p></span></div>)}</div>
+</div></section>
+<section style="padding-top:0"><div class="w">
   <span class="kk">{T.k}</span>
   <div class="src-g mt-3">{S.map((s) => <div class="src-c">
     <div class="src-h"><i aria-hidden="true">{s.ic}</i><b>{s.h}</b></div>
