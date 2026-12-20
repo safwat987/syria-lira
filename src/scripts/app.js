@@ -418,7 +418,7 @@ updB();
   if(x==="⌫")s=s.slice(0,-1);else if(x===".")s=s.includes(".")?s:(s||"0")+".";else if(s.replace(".","").length<9)s=(s==="0"?"":s)+x;put()})}}
 /* 7. 3D map */
 {const mp=$("map"),land=mp&&mp.querySelector(".land");if(land){const NS="http://www.w3.org/2000/svg";
- const df=document.createElementNS(NS,"defs");df.innerHTML=`<linearGradient id="lnd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9a8d"/><stop offset=".55" stop-color="#2f6f62"/><stop offset="1" stop-color="#054239"/></linearGradient>`;df.insertAdjacentHTML("beforeend",`<path id="landP" d="${land.getAttribute("d")}"/>`);mp.prepend(df);
+ const df=document.createElementNS(NS,"defs");df.innerHTML=`<linearGradient id="lnd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fbfae"/><stop offset=".45" stop-color="#3b8272"/><stop offset="1" stop-color="#05423a"/></linearGradient>`;df.insertAdjacentHTML("beforeend",`<path id="landP" d="${land.getAttribute("d")}"/>`);mp.prepend(df);
  const ex=document.createElementNS(NS,"g");ex.setAttribute("class","mx3");ex.setAttribute("aria-hidden","true");let h=`<use href="#landP" class="msh" transform="translate(10 34)"/>`;for(let i=16;i>=1;i--)h+=`<use href="#landP" transform="translate(0 ${i*1.2})" style="--i:${i}"/>`;ex.innerHTML=h;land.before(ex);land.classList.add("l3");
  const box=mp.parentNode;box.classList.add("m3");
  const set=(x,y)=>{mp.style.setProperty("--rx",(8-y*6).toFixed(1)+"deg");mp.style.setProperty("--rz",(x*-10).toFixed(1)+"deg")};
