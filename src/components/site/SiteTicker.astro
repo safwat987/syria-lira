@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const snap = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) => { const s = series(c), l = s[s.length - 1], p = s[s.length - 2]; return [c, [l.v, l.v, p ? +(((l.v - p.v) / p.v) * 100).toFixed(2) : 0]]; }));
 ---
-<div class="tkr" aria-hidden="true"><div class="tkr-v"><div class="tkr-r" id="tkrR"></div></div></div>
+<div class="tkr" aria-hidden="true" data-nosnippet><div class="tkr-v"><div class="tkr-r" id="tkrR"></div></div></div>
 <script is:inline define:vars={{ snap, en: lang === "en" }}>
 (()=>{const R=document.getElementById("tkrR");if(!R)return;
 const N=!en?{USD:"الدولار",EUR:"اليورو",TRY:"التركي",SAR:"الريال السعودي",AED:"الدرهم",GBP:"الإسترليني",JOD:"الدينار الأردني",QAR:"الريال القطري",KWD:"الدينار الكويتي",EGP:"المصري",IQD:"العراقي",CAD:"الكندي",SEK:"السويدي",CHF:"الفرنك",G21:"غرام 21",G18:"غرام 18",G24:"غرام 24",GLR:"الليرة الدهب"}
