@@ -2,11 +2,15 @@
 import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
+import { series } from "../../lib/data";
+const u = series("USD").at(-1)?.v;
+/* Last archived USD sell price, so the static HTML (what Google first sees) is close to live. */
+const usd0 = u ? u.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "";
 ---
 <header class="hero" id="top"><div class="w">
   <div>
     <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">{t.us_dollar_in_damascus}</h1>
-    <div class="big"><span id="hUsd">155.25</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">{t.new_syp}</small></div><script is:inline>(function(){/* Before app.js arrives: show the last price this device saw (not the build-time snapshot) and start the loading shimmer at once. */try{var h=document.documentElement,e=document.getElementById("hUsd"),L=JSON.parse(localStorage.getItem("syp-last-v1")||"null"),v=L&&L.cur&&L.cur.USD&&+L.cur.USD[1];if(v>0){var t=v.toLocaleString("en-US",{maximumFractionDigits:2}),i=t.lastIndexOf(".");e.textContent=i>0?t.slice(0,i):t;if(i>0){var sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);e.appendChild(sp)}}if(window.self===window.top&&navigator.onLine!==false&&!localStorage.getItem("syp-rates-v2")){h.classList.add("ld");setTimeout(function(){if(!window.R963)h.classList.remove("ld")},15000)}}catch(_){}})()</script><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
+    <div class="big"><span id="hUsd">{usd0}</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">{t.new_syp}</small></div><script is:inline>(function(){/* Before app.js arrives: show the last price this device saw (not the build-time snapshot) and start the loading shimmer at once. */try{var h=document.documentElement,e=document.getElementById("hUsd"),L=JSON.parse(localStorage.getItem("syp-last-v1")||"null"),v=L&&L.cur&&L.cur.USD&&+L.cur.USD[1];if(v>0){var t=v.toLocaleString("en-US",{maximumFractionDigits:2}),i=t.lastIndexOf(".");e.textContent=i>0?t.slice(0,i):t;if(i>0){var sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);e.appendChild(sp)}}if(window.self===window.top&&navigator.onLine!==false&&!localStorage.getItem("syp-rates-v2")){h.classList.add("ld");setTimeout(function(){if(!window.R963)h.classList.remove("ld")},15000)}}catch(_){}})()</script><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
     <div class="hsc" id="hsc" hidden><div class="hsw"><svg id="hscv" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg><i class="hsd" aria-hidden="true"></i><span class="hst" id="hst" aria-hidden="true"></span></div><p class="hsh">{t.scrub_hint}</p></div>
     <div class="spr" id="spr"><svg class="spk" id="spk" role="img" aria-label={t.price_over_the_last}></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
     <div class="tiles" id="tiles" role="group" aria-label={t.choose_currency}></div>
