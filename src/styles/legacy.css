@@ -1623,3 +1623,19 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 #mkt .chips button{border:0!important;min-height:36px!important;padding:4px 16px!important;background:transparent!important;transition:background .25s,color .25s,box-shadow .25s!important}
 #mkt .chips button[aria-pressed=true]{background:linear-gradient(180deg,#e2d4a4,#b9a779)!important;color:#05302a!important;font-weight:700!important;box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55)!important}
 .mkt .note{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;border-radius:12px!important;background:rgba(185,167,121,.1)!important;border-inline-start:3px solid #b9a779!important;font-size:13px!important}
+
+/* graphics 59-61: converter swap, link pills, rate-type capsule */
+.conv .swap{width:48px!important;height:48px!important;background:linear-gradient(145deg,#0f6a59,#002623)!important;color:#ecd9a0!important;font-size:22px!important;box-shadow:0 8px 18px rgba(0,38,35,.35),0 0 0 4px rgba(185,167,121,.3),inset 0 1px 0 rgba(255,255,255,.25)!important;margin:-2px auto 10px!important}
+.conv .lnk{display:inline-flex!important;align-items:center!important;gap:6px!important;margin-top:12px!important;font-size:13.5px!important;white-space:nowrap!important;padding:6px 11px!important;border-radius:999px!important;border:1px solid light-dark(#d8c98f,rgba(185,167,121,.5))!important;background:light-dark(#fbf3dc,rgba(255,255,255,.07))!important;color:light-dark(#05423a,#e9dcb2)!important;font-weight:600!important;box-shadow:0 2px 6px rgba(120,95,30,.12)!important;min-height:40px!important;box-sizing:border-box!important}
+#cplN{display:inline-block!important}
+.conv .lnk+.lnk,.conv #cpl{margin-inline-start:0!important}
+.conv .out ~ .lnk{margin-inline-end:8px!important}
+.conv .chips{gap:0!important;padding:3px!important;border-radius:999px!important;background:rgba(127,127,127,.1)!important;border:1px solid rgba(185,167,121,.4)!important;width:max-content!important;flex-wrap:nowrap!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)!important}
+.conv .chips button{border:0!important;min-height:38px!important;padding:4px 18px!important;background:transparent!important;transition:background .25s,color .25s,box-shadow .25s!important}
+.conv .chips button[aria-pressed=true]{background:linear-gradient(180deg,#e2d4a4,#b9a779)!important;color:#05302a!important;font-weight:700!important;box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.55)!important}
+
+/* graphics 57-58: remit currency select, zakat progress bar */
+#rc{background:light-dark(#faf4e2,rgba(255,255,255,.07))!important;border:1px solid light-dark(#e3d6b0,rgba(185,167,121,.45))!important;border-radius:14px!important;color:light-dark(#05423a,#f3e6b8)!important;box-shadow:inset 0 1px 2px rgba(120,95,30,.14)!important;font-weight:600!important}
+#rc:focus{outline:none!important;border-color:#b9a779!important;box-shadow:0 0 0 3px rgba(185,167,121,.35)!important}
+.zkbar{height:12px!important;background:light-dark(#efe5c8,rgba(255,255,255,.08))!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.2)!important}
+.zkbar i{background:linear-gradient(90deg,#8a7648,#d9c88e)!important;box-shadow:0 0 10px rgba(217,200,142,.7)!important}
