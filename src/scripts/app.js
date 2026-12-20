@@ -938,7 +938,8 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
     and show that picture instead. Browsers without canvas conic gradients keep the CSS blur. */
  if(hg){const au=hg.querySelector(".aur");let urls=[],lw=0,lh=0,tm=0;
   const cv=(w,h)=>{const c=D.createElement("canvas");c.width=w;c.height=h;return c};
-  const blob=(c,f)=>c.toBlob(b=>{if(b){const u=URL.createObjectURL(b);urls.push(u);f(u)}},"image/png");
+  /* v110: wait until the picture is decoded before swapping it in, otherwise the glow went dark for a moment (a flash at the end of loading) */
+  const blob=(c,f)=>c.toBlob(b=>{if(b){const u=URL.createObjectURL(b);urls.push(u);const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>f(u))}},"image/png");
   const bake=()=>{try{
    /* E: extra room on every side (the CSS gives the home .aur 192px padding on every side from the start) so the soft edge of the blur is not cut */
    const E=192,w=au.offsetWidth-2*E,h=au.offsetHeight-2*E;if(w<=0||h<=0)return;if(lw&&Math.abs(w-lw)<lw*.08&&Math.abs(h-lh)<lh*.08)return;
