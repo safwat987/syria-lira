@@ -1473,3 +1473,26 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .shc{background:linear-gradient(180deg,#fffdf7,#f6f0df)!important;border-color:transparent!important;border-radius:22px!important;box-shadow:0 0 0 1px rgba(185,167,121,.45),inset 0 1px 0 #fff,0 16px 30px -18px rgba(0,38,35,.45)!important}
 :root:not([data-theme=dark]) .shc .spb:not(.g){background:#fffdf6;border-color:rgba(185,167,121,.45)}}
 .shc .shi{background:radial-gradient(circle at 30% 25%,#1a7a68,#054239 70%)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 0 0 3px rgba(185,167,121,.35),0 8px 14px -6px rgba(0,38,35,.6)!important;border:0!important;border-radius:16px!important}
+
+/* round 5: warm inputs, banknote box, share sheet, story card */
+:root[data-theme=light] .zkg .zf input,:root[data-theme=light] .rdet input[type=number]{background:linear-gradient(180deg,#fffdf6,#f6efdc)!important;border:1px solid #e3d6b0!important;border-radius:14px!important;box-shadow:inset 0 1px 2px rgba(120,95,30,.12),0 1px 0 #fff!important;transition:box-shadow .2s,border-color .2s}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .zkg .zf input,:root:not([data-theme=dark]) .rdet input[type=number]{background:linear-gradient(180deg,#fffdf6,#f6efdc)!important;border:1px solid #e3d6b0!important;border-radius:14px!important;box-shadow:inset 0 1px 2px rgba(120,95,30,.12),0 1px 0 #fff!important;transition:box-shadow .2s,border-color .2s}}
+:root[data-theme=light] .zkg .zf input:focus,:root[data-theme=light] .rdet input[type=number]:focus{outline:none!important;border-color:#b9a779!important;box-shadow:0 0 0 3px rgba(185,167,121,.35),inset 0 1px 2px rgba(120,95,30,.1)!important}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .zkg .zf input:focus,:root:not([data-theme=dark]) .rdet input[type=number]:focus{outline:none!important;border-color:#b9a779!important;box-shadow:0 0 0 3px rgba(185,167,121,.35),inset 0 1px 2px rgba(120,95,30,.1)!important}}
+:root[data-theme=light] .zkg .zf span{color:#6b5a2e!important;font-weight:600}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .zkg .zf span{color:#6b5a2e!important;font-weight:600}}
+:root[data-theme=light] .v41st{background:linear-gradient(180deg,#fffdf6,#f6eed8)!important;border:1px solid #e6dab6!important;box-shadow:0 10px 24px rgba(120,95,30,.13),inset 0 1px 0 #fff!important}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .v41st{background:linear-gradient(180deg,#fffdf6,#f6eed8)!important;border:1px solid #e6dab6!important;box-shadow:0 10px 24px rgba(120,95,30,.13),inset 0 1px 0 #fff!important}}
+.bn2{position:relative;box-shadow:0 10px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,0,.2)!important}
+.bn2::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 68%,rgba(255,255,255,.14) 100%)}
+#shs .g a i{box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4)!important;border-radius:20px!important;position:relative}
+#shs .g a i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%)}
+#shs .g a:active i{transform:scale(.94)}
+#shs .gr{width:46px!important;height:5px!important;background:linear-gradient(90deg,#8a7648,#d9c58d,#8a7648)!important;border-radius:5px}
+#shs .hh{color:#ecdca6!important}
+:root[data-theme=light] section.dvd .sc{background:linear-gradient(180deg,#fffdf6,#f7f0dd)!important;border:1px solid #e6dab6!important;box-shadow:0 10px 26px rgba(120,95,30,.12),inset 0 1px 0 #fff!important}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) section.dvd .sc{background:linear-gradient(180deg,#fffdf6,#f7f0dd)!important;border:1px solid #e6dab6!important;box-shadow:0 10px 26px rgba(120,95,30,.12),inset 0 1px 0 #fff!important}}
+section.dvd ol.sl{position:relative}
+section.dvd ol.sl::before{content:"";position:absolute;inset-block:22px;inset-inline-start:19px;width:2px;background:linear-gradient(180deg,#b9a779,#2f8f78);border-radius:2px;opacity:.6}
+section.dvd ol.sl li i{position:relative;box-shadow:0 0 0 4px rgba(185,167,121,.22),0 4px 10px rgba(0,0,0,.18)!important}
+section.dvd ol.sl li.now i{box-shadow:0 0 0 5px rgba(47,143,120,.28),0 0 14px rgba(47,143,120,.55)!important}
