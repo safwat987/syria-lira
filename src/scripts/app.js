@@ -694,7 +694,7 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
 (function(){const SEL="#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,.oout b";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const RX=/\d[\d,]*(\.\d+)?/;
 const num=t=>{const m=t.match(RX);return m?+m[0].replace(/,/g,""):NaN};
-let G=0;document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#uNew,#uOld");if(!b||b.getAttribute("aria-pressed")==="true")return;const g=++G;
+let G=0;document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#uNew,#uOld");if(!b||b.getAttribute("aria-pressed")==="true")return;const g=++G;window.SWT=performance.now();
  const before=[...document.querySelectorAll(SEL)].map(e=>num(e.textContent));
  requestAnimationFrame(()=>{if(g!==G)return;const els=[...document.querySelectorAll(SEL)];const t0=performance.now(),D=650;
   els.forEach((e,i)=>{const t=e.textContent,m=t.match(RX);if(!m)return;const to=+m[0].replace(/,/g,""),fr=before[i];if(!(fr>0)||!(to>0)||fr===to)return;
@@ -977,7 +977,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo","go");window.setBig(el,tt)},1500)};
  window.ODO=odo;
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
-  new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo"))return;const t=e.textContent,c=window.LHC&&window.LHC();
+  new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo")||performance.now()-(window.SWT||-1e4)<2000){last=e.textContent;return}const t=e.textContent,c=window.LHC&&window.LHC();
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
