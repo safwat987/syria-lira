@@ -173,7 +173,8 @@ function render(){
   shareLinks();conv();draw();remit();notesR();payR();goldC();oldC();mapR();tlineR();scrR();cardSpk();if(!$("pmod").hidden)posterR();
 }
 function tspk(c){const D=(window.SPK7&&SPK7[c]||[]).slice();if(D.length<3)return "";const v=val(c);if(v&&+v[1]>0)D[D.length-1]=+v[1];const lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=100,H=22,n=D.length-1,d=D[n]-D[0],col=d>0?"#ff8a96":d<0?"#6fd3a0":"#d6c89c";
-  return `<svg class="tsp" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${D.map((x,i)=>((RTL?W-i*W/n:i*W/n)).toFixed(1)+","+(H-(x-lo)/rg*H).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+  const pts=D.map((x,i)=>((RTL?W-i*W/n:i*W/n)).toFixed(1)+","+(H-(x-lo)/rg*H).toFixed(1)),gid="tg"+c;
+  return `<svg class="tsp" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pts.join(" ")} ${RTL?0:W},${H} ${RTL?W:0},${H}" fill="url(#${gid})"/><polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
 let HA=null;
 function hero(){
   const r=val(hc);
@@ -570,7 +571,7 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
   /* PT: room at the top of the chart for the date label, so it never covers the line above the chart */
   const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PT+(H-PT-PD)*(1-(v-lo)/rg);
   const ln=D.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.s).toFixed(1)).join("");
-  sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".38"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path d="${ln}" fill="none" stroke="#e5d3a1" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
+  sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c97a" stop-opacity=".42"/><stop offset=".6" stop-color="#b9a779" stop-opacity=".1"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="hsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0b9"/><stop offset=".55" stop-color="#edebe0"/><stop offset="1" stop-color="#e8c97a"/></linearGradient></defs><g class="hgr">${[20,40,60].map(y=>`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`).join("")}</g><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path class="hln" d="${ln}" fill="none" stroke="url(#hsl)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
   box._d={D,X,Y,W,H,c};
   const dt=box.querySelector(".hsd");dt.style.left=(X(n)/W*100)+"%";dt.style.top=(Y(D[n].s)/H*100)+"%";
   if(box._on)return;box._on=1;
