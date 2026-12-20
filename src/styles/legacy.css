@@ -1646,3 +1646,6 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .rdet .seg2 button[aria-pressed=true]{background:linear-gradient(180deg,#e2d4a4,#b9a779)!important;color:#05302a!important;font-weight:700!important;box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.55)!important}
 table.ct .shr{border:1px solid rgba(185,167,121,.6)!important;background:light-dark(#fbf3dc,rgba(255,255,255,.07))!important;color:light-dark(#05423a,#e9dcb2)!important;box-shadow:0 2px 6px rgba(120,95,30,.16)!important}
 .shr[hidden]{display:none!important}
+
+/* pause endless decorative animations while scrolling (smoother scroll on phones) */
+html.scr .mc circle,html.scr .mpu,html.scr .cpu,html.scr .mht i::after,html.scr .sky .nt rect,html.scr .tl{animation-play-state:paused!important}
