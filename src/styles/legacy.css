@@ -1142,6 +1142,9 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @keyframes aur{to{transform:rotate(360deg)}}
 @keyframes aurb{from{transform:translateX(-12%) skewY(-8deg)}to{transform:translateX(12%) skewY(6deg)}}
 @media(prefers-reduced-motion:reduce){.hglow .aur,.hglow .aur::after{animation:none}}
+/* v108: baked aurora picture (see app.js) instead of a live blur */
+.hglow .aur.bk{filter:none;inset:calc(-35% - 192px) calc(-25% - 192px);background-size:100% 100%;background-repeat:no-repeat}
+.hglow .aur.bk::after{filter:none;left:calc(10% + 63.6px);right:calc(10% + 63.6px);top:calc(38% - 43.9px);height:calc(18% + 110.9px);border-radius:0;background:var(--aurb) center/100% 100% no-repeat}
 /* v77 aesthetics 3: odometer */
 #hUsd.odo{-webkit-text-fill-color:initial}
 #hUsd.odo{white-space:nowrap}#hUsd.odo .od{display:inline-block;text-align:center;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
@@ -1264,7 +1267,7 @@ nav:not(.bnav) .logo .eg{transition:transform .35s ease;transform-origin:center}
 section.alt{background:none;position:relative;isolation:isolate}
 section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;background:light-dark(rgba(185,167,121,.1),rgba(237,235,224,.035));border-radius:50% 50% 50% 50%/clamp(22px,4vw,52px)}
 .goldb,.conv{isolation:isolate}
-html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transparent 58%,rgba(0,0,0,.2))}
+/* v108: the faint mirror under the big number showed as ghost digits behind the line below it; removed */
 @media(prefers-reduced-motion:reduce){#ch .pulse{display:none}}
 
 /* v86 theme icon svg */
@@ -1358,13 +1361,13 @@ html:not(.ld) .big #hUsd{-webkit-box-reflect:below -.22em linear-gradient(transp
 .hglow.hgp,.hglow.hgp *,.hglow.hgp::before,.hglow.hgp::after,.hglow.hgp *::after{animation-play-state:paused!important}
 
 /* v99 hero scrub chart */
-.hsc{margin-top:14px;max-width:560px}
-.hsw{position:relative;height:84px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.hsc{margin-top:0;max-width:560px}
+.hsw{position:relative;height:100px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .hsw svg{display:block;width:100%;height:100%;overflow:visible}
 .hsl{stroke:#edebe0;stroke-opacity:.55;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
 .hsc.on .hsl{opacity:1}
 .hsd{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#f3e6bd;box-shadow:0 0 0 2px #002623,0 0 12px rgba(243,230,189,.7);pointer-events:none}
-.hst{position:absolute;top:-30px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:99px;font-size:12.5px;color:#edebe0;background:rgba(0,38,35,.92);border:1px solid rgba(185,167,121,.5);opacity:0;transition:opacity .15s;pointer-events:none}
+.hst{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:99px;font-size:12.5px;color:#edebe0;background:rgba(0,38,35,.92);border:1px solid rgba(185,167,121,.5);opacity:0;transition:opacity .15s;pointer-events:none}
 .hsc.on .hst{opacity:1}
 .hsh{margin:4px 0 0;font-size:12px;color:#9fb5ae;text-align:center}
 .hsc.on .hsh{visibility:hidden}

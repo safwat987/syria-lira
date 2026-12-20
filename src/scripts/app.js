@@ -3,10 +3,12 @@
    Liraty is asked directly only when our files fail or are more than 3 hours old. */
 window.R963=(()=>{const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/";
 const fj=(u,ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms||8000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})},bk=()=>"?t="+Math.floor(Date.now()/3e5);
+/* history files: one download shared by every chart that asks for them within a minute */
+const hm=new Map(),hj=u=>{const e=hm.get(u);if(e&&Date.now()-e.t<6e4)return e.p;const p=fj(u).catch(x=>{hm.delete(u);throw x});hm.set(u,{p,t:Date.now()});return p};
 /* our file if it is fresh (< 3 h); if it is older, try Liraty, and if that fails too, still show ours rather than nothing */
 const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
  if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return j.built_at&&Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u,6000).catch(()=>j)});
- return fj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p}})};
+ return hj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p.slice()}})};
 return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L,V41D=TX.V41D;
@@ -558,8 +560,9 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
   const D=(HIST[c]||[]).filter(p=>+p.s>0).slice(-30).map(p=>({d:p.d,s:+p.s}));
   if(r&&+r[1]>0){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
   if(D.length<5){box.hidden=true;return}box.hidden=false;
-  const W=300,H=80,PD=7,vs=D.map(p=>p.s),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=D.length-1;
-  const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PD+(H-2*PD)*(1-(v-lo)/rg);
+  const W=300,H=80,PD=7,PT=24,vs=D.map(p=>p.s),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=D.length-1;
+  /* PT: room at the top of the chart for the date label, so it never covers the line above the chart */
+  const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PT+(H-PT-PD)*(1-(v-lo)/rg);
   const ln=D.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.s).toFixed(1)).join("");
   sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".38"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient></defs><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path d="${ln}" fill="none" stroke="#e5d3a1" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
   box._d={D,X,Y,W,H,c};
@@ -930,6 +933,29 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    sec.addEventListener("pointerdown",stopA,{passive:true});sec.addEventListener("keydown",stopA);sec.addEventListener("wheel",e=>{if(e.target.closest(".mtp svg"))stopA()},{passive:true})}}}
 /* v77 aesthetics: aurora layer, odometer on live price change, shared-element names for page transitions */
 {const D=document;const hg=D.querySelector(".hero .hglow");if(hg&&!hg.querySelector(".aur"))hg.insertAdjacentHTML("afterbegin",'<div class="aur"></div>');
+ /* v108 speed: the aurora used a live 64px CSS blur on a huge layer, which made scrolling stutter on phones.
+    Draw the same blurred gradient once into a small picture (blur is soft, so a quarter-size picture scaled up looks the same)
+    and show that picture instead. Browsers without canvas conic gradients keep the CSS blur. */
+ if(hg){const au=hg.querySelector(".aur");let urls=[],lw=0,lh=0,tm=0;
+  const cv=(w,h)=>{const c=D.createElement("canvas");c.width=w;c.height=h;return c};
+  const blob=(c,f)=>c.toBlob(b=>{if(b){const u=URL.createObjectURL(b);urls.push(u);f(u)}},"image/png");
+  const bake=()=>{try{
+   /* E: extra room on every side (CSS .aur.bk grows by the same amount) so the soft edge of the blur is not cut */
+   const E=192,bk=au.classList.contains("bk"),w=au.offsetWidth-(bk?2*E:0),h=au.offsetHeight-(bk?2*E:0);if(w<=0||h<=0)return;if(lw&&Math.abs(w-lw)<lw*.08&&Math.abs(h-lh)<lh*.08)return;
+   const S=.25,e=E*S,iw=w*S,ih=h*S,W=Math.ceil(iw+2*e),H=Math.ceil(ih+2*e),t=cv(W,H),tx=t.getContext("2d");if(!tx||!tx.createConicGradient||!("filter" in tx))return;
+   const g=tx.createConicGradient(Math.PI*2/3,e+iw*.55,e+ih*.45),G="47,158,99",T="66,129,119",K="185,167,121",F="15,106,89";
+   [[0,G,0],[35,G,.34],[75,T,.42],[120,K,.26],[165,K,0],[165,F,0],[235,F,.38],[290,K,.14],[330,K,0],[330,G,0],[360,G,0]].forEach(([d,c,a])=>g.addColorStop(d/360,`rgba(${c},${a})`));
+   tx.fillStyle=g;tx.fillRect(e,e,iw,ih);
+   const o=cv(W,H),ox=o.getContext("2d");ox.filter=`blur(${64*S}px) saturate(135%)`;ox.drawImage(t,0,0);
+   /* the moving light band (::after): drawn with room around it so its soft edge is not cut */
+   const P=90,bw=w*.8+2*P,bh=h*.18+2*P,BW=Math.ceil(bw*S),BH=Math.ceil(bh*S),b=cv(BW,BH),bx=b.getContext("2d"),q=cv(BW,BH),qx=q.getContext("2d"),
+    lg=qx.createLinearGradient(P*S,0,BW-P*S,0);lg.addColorStop(0,"rgba(127,214,162,0)");lg.addColorStop(1/3,"rgba(127,214,162,.28)");lg.addColorStop(2/3,"rgba(233,220,178,.22)");lg.addColorStop(1,"rgba(233,220,178,0)");
+   qx.fillStyle=lg;qx.beginPath();qx.ellipse(BW/2,BH/2,(BW-2*P*S)/2,(BH-2*P*S)/2,0,0,Math.PI*2);qx.fill();
+   bx.filter=`blur(${30*S}px)`;bx.drawImage(q,0,0);
+   lw=w;lh=h;let n=0;const old=urls;urls=[];const done=()=>{if(++n<2)return;au.classList.add("bk");setTimeout(()=>old.forEach(u=>URL.revokeObjectURL(u)),1000)};
+   blob(o,u=>{au.style.backgroundImage=`url(${u})`;done()});blob(b,u=>{au.style.setProperty("--aurb",`url(${u})`);done()});
+  }catch(e){}};
+  if(au){bake();if("ResizeObserver" in window)new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(bake,400)}).observe(au)}}
  const RMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const odo=(el,from,to)=>{if(RMo||!el)return;const ft=String(from),tt=String(to);const i=tt.lastIndexOf("."),ip=i>0?tt.slice(0,i):tt,fp=i>0?tt.slice(i):"";
   const fi=ft.lastIndexOf("."),fip=fi>0?ft.slice(0,fi):ft,ffp=fi>0?ft.slice(fi):"";
