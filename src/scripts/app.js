@@ -1025,5 +1025,5 @@ setTimeout(run,2500);setInterval(run,6500);
  const io="IntersectionObserver" in window?new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));ap()}):null;
  const watch=()=>{if(io)D.querySelectorAll(".hglow").forEach(g=>{if(!seen.has(g)){seen.add(g);io.observe(g)}})};
  watch();setTimeout(watch,1500);setTimeout(watch,5000);
- addEventListener("scroll",()=>{if(!scr){scr=true;ap()}clearTimeout(t);t=setTimeout(()=>{scr=false;ap()},180)},{passive:true});
+ addEventListener("scroll",()=>{if(!scr){scr=true;ap();D.documentElement.classList.add("scr")}clearTimeout(t);t=setTimeout(()=>{scr=false;ap();D.documentElement.classList.remove("scr")},180)},{passive:true});
 })();
