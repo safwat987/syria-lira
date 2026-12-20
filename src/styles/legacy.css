@@ -1599,3 +1599,13 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .mht.l2{border-color:rgba(240,120,108,.5)!important;color:#ffd9d4!important}
 .mht.l1{color:#fbe6a8!important}
 .mht.l0{color:#c9f3dc!important}
+
+/* graphics 49-51: hero hint, install pill, telegram pill */
+.hsh{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;color:#cfc08e!important;font-size:12.5px!important;letter-spacing:.2px!important}
+.hsh::before,.hsh::after{content:""!important;height:1px!important;flex:1!important;max-width:64px!important;background:linear-gradient(90deg,transparent,rgba(185,167,121,.7))!important}
+.hsh::after{transform:scaleX(-1)!important}
+.hsh span,.hsh{position:relative!important}
+.inst2{display:inline-flex!important;align-items:center!important;gap:8px!important;text-decoration:none!important;padding:0 16px!important;min-height:44px!important;border-radius:999px!important;border:1px solid rgba(185,167,121,.38)!important;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;color:#e6dcb8!important;font-weight:600!important}
+.inst2::before{content:""!important;width:16px!important;height:16px!important;flex:none!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12m0 0-4-4m4 4 4-4M5 20h14'/></svg>") center/contain no-repeat!important;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12m0 0-4-4m4 4 4-4M5 20h14'/></svg>") center/contain no-repeat!important}
+.tgc{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))!important;border-color:rgba(185,167,121,.5)!important;box-shadow:0 4px 14px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;padding:7px 16px 7px 8px!important;font-weight:600!important}
+.tgc .ic{background:linear-gradient(145deg,#4fc3f7,#1d8fd0)!important;color:#fff!important;box-shadow:0 0 12px rgba(79,195,247,.55)!important}
