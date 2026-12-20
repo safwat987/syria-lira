@@ -19,6 +19,14 @@ const table = all.slice(-14).reverse().map((x, i, a) => ({ ...x, ch: a[i + 1] ? 
 const others = (["USD", "EUR", "TRY", "G21"] as Code[]).filter((x) => x !== code);
 const pct = (v: number) => (v > 0 ? "▲ " : v < 0 ? "▼ " : "") + fmt(Math.abs(v), 2) + "%";
 const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
+const wk = all.slice(-8);
+const wkPct = wk.length > 1 ? ((wk[wk.length - 1].v - wk[0].v) / wk[0].v) * 100 : 0;
+const nm = (v: number) => fmt(v, d);
+const mv = (x: number) => (Math.abs(x) < 0.05 ? (lang === "ar" ? "ما تغيّر تقريباً" : "was flat") : (x > 0 ? (lang === "ar" ? "ارتفع " : "rose ") : (lang === "ar" ? "نزل " : "fell ")) + fmt(Math.abs(x), 2) + "%");
+const same = fmt(Math.abs(wkPct), 2) === fmt(Math.abs(st.pct), 2);
+const sum = lang === "ar"
+  ? `سعر ${c.name} بدمشق حسب آخر يوم محفوظ (${dayName(last.d, lang)}): ${nm(last.v)} ${c.unit} للمبيع. ${mv(wkPct)} خلال آخر 7 أيام${same ? "" : "، و" + mv(st.pct) + " خلال آخر 30 يوم"}. أعلى سعر بآخر 30 يوم ${nm(st.hi.v)} (${dayName(st.hi.d, lang)}) وأقل سعر ${nm(st.lo.v)} (${dayName(st.lo.d, lang)}).`
+  : `${c.name} in Damascus on the last saved day (${dayName(last.d, lang)}): ${nm(last.v)} ${c.unit} sell. It ${mv(wkPct)} over the last 7 days${same ? "" : " and " + mv(st.pct) + " over the last 30 days"}. The 30-day high is ${nm(st.hi.v)} (${dayName(st.hi.d, lang)}) and the low is ${nm(st.lo.v)} (${dayName(st.lo.d, lang)}).`;
 const jsonld = {
   "@context": "https://schema.org", "@type": "WebPage", name: c.h1, inLanguage: lang, description: c.desc,
   about: { "@type": "ExchangeRateSpecification", currency: code === "G21" ? "XAU" : code, currentExchangeRate: { "@type": "UnitPriceSpecification", price: last.v, priceCurrency: "SYP" } },
@@ -62,6 +70,7 @@ const jsonld = {
       <div><div class="text-[13px]" style="color:var(--mut)">{p.avg}</div><div class="sp-num text-[22px]">{fmt(st.avg, d)}</div></div>
       <div><div class="text-[13px]" style="color:var(--mut)">{p.high}</div><div class="sp-num text-[22px] up">{fmt(st.hi.v, d)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.hi.d, lang)}</div></div>
     </div>
+    <p class="note" style="margin-top:14px">{sum}</p>
   </div>
 </div></section>
 {code === "G21" && <section style="padding-top:0"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>}
