@@ -56,7 +56,7 @@
  "ar": {
   "title": "سعر الدولار والذهب اليوم في سوريا · ليرة 963",
   "search": "صفحة عربية لسعر الليرة السورية الجديدة مقابل الدولار واليورو والليرة التركية والريال والدرهم، بسعر السوق والمصرف المركزي، مع سعر الدهب ورسم بياني للسنة ومحوّل عملات. فيها مشاركة على واتساب وصورة سعر يومية، بألوان الهوية البصرية السورية مع العقاب والعلم.",
-  "description": "سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق، سعر السوق والمصرف المركزي، يتحدث كل 5 دقايق.",
+  "description": "سعر الدولار اليوم في سوريا بالليرة الجديدة: شراء ومبيع بسوق دمشق والسعر الرسمي، مع اليورو والليرة التركية وغرام الذهب عيار 21. يتحدث كل 5 دقايق.",
   "canonical": "https://www.lira963.com/",
   "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"ليرة 963\", \"alternateName\": \"Lira963\", \"url\": \"https://www.lira963.com/\", \"inLanguage\": \"ar\", \"publisher\": {\"@id\": \"https://www.lira963.com/#org\"}}, {\"@type\": \"WebPage\", \"name\": \"ليرة 963\", \"url\": \"https://www.lira963.com/\", \"inLanguage\": \"ar\", \"description\": \"سعر الليرة السورية اليوم مقابل الدولار واليورو والليرة التركية والدهب بدمشق.\", \"about\": {\"@type\": \"Thing\", \"name\": \"Syrian pound\"}}, {\"@type\": \"Organization\", \"@id\": \"https://www.lira963.com/#org\", \"name\": \"ليرة 963\", \"alternateName\": \"Lira963\", \"url\": \"https://www.lira963.com/\", \"logo\": \"https://www.lira963.com/icon-512.png\", \"email\": \"contact@lira963.com\", \"sameAs\": [\"https://t.me/lira963_sy\"]}]}",
   "appTitle": "Lira963",
@@ -70,7 +70,7 @@
  "en": {
   "title": "Syrian Pound Exchange Rate Today: Dollar & Gold in Syria · Lira963",
   "search": null,
-  "description": "Syrian pound exchange rate today against the US dollar, euro, Turkish lira and gold in Damascus. Market and Central Bank rates, updated every 5 minutes.",
+  "description": "US dollar to Syrian pound rate today in Syria: market buy and sell in Damascus and the official rate, plus euro, Turkish lira and 21K gold per gram. Updated every 5 minutes.",
   "canonical": "https://www.lira963.com/en/",
   "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"name\": \"Lira963\", \"alternateName\": \"ليرة 963\", \"url\": \"https://www.lira963.com/en/\", \"inLanguage\": \"en\", \"publisher\": {\"@id\": \"https://www.lira963.com/#org\"}}, {\"@type\": \"WebPage\", \"name\": \"Lira963\", \"url\": \"https://www.lira963.com/en/\", \"inLanguage\": \"en\", \"description\": \"Syrian pound exchange rate today against the US dollar, euro, Turkish lira and gold in Damascus.\", \"about\": {\"@type\": \"Thing\", \"name\": \"Syrian pound\"}}, {\"@type\": \"Organization\", \"@id\": \"https://www.lira963.com/#org\", \"name\": \"ليرة 963\", \"alternateName\": \"Lira963\", \"url\": \"https://www.lira963.com/\", \"logo\": \"https://www.lira963.com/icon-512.png\", \"email\": \"contact@lira963.com\", \"sameAs\": [\"https://t.me/lira963_sy\"]}]}",
   "appTitle": "Lira963",

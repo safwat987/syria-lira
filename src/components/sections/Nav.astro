@@ -4,7 +4,7 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
-<div class="tkr" id="tkr" aria-hidden="true"><div class="tkr-v"><div class="tkr-r" id="tkrR"></div></div></div>
+<div class="tkr" id="tkr" aria-hidden="true" data-nosnippet><div class="tkr-v"><div class="tkr-r" id="tkrR"></div></div></div>
 <nav><div class="w">
   <div class="logo"><LogoMark /><svg class="flag lf" role="img" aria-label={t.flag_of_syria}><use href="#fl"/></svg></div>
   <div class="tnav"><a href="#top">{t.rate}</a><a href="#conv">{t.convert}</a><a href="#fxsec">{t.currencies}</a><a href="#goldsec">{t.gold}</a></div>
