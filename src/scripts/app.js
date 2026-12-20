@@ -559,7 +559,7 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
  function hScrub(){const box=$("hsc"),sv=$("hscv");if(!box||!sv)return;const c=hc,r=val(c);
   const D=(HIST[c]||[]).filter(p=>+p.s>0).slice(-30).map(p=>({d:p.d,s:+p.s}));
   if(r&&+r[1]>0){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
-  if(D.length<5){box.hidden=true;return}box.hidden=false;
+  if(D.length<5){box.hidden=true;box.classList.add("nod");return}box.classList.remove("nod");box.hidden=false;
   const W=300,H=80,PD=7,PT=24,vs=D.map(p=>p.s),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=D.length-1;
   /* PT: room at the top of the chart for the date label, so it never covers the line above the chart */
   const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PT+(H-PT-PD)*(1-(v-lo)/rg);
@@ -940,8 +940,8 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   const cv=(w,h)=>{const c=D.createElement("canvas");c.width=w;c.height=h;return c};
   const blob=(c,f)=>c.toBlob(b=>{if(b){const u=URL.createObjectURL(b);urls.push(u);f(u)}},"image/png");
   const bake=()=>{try{
-   /* E: extra room on every side (CSS .aur.bk grows by the same amount) so the soft edge of the blur is not cut */
-   const E=192,bk=au.classList.contains("bk"),w=au.offsetWidth-(bk?2*E:0),h=au.offsetHeight-(bk?2*E:0);if(w<=0||h<=0)return;if(lw&&Math.abs(w-lw)<lw*.08&&Math.abs(h-lh)<lh*.08)return;
+   /* E: extra room on every side (the CSS gives the home .aur 192px padding on every side from the start) so the soft edge of the blur is not cut */
+   const E=192,w=au.offsetWidth-2*E,h=au.offsetHeight-2*E;if(w<=0||h<=0)return;if(lw&&Math.abs(w-lw)<lw*.08&&Math.abs(h-lh)<lh*.08)return;
    const S=.25,e=E*S,iw=w*S,ih=h*S,W=Math.ceil(iw+2*e),H=Math.ceil(ih+2*e),t=cv(W,H),tx=t.getContext("2d");if(!tx||!tx.createConicGradient||!("filter" in tx))return;
    const g=tx.createConicGradient(Math.PI*2/3,e+iw*.55,e+ih*.45),G="47,158,99",T="66,129,119",K="185,167,121",F="15,106,89";
    [[0,G,0],[35,G,.34],[75,T,.42],[120,K,.26],[165,K,0],[165,F,0],[235,F,.38],[290,K,.14],[330,K,0],[330,G,0],[360,G,0]].forEach(([d,c,a])=>g.addColorStop(d/360,`rgba(${c},${a})`));

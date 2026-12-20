@@ -1142,9 +1142,13 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @keyframes aur{to{transform:rotate(360deg)}}
 @keyframes aurb{from{transform:translateX(-12%) skewY(-8deg)}to{transform:translateX(12%) skewY(6deg)}}
 @media(prefers-reduced-motion:reduce){.hglow .aur,.hglow .aur::after{animation:none}}
+/* v109 no jump: the home aurora has its final (bigger) size from the start, with the same picture drawn in the middle,
+   so swapping in the baked picture later does not move anything (browsers counted that swap as a layout shift) */
+.hero .hglow .aur{inset:calc(-35% - 192px) calc(-25% - 192px);padding:192px;background-origin:content-box;background-clip:content-box}
+.hero .hglow .aur::after{left:calc(10% + 63.6px);right:calc(10% + 63.6px);top:calc(38% - 43.92px);height:calc(18% + 110.88px);padding:90px;box-sizing:border-box;background-origin:content-box;background-clip:content-box}
 /* v108: baked aurora picture (see app.js) instead of a live blur */
-.hglow .aur.bk{filter:none;inset:calc(-35% - 192px) calc(-25% - 192px);background-size:100% 100%;background-repeat:no-repeat}
-.hglow .aur.bk::after{filter:none;left:calc(10% + 63.6px);right:calc(10% + 63.6px);top:calc(38% - 43.9px);height:calc(18% + 110.9px);border-radius:0;background:var(--aurb) center/100% 100% no-repeat}
+.hglow .aur.bk{filter:none;inset:calc(-35% - 192px) calc(-25% - 192px);background-size:100% 100%;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+.hglow .aur.bk::after{filter:none;padding:0;left:calc(10% + 63.6px);right:calc(10% + 63.6px);top:calc(38% - 43.9px);height:calc(18% + 110.9px);border-radius:0;background:var(--aurb) center/100% 100% no-repeat}
 /* v77 aesthetics 3: odometer */
 #hUsd.odo{-webkit-text-fill-color:initial}
 #hUsd.odo{white-space:nowrap}#hUsd.odo .od{display:inline-block;text-align:center;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
@@ -1376,3 +1380,14 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 :root[data-theme=dark] .hic{background:radial-gradient(circle at 30% 25%,rgba(243,230,189,.18),rgba(185,167,121,.06));box-shadow:0 0 0 1px rgba(185,167,121,.5)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hic{background:radial-gradient(circle at 30% 25%,rgba(243,230,189,.18),rgba(185,167,121,.06));box-shadow:0 0 0 1px rgba(185,167,121,.5)}}
 .hic svg{width:19px;height:19px}.si svg{stroke-width:1.6}
+
+/* v109 no jump while loading: keep room for the parts that are filled in when the prices arrive */
+.rzbar[hidden]{display:block;height:45.8px}
+@media(min-width:701px){.rzbar[hidden]{height:47.4px}}
+#hBuy:empty::before,#resNote:empty::before{content:"\a0"}
+#hsc[hidden]:not(.nod){display:block;visibility:hidden}
+#tiles:empty{min-height:119.2px}
+@media(max-width:520px){#tiles:empty{min-height:246.4px}}
+.hero .upd:has(#hUpd:empty){min-height:30.8px}
+@media(max-width:520px){.hero .upd:has(#hUpd:empty){min-height:64.8px}}
+#conv h2{min-height:34px}

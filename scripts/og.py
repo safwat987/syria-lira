@@ -8,7 +8,7 @@ P = lambda *a: os.path.join(ROOT, "public", *a)  # static files live in public/ 
 assert features.check("raqm"), "Pillow needs libraqm for Arabic text"
 
 def font(name, size):
-    t = TTFont(P("fonts", name + ".woff2")); t.flavor = None
+    t = TTFont(os.path.join(ROOT, "scripts", "fonts", name + ".woff2"))  # full original font (the site serves a lighter copy); t.flavor = None
     b = io.BytesIO(); t.save(b); b.seek(0)
     return ImageFont.truetype(b, size, layout_engine=ImageFont.Layout.RAQM)
 
