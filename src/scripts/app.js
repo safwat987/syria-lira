@@ -151,9 +151,6 @@ if(window.self!==window.top)$("cpl").hidden=true;
 $("cpl").onclick=async()=>{const u=location.origin+location.pathname+"?a="+encodeURIComponent($("amt").value)+"&f="+$("from").value+"&t="+$("to").value+(mk?"":"&r=o"),tx=$("amt").value+" "+($("from").value)+" = "+$("res").textContent;
  try{if(navigator.share){await navigator.share({title:TX.liratna,text:tx,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(tx+"\n"+u);$("cplN").textContent=TX.link_copied}catch(e){$("cplN").textContent=u}};
-/* USDT strip under the dollar and euro cards: our USD market price x the world USDT/USD rate (latest.json, fallback 0.9985). */
-function usdtRow(){const r=+S.ut>0.9&&+S.ut<1.1?+S.ut:0.9985,U=S.cur.USD;if(!U)return"";const b=U[0]*r,s=U[1]*r;
- return `<div class="c ut"><div class="utn"><i class="fg utic" aria-hidden="true">₮</i><div><b class="utt">${RTL?"تيثر":"Tether"} <span dir="ltr">USDT</span></b><small>${RTL?"دولار رقمي":"Digital dollar"}</small></div></div><div class="bs"><div>${RTL?"شراء":"Buy"}<b>${fk(b)}</b></div><div>${RTL?"مبيع":"Sell"}<b>${fk(s)}</b></div></div></div>`}
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
@@ -161,7 +158,8 @@ function render(){
    $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc(i>0?L.slice(0,i):L)}${RTL?" · بتوقيت دمشق":" · Damascus time"}</small>`}}$("live").hidden=!live;
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
-  $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span></p></div>`).join("")+usdtRow();
+  $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span></p></div>`).join("");
+  {const r=+S.ut>0.9&&+S.ut<1.1?+S.ut:0.9985,U=S.cur.USD,tu=$("otherU");if(tu&&U){const ch=+U[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";tu.innerHTML=`<tr><td><div class="cn"><i class="fg utic" aria-hidden="true">₮</i>${RTL?"تيثر":"Tether"} <span class="cd">USDT</span><span class="tag ut-t">${RTL?"رقمي":"Digital"}</span></div></td><td><b>${fk(U[0]*r)}</b></td><td><b>${fk(U[1]*r)}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td></td></tr>`}}
   $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td><button class="shr" data-c="${c}${TX.aria_label_share}${NAMES[c][0]}${TX.rate_button_td_tr}`}).join("");
   $("gSub").textContent=TX.damascus_in+unit()+TX.world_ounce_price+f(S.oz,0)+".";
   $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c].replace(" (","<small>").replace(")","</small>")}${TX.h3_div_class_bs}${f(k(+g[0]),0)}${TX.b_div_div_sell}${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
