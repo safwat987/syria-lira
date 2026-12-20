@@ -329,7 +329,7 @@ $("inst").onclick=async()=>{
   $("imod").hidden=false;$("iX").focus()};
 $("iX").onclick=()=>{$("imod").hidden=true};$("imod").onclick=e=>{if(e.target.id==="imod")$("imod").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("imod").hidden=true});
-if("serviceWorker" in navigator&&window.self===window.top&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&window.self===window.top&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});
 async function loadArchive(){
   if(window.self!==window.top)return;
   try{const t=await fetch(TX.data_daily_csv,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()});
