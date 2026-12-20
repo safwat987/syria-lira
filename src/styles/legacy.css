@@ -1537,3 +1537,5 @@ section.dvd ol.sl li.now i{box-shadow:0 0 0 5px rgba(47,143,120,.28),0 0 14px rg
 .sp-card .pl{padding:5px 13px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px rgba(0,0,0,.12)!important}
 .sp-card .pl.dn{background:linear-gradient(180deg,#d7f2e2,#a9dfc4)!important;color:#0f5a38!important}
 .sp-card .pl.up{background:linear-gradient(180deg,#f9d9de,#efaab4)!important;color:#8e1d30!important}
+/* iPhone: rapid taps (e.g. holding ⌫ in the keypad) must not double-tap-zoom the page */
+html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
