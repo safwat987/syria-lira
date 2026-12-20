@@ -1578,3 +1578,12 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .sp-chip:has(input:checked){background:linear-gradient(180deg,#0f6a5a,#054239)!important;border-color:#b9a779!important;color:#f3e6b8!important;box-shadow:0 5px 12px rgba(5,66,57,.3),inset 0 1px 0 rgba(255,255,255,.25)!important}
 .sp-chip input{accent-color:#e2d4a6!important}
 .sp-card textarea,.sp-card input[readonly],.sp-card input[type=text]{background:linear-gradient(160deg,#07352f,#032622)!important;color:#e9dca8!important;border:1px solid #b9a779!important;border-radius:14px!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.45)!important;font-family:ui-monospace,Menlo,monospace!important;font-size:12px!important;direction:ltr!important;text-align:left!important}
+
+/* round 13: gold guide units/converter, archive month stat tiles */
+.gs-un>div{background:#faf4e2!important;border:1px solid #e6dab6!important;border-inline-start:4px solid #b9a779!important;border-radius:14px!important;box-shadow:0 4px 12px rgba(120,95,30,.1),inset 0 1px 0 #fff!important}
+.gs-un>div .w{background:linear-gradient(180deg,#8a7648,#5e4e28)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.gcv input,.gcv select{background:linear-gradient(180deg,#fffdf6,#f6efdc)!important;border:1px solid #e3d6b0!important;border-radius:14px!important;box-shadow:inset 0 1px 2px rgba(120,95,30,.12)!important}
+.gcv-u>div,.gcv-k>div{background:#f6edd3!important;border:1px solid #e6dab6!important;box-shadow:0 3px 8px rgba(120,95,30,.1),inset 0 1px 0 #fff!important}
+.sp-card.grid-cols-2>div{background:light-dark(#faf4e2,rgba(255,255,255,.05))!important;border:1px solid light-dark(#e6dab6,rgba(185,167,121,.3))!important;border-top:3px solid #b9a779!important;border-radius:14px!important;padding:12px 14px!important;box-shadow:0 4px 12px light-dark(rgba(120,95,30,.1),rgba(0,0,0,.25)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.1))!important}
+.sp-card.grid-cols-2>div:nth-child(3){border-top-color:#2f8f78!important}
+.sp-card.grid-cols-2>div:nth-child(4){border-top-color:#c04a5a!important}
