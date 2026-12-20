@@ -1539,3 +1539,19 @@ section.dvd ol.sl li.now i{box-shadow:0 0 0 5px rgba(47,143,120,.28),0 0 14px rg
 .sp-card .pl.up{background:linear-gradient(180deg,#f9d9de,#efaab4)!important;color:#8e1d30!important}
 /* iPhone: rapid taps (e.g. holding ⌫ in the keypad) must not double-tap-zoom the page */
 html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
+
+/* round 9: currency table rows, gold calc inputs, see-all button */
+#fxsec table{border-collapse:separate!important;border-spacing:0 6px!important}
+#fxsec thead th{border-bottom:2px solid #b9a779!important;padding-bottom:8px!important}
+#fxsec tbody tr,#fxsec tbody tr:nth-child(even),#fxsec tbody tr:hover{background:none!important}
+#fxsec tbody td{border:0!important;background:#faf4e2!important;padding-block:11px!important}
+:root[data-theme=dark] #fxsec tbody td{background:rgba(255,255,255,.05)!important}
+#fxsec tbody td:first-child{border-start-start-radius:14px!important;border-end-start-radius:14px!important}
+#fxsec tbody td:last-child{border-start-end-radius:14px!important;border-end-end-radius:14px!important}
+#fxsec tbody .fg{box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.25)!important}
+#fxsec tbody td b{font-weight:700!important}
+.gcal input,.gcal select{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(185,167,121,.45)!important;border-radius:14px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06)!important;color:#f3e6b8!important}
+.gcal input:focus,.gcal select:focus{outline:none!important;border-color:#e2d4a6!important;box-shadow:0 0 0 3px rgba(185,167,121,.35),inset 0 2px 6px rgba(0,0,0,.35)!important}
+.gcal label{color:#d6c89c!important;font-weight:600!important}
+.gcal .gb{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01))!important}
+#allc,#allc.btn{background:linear-gradient(180deg,#fffdf6,#f3ebd3)!important;border:1px solid #b9a779!important;color:#05423a!important;font-weight:700!important;border-radius:99px!important;padding:10px 24px!important;box-shadow:0 4px 10px rgba(120,95,30,.18),inset 0 1px 0 #fff!important}
