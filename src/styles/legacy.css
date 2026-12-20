@@ -1687,3 +1687,15 @@ main>section#remit>.w>*,main>section#zakat>.w>*,main>section#notesec>.w>*,main>s
 .shops .sht .sub{font-size:14px!important}
 .shops .shi{flex:none}
 }
+/* Desktop: tools row restored to the normal full-width stacked sections (undo #148 narrow cards) */
+@media(min-width:1200px){
+main>section#remit,main>section#zakat,main>section#notesec,main>section:nth-of-type(8),main>section.shops,main>section.story{grid-column:1/61!important;grid-row:auto!important;display:block!important;align-self:auto!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+main>section#remit>.w,main>section#zakat>.w,main>section#notesec>.w,main>section:nth-of-type(8)>.w,main>section.shops>.w,main>section.story>.w{display:block!important;width:auto!important;max-width:1240px!important;margin:auto!important;padding-inline:clamp(16px,4vw,40px)!important}
+main>section#remit>.w>*,main>section#zakat>.w>*,main>section#notesec>.w>*,main>section:nth-of-type(8)>.w>*,main>section.shops>.w>*{width:auto}
+.shops .shc{display:flex!important;flex-direction:row;flex-wrap:wrap}
+.shops .shbx{display:flex!important;flex-direction:row}
+.shops .shbx .spb{flex:1 1 auto;padding-inline:16px!important;font-size:14px!important}
+.shops .sht h2{font-size:17px!important}
+.shops .sht .sub{font-size:14px!important}
+}
+}
