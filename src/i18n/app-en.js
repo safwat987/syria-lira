@@ -147,6 +147,7 @@ var TX={
  at_official_rate:"At official rate",
  sell_price:" · sell price",
  buy_price:" · buy price",
+ off_last_thu:"Last bulletin: Thursday",
  no_official_rate_for:" · no official rate for this currency, market rate used",
  the_dollar:"The dollar",
  the_euro:"The euro",

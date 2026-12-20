@@ -147,6 +147,7 @@ var TX={
  at_official_rate:"بالسعر الرسمي",
  sell_price:" · سعر المبيع",
  buy_price:" · سعر الشراء",
+ off_last_thu:"آخر نشرة: الخميس",
  no_official_rate_for:" · ما في سعر رسمي لهالعملة، استعملنا سعر السوق",
  the_dollar:"الدولار",
  the_euro:"اليورو",
