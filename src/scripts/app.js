@@ -1027,3 +1027,11 @@ setTimeout(run,2500);setInterval(run,6500);
  watch();setTimeout(watch,1500);setTimeout(watch,5000);
  addEventListener("scroll",()=>{if(!scr){scr=true;ap();D.documentElement.classList.add("scr")}clearTimeout(t);t=setTimeout(()=>{scr=false;ap();D.documentElement.classList.remove("scr")},180)},{passive:true});
 })();
+
+/* gold weight inputs: small +/- steppers instead of the native spinner */
+(()=>{const SEL=".gcf input[type=number],.gcv-in input[type=number]";
+const mk=i=>{const p=i.parentElement;if(!p||p.querySelector(".stp"))return;p.classList.add("hasstp");const d=document.createElement("div");d.className="stp";d.innerHTML='<button type="button" tabindex="-1" aria-label="+" data-d="1"></button><button type="button" tabindex="-1" aria-label="-" data-d="-1"></button>';p.appendChild(d)};
+const init=()=>document.querySelectorAll(SEL).forEach(mk);
+init();addEventListener("load",init);document.addEventListener("pointerover",init,{passive:true,once:false});document.addEventListener("focusin",init);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".stp button");if(!b)return;const i=b.parentElement.parentElement.querySelector("input");const st=parseFloat(i.step)||1,mn=i.min!==""?parseFloat(i.min):-Infinity;let v=(parseFloat(i.value)||0)+st*(+b.dataset.d);v=Math.max(mn,Math.round(v*1e4)/1e4);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))});
+})();

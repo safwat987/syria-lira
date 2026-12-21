@@ -1657,3 +1657,19 @@ main>#mkt>.w{position:relative}
 main>#mkt>.w::before{content:"";position:absolute;top:-1px;inset-inline:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(185,167,121,.45),transparent)}
 main>#fxsec>.w,main>#remit>.w{padding-top:4px}
 main>#zakat>.w::before,main>#notesec>.w::before,main>.shops>.w::before,main>#notesec+section>.w::before{content:none}
+/* selects: custom gold chevron, inset from the edge (RTL-safe via logical properties); number inputs: no native spinner */
+select:not(#_){-webkit-appearance:none!important;appearance:none!important;background-repeat:no-repeat!important;background-position:left 14px center!important;background-size:14px 14px!important;padding-inline-end:14px!important;padding-inline-start:38px!important;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b9a779' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E")!important}
+[dir=ltr] select:not(#_),html:not([dir=rtl]) select:not(#_){background-position:right 14px center!important;padding-inline-start:14px!important;padding-inline-end:38px!important}
+.gcal select:not(#_),.goldb select:not(#_),.gcv select:not(#_){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2d4a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E")!important}
+.gcv select:not(#_){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239c895c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E")!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hasstp{position:relative}
+.hasstp input{padding-inline-end:44px!important}
+.hasstp>.stp:not(#_){position:absolute;inset-inline-end:6px;bottom:6px;top:auto;height:36px!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;display:grid;grid-template-rows:1fr 1fr;gap:2px;width:30px}
+.stp button{all:unset;display:block;cursor:pointer;border-radius:7px;background:rgba(185,167,121,.16);position:relative;touch-action:manipulation}
+.stp button:hover{background:rgba(185,167,121,.34)}
+.stp button::before{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;background:#b9a779;clip-path:polygon(50% 20%,100% 80%,0 80%)}
+.stp button:last-child::before{transform:rotate(180deg)}
+.gcv .stp button::before{background:#9c895c}
+@media(hover:none){.stp{display:none}.hasstp input{padding-inline-end:12px!important}}
