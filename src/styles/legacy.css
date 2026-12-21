@@ -1651,4 +1651,4 @@ table.ct .shr{border:1px solid rgba(185,167,121,.6)!important;background:light-d
 html.scr .mc circle,html.scr .mpu,html.scr .cpu,html.scr .mht i::after,html.scr .sky .nt rect,html.scr .tl{animation-play-state:paused!important}
 
 /* fxsec: stray divider above the table header (the table's own outline ring; rows are separate cards now) */
-@media(min-width:900px){#fxsec table.ct{box-shadow:none!important;border-color:transparent!important}}
+#fxsec table.ct{box-shadow:none!important;border-color:transparent!important}
