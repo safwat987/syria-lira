@@ -1665,11 +1665,12 @@ select:not(#_){-webkit-appearance:none!important;appearance:none!important;backg
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .hasstp{position:relative}
-.hasstp input{padding-inline-end:44px!important}
-.hasstp>.stp:not(#_){position:absolute;inset-inline-end:6px;bottom:6px;top:auto;height:36px!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;display:grid;grid-template-rows:1fr 1fr;gap:2px;width:30px}
-.stp button{all:unset;display:block;cursor:pointer;border-radius:7px;background:rgba(185,167,121,.16);position:relative;touch-action:manipulation}
+.hasstp input{padding-inline-end:92px!important}
+.hasstp>.stp:not(#_){position:absolute;inset-inline-end:5px;bottom:5px;top:auto;height:38px!important;width:84px;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:6px}
+.stp button{all:unset;display:block;flex:1;height:auto;min-height:0;cursor:pointer;border-radius:11px;background:rgba(185,167,121,.2);border:1px solid rgba(185,167,121,.4);position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .stp button:hover{background:rgba(185,167,121,.34)}
-.stp button::before{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;background:#b9a779;clip-path:polygon(50% 20%,100% 80%,0 80%)}
-.stp button:last-child::before{transform:rotate(180deg)}
-.gcv .stp button::before{background:#9c895c}
-@media(hover:none){.stp{display:none}.hasstp input{padding-inline-end:12px!important}}
+.stp button:active{background:rgba(185,167,121,.5);transform:scale(.95)}
+.stp button::before,.stp button::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:2.4px;border-radius:2px;background:#e2d4a6}
+.stp button:first-child::after{transform:rotate(90deg)}
+.stp button:last-child::after{content:none}
+.gcv .stp button::before,.gcv .stp button::after{background:#8a7845}
