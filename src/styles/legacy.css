@@ -1674,3 +1674,16 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .stp button:first-child::after{transform:rotate(90deg)}
 .stp button:last-child::after{content:none}
 .gcv .stp button::before,.gcv .stp button::after{background:#8a7845}
+
+/* audit 21 Dec: bigger touch areas (invisible, nothing moves) + unreadable text on cream gold cards */
+.thm,.shr,a.lang,a.backr,#uNew,#uOld,#cU,#cE,#rM,#rY,.g875{position:relative}
+.thm::after,.shr::after{content:"";position:absolute;inset:-5px}
+a.lang::after{content:"";position:absolute;inset:-7px -3px}
+a.backr::after{content:"";position:absolute;inset:-4px -2px}
+#uNew::after,#uOld::after{content:"";position:absolute;inset:-6px 0}
+#cU::after,#cE::after,#rM::after,#rY::after,.g875::after{content:"";position:absolute;inset:-3px 0}
+#cards .flb::after{content:"";position:absolute;inset:-6px}
+.gcv input{color:#2b2310!important;-webkit-text-fill-color:#2b2310!important}
+.gcv-u>div b,.gcv-k>div b,.gs-un>div b{color:#3a2f12}
+.gcv-u>div span,.gcv-k>div span{color:#6b5a30}
+.gs-un>div p{color:#5d4f2a}
