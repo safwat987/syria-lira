@@ -1652,3 +1652,8 @@ html.scr .mc circle,html.scr .mpu,html.scr .cpu,html.scr .mht i::after,html.scr 
 
 /* fxsec: stray divider above the table header (the table's own outline ring; rows are separate cards now) */
 #fxsec table.ct{box-shadow:none!important;border-color:transparent!important}
+/* section dividers: same fading gold line the gold section has, now at every major boundary (cards->currencies->gold->market->tools). Stacked tool cards and the story section (own divider) are skipped. */
+main>#mkt>.w{position:relative}
+main>#mkt>.w::before{content:"";position:absolute;top:-1px;inset-inline:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(185,167,121,.45),transparent)}
+main>#fxsec>.w,main>#remit>.w{padding-top:4px}
+main>#zakat>.w::before,main>#notesec>.w::before,main>.shops>.w::before,main>#notesec+section>.w::before{content:none}
