@@ -373,6 +373,18 @@ function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{cons
  if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
 window.LHC=()=>hc;window.LVAL=c=>val(c);{let sv0=false;const _h2=hero;hero=function(){_h2();if(live&&!sv0){sv0=true;try{const o={};for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(r&&+r[1]>0)o[c]=+r[1]}localStorage.setItem("syp-seen-v1",JSON.stringify({t:Date.now(),v:o}))}catch(_){}}}}
+/* v157 من آخر زيارة: سطر ثابت تحت سعر الشراء (بيضل لحد ما تسكّره) */
+{let SEEN=null,off=false,last="";try{SEEN=JSON.parse(localStorage.getItem("syp-seen-v1")||"null")}catch(_){}
+ const box=document.createElement("div");box.className="svl";box.hidden=true;box.setAttribute("role","status");
+ box.innerHTML=`<span class="svl-a" aria-hidden="true"></span><div class="svl-t"><b></b><small></small></div><button type="button" class="svl-x" aria-label="${TX.seenClose}">×</button>`;
+ $("hBuy").after(box);box.querySelector("button").onclick=()=>{off=true;box.hidden=true};
+ const show=()=>{if(off||!live)return;const c=hc,r=val(c),now=r?+r[1]:0,was=SEEN&&SEEN.v?+SEEN.v[c]:0,d=now-was;
+  if(!(now>0&&was>0&&Math.abs(d)>=0.005&&now/was<1.5&&now/was>.66)){box.hidden=true;return}
+  const mins=Math.max(1,Math.round((Date.now()-SEEN.t)/6e4)),ago=mins<60?TX.agoN(mins,"m"):mins<1440?TX.agoN(Math.round(mins/60),"h"):TX.agoN(Math.round(mins/1440),"d");
+  const num=c==="G21"?f(k(Math.abs(d)),0):k(Math.abs(d)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),head=TX.seenMove(c,d>0,num),sub=TX.since_your_last_visit+" · "+ago+" ("+TX.seenWas(c==="G21"?f(k(was),0):fk(was))+")";
+  box.hidden=false;if(head+sub===last)return;last=head+sub;
+  box.classList.toggle("up",d>0);box.classList.toggle("dn",d<0);box.querySelector(".svl-a").textContent=d>0?"▲":"▼";box.querySelector("b").textContent=head;box.querySelector("small").textContent=sub};
+ const _h3=hero;hero=function(){_h3();show()}}
 {const TT={t:v=>TX.usd+v+TX.liratna_2};const _r=render;render=function(){_r();
  const K={G21:"21",G18:"18",G24:"24",GLR:"21"};document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3");if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})};document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3"),K={G21:"21",G18:"18",G24:"24",GLR:"21"};if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})}
 {const tf=()=>document.querySelectorAll("#tiles .tl").forEach(t=>{const sp=t.querySelector("span");if(sp&&!sp.querySelector(".fg")){const i=document.createElement("i");i.className=t.dataset.c==="G21"?"fg ing":"fg fg-"+t.dataset.c;i.setAttribute("aria-hidden","true");sp.prepend(i)}});const _r3=render;render=function(){_r3();tf()};tf()}
@@ -620,17 +632,12 @@ document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.c
 
 // الأرقام بتعد مرة وحدة وقت تفتح الصفحة
 (function(){let SEEN=null;try{SEEN=JSON.parse(localStorage.getItem("syp-seen-v1")||"null")}catch(_){}
-const BL={ago:TX.agoN,since:TX.since_your_last_visit};
-const visitFx=(e,dl,t)=>{const c=LHC(),r=LVAL(c);e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(dl>0?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800);
- const mins=Math.max(1,Math.round((Date.now()-t)/6e4)),ago=mins<60?BL.ago(mins,"m"):mins<1440?BL.ago(Math.round(mins/60),"h"):BL.ago(Math.round(mins/1440),"d");
- const sc=(+e.textContent.replace(/,/g,""))/(+r[1]||1),a=Math.abs(dl)*sc,txt=(dl>0?"▲ ":"▼ ")+(c==="G21"?LF(a,0):a.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))+" "+BL.since+" · "+ago;
- const big=e.parentElement,b=document.createElement("div");b.className="vbub "+(dl>0?"up":"dn");b.setAttribute("role","status");b.textContent=txt;big.appendChild(b);document.documentElement.classList.add("vbon");
- requestAnimationFrame(()=>b.classList.add("on"));setTimeout(()=>{b.classList.remove("on");document.documentElement.classList.remove("vbon");setTimeout(()=>b.remove(),500)},6000)};
+const visitFx=(e,dl)=>{e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(dl>0?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
  els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
   const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t,from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}const t0=performance.now(),D=from!=null?1700:e.id==="hUsd"?900:700;
-  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl,SEEN.t)};requestAnimationFrame(st)})};
+  const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت
