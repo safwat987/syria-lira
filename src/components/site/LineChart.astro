@@ -48,7 +48,9 @@ const tip = JSON.stringify(P.map((q, i) => [+q[0].toFixed(1), +q[1].toFixed(1), 
 <style is:global>
   :root[data-theme=dark] .lc{--lcs:#b9a779;--lc2:#b9a779}
   /* readable axis numbers on phones: the viewBox shrinks to about half size there */
-  @media (max-width:600px){.lc{overflow:visible}.lc text{font-size:20px}.lc.w text{font-size:29px}}
+  @media (max-width:600px){.lc{overflow:visible}.lc text{font-size:20px}.lc.w text{font-size:40px}
+    /* archive charts: only the highest and lowest number (the middle gridline stays) */
+    .lc.w g:nth-of-type(2) text{display:none}}
   .lc .ln{filter:drop-shadow(0 3px 5px rgba(47,143,120,.4))}
   @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lcs:#b9a779;--lc2:#b9a779}}
 </style>
