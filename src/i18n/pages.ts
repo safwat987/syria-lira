@@ -21,7 +21,7 @@ export const CUR: Record<Lang, Record<Code, CurText>> = {
   en: {
     USD: { slug: "usd", name: "US dollar", short: "Dollar", unit: "new SYP", title: "Dollar to Syrian Pound Today: USD/SYP Rate in Syria · Lira963", desc: "Today's US dollar rate in Syria in new Syrian pounds: market buy and sell in Damascus, plus the 30-day change and chart. Updated every 5 minutes.", h1: "US dollar rate today in Damascus", about: "The parallel-market dollar rate in Damascus, in new Syrian pounds (100 old = 1 new)." },
     EUR: { slug: "eur", name: "Euro", short: "Euro", unit: "new SYP", title: "Euro to Syrian Pound Today: EUR/SYP Rate in Syria · Lira963", desc: "Today's euro rate in Syria in new Syrian pounds: market buy and sell in Damascus, plus the 30-day change and a converter. Updated every 5 minutes.", h1: "Euro rate today in Damascus", about: "The parallel-market euro rate in Damascus, in new Syrian pounds." },
-    TRY: { slug: "try", name: "Turkish lira", short: "Lira", unit: "new SYP", title: "Turkish Lira to Syrian Pound Today: TRY/SYP Rate · Lira963", desc: "Today's Turkish lira rate in Syria in new Syrian pounds: market buy and sell in Damascus, plus the 30-day change. Updated every 5 minutes.", h1: "Turkish lira rate today in Damascus", about: "The Turkish lira rate in the Damascus market, in new Syrian pounds." },
+    TRY: { slug: "try", name: "Turkish lira", short: "Turkish lira", unit: "new SYP", title: "Turkish Lira to Syrian Pound Today: TRY/SYP Rate · Lira963", desc: "Today's Turkish lira rate in Syria in new Syrian pounds: market buy and sell in Damascus, plus the 30-day change. Updated every 5 minutes.", h1: "Turkish lira rate today in Damascus", about: "The Turkish lira rate in the Damascus market, in new Syrian pounds." },
     G21: { slug: "gold", name: "21K gold (gram)", short: "Gold 21K", unit: "new SYP", title: "Gold Price in Syria Today: 21K, 18K & 24K per Gram · Lira963", desc: "Today's price of one gram of 21K gold in Damascus in new Syrian pounds, buy and sell, plus 18K, 24K and the gold lira.", h1: "Gold price today in Damascus", about: "The price of one gram of 21K gold in the Damascus market, in new Syrian pounds." },
   },
 };
@@ -45,7 +45,7 @@ export const P = {
     archive: "Archive", archiveT: "Syrian pound to US dollar history · Lira963", archiveD: "The dollar rate in Damascus for every month of 2026, with daily rows from November 2026.",
     archiveH: "Dollar rate archive", archiveSub: "One rate per month from the start of the year, then one per day since the site began saving.",
     monthT: (m: string) => `US dollar rate in Syria, ${m} · Lira963`, monthD: (m: string) => `Daily dollar and currency rates in Damascus for ${m}, with the high and low.`,
-    monthH: (m: string) => `Dollar rate, ${m}`, daily: "daily", oneA: "one point", days: "days",
+    monthH: (m: string) => `Dollar rate, ${m}`, daily: "daily", oneA: "one reading", days: "days",
     week: "Weekly summary", weekT: "This week: US dollar and Syrian pound · Lira963", weekD: "What the dollar, euro and gold did in Damascus over the last 7 days: high, low and change.",
     weekH: "Your week in pounds", weekSub: (a: string, b: string) => `${a} to ${b}`, rose: "up", fell: "down", flat: "no change", bestBuy: "Cheapest day for the dollar", source: "USD rate from Liraty (liraty.com); the rest computed from global rates. Damascus market.",
   },
