@@ -65,7 +65,7 @@ var TX={
  damascus_time:" Damascus time",
  option_value_syp_syrian:"<option value=\"SYP\">Syrian pound</option>",
  house_sparrow_and_wheat:"House sparrow and wheat",
- brown_and_gold:"Brown and gold",
+ equals_in_old:"In old pounds",flip_note:"Tap to flip",brown_and_gold:"Brown and gold",
  olive_tree_and_arabian:"Olive tree and Arabian horse",
  olive_green:"Olive green",
  cotton_flower_and_rhim:"Cotton flower and rhim gazelle",
