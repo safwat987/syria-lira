@@ -13,6 +13,23 @@ return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L,V41D=TX.V41D;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
+/* rolling digits for the big number: every column keeps its final width and slides on the compositor, so nothing shifts sideways. textContent stays the final price the whole time (copy, scrub and toggles read it). */
+window.ODO=(el,from,to,D=1800)=>{if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const tt=String(to),ft=String(from);if(tt===ft||!/^[\d,.]+$/.test(tt))return;
+ window.setBig(el,tt);const r=document.createRange(),ch=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode()))for(let i=0;i<n.length;i++){r.setStart(n,i);r.setEnd(n,i+1);ch.push({c:n.data[i],w:r.getBoundingClientRect().width,fr:n.parentNode!==el})}
+ const cut=t=>{const i=t.lastIndexOf(".");return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]},[ti,tf]=cut(tt),[fi,ff]=cut(ft),old=fi.padStart(ti.length," ").slice(-ti.length)+(tf?" "+ff.padEnd(tf.length,"0").slice(0,tf.length):"");
+ const up=+tt.replace(/,/g,"")>=+ft.replace(/,/g,""),mk=(tag,cls,txt)=>{const x=document.createElement(tag);x.className=cls;if(txt!=null)x.dataset.d=txt;return x},anims=[];
+ const box=mk("span","odw");box.setAttribute("aria-hidden","true");let frBox=null;
+ ch.forEach((o,j)=>{let host=box;if(o.fr){if(!frBox){frBox=mk("span","fr");box.appendChild(frBox)}host=frBox}
+  if(!/\d/.test(o.c)){const c=mk("span","odc",o.c);c.style.width=o.w+"px";host.appendChild(c);return}
+  const e=+o.c,a=/\d/.test(old[j])?+old[j]:0,col=mk("span","od"),strip=mk("span","odr");col.style.width=o.w+"px";
+  let steps=up?(e-a+10)%10:(a-e+10)%10;if(j===ch.length-1&&a!==e)steps+=10;
+  /* strip is top-to-bottom ascending; going up slides it up, going down slides it down */
+  for(let k=0;k<=steps;k++)strip.appendChild(mk("span","",String(up?(a+k)%10:(e+k)%10)));
+  col.appendChild(strip);host.appendChild(col);if(steps){const y=v=>({transform:`translateY(${-v}em)`});anims.push([strip,up?[y(0),y(steps)]:[y(steps),y(0)]])}});
+ const sr=mk("span","ods");sr.textContent=tt;
+ el._to=tt;el.classList.add("odo");el.textContent="";el.append(sr,box);
+ anims.forEach(([x,kf])=>x.animate(kf,{duration:D,easing:"cubic-bezier(.3,0,.15,1)",fill:"both"}));
+ clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo");if(el.contains(box))window.setBig(el,tt)},D+40)};
 {
 const NAMES={USD:[TX.us_dollar,"$"],EUR:[TX.euro,"€"],TRY:[TX.turkish_lira,"₺"],SAR:[TX.saudi_riyal,"SR"],AED:[TX.uae_dirham,"AED"],GBP:[TX.british_pound,"£"],JOD:[TX.jordanian_dinar,"JD"],QAR:[TX.qatari_riyal,"QR"],KWD:[TX.kuwaiti_dinar,"KD"],EGP:[TX.egyptian_pound,"E£"],IQD:[TX.iraqi_dinar,"IQD"],CAD:[TX.canadian_dollar,"C$"],SEK:[TX.swedish_krona,"kr"],CHF:[TX.swiss_franc,"CHF"]};
 const ORDER=["TRY","SAR","AED","GBP","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF"];
@@ -635,7 +652,7 @@ document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.c
 const visitFx=(e,dl)=>{e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(dl>0?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const Q="#hUsd,.tiles b,#cards .bs b";const items=[...document.querySelectorAll(Q)].map(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return null;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return null;let from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}return{t,m:m[0],fin,dec,from,dl,last:t,off:false}});
-const D=1800,t0=performance.now();const tick=()=>{const q=Math.min(1,(performance.now()-t0)/D),k=1-Math.pow(1-q,3);const els=document.querySelectorAll(Q);items.forEach((it,i)=>{const e=els[i];if(!it||it.off||!e)return;const cur=e.textContent;if(cur!==it.last&&cur!==it.t){it.off=true;return}const v=it.from!=null?it.from+(it.fin-it.from)*k:it.fin*(.82+.18*k);it.last=q<1?it.t.replace(it.m,v.toLocaleString("en-US",{minimumFractionDigits:it.dec,maximumFractionDigits:it.dec})):it.t;if(cur!==it.last){e.id==="hUsd"?setBig(e,it.last):e.textContent=it.last}if(q>=1&&it.from!=null)visitFx(e,it.dl)});if(q<1)requestAnimationFrame(tick)};tick()};
+const D=1800,t0=performance.now();{const e=document.getElementById("hUsd"),all=[...document.querySelectorAll(Q)],i=all.indexOf(e),it=items[i];if(it&&window.ODO&&e.animate){const v=it.from!=null?it.from:it.fin*.82;it.off=true;window.ODO(e,it.t.replace(it.m,v.toLocaleString("en-US",{minimumFractionDigits:it.dec,maximumFractionDigits:it.dec})),it.t,D);if(it.from!=null)setTimeout(()=>visitFx(e,it.dl),D)}}const tick=()=>{const q=Math.min(1,(performance.now()-t0)/D),k=1-Math.pow(1-q,3);const els=document.querySelectorAll(Q);items.forEach((it,i)=>{const e=els[i];if(!it||it.off||!e)return;const cur=e.textContent;if(cur!==it.last&&cur!==it.t){it.off=true;return}const v=it.from!=null?it.from+(it.fin-it.from)*k:it.fin*(.82+.18*k);it.last=q<1?it.t.replace(it.m,v.toLocaleString("en-US",{minimumFractionDigits:it.dec,maximumFractionDigits:it.dec})):it.t;if(cur!==it.last){e.id==="hUsd"?setBig(e,it.last):e.textContent=it.last}if(q>=1&&it.from!=null)visitFx(e,it.dl)});if(q<1)requestAnimationFrame(tick)};tick()};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت
@@ -972,18 +989,9 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   }catch(e){}};
   if(au){bake();if("ResizeObserver" in window)new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(bake,400)}).observe(au)}}
  const RMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const odo=(el,from,to)=>{if(RMo||!el)return;const ft=String(from),tt=String(to);const i=tt.lastIndexOf("."),ip=i>0?tt.slice(0,i):tt,fp=i>0?tt.slice(i):"";
-  const fi=ft.lastIndexOf("."),fip=fi>0?ft.slice(0,fi):ft,ffp=fi>0?ft.slice(fi):"";
-  const cx=document.createElement("canvas").getContext("2d"),cs=getComputedStyle(el),frE=el.querySelector(".fr"),fcs=frE?getComputedStyle(frE):cs;
-  const wOf=(ch,fr)=>{const c=fr?fcs:cs;cx.font=c.fontWeight+" "+c.fontSize+" "+c.fontFamily;return cx.measureText(ch).width+(parseFloat(c.letterSpacing)||0)};
-  const col=(newS,oldS,fr)=>{const pad=Math.max(newS.length,oldS.length),n=newS.padStart(pad," "),o=oldS.padStart(pad," ");let h="";
-   for(let k=0;k<pad;k++){const a=n[k],b=o[k];if(a===" ")continue;if(/\d/.test(a)){const s=/\d/.test(b)?+b:0;h+=`<span class="od" style="width:${wOf(a,fr).toFixed(1)}px"><span class="odr" style="--s:${s};--e:${a};--dl:${k*45}ms">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span></span>`}else h+=`<span class="odc">${a}</span>`}return h};
-  el._to=tt;el.classList.add("odo");el.innerHTML=col(ip,fip,false)+(fp?`<span class="fr">${col(fp,ffp.padEnd(fp.length,"0"),true)}</span>`:"");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo","go");window.setBig(el,tt)},1500)};
- window.ODO=odo;
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
   new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo")||performance.now()-(window.SWT||-1e4)<2000){last=e.textContent;return}const t=e.textContent,c=window.LHC&&window.LHC();
-   if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;odo(e,last,t);setTimeout(()=>busy=false,1600)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
+   if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;window.ODO(e,last,t);setTimeout(()=>busy=false,1900)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
 /* v80 graphics: drawing icons, eagle draw (rotating tile edge is CSS) */
