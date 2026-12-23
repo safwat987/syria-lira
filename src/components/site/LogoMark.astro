@@ -1,6 +1,6 @@
 ---
 /** Lira963 mark: banknote colours → gold with a price line → settles on gold 3D (Safwat picked these 3, 18 Dec 2026).
- *  Plays on load, every minute, on tap and when the live price changes (window.LOGOP). */
+ *  Still on page open (calm load). Plays every minute, on tap and when the live price changes (window.LOGOP). */
 const OUT = "M90 6 H96 V12 H104 V6 H110 C 110 60, 112 96, 124 112 C 136 126, 152 132, 172 134 V139 H168 V142 H172 V146 C 150 148, 128 158, 114 176 L 112 190 H 88 L 86 176 C 72 158, 50 148, 28 146 V142 H32 V139 H28 V134 C 48 132, 64 126, 76 112 C 88 96, 90 60, 90 6 Z";
 const IN = "M100 66 C 101 98, 112 124, 150 140 C 122 148, 106 162, 100 182 C 94 162, 78 148, 50 140 C 88 124, 99 98, 100 66 Z";
 const D = `${OUT} ${IN}`;
@@ -17,6 +17,5 @@ const svg = `<svg class="lm" viewBox="24 2 152 192" aria-hidden="true"><defs>
 <Fragment set:html={svg} /><span class="lwm" dir="ltr" aria-label="Lira963"><em class="lp">Lira</em><b aria-hidden="true"><span class="od"><i><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>9</span></i></span><span class="od"><i><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>6</span></i></span><span class="od"><i><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>3</span></i></span></b></span>
 <script is:inline>(()=>{var s=document.querySelector("svg.lm");if(!s||window.LOGOP)return;var rm=matchMedia("(prefers-reduced-motion: reduce)");
 window.LOGOP=function(){if(rm.matches||document.hidden)return;var w=s.parentNode.querySelector(".lwm");s.classList.remove("play");if(w)w.classList.remove("play");void s.getBoundingClientRect();s.classList.add("play");if(w)w.classList.add("play")};
-var w0=s.parentNode.querySelector(".lwm");if(w0&&!rm.matches)w0.classList.add("roll");/* 963 rolls once per page open */
-addEventListener("load",function(){setTimeout(LOGOP,250)});setInterval(LOGOP,60000);
+setInterval(LOGOP,60000);
 var l=s.closest(".logo");if(l)l.addEventListener("click",function(){LOGOP()})})()</script>

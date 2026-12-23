@@ -252,8 +252,9 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 @media(min-width:1000px){.tnav{display:flex;gap:4px;margin-inline-start:24px;margin-inline-end:auto}.tnav a{color:#c9c3ad;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:99px}.tnav a:hover{background:rgba(185,167,121,.15);color:var(--gold)}}
 .fl2{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.fl2 a,.fl2 button{font:inherit;font-size:14px;color:#edebe0;background:rgba(237,235,224,.08);border:1px solid rgba(185,167,121,.35);border-radius:99px;padding:6px 14px;text-decoration:none;cursor:pointer}
 .fl2 a:hover,.fl2 button:hover{background:rgba(185,167,121,.2)}.fl2 [hidden]{display:none}
-@keyframes shim{0%{background-position:150% 0}100%{background-position:-50% 0}}
-.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:linear-gradient(100deg,rgba(185,167,121,.16) 30%,rgba(237,220,170,.75) 50%,rgba(185,167,121,.16) 70%);background-size:250% 100%;animation:shim 1.3s ease-in-out infinite}
+/* calm load: nothing moves while prices are loading */
+.ld *,.ld *::before,.ld *::after{animation-name:none!important}
+.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:rgba(185,167,121,.18)}
 .ld #hUsd{display:inline-block;min-width:4.2ch}
 .ld .bdg,.ld #spk{opacity:.35;transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){animation-duration:3s}}
@@ -287,10 +288,7 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .tl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),transparent 70%);opacity:.9}
 .tl[aria-pressed=true]{background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.25)}
 .tl:hover{transform:translateY(-1px)}
-.tl[aria-pressed=true]::after,.rzbar .rzgo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:gsh 1.4s .6s ease-out 1 both}
 .rzbar .rzgo{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-@keyframes gsh{to{transform:translateX(120%)}}
-@media(prefers-reduced-motion:reduce){.tl[aria-pressed=true]::after,.rzbar .rzgo::after{animation:none;display:none}}
 
 /* v17 */
 #gold .c h3:has(small){display:block}#gold .c h3 small{display:block;font-size:12px;font-weight:400;color:#c9c3ad;margin-top:2px}
