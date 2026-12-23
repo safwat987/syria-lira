@@ -11,8 +11,10 @@ interface Props {
   headHtml?: string;
   /** Page-specific CSS appended after the shared styles. */
   pageCss?: string;
+  /** Script that must start before the large inline CSS has arrived (the early price request). */
+  earlyJs?: string;
 }
-const { lang, headHtml, pageCss = "" } = Astro.props;
+const { lang, headHtml, pageCss = "", earlyJs } = Astro.props;
 /* Build stamp: the page compares it with version.txt and reloads once when a newer build is live. */
 const g = globalThis as { __LIRATNA_BUILD__?: string };
 const BUILD = (g.__LIRATNA_BUILD__ ??= new Date().toISOString().replace(/\D/g, "").slice(0, 14));
@@ -24,6 +26,7 @@ const GOATCOUNTER = "";
 <head>
 <script is:inline>window.SUNT=function(d){d=d||new Date();var q=/[?&]sun=(night|day)/.exec(location.search);if(q)return q[1]==="night"?"dark":"light";var n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),r=Math.PI/180,la=33.51*r,de=23.44*Math.sin(2*Math.PI*(284+n)/365)*r,B=2*Math.PI*(n-81)/364,e=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),H=Math.acos((Math.sin(-.833*r)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)))/r,no=720-4*36.29-e,d0=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()),t=+d;window.SUNS=d0+(no+4*H)*6e4;return t<d0+(no-4*H)*6e4||t>=window.SUNS?"dark":"light"};try{if(!localStorage.getItem("syp-theme"))document.documentElement.setAttribute("data-theme",SUNT())}catch(e){}</script>
 {Astro.slots.has("head") ? <slot name="head" /> : headHtml ? <Fragment set:html={headHtml} /> : <Head lang={lang} />}
+{earlyJs && <script is:inline set:html={earlyJs}></script>}
 <style is:inline set:html={SITE_CSS + pageCss}></style>
 {GOATCOUNTER && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "41b6ff7f6fae4977a0188b649227a07c"}'></script>
