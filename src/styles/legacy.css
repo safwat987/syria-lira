@@ -253,14 +253,12 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .fl2{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.fl2 a,.fl2 button{font:inherit;font-size:14px;color:#edebe0;background:rgba(237,235,224,.08);border:1px solid rgba(185,167,121,.35);border-radius:99px;padding:6px 14px;text-decoration:none;cursor:pointer}
 .fl2 a:hover,.fl2 button:hover{background:rgba(185,167,121,.2)}.fl2 [hidden]{display:none}
 @keyframes shim{0%{background-position:150% 0}100%{background-position:-50% 0}}
-.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:linear-gradient(100deg,rgba(185,167,121,.16) 30%,rgba(237,220,170,.75) 50%,rgba(185,167,121,.16) 70%);background-size:250% 100%;animation:shim 1.3s ease-in-out infinite}
+.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:linear-gradient(100deg,rgba(185,167,121,.16) 30%,rgba(237,220,170,.75) 50%,rgba(185,167,121,.16) 70%);background-size:250% 100%;animation:shim 1.3s ease-in-out infinite}
 .ld #hUsd{display:inline-block;min-width:4.2ch}
-/* last price this device saw, shown at once on a slow connection until today's arrives */
-html.pst #hUsd,html.pst #hBuy{opacity:.5}
 .ld .bdg,.ld #spk{opacity:.35;transition:opacity .3s}
-@media(prefers-reduced-motion:reduce){.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){animation-duration:3s}}
+@media(prefers-reduced-motion:reduce){.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){animation-duration:3s}}
 .ld #hBuy{display:inline-block}
-.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){background-image:linear-gradient(100deg,rgba(185,167,121,.2) 30%,rgba(246,232,190,.95) 50%,rgba(185,167,121,.2) 70%)}
+.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){background-image:linear-gradient(100deg,rgba(185,167,121,.2) 30%,rgba(246,232,190,.95) 50%,rgba(185,167,121,.2) 70%)}
 .ld .tl[aria-pressed=true] b{background-image:linear-gradient(100deg,rgba(0,38,35,.14) 30%,rgba(255,250,232,.9) 50%,rgba(0,38,35,.14) 70%)!important}
 @media(max-width:700px){.map{max-width:330px}}
 
