@@ -179,7 +179,7 @@ let HA=null;
 function hero(){
   const r=val(hc);
   $("hKick").textContent=TX.rateOf(HC[hc][0])+TX.in_damascus_market_sell;
-  $("hUsd").textContent=fk(r[1]);$("hUnit").textContent=unit();$("hBuy").textContent=TX.buy+(hc==="G21"?f(k(r[0]),0):fk(r[0]));
+  {const e=$("hUsd"),v=fk(r[1]);if(!(e.classList.contains("odo")&&e._to===v)){clearTimeout(e._ot);e.classList.remove("odo","go");e.textContent=v}}$("hUnit").textContent=unit();$("hBuy").textContent=TX.buy+(hc==="G21"?f(k(r[0]),0):fk(r[0]));
   const ch=+r[2]||0,bD=$("bD");bD.className="bdg "+(ch>0?"up":ch<0?"dn":"eq");bD.textContent=ch===0?TX.steady_today:(ch>0?"▲ ":"▼ ")+f(Math.abs(ch),2)+TX.today;
   const h=HIST[hc],bM=$("bM"),sv=$("spk");
   {const ag=[],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1],fv=v=>hc==="G21"?f(k(v),0):fk(v),now=r[1];
@@ -369,7 +369,7 @@ function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{cons
  sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("preserveAspectRatio","none");
  const sm=P=>{let d="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;d+="C"+(p1[0]+(p2[0]-p0[0])*t).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])*t).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])*t).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])*t).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1)}return d},d=sm(P);
  sv.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".38"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${P[P.length-1][0].toFixed(1)},${H}L${P[0][0].toFixed(1)},${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`})}
-{const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
+{const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;if(!e.classList.contains("odo"))setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
  if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
 window.LHC=()=>hc;window.LVAL=c=>val(c);{let sv0=false;const _h2=hero;hero=function(){_h2();if(live&&!sv0){sv0=true;try{const o={};for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(r&&+r[1]>0)o[c]=+r[1]}localStorage.setItem("syp-seen-v1",JSON.stringify({t:Date.now(),v:o}))}catch(_){}}}}
@@ -504,7 +504,7 @@ updB();
 }
 {/* ١ الرسم البياني بيرسم حالو */
 const chv=$("ch");let chSeen=false;
-let chK="",chT=0;const chA=()=>{if(!chv||!chSeen)return;const l=chv.querySelector(".cln");if(l)l.setAttribute("pathLength","1");const k=cc+rg;if(k===chK)return;chK=k;clearTimeout(chT);chv.classList.remove("drw","dn");void chv.getBoundingClientRect();chv.classList.add("drw");chT=setTimeout(()=>{chv.classList.remove("drw");chv.classList.add("dn")},1700)};
+let chK="",chT=0;const chA=()=>{if(!chv||!chSeen)return;const l=chv.querySelector(".cln");if(l)l.setAttribute("pathLength","1");const k=cc+rg;if(k===chK)return;chK=k;clearTimeout(chT);chv.classList.remove("drw","dn");void chv.getBoundingClientRect();chv.classList.add("drw");chT=setTimeout(()=>{chv.classList.remove("drw");chv.classList.add("dn")},2400)};
 const _d38=draw;draw=function(){_d38.apply(this,arguments);chA()};
 if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){chSeen=true;chv.classList.remove("pre");chA();o.disconnect()}},{threshold:.35}).observe(chv)}
 }
@@ -978,7 +978,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   const wOf=(ch,fr)=>{const c=fr?fcs:cs;cx.font=c.fontWeight+" "+c.fontSize+" "+c.fontFamily;return cx.measureText(ch).width+(parseFloat(c.letterSpacing)||0)};
   const col=(newS,oldS,fr)=>{const pad=Math.max(newS.length,oldS.length),n=newS.padStart(pad," "),o=oldS.padStart(pad," ");let h="";
    for(let k=0;k<pad;k++){const a=n[k],b=o[k];if(a===" ")continue;if(/\d/.test(a)){const s=/\d/.test(b)?+b:0;h+=`<span class="od" style="width:${wOf(a,fr).toFixed(1)}px"><span class="odr" style="--s:${s};--e:${a};--dl:${k*45}ms">${"0123456789".split("").map(d=>`<span>${d}</span>`).join("")}</span></span>`}else h+=`<span class="odc">${a}</span>`}return h};
-  el.classList.add("odo");el.innerHTML=col(ip,fip,false)+(fp?`<span class="fr">${col(fp,ffp.padEnd(fp.length,"0"),true)}</span>`:"");
+  el._to=tt;el.classList.add("odo");el.innerHTML=col(ip,fip,false)+(fp?`<span class="fr">${col(fp,ffp.padEnd(fp.length,"0"),true)}</span>`:"");
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo","go");window.setBig(el,tt)},1500)};
  window.ODO=odo;
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
