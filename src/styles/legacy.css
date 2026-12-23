@@ -1709,3 +1709,7 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .ut-t{font-size:11px}
 .note2.bn2 .m{font-size:13.5px!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .sp-glass .pl:not(.up):not(.dn){color:#edebe0!important;background:rgba(255,255,255,.14)!important}
+/* الأرقام الطويلة (دهب بالليرة القديمة): الرقم الكبير بيصغر ليضل ضمن عموده، وشراء/مبيع بالمربعات بينزلوا سطرين */
+.hero .w>div:has(>.big){container-type:inline-size}
+.big #hUsd{font-size:min(1em,calc(100cqi / var(--nw,1)))}
+.tl .tb{flex-wrap:wrap;row-gap:2px}
