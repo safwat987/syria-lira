@@ -253,12 +253,14 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .fl2{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.fl2 a,.fl2 button{font:inherit;font-size:14px;color:#edebe0;background:rgba(237,235,224,.08);border:1px solid rgba(185,167,121,.35);border-radius:99px;padding:6px 14px;text-decoration:none;cursor:pointer}
 .fl2 a:hover,.fl2 button:hover{background:rgba(185,167,121,.2)}.fl2 [hidden]{display:none}
 @keyframes shim{0%{background-position:150% 0}100%{background-position:-50% 0}}
-.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:linear-gradient(100deg,rgba(185,167,121,.16) 30%,rgba(237,220,170,.75) 50%,rgba(185,167,121,.16) 70%);background-size:250% 100%;animation:shim 1.3s ease-in-out infinite}
+.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){color:transparent!important;-webkit-text-fill-color:transparent;border-radius:10px;background:linear-gradient(100deg,rgba(185,167,121,.16) 30%,rgba(237,220,170,.75) 50%,rgba(185,167,121,.16) 70%);background-size:250% 100%;animation:shim 1.3s ease-in-out infinite}
 .ld #hUsd{display:inline-block;min-width:4.2ch}
+/* last price this device saw, shown at once on a slow connection until today's arrives */
+html.pst #hUsd,html.pst #hBuy{opacity:.5}
 .ld .bdg,.ld #spk{opacity:.35;transition:opacity .3s}
-@media(prefers-reduced-motion:reduce){.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){animation-duration:3s}}
+@media(prefers-reduced-motion:reduce){.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){animation-duration:3s}}
 .ld #hBuy{display:inline-block}
-.ld :is(#hUsd,#hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){background-image:linear-gradient(100deg,rgba(185,167,121,.2) 30%,rgba(246,232,190,.95) 50%,rgba(185,167,121,.2) 70%)}
+.ld :is(html:not(.pok) #hUsd,html:not(.pok) #hBuy,.tiles b,#cards .bs b,#cards .ofr b,#other td b,#gold .bs b,#res,.oout b){background-image:linear-gradient(100deg,rgba(185,167,121,.2) 30%,rgba(246,232,190,.95) 50%,rgba(185,167,121,.2) 70%)}
 .ld .tl[aria-pressed=true] b{background-image:linear-gradient(100deg,rgba(0,38,35,.14) 30%,rgba(255,250,232,.9) 50%,rgba(0,38,35,.14) 70%)!important}
 @media(max-width:700px){.map{max-width:330px}}
 
@@ -429,15 +431,6 @@ html:not(.ld) .big #hUsd{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40
 /* v30 الكسور بتبين على Safari كمان: الكسر إلو لمعته الخاصة */
 html:not(.ld) .big #hUsd .fr{display:inline-block;background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .big #hUsd{direction:ltr;unicode-bidi:isolate}
-/* v31 من آخر زيارة: فقاعة فوق الرقم */
-.big{position:relative}
-.vbub{position:absolute;top:-6px;right:0;transform:translateY(-100%) translateY(-8px);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);font:700 14px "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.3;padding:6px 13px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;z-index:3}
-.vbub.on{opacity:1;transform:translateY(-100%)}
-.vbub.up{background:rgba(120,30,42,.55);color:#ffc2ca;border:1px solid rgba(255,179,189,.3)}
-.vbub.dn{background:rgba(20,90,55,.55);color:#b4f3cf;border:1px solid rgba(159,240,194,.3)}
-#hKick{transition:opacity .3s}.vbon #hKick{opacity:0}
-[dir=ltr] .vbub{right:auto;left:0}
-
 /* v32 الكسور نفس حجم الرقم (طلب صفوت) */
 .big #hUsd{font-weight:700}
 
@@ -1688,3 +1681,36 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .gcv-u>div b,.gcv-k>div b,.gs-un>div b{color:#3a2f12}
 .gcv-u>div span,.gcv-k>div span{color:#6b5a30}
 .gs-un>div p{color:#5d4f2a}
+
+/* v157 من آخر زيارة: سطر ثابت تحت سعر الشراء */
+.svl{display:flex;align-items:center;gap:12px;max-width:420px;margin:14px 0 0;padding:10px 14px;border-radius:16px;border:1px solid;text-align:start;animation:svlin .4s ease both}
+.svl[hidden]{display:none}
+.svl.dn{background:rgba(79,209,139,.12);border-color:rgba(159,240,194,.26)}
+.svl.up{background:rgba(214,90,103,.16);border-color:rgba(255,179,189,.28)}
+.svl-a{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:12px}
+.svl.dn .svl-a{background:rgba(79,209,139,.22);color:#9ff0c2}
+.svl.up .svl-a{background:rgba(214,90,103,.28);color:#ffc2ca}
+.svl-t{flex:1;min-width:0}
+.svl-t b{display:block;font-size:16px;line-height:1.5;color:#f4f1e6}
+.svl-t small{display:block;font-size:12.5px;line-height:1.5;color:rgba(244,241,230,.72)}
+.svl-x{flex:none;width:32px;height:32px;margin-inline-end:-4px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);font:400 18px/1 sans-serif;cursor:pointer}
+@keyframes svlin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.svl{animation:none}}
+/* عالشاشة الكبيرة بيقعد جنب سعر الشراء، بلا ما يزيح شي تحته */
+@media(min-width:1000px){:has(>.svl){position:relative}
+.svl{position:absolute;inset-inline-end:0;margin:-50px 0 0;width:max-content;max-width:calc(100% - 190px);padding:6px 10px;gap:10px;border-radius:14px}
+.svl-t b{font-size:15px;line-height:1.35}.svl-t small{font-size:12px;line-height:1.35}
+.svl-x{width:28px;height:28px}}
+
+/* readability of small and faint text */
+#hUpd small{color:#d8d3c0!important}
+.hsh{color:#e6dab0!important}
+.big #hUnit{opacity:.95!important}
+.tl .tb i{font-size:12px!important;opacity:1!important}
+.ut-t{font-size:11px}
+.note2.bn2 .m{font-size:13.5px!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.sp-glass .pl:not(.up):not(.dn){color:#edebe0!important;background:rgba(255,255,255,.14)!important}
+/* الأرقام الطويلة (دهب بالليرة القديمة): الرقم الكبير بيصغر ليضل ضمن عموده، وشراء/مبيع بالمربعات بينزلوا سطرين */
+.hero .w>div:has(>.big){container-type:inline-size}
+.big #hUsd{font-size:min(1em,calc(100cqi / var(--nw,1)))}
+.tl .tb{flex-wrap:wrap;row-gap:2px}
