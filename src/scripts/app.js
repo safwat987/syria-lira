@@ -442,7 +442,7 @@ updB();
 {const L=(a,e)=>RTL?a:e;
 /* 3. live pill when a price changes */
 {const pl=document.createElement("div");pl.className="dyn";pl.setAttribute("role","status");pl.setAttribute("aria-live","polite");pl.innerHTML=`<div class="dc"></div>`;document.body.appendChild(pl);let tm=0;
- const NM={USD:L("الدولار","Dollar"),EUR:L("اليورو","Euro"),TRY:L("التركي","Lira TRY"),G21:L("دهب 21","Gold 21K")};
+ const NM={USD:L("الدولار","Dollar"),EUR:L("اليورو","Euro"),TRY:L("التركي","Turkish lira"),G21:L("دهب 21","Gold 21K")};
  window.dynPill=(c,o,n)=>{const up=n>o,d=Math.abs(n-o),nd=c==="G21"?0:c==="TRY"?3:2;pl.querySelector(".dc").innerHTML=`<i class="fg ${c==="G21"?"ing":"fg-"+c}"></i><span class="dn1">${NM[c]}</span><b class="${up?"u":"d"}">${up?"▲":"▼"} ${f(k(d),nd)}</b><span class="dn2" dir="ltr">${f(k(n),nd)}</span>`;
   pl.classList.remove("on","out");void pl.offsetWidth;pl.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>{pl.classList.add("out");setTimeout(()=>pl.classList.remove("on","out"),600)},4200);try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}};
  const pv={};const chk=()=>{if(!live)return;const ch=[];for(const c of ["USD","EUR","TRY","G21"]){const r=val(c);if(!r)continue;const n=+r[1];if(pv[c]!=null&&pv[c]!==n)ch.push([c,pv[c],n]);pv[c]=n}if(ch.length){const m=ch.find(x=>x[0]===hc)||ch[0];window.dynPill(...m)}};
@@ -486,7 +486,7 @@ updB();
 {const L=(a,e)=>RTL?a:e,TKY="syp-tour1",force=/[?&]tour=1/.test(location.search);let seen=false;try{seen=!!localStorage.getItem(TKY)}catch(e){}
  if((!seen||force)&&window.self===window.top){const coarse=matchMedia("(pointer:coarse)").matches;
   const ST=[["#hUsd",L("اكبس على أي رقم بالموقع لتنسخه، وبعدين الزقه بالواتس","Tap any number on the site to copy it")],
-   ["#tiles",L("من هون بتبدّل بين الدولار واليورو والتركي والدهب","Switch between dollar, euro, lira and gold here")],
+   ["#tiles",L("من هون بتبدّل بين الدولار واليورو والتركي والدهب","Switch between dollar, euro, Turkish lira and gold here")],
    ["#amt",coarse?L("اكبس عالمبلغ بتطلعلك لوحة أرقام، وتحت النتيجة فيك تشوفه بكل العملات","Tap the amount for a keypad; below the result see it in every currency"):L("اكتب المبلغ، وتحت النتيجة فيك تشوفه بكل العملات","Type an amount; below the result see it in every currency")],
    [".ct .srt",L("اكبس هون لترتّب العملات حسب السعر أو حسب تغيّر اليوم","Tap to sort currencies by price or today's change")],
    ["#thm",L("الموقع بيصير ليلي لحالو مع غياب الشمس بدمشق، ومن هون بتختار بإيدك","Night mode follows Damascus sunset; pick it yourself here")]];
@@ -733,11 +733,11 @@ m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;m
 /* v52 top ticker: sell rates scrolling above the nav, rebuilt when live data changes */
 (()=>{const R=document.getElementById("tkrR");if(!R||!window.LS)return;
 const N=RTL?{USD:"الدولار",EUR:"اليورو",TRY:"التركي",SAR:"الريال السعودي",AED:"الدرهم",GBP:"الإسترليني",JOD:"الدينار الأردني",QAR:"الريال القطري",KWD:"الدينار الكويتي",EGP:"المصري",IQD:"العراقي",CAD:"الكندي",SEK:"السويدي",CHF:"الفرنك",G21:"غرام 21",G18:"غرام 18",G24:"غرام 24",GLR:"الليرة الدهب"}
- :{USD:"Dollar",EUR:"Euro",TRY:"Turkish lira",SAR:"Saudi riyal",AED:"UAE dirham",GBP:"Pound",JOD:"Jordan dinar",QAR:"Qatar riyal",KWD:"Kuwait dinar",EGP:"Egypt pound",IQD:"Iraq dinar",CAD:"Canada dollar",SEK:"Swedish krona",CHF:"Swiss franc",G21:"Gold 21K",G18:"Gold 18K",G24:"Gold 24K",GLR:"Gold lira"};
+ :{USD:"Dollar",EUR:"Euro",TRY:"Turkish lira",SAR:"Saudi riyal",AED:"UAE dirham",GBP:"Sterling",JOD:"Jordan dinar",QAR:"Qatar riyal",KWD:"Kuwait dinar",EGP:"Egypt pound",IQD:"Iraq dinar",CAD:"Canada dollar",SEK:"Swedish krona",CHF:"Swiss franc",G21:"Gold 21K",G18:"Gold 18K",G24:"Gold 24K",GLR:"Gold lira"};
 const C=["USD","EUR","G21","TRY","SAR","AED","GBP","G18","G24","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF","GLR"];let key="";
-const it=(c,r)=>{const g=c[0]==="G",v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
+const it=(c,r)=>{const g=/^G(\d|LR)/.test(c),v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
  return `<span class="ti"><i class="fg ${g?"ing":"fg-"+c}">${g?(c==="GLR"?"L":c.slice(1)):""}</i><span class="tn">${N[c]}</span><span class="tv">${LF(v,d)}</span>${Math.abs(ch)>=.05?`<span class="tc ${ch>0?"u":"d"}">${ch>0?"▲":"▼"} ${LF(Math.abs(ch),1)}%</span>`:""}</span>`};
-const fill=()=>{const S=LS(),rows=C.map(c=>[c,(c[0]==="G"?S.gold:S.cur)[c]]).filter(x=>x[1]&&+x[1][1]>0),k=JSON.stringify(rows);if(k===key)return;key=k;
+const fill=()=>{const S=LS(),rows=C.map(c=>[c,(/^G(\d|LR)/.test(c)?S.gold:S.cur)[c]]).filter(x=>x[1]&&+x[1][1]>0),k=JSON.stringify(rows);if(k===key)return;key=k;
  const g=rows.map(x=>it(x[0],x[1])).join("");R.innerHTML=g+g+g+g;run()};
 let A=null;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming().duration%1:0;if(A)A.cancel();
