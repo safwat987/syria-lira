@@ -1698,3 +1698,12 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .svl{position:absolute;inset-inline-end:0;margin:-50px 0 0;width:max-content;max-width:calc(100% - 190px);padding:6px 10px;gap:10px;border-radius:14px}
 .svl-t b{font-size:15px;line-height:1.35}.svl-t small{font-size:12px;line-height:1.35}
 .svl-x{width:28px;height:28px}}
+
+/* readability of small and faint text */
+#hUpd small{color:#d8d3c0!important}
+.hsh{color:#e6dab0!important}
+.big #hUnit{opacity:.95!important}
+.tl .tb i{font-size:12px!important;opacity:1!important}
+.ut-t{font-size:11px}
+.note2.bn2 .m{font-size:13.5px!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.sp-glass .pl:not(.up):not(.dn){color:#edebe0!important;background:rgba(255,255,255,.14)!important}

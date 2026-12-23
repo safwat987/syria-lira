@@ -78,3 +78,7 @@
 .hl .dd{position:relative!important;overflow:hidden!important;padding:12px 0 6px!important;background:light-dark(#f7f0dc,rgba(255,255,255,.06))!important;border:1px solid light-dark(#e0d2a8,rgba(185,167,121,.35))!important;box-shadow:0 4px 10px light-dark(rgba(120,95,30,.14),rgba(0,0,0,.3)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.12))!important}
 .hl .dd::before{content:""!important;position:absolute!important;inset:0 0 auto 0!important;height:7px!important;background:linear-gradient(90deg,#9c895c,#e2d4a6,#9c895c)!important}
 .hl li.soon{border-color:var(--gold)!important;background:light-dark(#faf3dc,var(--card))!important;box-shadow:0 6px 18px light-dark(rgba(185,167,121,.28),rgba(0,0,0,.3))!important}
+
+/* readability of small and faint text */
+.kick{opacity:1}
+.nx .k{color:#dccb96}
