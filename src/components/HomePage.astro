@@ -28,14 +28,8 @@ const t = useUI(lang);
 /* One inline script, as before: the language table (T, RTL) followed by the shared page code. */
 const spk7 = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) => [c, series(c).slice(-7).map((p) => p.v)]));
 const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? appAr : appEn) + "\n";
-/* Slow internet: ask for today's price while the rest of the page is still downloading
-   (Hero.astro paints it, app.js reuses the same answer instead of asking again). */
-const early = `(function(){try{if(window.self!==window.top||localStorage.getItem("syp-rates-v2"))return}catch(e){}
-try{var c=new AbortController();setTimeout(function(){c.abort()},8000);
-window.EARLY=fetch("https://data.lira963.com/latest.json?t="+Math.floor(Date.now()/3e5),{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!(Date.now()-Date.parse(j.built_at)<108e5))throw 0;return window.EARLYJ=j});
-window.EARLY.catch(function(){})}catch(e){}})()`;
 ---
-<Base lang={lang} earlyJs={early}>
+<Base lang={lang}>
 <Nav t={t} />
 <RzBar t={t} />
 <Hero t={t} />

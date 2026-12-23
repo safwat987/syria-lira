@@ -9,8 +9,7 @@ const hm=new Map(),hj=u=>{const e=hm.get(u);if(e&&Date.now()-e.t<6e4)return e.p;
 const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
  if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return j.built_at&&Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u,6000).catch(()=>j)});
  return hj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p.slice()}})};
-/* the page asks for latest.json before this file arrives (HomePage.astro): use that answer once instead of asking again */
-return u=>{const e=u.startsWith("latest")&&window.EARLY;if(e){window.EARLY=null;return e.catch(()=>ours(u).catch(()=>fj(API+u)))}return ours(u).catch(()=>fj(API+u))}})();
+return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L,V41D=TX.V41D;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
@@ -293,22 +292,18 @@ $("rY").onclick=()=>{rg="Y";cc="USD";tg3("Y");tg("cU","cE",true);draw()};
 $("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;conv()};
 for(const id of["amt","from","to"])$(id).addEventListener("input",conv);
 const chRO=new ResizeObserver(()=>draw());chRO.observe($("ch"));
-/* rates from a latest.json answer into S (false if it lacks the two main currencies) */
-function takeRates(L){
-  const cur={};for(const r of L.rates||[])if(NAMES[r.code])cur[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
-  if(!cur.USD||!cur.EUR)return false;
-  const ratio=(cur.EUR[0]+cur.EUR[1])/(cur.USD[0]+cur.USD[1]);
-  S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
-  S.upd=L.updated_at||S.upd;return true}
 async function loadLive(){
   if(manual)return;
   const get=window.R963;
   try{
     const [L,G]=await Promise.all([get("latest?city=damascus"),get("gold?city=damascus")]);
-    if(!takeRates(L))throw 0;
+    const cur={};for(const r of L.rates||[])if(NAMES[r.code])cur[r.code]=[+r.buy,+r.sell,+r.change_pct||0];
+    if(!cur.USD||!cur.EUR)throw 0;
+    const ratio=(cur.EUR[0]+cur.EUR[1])/(cur.USD[0]+cur.USD[1]);
+    S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    live=window.LIVE=true;document.documentElement.classList.add("pok");document.documentElement.classList.remove("pst");$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");
     try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx,ut:S.ut}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
@@ -365,11 +360,7 @@ for(const i of["ra","rg"])$(i).addEventListener("input",remit);
 if(window.self!==window.top){const l=document.querySelector(".lang");if(l)l.hidden=true}
 const ldEnd=()=>document.documentElement.classList.remove("ld");
 if(window.self===window.top&&!manual&&navigator.onLine!==false){document.documentElement.classList.add("ld");setTimeout(ldEnd,9000)}
-/* today's price may already be on screen (early request): keep the first render from replacing it with an older one */
-if(window.EARLYJ)takeRates(window.EARLYJ);
-render();
-if(window.EARLY&&!window.EARLYJ)window.EARLY.then(j=>{if(!live&&!manual&&takeRates(j))hero()},()=>{});
-loadLive();loadArchive();
+render();loadLive();loadArchive();
 setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
 function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{const code=i?"EUR":"USD",h=(HIST[code]||[]).slice(-8);let sv=el.querySelector(".cspk");if(h.length<3){if(sv)sv.remove();return}
  if(!sv){sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","cspk");sv.setAttribute("aria-hidden","true");el.querySelector(".bs").after(sv)}
@@ -645,7 +636,7 @@ const visitFx=(e,dl)=>{e.classList.remove("fup","fdn");void e.offsetWidth;e.clas
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const els=[...document.querySelectorAll("#hUsd,.tiles b,#cards .bs b")].filter(e=>/\d/.test(e.textContent));
  els.forEach(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return;
-  const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t,from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}if(e.id==="hUsd"&&from==null&&h.classList.contains("pok"))return;const t0=performance.now(),D=from!=null?1700:e.id==="hUsd"?900:700;
+  const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=t,from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}const t0=performance.now(),D=from!=null?1700:e.id==="hUsd"?900:700;
   const st=n=>{if(e.textContent!==last)return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);last=q<1?t.replace(m[0],fmt(from!=null?from+(fin-from)*k:fin*(.82+.18*k))):t;e.id==="hUsd"?setBig(e,last):e.textContent=last;if(q<1)requestAnimationFrame(st);else if(from!=null)visitFx(e,dl)};requestAnimationFrame(st)})};
 const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
