@@ -1712,3 +1712,22 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .hero .w>div:has(>.big){container-type:inline-size}
 .big #hUsd{font-size:min(1em,calc(100cqi / var(--nw,1)))}
 .tl .tb{flex-wrap:wrap;row-gap:2px}
+
+/* 3D notes */
+.n3{position:relative;aspect-ratio:2.05/1;perspective:900px;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0}
+.n3:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:14px}
+.n3i{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.n3.on{z-index:2}.n3.on .n3i{will-change:transform}
+.n3 .note2.bn2{position:absolute;inset:0;aspect-ratio:auto;transition:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.n3 .note2.bn2.n3f,.n3 .note2.bn2.n3f:hover{transform:none}
+.n3 .note2.bn2.n3b,.n3 .note2.bn2.n3b:hover{transform:rotateY(180deg)}
+.n3 .note2.bn2.n3b{visibility:hidden;justify-content:center;align-items:center;text-align:center;gap:2px;background:radial-gradient(90% 120% at 82% 50%,rgba(255,255,255,.16),transparent 55%),linear-gradient(225deg,var(--n1),var(--n2))}
+.n3 .note2.bn2::after{content:none}
+.n3 .n3g{position:absolute;inset:-60%;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.14) 46%,rgba(255,236,170,.34) 50%,rgba(255,255,255,.1) 55%,transparent 64%);opacity:0;transition:opacity .35s}
+.n3.on .n3g{opacity:1}
+.n3w{position:absolute;inset:8% 0;display:grid;place-items:center;opacity:.16;pointer-events:none}
+.note2 .n3w svg.nmt{position:static;width:auto;height:100%;aspect-ratio:1/1;opacity:1;fill:none;stroke:#fff;stroke-width:1.4}
+.n3l{position:relative;font-size:13px}
+.n3o{position:relative;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:46px;line-height:1.05;color:#fff;direction:ltr;text-shadow:0 1px 0 rgba(255,240,200,.55),0 3px 8px rgba(0,0,0,.35)}
+.n3p{position:relative;display:flex;gap:8px;font-size:13px}
+.n3p bdi{background:rgba(0,0,0,.24);padding:2px 9px;border-radius:99px}

@@ -65,7 +65,7 @@ var TX={
  damascus_time:" بتوقيت دمشق",
  option_value_syp_syrian:"<option value=\"SYP\">ليرة سورية</option>",
  house_sparrow_and_wheat:"عصفور الدوري مع سنابل القمح",
- brown_and_gold:"بني وذهبي",
+ equals_in_old:"تساوي بالليرة القديمة",flip_note:"اكبس لتقلبها",brown_and_gold:"بني وذهبي",
  olive_tree_and_arabian:"شجرة الزيتون والحصان العربي",
  olive_green:"أخضر زيتوني",
  cotton_flower_and_rhim:"زهرة القطن وغزال الريم",
