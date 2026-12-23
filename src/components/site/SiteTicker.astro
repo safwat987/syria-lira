@@ -11,11 +11,11 @@ const snap = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) 
 <script is:inline define:vars={{ snap, en: lang === "en" }}>
 (()=>{const R=document.getElementById("tkrR");if(!R)return;
 const N=!en?{USD:"الدولار",EUR:"اليورو",TRY:"التركي",SAR:"الريال السعودي",AED:"الدرهم",GBP:"الإسترليني",JOD:"الدينار الأردني",QAR:"الريال القطري",KWD:"الدينار الكويتي",EGP:"المصري",IQD:"العراقي",CAD:"الكندي",SEK:"السويدي",CHF:"الفرنك",G21:"غرام 21",G18:"غرام 18",G24:"غرام 24",GLR:"الليرة الدهب"}
- :{USD:"Dollar",EUR:"Euro",TRY:"Turkish lira",SAR:"Saudi riyal",AED:"UAE dirham",GBP:"Pound",JOD:"Jordan dinar",QAR:"Qatar riyal",KWD:"Kuwait dinar",EGP:"Egypt pound",IQD:"Iraq dinar",CAD:"Canada dollar",SEK:"Swedish krona",CHF:"Swiss franc",G21:"Gold 21K",G18:"Gold 18K",G24:"Gold 24K",GLR:"Gold lira"};
+ :{USD:"Dollar",EUR:"Euro",TRY:"Turkish lira",SAR:"Saudi riyal",AED:"UAE dirham",GBP:"Sterling",JOD:"Jordan dinar",QAR:"Qatar riyal",KWD:"Kuwait dinar",EGP:"Egypt pound",IQD:"Iraq dinar",CAD:"Canada dollar",SEK:"Swedish krona",CHF:"Swiss franc",G21:"Gold 21K",G18:"Gold 18K",G24:"Gold 24K",GLR:"Gold lira"};
 const C=["USD","EUR","G21","TRY","SAR","AED","GBP","G18","G24","JOD","QAR","KWD","EGP","IQD","CAD","SEK","CHF","GLR"];
 let D={...snap};try{const L=JSON.parse(localStorage.getItem("syp-last-v1")||"null");if(L&&L.cur&&L.cur.USD)D={...L.cur,...(L.gold||{})}}catch(e){}
 const LF=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
-const it=c=>{const r=D[c],g=c[0]==="G",v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
+const it=c=>{const r=D[c],g=/^G(\d|LR)/.test(c),v=+r[1],ch=+r[2]||0,d=g||v>=1000?0:v<1?4:v<10?3:2;
  return `<span class="ti"><i class="fg ${g?"ing":"fg-"+c}">${g?(c==="GLR"?"L":c.slice(1)):""}</i><span class="tn">${N[c]}</span><span class="tv">${LF(v,d)}</span>${Math.abs(ch)>=.05?`<span class="tc ${ch>0?"u":"d"}">${ch>0?"▲":"▼"} ${LF(Math.abs(ch),1)}%</span>`:""}</span>`};
 let A=null,key="";const still=matchMedia("(prefers-reduced-motion: reduce)").matches,rtl=!en;
 const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming().duration%1:0;if(A)A.cancel();const w=R.scrollWidth/2;if(!w)return;const dur=Math.max(30,w/45)*1000;
