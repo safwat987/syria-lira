@@ -179,9 +179,14 @@ function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.U
  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g;
  $("tlist").innerHTML=ev.map((e,n)=>`<li class="${e[3]||""}"><i>${n+1}</i><div><time>${e[3]==="now"?TX.now:dd(e[0])}</time><b>${e[1]}</b>${e[4]!=null?`<span class="big">${fk(e[4])}</span><small>${unit()}${TX.per_dollar_market_small}`:`<span>${e[2]}</span>`}</div></li>`).join("")}
 const pfl=c=>c==="G21"?'<i class="fg ing pfg" aria-hidden="true">21</i>':`<i class="fg pfg fg-${c}" aria-hidden="true"></i>`;
-function posterR(){const rows=[["USD",TX.us_dollar_3,S.cur.USD],["EUR",TX.euro_4,S.cur.EUR],["TRY",TX.turkish_lira_3,S.cur.TRY],["SAR",TX.saudi_riyal_2,S.cur.SAR],["G21",TX.gold_21k_per_gram,S.gold.G21]].filter(r=>r[2]);
- $("poster").innerHTML=`${TX.div_class_pt_svg}${updLabel()}${TX.market_rate_in_new}${rows.map(r=>`<tr><td>${pfl(r[0])}${r[1].replace(/[$€₺]/g,"").trim()}</td><td>${f(+r[2][0],r[0]==="G21"?0:dg(+r[2][0]))}</td><td>${f(+r[2][1],r[0]==="G21"?0:dg(+r[2][1]))}</td></tr>`).join("")}</tbody></table>
- <div class="pf">${qrSvg()}${TX.div_b_scan_for}`}
+function posterR(){const v=(c,n)=>f(+n,c==="G21"?0:dg(+n));
+ const pair=(c,r)=>`<div class="pq"><span>${TX.poster_sell}</span><b>${v(c,r[1])}</b></div><div class="pq"><span>${TX.poster_buy}</span><b>${v(c,r[0])}</b></div>`;
+ const rows=[["EUR","€",TX.euro_4,S.cur.EUR],["TRY","₺",TX.turkish_lira_3,S.cur.TRY],["SAR","SR",TX.saudi_riyal_2,S.cur.SAR],["G21","21",TX.gold_21k_per_gram,S.gold.G21]].filter(r=>r[3]);
+ $("poster").innerHTML=`<div class="ph"><span class="pbr"><img src="/assets/og-mark.png" alt="">${TX.liratna}</span><span class="pd">${updLabel()}</span></div>
+ <h1>${TX.poster_title}</h1><p class="psub">${TX.poster_sub}</p>
+ <div class="phero"><div class="pht"><span>${TX.us_dollar_3.replace(/[$€₺]/g,"").trim()}</span><img src="/assets/og-flag.png" alt=""></div><div class="phv">${S.cur.USD?pair("USD",S.cur.USD):""}</div></div>
+ <div class="pgrid">${rows.map(r=>`<div class="pt2"><div class="pn"><i>${r[1]}</i>${r[2].replace(/[$€₺]/g,"").trim()}</div><div class="pv">${pair(r[0],r[3])}</div></div>`).join("")}</div>
+ <div class="pf">${qrSvg()}<div><b>${TX.poster_scan}</b><span dir="ltr">${TX.poster_url}</span><em>${TX.poster_note}</em></div></div>`}
 $("pst").onclick=()=>{posterR();$("pmod").hidden=false;document.body.classList.add("pr");$("pPr").focus()};
 $("pX").onclick=()=>{$("pmod").hidden=true;document.body.classList.remove("pr")};$("pPr").onclick=()=>window.print();
 function scrR(){if($("scrm").hidden)return;const rows=[[TX.dollar_2,S.cur.USD,2,"USD"],[TX.euro_4,S.cur.EUR,2,"EUR"],[TX.lira_2,S.cur.TRY,3,"TRY"],[TX.gold_21k,S.gold.G21,0,"G21"]];
