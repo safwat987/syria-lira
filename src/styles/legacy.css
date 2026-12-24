@@ -1774,3 +1774,5 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 .oldl #gold .bs>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0;border:0}}
 /* narrow phones: keep the currency code in the calculator picker readable */
 @container (max-width:130px){.cpk{gap:6px;padding-inline:8px}}
+/* the top ticker starts from the prices built into the script: keep its numbers hidden until live ones arrive */
+.ld .tkr-r :is(.tv,.tc){visibility:hidden}
