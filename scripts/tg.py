@@ -41,12 +41,15 @@ if last.get("try_sell"): L.append(f"🇹🇷 التركي: مبيع {num(last['t
 if last.get("g21_sell"): L.append(f"🟡 دهب 21: مبيع {num(last['g21_sell'])}{chg('g21_sell')}")
 L += ["", "الأسعار بالليرة الجديدة", "كل العملات والحاسبة: https://www.lira963.com/"]
 cap = "\n".join(L)
+# صورة المنشور من card.mjs، وإذا ما انرسمت منبعت صورة الموقع القديمة
+card = os.environ.get("CARD_PNG", "")
+picture = card if card and os.path.exists(card) else "public/og.png"
 b = uuid.uuid4().hex
 body = b""
 for k, v in (("chat_id", chat), ("caption", cap)):
     body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
 body += f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"lira963.png\"\r\nContent-Type: image/png\r\n\r\n".encode()
-body += open("public/og.png", "rb").read() + f"\r\n--{b}--\r\n".encode()
+body += open(picture, "rb").read() + f"\r\n--{b}--\r\n".encode()
 req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=body,
                              headers={"Content-Type": f"multipart/form-data; boundary={b}"})
 try:

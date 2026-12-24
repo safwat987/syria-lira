@@ -1,5 +1,5 @@
 """يحفظ سعر اليوم بملف data/daily.csv (سطر واحد لكل يوم). الدولار من ليرتي، والباقي محسوب من الأسعار العالمية (rates.py)."""
-import csv, os, sys, tempfile
+import csv, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rates import build
 PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "daily.csv")
@@ -32,3 +32,7 @@ with open(PATH, "w", newline="", encoding="utf-8") as f:
     for r in rows:
         w.writerow({k: r.get(k, "") for k in COLS})
 print("saved", row["date"], row["usd_sell"])
+# the numbers for the Telegram picture (scripts/card.mjs), from the same build as the row above
+if os.environ.get("CARD_DATA"):
+    with open(os.environ["CARD_DATA"], "w", encoding="utf-8") as f:
+        json.dump({"latest": latest, "gold": gold}, f, ensure_ascii=False)

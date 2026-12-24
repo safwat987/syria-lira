@@ -4,10 +4,13 @@
 import { createHash } from "node:crypto";
 import legacyCss from "../styles/legacy.css?raw";
 import app from "../scripts/app.js?raw";
+import card from "../scripts/card.js?raw";
 
 /* Soft cross-fade between pages (browsers that support cross-document view transitions). */
 export const VT = "@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}";
 export const SITE_CSS = legacyCss + VT;
-export const APP_JS = app;
+/* card.js is a module so scripts/card.mjs can import it; here it goes in front of app.js as plain script. */
+const CARD = `const{CARD_W,cardHeight,drawCard}=(()=>{\n${card.replace(/^export /gm, "")}\nreturn{CARD_W,cardHeight,drawCard}})();\n`;
+export const APP_JS = CARD + app;
 const h = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 10);
 export const APP_V = h(APP_JS);
