@@ -1748,3 +1748,12 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 .wdsf input{width:18px;height:18px;margin:0;accent-color:#054239}
 .wdsc{font:inherit;font-weight:700;min-height:38px;padding:4px 18px;border-radius:999px;border:0;background:var(--g3,#054239);color:#fff;cursor:pointer}
 .wdsc[hidden]{display:none}
+/* soft motion: page to page, the bars stay put while the content fades and rises */
+@media(prefers-reduced-motion:no-preference){
+ @media(min-width:1000px){nav:not(.bnav){view-transition-name:topbar}}
+ @media(max-width:999px){.bnav{view-transition-name:bottombar}}
+ ::view-transition-group(topbar),::view-transition-group(bottombar){z-index:5}
+}
+.srv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.srv.in{opacity:1;transform:none}
+@media print{.srv{opacity:1!important;transform:none!important}}
