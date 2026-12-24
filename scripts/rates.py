@@ -21,6 +21,8 @@ OZ_G = 31.1034768
 # Local gram premium over world spot x market dollar, calibrated to the official
 # Precious Metals Authority bulletin of 19 Dec 2026 (21K: 15,000 / 15,300 SYP).
 G_BUY, G_SELL = 1.0064, 1.0125
+# The bulletin prices 24K above the plain 24/21 karat ratio (19-23 Dec 2026).
+G24_BUY, G24_SELL = 1.010, 1.0075
 UA = {"User-Agent": "lira963-rates"}
 
 
@@ -79,7 +81,8 @@ def gold_items(ub, us, xau, ch):
                                   ("g21", "G21", "غرام ذهب عيار 21", "21K gold (per gram)", 21),
                                   ("g18", "G18", "غرام ذهب عيار 18", "18K gold (per gram)", 18)]:
         g = oz / OZ_G * k / 24
-        out.append({"key": key, "code": code, "name_ar": ar, "name_en": en, "buy": round(g * ub * G_BUY, 2), "sell": round(g * us * G_SELL, 2), "change_pct": ch})
+        xb, xs = (G24_BUY, G24_SELL) if k == 24 else (1, 1)
+        out.append({"key": key, "code": code, "name_ar": ar, "name_en": en, "buy": round(g * ub * G_BUY * xb, 2), "sell": round(g * us * G_SELL * xs, 2), "change_pct": ch})
     out.append({"key": "ounce", "code": "GOZ", "name_ar": "أونصة الذهب", "name_en": "Gold ounce", "buy": round(oz * ub, 2), "sell": round(oz * us, 2), "change_pct": ch})
     g21 = oz / OZ_G * 21 / 24 * 8
     out.append({"key": "gold_lira", "code": "GLR", "name_ar": "الليرة الذهبية (8 غ عيار 21)", "name_en": "Syrian gold lira (8 g, 21K)", "buy": round(g21 * ub * G_BUY, 2), "sell": round(g21 * us * G_SELL, 2), "change_pct": ch})
