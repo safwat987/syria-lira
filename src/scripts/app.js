@@ -285,20 +285,25 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return TX.dayText(U,E,S,f)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
 function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://www.lira963.com/")+"&text="+t}
 const cardPic={},loadPic=src=>cardPic[src]||(cardPic[src]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>{delete cardPic[src];res(null)};im.src=src}));
-async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
+/* everything drawCard needs; used by the rate picture and the status video */
+async function cardData(hc0,story){const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
   const num=v=>f(+v,+v<10?3:+v>=1000?0:2),nm={USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},ic={USD:"$",EUR:"€",TRY:"₺",G21:"21"};
-  const c=document.createElement("canvas");c.width=CARD_W;c.height=cardHeight(story);const x=c.getContext("2d");
   const [mark,flag]=await Promise.all([loadPic("/assets/og-mark.png"),loadPic("/assets/og-flag.png")]);
   try{await Promise.all([document.fonts.load('400 30px "HayyakumAllah"',"ليرة"),document.fonts.load('700 30px "HayyakumAllah"',"ليرة")]);await document.fonts.ready}catch(e){}
   const L=updLabel(),cut=L.indexOf(TX.x),V=vOf(hc0);
-  drawCard(x,{rtl:TX.false,theme:imgTheme,story,mark,flag,brand:TX.liratna,more:TX.all_currencies_and_gold,
+  return{rtl:TX.false,theme:imgTheme,story,mark,flag,brand:TX.liratna,more:TX.all_currencies_and_gold,
     date:cut>0?L.slice(0,cut):L,time:cut>0?L.slice(cut).replace(/^[\s,،·]+/,""):"",
     title:TX.rateOf(nmOf(hc0))+TX.in_damascus,unit:TX.sell_in_new_syp.split(" · ")[0],buyLabel:TX.buy_2,sellLabel:TX.sell_2,
     hero:{buy:num(V[0]),sell:num(V[1])},
     tiles:["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3).map(k=>{const v=vOf(k);return{icon:ic[k],name:nm[k],buy:num(v[0]),sell:num(v[1])}}),
-    worldTitle:TX.world_markets,world:S.fx?[{name:TX.eur_usd,value:"$"+f(1/S.fx.EUR,3)},{name:TX.usd_try,value:"₺"+f(S.fx.TRY,2)},{name:TX.gold_ounce,value:"$"+f(S.oz,0)}]:[]});
+    worldTitle:TX.world_markets,world:S.fx?[{name:TX.eur_usd,value:"$"+f(1/S.fx.EUR,3)},{name:TX.usd_try,value:"₺"+f(S.fx.TRY,2)},{name:TX.gold_ounce,value:"$"+f(S.oz,0)}]:[]};
+}
+async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;
+  const c=document.createElement("canvas");c.width=CARD_W;c.height=cardHeight(story);const x=c.getContext("2d");
+  drawCard(x,await cardData(hc0,story));
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
+window.CARDX=story=>cardData(hc,story);
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};document.querySelectorAll(".modal .mx").forEach(b=>b.onclick=()=>{b.closest(".modal").hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.hidden=true)});$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("mod").hidden=true});
 const FIELDS=[["usdB",TX.dollar_market_buy,()=>S.cur.USD[0]],["usdS",TX.dollar_market_sell,()=>S.cur.USD[1]],["eurB",TX.euro_market_buy,()=>S.cur.EUR[0]],["eurS",TX.euro_market_sell,()=>S.cur.EUR[1]],["offB",TX.dollar_official_buy,()=>S.off.USD[0]],["offS",TX.dollar_official_sell,()=>S.off.USD[1]]];
@@ -956,49 +961,22 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i];if(b.t===a.t||b.t-a.t>3*36e5)continue;const d=new Date(b.t);sum[+hf.format(d)]+=Math.abs(b.s-a.s);days.add(df.format(d))}
    for(const p of rows)days.add(df.format(new Date(p.t)));
    const nd=days.size;sec.hidden=false;drawC(sum.map(v=>v/Math.max(1,nd)),nd)})}}
-/* animated status video */
+/* animated status video: the gold card of the rate picture, story size, drawn frame by frame */
 {const vb=G("vid");
  if(vb&&window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream){vb.hidden=false;
-  const W=720,H=1280,ez=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3),bk=t=>{t=Math.min(1,Math.max(0,t));const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-  const FF='HayyakumAllah,"IBM Plex Sans Arabic",sans-serif',base=(D.querySelector('link[rel="manifest"]')||{}).href||location.href;
-  const MOA=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],DYA=["الأحد","الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت"];
-  const dateStr=()=>{const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
-   const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);return RT?DYA[wd]+" "+(+p.day)+" "+MOA[+p.month-1]+" "+p.year:new Date().toLocaleDateString("en-GB",{timeZone:"Asia/Damascus",weekday:"long",day:"numeric",month:"long",year:"numeric"})};
-  const rr=(x,y,w,h,r,c)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  const W=720,H=1280;
   let busy=false;
   vb.onclick=async()=>{if(busy)return;busy=true;const shd=G("shd");if(shd)shd.click();
-   const s=S(),c=s.cur||{},g=s.gold||{};if(!sl(c,"USD")){busy=false;return}
+   if(!sl(S().cur||{},"USD")){busy=false;return}
    const md=D.createElement("div");md.className="vmod";md.setAttribute("role","dialog");md.setAttribute("aria-modal","true");
    md.innerHTML=`<div class="vbox"><button class="vx" aria-label="${L("سكّر","Close")}">✕</button><canvas width="${W}" height="${H}"></canvas><p class="vst">${L("عم نجهّز الفيديو…","Making the video…")}</p><div class="vac" hidden></div></div>`;
    D.body.append(md);requestAnimationFrame(()=>md.classList.add("on"));
    let url="",stop=false;const close=()=>{stop=true;md.classList.remove("on");setTimeout(()=>{md.remove();if(url)URL.revokeObjectURL(url)},300);busy=false};
    md.querySelector(".vx").onclick=close;md.addEventListener("click",e=>{if(e.target===md)close()});
-   const cv=md.querySelector("canvas"),x=cv.getContext("2d");
-   try{await Promise.all([D.fonts.load("700 60px HayyakumAllah"),D.fonts.load("400 30px HayyakumAllah")])}catch(e){}
-   const eg=new Image();eg.src=new URL("assets/og-eagle.png",base).href;await new Promise(r=>{eg.onload=eg.onerror=r});
-   const usd=sl(c,"USD"),ub=by(c,"USD"),ch=c.USD&&+c.USD[2]||0,ds=dateStr();
-   const rows=[["EUR",L("اليورو","Euro"),2],["TRY",L("التركي","Turkish lira"),3],["G21",L("غرام 21","21K gram"),0]].map(([k,n,d])=>{const o=k==="G21"?g:c;return [n,by(o,k),sl(o,k),d]}).filter(r=>r[2]);
-   const T=(tx,X,Y,font,fill,al,dir)=>{x.font=font;x.fillStyle=fill;x.textAlign=al||"center";x.direction=dir||(RT?"rtl":"ltr");x.fillText(tx,X,Y)};
-   const frame=t=>{x.save();x.globalAlpha=1;
-    let bg=x.createRadialGradient(W/2,H*.28,20,W/2,H*.28,H*.75);bg.addColorStop(0,"#0f6a59");bg.addColorStop(.4,"#054239");bg.addColorStop(1,"#002623");x.fillStyle=bg;x.fillRect(0,0,W,H);
-    const a=k=>Math.min(1,Math.max(0,k));
-    let p=bk((t-.1)/.8);if(eg.naturalWidth&&t>.1){const ew=300,eh=ew*eg.naturalHeight/eg.naturalWidth;x.globalAlpha=a((t-.1)/.5);x.drawImage(eg,W/2-ew*(.9+.1*p)/2,70-24*(1-p),ew*(.9+.1*p),eh*(.9+.1*p))}
-    x.globalAlpha=a((t-.5)/.5);T(L("ليرة 963","Lira963"),W/2,355,"700 34px "+FF,"#b9a779");
-    x.globalAlpha=a((t-.65)/.5);T(ds,W/2,400,"400 24px "+FF,"#c9c3ad");
-    x.globalAlpha=a((t-.9)/.5);T(L("الدولار اليوم · مبيع","US dollar today · sell"),W/2,490-14*(1-ez((t-.9)/.5)),"400 32px "+FF,"#dcd6c2");
-    if(t>1.05){const q=ez((t-1.05)/1),sc=.6+.4*bk((t-1.05)/.7);x.globalAlpha=a((t-1.05)/.3);x.save();x.translate(W/2,600);x.scale(sc,sc);
-     const gr=x.createLinearGradient(0,-110,0,10);gr.addColorStop(0,"#fff7dc");gr.addColorStop(.45,"#e2d4a6");gr.addColorStop(1,"#b9a779");T(n2(usd*q,2),0,0,"700 150px "+FF,gr,"center","ltr");x.restore()}
-    x.globalAlpha=a((t-2.1)/.5);if(ub)T(L("شراء ","Buy ")+n2(ub,2),W/2,665,"400 28px "+FF,"#c9c3ad");
-    if(ch){x.globalAlpha=a((t-2.3)/.5);const up=ch>0,tx=(up?"▲ ":"▼ ")+n2(Math.abs(ch),1)+"% "+L("عن مبارح","vs yesterday");x.font="400 24px "+FF;const w=x.measureText(tx).width+40;
-     rr(W/2-w/2,690,w,44,22,x);x.fillStyle=up?"rgba(206,17,38,.18)":"rgba(47,158,99,.2)";x.fill();x.strokeStyle=up?"rgba(255,140,150,.45)":"rgba(127,214,162,.4)";x.lineWidth=2;x.stroke();T(tx,W/2,720,"400 24px "+FF,up?"#ffb3ba":"#7fd6a2")}
-    rows.forEach((r,i)=>{const st=2.6+i*.25,q=bk((t-st)/.55);if(t<st)return;x.globalAlpha=a((t-st)/.3);const y=785+i*112,dx=(RT?-1:1)*-60*(1-q);
-     rr(56+dx,y,W-112,94,26,x);x.fillStyle="rgba(237,235,224,.08)";x.fill();x.strokeStyle="rgba(237,235,224,.16)";x.lineWidth=2;x.stroke();
-     T(r[0],RT?W-90+dx:90+dx,y+58,"700 32px "+FF,"#edebe0",RT?"right":"left");
-     T((r[1]?L("شراء ","Buy ")+n2(r[1],r[3])+"  ·  ":"")+L("مبيع ","Sell ")+n2(r[2],r[3]),RT?90+dx:W-90+dx,y+58,"400 27px "+FF,"#dcd6c2",RT?"left":"right")});
-    if(t>3.6){const q=ez((t-3.6)/.6),y=H-110*q;x.globalAlpha=1;x.fillStyle="#054239";x.fillRect(0,y,W,110);x.fillStyle="#b9a779";x.fillRect(0,y,W,3);
-     T(L("ليرة 963","Lira963")+" · lira963.com",W/2,y+66,"400 27px "+FF,"#edebe0")}
-    if(t>4.2&&t<5.4){const q=(t-4.2)/1.2,sx=-W+q*W*2.4;x.globalAlpha=1;const sh=x.createLinearGradient(sx,0,sx+W*.6,H*.3);sh.addColorStop(0,"rgba(255,255,255,0)");sh.addColorStop(.5,"rgba(255,255,255,.14)");sh.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sh;x.fillRect(0,0,W,H)}
-    x.restore()};
+   const cv=md.querySelector("canvas"),x=cv.getContext("2d");x.scale(W/CARD_W,H/cardHeight(true));
+   const data=await window.CARDX(true),cache={};
+   if(stop)return;
+   const frame=t=>drawCard(x,{...data,t,cache});
    const mt=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
    const st=cv.captureStream(30),rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:5e6}:{videoBitsPerSecond:5e6}),ck=[];
    rec.ondataavailable=e=>{if(e.data&&e.data.size)ck.push(e.data)};
@@ -1008,8 +986,8 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
     const cs=navigator.canShare&&navigator.canShare({files:[file]});
     ac.innerHTML=(cs?`<button class="vsh">${L("شارك","Share")}</button>`:"")+`<a class="vdl${cs?"":" vsh"}" href="${url}" download="${nm}">${L("نزّل الفيديو","Download")}</a>`;
     const b=ac.querySelector("button.vsh");if(b)b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});
-    let t1=performance.now();const loop=n=>{if(stop||!D.body.contains(md))return;frame(((n-t1)/1000)%7.5);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
-   frame(0);rec.start(200);const t0=performance.now(),DUR=6.2;
+    let t1=performance.now();const loop=n=>{if(stop||!D.body.contains(md))return;frame(((n-t1)/1000)%(CARD_ANIM_END+2));requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+   frame(0);rec.start(200);const t0=performance.now(),DUR=CARD_ANIM_END+.6;
    const tick=n=>{if(stop){try{rec.stop()}catch(e){}return}const t=(n-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)requestAnimationFrame(tick);else rec.stop()};requestAnimationFrame(tick)};
  }}
 }
