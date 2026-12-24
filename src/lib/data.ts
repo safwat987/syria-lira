@@ -47,6 +47,11 @@ export const stats = (p: Point[]) => {
   return { lo, hi, first, last, pct: ((last.v - first.v) / first.v) * 100, avg: p.reduce((s, x) => s + x.v, 0) / p.length };
 };
 
+/** "rose 1.20%" / "ارتفع 1.20%", for the auto-written summary paragraphs. */
+export const moved = (x: number, lang: "ar" | "en") =>
+  Math.abs(x) < 0.05 ? (lang === "ar" ? "ما تغيّر تقريباً" : "was flat")
+    : (x > 0 ? (lang === "ar" ? "ارتفع " : "rose ") : (lang === "ar" ? "نزل " : "fell ")) + fmt(Math.abs(x), 2) + "%";
+
 /** Decimal places that fit a currency's size. */
 export const dp = (c: Code) => (c === "G21" ? 0 : c === "TRY" ? 3 : 2);
 export const fmt = (v: number, d = 2) =>

@@ -3,7 +3,7 @@ import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { P, monthName, dayName } from "../../i18n/pages";
-import { series, stats, fmt, months, MONTHLY_2026 } from "../../lib/data";
+import { series, stats, fmt, months, moved, MONTHLY_2026 } from "../../lib/data";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
@@ -15,6 +15,11 @@ const rows = [
   ...MONTHLY_2026.slice().reverse().filter((x) => !dm.includes(x.d.slice(0, 7))).map((x) => ({ m: x.d.slice(0, 7), s: stats([x])!, daily: false })),
 ];
 const rtl = lang === "ar";
+const ys = stats(year)!;
+const on = (d: string) => dayName(d, lang);
+const sum = lang === "ar"
+  ? `سعر الدولار في سوريا خلال 2026 حسب الأرشيف: كان ${fmt(ys.first.v)} ليرة جديدة (${on(ys.first.d)})، وآخر سعر محفوظ ${fmt(ys.last.v)} (${on(ys.last.d)})، يعني ${moved(ys.pct, lang)}. أعلى سعر محفوظ ${fmt(ys.hi.v)} (${on(ys.hi.d)}) وأقل سعر ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`
+  : `The US dollar in Syria in 2026, from the saved rates: ${fmt(ys.first.v)} new SYP on ${on(ys.first.d)} and ${fmt(ys.last.v)} on ${on(ys.last.d)}, the last saved day, so it ${moved(ys.pct, lang)}. The highest saved rate is ${fmt(ys.hi.v)} (${on(ys.hi.d)}) and the lowest ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`;
 /* tiny sparkline path for a month with daily points (viewBox 100x30) */
 const spark = (m: string) => {
   const pts = daily.filter((x) => x.d.startsWith(m)); if (pts.length < 2) return "";
@@ -35,6 +40,7 @@ const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
   <div class="sp-card">
     <span class="kk">2026</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "الدولار خلال 2026" : "The dollar in 2026"}</h2>
     <LineChart points={year} rtl={lang === "ar"} label={p.archiveH} id="lcY" height={300} wide />
+    <p class="note" style="margin-top:14px">{sum}</p>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="w">
