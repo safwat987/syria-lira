@@ -149,9 +149,6 @@ $("sX").onclick=()=>{$("smod").hidden=true};$("smod").onclick=e=>{if(e.target.id
 $("sIm").onclick=()=>{$("smod").hidden=true;makeImg(shc)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("smod").hidden=true});
 let imgStory=false,lastImg="USD",imgTheme="d";
-const IMGP={d:{bg:"#002623",glow:"#0b5a4c",glow0:"rgba(0,38,35,0)",ink:"#edebe0",sub:"#c9c3ad",acc:"#b9a779",card:"rgba(237,235,224,.07)",line:"rgba(185,167,121,.32)",band:"#054239",bandTop:"#b9a779"},
- l:{bg:"#f7f5ee",glow:"#ebe3cb",glow0:"rgba(247,245,238,0)",ink:"#14231f",sub:"#6b675c",acc:"#8a7448",card:"rgba(0,38,35,.045)",line:"rgba(138,116,72,.38)",band:"#054239",bandTop:"#b9a779"},
- g:{bg:"#b9a779",glow:"#f1e4bd",glow0:"rgba(185,167,121,0)",ink:"#002623",sub:"#3d3a2e",acc:"#002623",card:"rgba(0,38,35,.08)",line:"rgba(0,38,35,.3)",band:"#002623",bandTop:"#e2d4a6"}};
 for(const [id,v] of [["tDk","d"],["tLt","l"],["tGd","g"]]){const b=document.getElementById(id);if(b)b.onclick=()=>{imgTheme=v;for(const z of ["tDk","tLt","tGd"])$(z).setAttribute("aria-pressed",z===id);makeImg(lastImg)}}
 $("fP").onclick=()=>{imgStory=false;$("fP").setAttribute("aria-pressed",true);$("fS").setAttribute("aria-pressed",false);makeImg(lastImg,false)};
 $("fS").onclick=()=>{imgStory=true;$("fS").setAttribute("aria-pressed",true);$("fP").setAttribute("aria-pressed",false);makeImg(lastImg,true)};
@@ -287,34 +284,19 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
 }
 function shareText(){const U=S.cur.USD,E=S.cur.EUR;return TX.dayText(U,E,S,f)+(location.protocol==="https:"&&window.self===window.top?"\n"+location.href.split("#")[0]:"")}
 function shareLinks(){const t=encodeURIComponent(shareText());$("wa").href="https://wa.me/?text="+t;$("tgm").href="https://t.me/share/url?url="+encodeURIComponent(window.self===window.top?location.href.split("#")[0]:"https://www.lira963.com/")+"&text="+t}
+const cardPic={},loadPic=src=>cardPic[src]||(cardPic[src]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>{delete cardPic[src];res(null)};im.src=src}));
 async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;const hc0=typeof c0==="string"?c0:hc;lastImg=hc0;const nmOf=c=>HC[c]?HC[c][0]:NAMES[c][0],vOf=c=>c==="G21"?S.gold.G21:S.cur[c];
-  const IL={rtl:TX.false,t:n=>TX.rateOf(n)+TX.in_damascus,sub:b=>TX.sell_in_new_syp+b,buy:TX.buy_2,sell:TX.sell_2,nm:{USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},gl:TX.world_markets,gi:[TX.eur_usd,TX.usd_try,TX.gold_ounce],all:TX.all_currencies_and_gold,brand:TX.liratna,src:TX.data_liraty_liraty_com};
-  const c=document.createElement("canvas"),Wd=1080,Hd=story?1920:1350;c.width=Wd;c.height=Hd;const x=c.getContext("2d"),R=IL.rtl;
-  const PA=IMGP[imgTheme]||IMGP.d;x.fillStyle=PA.bg;x.fillRect(0,0,Wd,Hd);{const gr=x.createRadialGradient(Wd*.85,0,0,Wd*.85,0,Hd*.9);gr.addColorStop(0,PA.glow);gr.addColorStop(1,PA.glow0);x.fillStyle=gr;x.fillRect(0,0,Wd,Hd)}
-  const sym=$("lmk");const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute("viewBox")}" fill="${PA.acc}">${sym.innerHTML}</svg>`;
-  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await im.decode();story?x.drawImage(im,Wd/2-95,140,190,240):x.drawImage(im,Wd/2-55,38,110,139)}catch(e){}
-  try{await document.fonts.ready}catch(e){}if(story)x.translate(0,300);
-  const HF='"HayyakumAllah","Reem Kufi","IBM Plex Sans Arabic",sans-serif',PF='"HayyakumAllah","IBM Plex Sans Arabic",sans-serif';
-  const T=(s,X,Y,size,col,al,w,fam,dir)=>{x.font=(w||400)+" "+size+"px "+(fam||HF);x.fillStyle=col;x.textAlign=al||"center";x.direction=dir||(R?"rtl":"ltr");x.fillText(s,X,Y)};
-  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
-  const V=vOf(hc0),nd=v=>v<10?3:v>=1000?0:2;
-  T(IL.t(nmOf(hc0)),Wd/2,255,62,PA.ink,"center",700);
-  {const L=updLabel();if(!R)T(L,Wd/2,305,30,PA.sub,"center",400,PF);else{/* Safari shifts bidi runs in RTL canvas text: lay out word by word */x.font="400 30px "+PF;x.fillStyle=PA.sub;x.textAlign="right";x.direction="rtl";const ws=L.split(" ").filter(Boolean),sp=x.measureText(" ").width,wd=ws.map(w=>x.measureText(w).width),tot=wd.reduce((a,b)=>a+b,0)+sp*(ws.length-1);let cx=Wd/2+tot/2;ws.forEach((w,i)=>{x.fillText(w,cx,305);cx-=wd[i]+sp})}}
-  T(f(+V[1],nd(+V[1])),Wd/2,545,hc0==="G21"?205:230,PA.acc,"center",700,HF,"ltr");
-  T(IL.sub(f(+V[0],nd(+V[0]))),Wd/2,612,40,PA.ink,"center",400,PF);
-  const RR=["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3);
-  RR.forEach((k,i)=>{const top=668+i*130,v=val(k);x.fillStyle=PA.card;rr(80,top,920,116,22);x.fill();x.strokeStyle=PA.line;x.lineWidth=2;x.stroke();
-   T(IL.nm[k],R?960:120,top+72,46,PA.ink,R?"right":"left",700);
-   const cols=R?[[IL.buy,v[0],520],[IL.sell,v[1],240]]:[[IL.buy,v[0],600],[IL.sell,v[1],860]];
-   cols.forEach(q=>{T(q[0],q[2],top+40,26,PA.sub,"center",400,PF);T(f(+q[1],nd(+q[1])),q[2],top+98,58,PA.acc,"center",700,HF,"ltr")})});
-  if(S.fx){const it=[[IL.gi[0],"$"+f(1/S.fx.EUR,3)],[IL.gi[1],"₺"+f(S.fx.TRY,2)],[IL.gi[2],"$"+f(S.oz,0)]],cx=R?[820,540,260]:[260,540,820];
-   T(IL.gl,Wd/2,1094,28,PA.sub,"center",400,PF);
-   it.forEach((q,i)=>{x.strokeStyle=PA.line;x.lineWidth=2;rr(cx[i]-130,1112,260,84,18);x.stroke();T(q[0],cx[i],1144,24,PA.sub,"center",400,PF);T(q[1],cx[i],1184,34,PA.ink,"center",700,PF,"ltr")})}
-  if(story){x.setTransform(1,0,0,1,0,0);T(IL.all,Wd/2,1650,46,PA.acc,"center",700)}
-  x.fillStyle=PA.band;x.fillRect(0,Hd-140,Wd,140);{const sk=document.querySelectorAll(".hero .sky path,.hero .sky circle");if(sk.length&&window.Path2D){const sc=Wd/1200;x.save();x.translate(0,Hd-130*sc+2);x.scale(sc,sc);x.strokeStyle="#d6c89c";x.lineWidth=1.8/sc*1.4;x.lineCap="round";x.lineJoin="round";
- sk.forEach(e=>{if(e.closest(".nt"))return;const op=+(e.getAttribute("opacity")||1);x.globalAlpha=.26*op;if(e.tagName==="circle"){x.beginPath();x.arc(+e.getAttribute("cx"),+e.getAttribute("cy"),+e.getAttribute("r"),0,7);x.stroke()}else x.stroke(new Path2D(e.getAttribute("d")))});x.restore()}}x.fillStyle=PA.bandTop;x.fillRect(0,Hd-140,Wd,6);
-  const SITE="lira963.com";x.font="700 34px "+PF;const w2=x.measureText(SITE).width;x.font="700 46px "+HF;const w1=x.measureText(IL.brand).width;const x0=(Wd-(w1+30+w2))/2;
-  T(SITE,R?x0:x0+w1+30,Hd-56,34,"#edebe0","left",700,PF,"ltr");T(IL.brand,R?x0+w2+30+w1:x0,Hd-54,46,"#b9a779",R?"right":"left",700);
+  const num=v=>f(+v,+v<10?3:+v>=1000?0:2),nm={USD:TX.us_dollar_2,EUR:TX.euro_2,TRY:TX.turkish_lira_2,G21:TX.gold_21k_g},ic={USD:"$",EUR:"€",TRY:"₺",G21:"21"};
+  const c=document.createElement("canvas");c.width=CARD_W;c.height=cardHeight(story);const x=c.getContext("2d");
+  const [mark,flag]=await Promise.all([loadPic("/assets/og-mark.png"),loadPic("/assets/og-flag.png")]);
+  try{await Promise.all([document.fonts.load('400 30px "HayyakumAllah"',"ليرة"),document.fonts.load('700 30px "HayyakumAllah"',"ليرة")]);await document.fonts.ready}catch(e){}
+  const L=updLabel(),cut=L.indexOf(TX.x),V=vOf(hc0);
+  drawCard(x,{rtl:TX.false,theme:imgTheme,story,mark,flag,brand:TX.liratna,more:TX.all_currencies_and_gold,
+    date:cut>0?L.slice(0,cut):L,time:cut>0?L.slice(cut).replace(/^[\s,،·]+/,""):"",
+    title:TX.rateOf(nmOf(hc0))+TX.in_damascus,unit:TX.sell_in_new_syp.split(" · ")[0],buyLabel:TX.buy_2,sellLabel:TX.sell_2,
+    hero:{buy:num(V[0]),sell:num(V[1])},
+    tiles:["USD","EUR","TRY","G21"].filter(k=>k!==hc0).slice(0,3).map(k=>{const v=vOf(k);return{icon:ic[k],name:nm[k],buy:num(v[0]),sell:num(v[1])}}),
+    worldTitle:TX.world_markets,world:S.fx?[{name:TX.eur_usd,value:"$"+f(1/S.fx.EUR,3)},{name:TX.usd_try,value:"₺"+f(S.fx.TRY,2)},{name:TX.gold_ounce,value:"$"+f(S.oz,0)}]:[]});
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};document.querySelectorAll(".modal .mx").forEach(b=>b.onclick=()=>{b.closest(".modal").hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.hidden=true)});$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};

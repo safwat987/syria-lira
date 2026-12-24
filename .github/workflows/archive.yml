@@ -44,11 +44,19 @@ jobs:
           python-version: "3.12"
       - if: steps.g.outputs.skip != 'true'
         run: python scripts/archive.py
+        env:
+          CARD_DATA: ${{ runner.temp }}/card.json
       - if: steps.g.outputs.skip != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0
           pip install -q pillow fonttools brotli
           python scripts/og.py
+      - name: صورة منشور التيليغرام
+        if: steps.g.outputs.skip != 'true'
+        continue-on-error: true  # tg.py falls back to og.png
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/card" @napi-rs/canvas@1.0.2
+          NODE_PATH="$RUNNER_TEMP/card/node_modules" node scripts/card.mjs "$RUNNER_TEMP/card.json" "$RUNNER_TEMP/card.png"
       - if: steps.g.outputs.skip != 'true'
         run: |
           git config user.name "liratna-bot"
@@ -61,7 +69,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/tg.py
+        run: CARD_PNG="$RUNNER_TEMP/card.png" python scripts/tg.py
       - name: الملخص الأسبوعي (الجمعة بس)
         if: steps.g.outputs.skip != 'true'
         env:
