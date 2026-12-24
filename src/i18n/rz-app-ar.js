@@ -16,7 +16,7 @@ var TX={
  day_to_go:"يوم",
  data_y_0_upcoming:"\" data-y=\"0\">الجاية</button>",
  passed:"مرقت",
- span_class_est_expected_2:"<span class=\"est\">متوقع</span>",
+ span_class_est_expected_2:" <span class=\"est\">متوقع</span>",
  days:" أيام",
  fajr:"الفجر",
  sunrise:"الشروق",
@@ -50,6 +50,6 @@ var TX={
  couldn_t_load_the:"ما قدرنا نجيب الطقس هلق.",
  inDays:(n)=>n===2?"بعد يومين":n<=10?"بعد "+n+" أيام":"بعد "+n+" يوم",
  monShort:(R,d)=>R.MO_AR[d.getUTCMonth()],
- note:(h)=>h.note_ar,
+ note:(h)=>h.note_ar&&!/أيام عطلة/.test(h.note_ar),
  dayShort:(R,d)=>R.DAY_AR[new Date(d+"T12:00:00Z").getUTCDay()]
 };
