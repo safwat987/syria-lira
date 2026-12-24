@@ -1731,3 +1731,8 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .n3o{position:relative;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:46px;line-height:1.05;color:#fff;direction:ltr;text-shadow:0 1px 0 rgba(255,240,200,.55),0 3px 8px rgba(0,0,0,.35)}
 .n3p{position:relative;display:flex;gap:8px;font-size:13px}
 .n3p bdi{background:rgba(0,0,0,.24);padding:2px 9px;border-radius:99px}
+
+/* الكومبيوتر: جملة الرسم بتحكي عن الماوس، وقصة الليرة بصف واحد */
+.hsh .hm{display:none}
+@media(hover:hover) and (pointer:fine){.hsh .ht{display:none}.hsh .hm{display:inline}}
+@media(min-width:1000px){section.dvd ol.sl{grid-template-columns:repeat(5,minmax(0,1fr))}section.dvd ol.sl::before{display:none}}
