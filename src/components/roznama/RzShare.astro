@@ -1,0 +1,93 @@
+---
+interface Props { lang: "ar" | "en" }
+const ar = Astro.props.lang === "ar";
+const L = ar
+  ? { open: "شارك ورقة اليوم", title: "ورقة روزنامة اليوم", close: "سكّر", share: "شارك", save: "نزّل الصورة", colors: "لون الورقة", d: "غامق", l: "فاتح", g: "دهبي", alt: "صورة روزنامة اليوم" }
+  : { open: "Share today's page", title: "Today's calendar page", close: "Close", share: "Share", save: "Download", colors: "Colour", d: "Dark", l: "Light", g: "Gold", alt: "Today's calendar picture" };
+---
+<dialog class="lfd" id="lfd" aria-labelledby="lfT">
+  <div class="lfh"><h2 id="lfT">{L.title}</h2><button type="button" class="lfx" id="lfX" aria-label={L.close}>✕</button></div>
+  <img id="lfImg" alt={L.alt}>
+  <div class="lfc" role="group" aria-label={L.colors}>
+    <button type="button" data-th="d" aria-pressed="true">{L.d}</button><button type="button" data-th="l" aria-pressed="false">{L.l}</button><button type="button" data-th="g" aria-pressed="false">{L.g}</button>
+  </div>
+  <div class="lfa"><button type="button" id="lfS" hidden>{L.share}</button><a id="lfD">{L.save}</a></div>
+</dialog>
+
+<style is:global>
+.lfb{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 22px;border:0;border-radius:999px;cursor:pointer;font:700 16px/1.2 "HayyakumAllah",sans-serif;color:#002623;background:linear-gradient(135deg,#f6ecc8,#d3bd82 45%,#a89260);box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s}
+.lfb:active{transform:scale(.96)}
+.lfd{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid rgba(185,167,121,.4);border-radius:24px;background:#032e29;color:#edebe0;overflow:auto;text-align:center}
+.lfd::backdrop{background:rgba(0,14,12,.72);backdrop-filter:blur(5px)}
+.lfh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.lfh h2{margin:0;font-size:18px;color:inherit}
+.lfx{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:inherit;font-size:17px;cursor:pointer}
+.lfd img{display:block;margin:0 auto;height:min(58dvh,640px);aspect-ratio:9/16;max-width:100%;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lfc{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.lfc button{min-height:40px;padding:6px 18px;border-radius:999px;border:1px solid rgba(185,167,121,.45);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.lfc button[aria-pressed=true]{background:#b9a779;border-color:#b9a779;color:#002623;font-weight:700}
+.lfa{display:flex;gap:10px}
+.lfa>*{flex:1;min-height:48px;display:grid;place-items:center;border-radius:14px;font:700 16px/1.2 "HayyakumAllah",sans-serif;cursor:pointer;text-decoration:none}
+.lfa>[hidden]{display:none}
+.lfa button{border:0;color:#002623;background:linear-gradient(135deg,#f6ecc8,#d3bd82 45%,#a89260)}
+.lfa a{border:1px solid rgba(185,167,121,.55);color:#e8d9a8}
+</style>
+
+<script>
+import { drawLeaf, LEAF_W, LEAF_H } from "../../scripts/leaf.js";
+const w = window as any, $ = (id: string) => document.getElementById(id) as any;
+const en = document.documentElement.lang === "en";
+const dlg = $("lfd"), KEYS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
+const NAMES = en ? ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] : ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
+let theme = "d", file: File | null = null, mark: HTMLImageElement | null = null, url = "", run = 0;
+
+const loadMark = () => new Promise<HTMLImageElement | null>(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "/assets/og-mark.png"; });
+
+function data() {
+  const R = w.RZ, a = w.adhan, t: string = R.today(), d = new Date(t + "T12:00:00Z"), h = R.hijri(t);
+  const [Y, M, D] = t.split("-").map(Number);
+  const p = a.CalculationMethod.MuslimWorldLeague(); p.madhab = a.Madhab.Shafi;
+  const pt = new a.PrayerTimes(new a.Coordinates(33.5138, 36.2765), new Date(Y, M - 1, D, 12), p);
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: R.TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+  const u = R.upcoming(t), o = u.cur || u.next, name = o ? (en ? o.en : o.ar) : "";
+  const inDays = u.inDays === 1 ? (en ? "tomorrow" : "بكرا") : u.inDays === 2 ? (en ? "in 2 days" : "بعد يومين")
+    : en ? `in ${u.inDays} days` : `بعد ${u.inDays} ${u.inDays <= 10 ? "أيام" : "يوم"}`;
+  return {
+    rtl: !en, brand: en ? "Lira963" : "ليرة 963", mark, tag: en ? "Damascus calendar" : "روزنامة دمشق",
+    weekday: (en ? R.DAY_EN : R.DAY_AR)[d.getUTCDay()], day: D, month: (en ? R.MO_EN : R.MO_AR)[M - 1], year: Y,
+    hDay: h ? h.d : "", hMonth: h ? (en ? R.HM_EN : R.HM_AR)[h.m - 1] : "", hYear: h ? h.y + (en ? " AH" : " هـ") : "",
+    prayTitle: en ? "Prayer times in Damascus" : "مواقيت الصلاة في دمشق",
+    prayers: KEYS.map((k, i) => ({ key: k, name: NAMES[i], time: hm.format(pt[k]) })),
+    noteLabel: u.cur ? (en ? "Public holiday today" : "اليوم عطلة رسمية") : (en ? "Next occasion" : "المناسبة الجاية"),
+    note: !o ? "" : u.cur ? name : `${name} · ${inDays}${o.est ? (en ? " (expected)" : " (متوقع)") : ""}`,
+    date: t
+  };
+}
+
+async function make() {
+  const n = ++run; file = null; $("lfS").hidden = true;
+  try { await Promise.all([document.fonts.load('400 30px "HayyakumAllah"', "ليرة"), document.fonts.load('700 30px "HayyakumAllah"', "ليرة")]); } catch (e) {}
+  mark = mark || await loadMark();
+  const c = document.createElement("canvas"); c.width = LEAF_W; c.height = LEAF_H;
+  const d = data(); drawLeaf(c.getContext("2d"), { ...d, theme });
+  c.toBlob(b => {
+    if (!b || n !== run) return;
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(b); $("lfImg").src = url;
+    const name = `lira963-roznama-${d.date}.png`;
+    $("lfD").href = url; $("lfD").setAttribute("download", name);
+    file = new File([b], name, { type: "image/png" });
+    $("lfS").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+  }, "image/png");
+}
+
+$("lfB").addEventListener("click", async () => { dlg.showModal(); await make(); });
+$("lfX").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e: Event) => { if (e.target === dlg) dlg.close(); });
+$("lfS").addEventListener("click", () => { if (file) navigator.share({ files: [file] }).catch(() => {}); });
+dlg.querySelectorAll("[data-th]").forEach((b: HTMLElement) => b.addEventListener("click", () => {
+  theme = b.dataset.th!;
+  dlg.querySelectorAll("[data-th]").forEach((o: Element) => o.setAttribute("aria-pressed", String(o === b)));
+  make();
+}));
+</script>
