@@ -1763,3 +1763,14 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 .srv.in{opacity:1;transform:none}
 @media print{.srv{opacity:1!important;transform:none!important}}
 .gpic{display:block;width:max-content;margin:14px auto 0;padding:7px 16px;border-radius:999px;border:1px solid rgba(185,167,121,.55);color:#e2d4a6;font-size:14px;font-weight:700}.gpic:hover{background:rgba(185,167,121,.14)}
+
+/* 24 Dec check: small layout fixes */
+/* date bar on phones: the date keeps its width, the text after it takes the ellipsis */
+@media(max-width:700px){.rzbar b{flex:none}.rzbar a>span:not(.rzgo){flex:0 1 auto;min-width:0}}
+/* price sheet preview: the close button sits on a light background in both themes */
+.pmod .pbar .btn.s{color:#05423a!important;border-color:#05423a!important}
+/* old lira on phones: seven-digit gold prices get a full line each */
+@media(max-width:700px){.oldl #gold .bs{grid-template-columns:1fr}
+.oldl #gold .bs>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0;border:0}}
+/* narrow phones: keep the currency code in the calculator picker readable */
+@container (max-width:130px){.cpk{gap:6px;padding-inline:8px}}
