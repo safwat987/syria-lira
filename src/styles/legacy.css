@@ -1757,3 +1757,4 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 .srv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .srv.in{opacity:1;transform:none}
 @media print{.srv{opacity:1!important;transform:none!important}}
+.gpic{display:block;width:max-content;margin:14px auto 0;padding:7px 16px;border-radius:999px;border:1px solid rgba(185,167,121,.55);color:#e2d4a6;font-size:14px;font-weight:700}.gpic:hover{background:rgba(185,167,121,.14)}

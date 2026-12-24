@@ -6,7 +6,8 @@ export const CONV_W = 1080, CONV_H = 1080;
 const F = '"HayyakumAllah","IBM Plex Sans Arabic","DejaVu Sans",sans-serif';
 
 /* d = { rtl, theme, brand, mark, flag, date, time, amount, from, oldTop, result, to, old, rateLabel, rateLine, kind } */
-export function drawConv(x, d) {
+/* background, header and drawing helpers shared by both pictures */
+function frame(x, d) {
   const P = CARD_THEMES[d.theme] || CARD_THEMES.d, R = d.rtl, W = CONV_W, H = CONV_H;
   const X = v => R ? v : W - v;                       /* laid out right-to-left; English mirrors it */
   const font = (s, w) => { x.font = w + " " + s + "px " + F; };
@@ -44,6 +45,11 @@ export function drawConv(x, d) {
   T(d.brand, X(1022 - mw - 16), 96, 46, P.ink, { align: "start", num: !R });
   T(d.date, X(58), d.time ? 72 : 90, 28, P.sub, { w: 400, align: "end", max: 520 });
   if (d.time) T(d.time, X(58), 110, 28, P.sub, { w: 400, align: "end", max: 520 });
+  return { P, R, W, X, T, rr, box, lin };
+}
+
+export function drawConv(x, d) {
+  const { P, R, W, X, T, rr, box, lin } = frame(x, d);
 
   /* the gold card: amount on top, its value in the dark box */
   x.save(); x.shadowColor = "rgba(0,0,0,.38)"; x.shadowBlur = 44; x.shadowOffsetY = 20;
@@ -65,6 +71,28 @@ export function drawConv(x, d) {
   T(d.rateLine, X(874), 939, 36, P.ink, { align: "start", max: 520 });
   T(d.kind, X(82), 937, 28, P.sub, { w: 400, align: "end", max: 230 });
 
+  T("lira963.com", W / 2, 1040, 40, P.sub, { num: true });
+  x.restore();
+}
+
+/* the gold calculator: weight and karat, what you pay and what you get.
+   d = { rtl, theme, brand, mark, date, time, grams, what, note, rows: [{label, value, unit, usd}], rateLine } */
+export function drawGold(x, d) {
+  const { P, W, T, box, lin } = frame(x, d);
+  x.save(); x.shadowColor = "rgba(0,0,0,.38)"; x.shadowBlur = 44; x.shadowOffsetY = 20;
+  box(48, 150, 984, 726, 48, lin(48, 150, 640, 1070, P.hero)); x.restore();
+  T(d.grams, W / 2, 318, 160, P.heroInk, { num: true, max: 880 });
+  T(d.what, W / 2, 388, 48, P.heroInk, { max: 880 });
+  x.globalAlpha = .72; T(d.note, W / 2, 432, 28, P.heroInk, { w: 400, max: 850 }); x.globalAlpha = 1;
+  d.rows.forEach((r, i) => {
+    const t = 462 + i * 200;
+    box(84, t, 912, 186, 34, P.box);
+    T(r.label, W / 2, t + 45, 34, P.boxInk, { max: 850 });
+    T(r.value, W / 2, t + 135, 100, P.boxHi, { num: true, max: 850 });
+    T(r.unit + "  \u00b7  " + r.usd, W / 2, t + 170, 27, P.boxInk, { w: 400, max: 850 });
+  });
+  box(48, 900, 984, 80, 28, P.soft, P.line);
+  T(d.rateLine, W / 2, 951, 32, P.ink, { max: 930 });
   T("lira963.com", W / 2, 1040, 40, P.sub, { num: true });
   x.restore();
 }
