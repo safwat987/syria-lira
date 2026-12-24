@@ -343,7 +343,7 @@ async function loadLive(){
     S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");window.TKR&&window.TKR();
     try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx,ut:S.ut}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
@@ -899,7 +899,7 @@ const run=()=>{if(still)return;const p=A?(A.currentTime||0)/A.effect.getTiming()
 const T=document.getElementById("tkr");T.addEventListener("mouseenter",()=>A&&A.pause());T.addEventListener("mouseleave",()=>A&&A.play());
 addEventListener("pageshow",()=>A&&A.play());document.addEventListener("visibilitychange",()=>{if(!document.hidden&&A)A.play()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(key)run()});
-requestAnimationFrame(()=>setTimeout(fill,0));setInterval(fill,4000)})();
+window.TKR=fill;requestAnimationFrame(()=>setTimeout(fill,0));setInterval(fill,4000)})();
 
 /* v59 graphics 2: skyline in share image, gold drawings, 7-day lines in currency table */
 {
