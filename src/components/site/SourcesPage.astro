@@ -102,7 +102,7 @@ const css = `
   <span class="kk">{T.kHow}</span>
   <div class="src-how mt-3">{T.how.map((x) => <div><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
   <p class="note mt-4">{T.disc}</p>
-  <p class="note mt-2">{lang === "ar" ? "لقيت سعر غلط أو عندك ملاحظة؟ راسلنا على " : "Spotted a wrong rate or have feedback? Email us at "}<a class="inline-block py-3" href="mailto:contact@lira963.com" dir="ltr">contact@lira963.com</a></p>
+  <p class="note mt-2">{lang === "ar" ? "لقيت سعر غلط أو عندك ملاحظة؟ راسلنا على " : "Spotted a wrong rate or have feedback? Email us at "}<Fragment set:html="<!--email_off-->" /><a class="inline-block py-3" href="mailto:contact@lira963.com" dir="ltr">contact@lira963.com</a><Fragment set:html="<!--/email_off-->" /></p>
   <div class="flex flex-wrap gap-2 mt-4"><a class="sp-chip" href={root}>{T.goHome}</a></div>
 </div></section>
 </main>
