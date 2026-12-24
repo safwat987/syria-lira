@@ -1736,3 +1736,15 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .hsh .hm{display:none}
 @media(hover:hover) and (pointer:fine){.hsh .ht{display:none}.hsh .hm{display:inline}}
 @media(min-width:1000px){section.dvd ol.sl{grid-template-columns:repeat(5,minmax(0,1fr))}section.dvd ol.sl::before{display:none}}
+.wds{margin:12px 0 4px;padding:12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line);text-align:start}
+.wds[hidden]{display:none}
+.wdsk{display:flex;flex-wrap:wrap;gap:8px}
+.wdsk button{font:inherit;font-size:13.5px;min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.wdsk button[aria-pressed=true]{border-color:transparent;background:linear-gradient(180deg,#e2d4a4,#b9a779);color:#05302a;font-weight:700}
+.wdst{margin:12px 0;font:700 19px/1.9 "HayyakumAllah","Reem Kufi",sans-serif;color:var(--g3,#054239)}
+html[data-theme=dark] .wdst{color:#e5d3a1}
+.wdsf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.wdsf label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.wdsf input{width:18px;height:18px;margin:0;accent-color:#054239}
+.wdsc{font:inherit;font-weight:700;min-height:38px;padding:4px 18px;border-radius:999px;border:0;background:var(--g3,#054239);color:#fff;cursor:pointer}
+.wdsc[hidden]{display:none}

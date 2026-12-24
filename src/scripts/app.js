@@ -508,6 +508,52 @@ updB();
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
  for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}new MutationObserver(()=>fill()).observe($("res"),{childList:true,characterData:true,subtree:true});for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
  const _r=render;render=function(){_r.apply(this,arguments);fill()}}}
+/* 3b. amount in formal Arabic words (receipts, contracts). Nominative case, as after «مبلغ وقدره» */
+const AR_M=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],AR_F=["","واحدة","اثنتان","ثلاث","أربع","خمس","ست","سبع","ثمانٍ","تسع","عشر"],
+ AR_T=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"],AR_H=["","مئة","مئتان","ثلاثمئة","أربعمئة","خمسمئة","ستمئة","سبعمئة","ثمانمئة","تسعمئة"],
+ AR_S=[["مليار","ملياران","مليارا","مليارات","ملياراً"],["مليون","مليونان","مليونا","ملايين","مليوناً"],["ألف","ألفان","ألفا","آلاف","ألفاً"]];
+/* 1..99. fem = gender of the thing being counted */
+function arTens(n,fem){const u=fem?AR_F:AR_M;if(n===8&&fem)return "ثماني";if(n<=10)return u[n];
+ if(n===11)return fem?"إحدى عشرة":"أحد عشر";if(n===12)return fem?"اثنتا عشرة":"اثنا عشر";
+ if(n<20)return n===18&&fem?"ثماني عشرة":u[n-10]+(fem?" عشرة":" عشر");
+ const o=n%10,t=AR_T[n/10|0];return o?(o===1&&fem?"إحدى":u[o])+" و"+t:t}
+/* 1..999; idafa: a counted noun follows directly, so a final مئتان drops its ن */
+function arHund(n,fem,idafa){const h=n/100|0,r=n%100,a=[];if(h)a.push(h===2&&idafa&&!r?"مئتا":AR_H[h]);if(r)a.push(arTens(r,fem));return a.join(" و")}
+function arInt(n,fem){const parts=[];let rest=n;
+ [1e9,1e6,1e3].forEach((v,i)=>{const c=rest/v|0;rest%=v;if(!c)return;const [one,two,twoI,few,acc]=AR_S[i],last=!rest,r=c%100;
+  if(c===1)parts.push(one);else if(c===2)parts.push(last?twoI:two);
+  else if(c>100&&(r===1||r===2))parts.push(arHund(c-r,false,true)+" "+one+" و"+(r===1?one:last?twoI:two));
+  else parts.push(arHund(c,false,true)+" "+(r>=3&&r<=10?few:r>=11&&!last?acc:one))});
+ if(rest)parts.push(arHund(rest,fem,true));return parts.join(" و")}
+/* noun: [singular, dual, plural, accusative (11-99), feminine?] */
+const AR_N={SYPn:["ليرة سورية جديدة","ليرتان سوريتان جديدتان","ليرات سورية جديدة","ليرة سورية جديدة",1],SYPo:["ليرة سورية قديمة","ليرتان سوريتان قديمتان","ليرات سورية قديمة","ليرة سورية قديمة",1],
+ USD:["دولار أمريكي","دولاران أمريكيان","دولارات أمريكية","دولاراً أمريكياً"],EUR:["يورو","يورو","يورو","يورو"],TRY:["ليرة تركية","ليرتان تركيتان","ليرات تركية","ليرة تركية",1],
+ SAR:["ريال سعودي","ريالان سعوديان","ريالات سعودية","ريالاً سعودياً"],AED:["درهم إماراتي","درهمان إماراتيان","دراهم إماراتية","درهماً إماراتياً"],GBP:["جنيه إسترليني","جنيهان إسترلينيان","جنيهات إسترلينية","جنيهاً إسترلينياً"],
+ JOD:["دينار أردني","ديناران أردنيان","دنانير أردنية","ديناراً أردنياً"],QAR:["ريال قطري","ريالان قطريان","ريالات قطرية","ريالاً قطرياً"],KWD:["دينار كويتي","ديناران كويتيان","دنانير كويتية","ديناراً كويتياً"],
+ EGP:["جنيه مصري","جنيهان مصريان","جنيهات مصرية","جنيهاً مصرياً"],IQD:["دينار عراقي","ديناران عراقيان","دنانير عراقية","ديناراً عراقياً"],CAD:["دولار كندي","دولاران كنديان","دولارات كندية","دولاراً كندياً"],
+ SEK:["كرونة سويدية","كرونتان سويديتان","كرونات سويدية","كرونة سويدية",1],CHF:["فرنك سويسري","فرنكان سويسريان","فرنكات سويسرية","فرنكاً سويسرياً"],
+ CENT:["سنت","سنتان","سنتات","سنتاً"],QIRSH:["قرش","قرشان","قروش","قرشاً"]};
+function arCount(n,key){const [one,two,pl,acc,fem]=AR_N[key],r=n%100;
+ if(!n)return "صفر "+one;if(n===1)return one+(fem?" واحدة":" واحد");if(n===2)return two;
+ if(n>100&&(r===1||r===2))return arInt(n-r,!!fem).replace(/مئتان$/,"مئتا").replace(/ألفان$/,"ألفا").replace(/مليونان$/,"مليونا").replace(/ملياران$/,"مليارا")+" "+one+" و"+(r===1?(key==="EUR"?"يورو واحد":one+(fem?" واحدة":" واحد")):two);
+ return arInt(n,!!fem)+" "+(r>=3&&r<=10?pl:r>=11?acc:one)}
+function arAmount(v,key){if(!(v>=0)||v>=1e12)return "";const t=Math.round(v*100),n=Math.floor(t/100),c=t%100;
+ const sub=key.startsWith("SYP")||["TRY","EGP"].includes(key)?"QIRSH":["USD","EUR","CAD"].includes(key)?"CENT":null;
+ if(c&&!sub)return arCount(Math.round(v),key);if(c&&!n)return arCount(c,sub);return arCount(n,key)+(c?" و"+arCount(c,sub):"")}
+{const res=$("res");if(res){if(RTL){const res=$("res"),bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>المبلغ بالكلمات</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+ const box=document.createElement("div");box.className="wds";box.hidden=true;box.innerHTML=`<div class="wdsk" role="group" aria-label="أي مبلغ"><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button></div><p class="wdst" aria-live="polite"></p><div class="wdsf"><label><input type="checkbox" checked> فقط … لا غير</label><button type="button" class="wdsc">انسخ النص</button></div>`;
+ $("cpl").before(bt);bt.after(box);
+ const [k0,k1]=box.querySelectorAll(".wdsk button"),txt=box.querySelector(".wdst"),only=box.querySelector("input"),cp=box.querySelector(".wdsc");let pick=0;
+ const side=i=>{const c=$(i?"to":"from").value;let v=parseFloat($("amt").value)||0;
+  if(i){const fr=$("from").value,syp=fr==="SYP"?(old?v/100:v):v*rateOf(fr,false);v=c==="SYP"?(old?syp*100:syp):syp/rateOf(c,true);const d=c==="SYP"&&old?1:100;v=Math.round(v*d)/d}
+  return{v,key:c==="SYP"?(old?"SYPo":"SYPn"):c,label:f(v,v%1?2:0)+" "+(c==="SYP"?"ل.س":NAMES[c][1])}};
+ const fill=()=>{if(box.hidden)return;const s=[side(0),side(1)];k0.textContent=s[0].label;k1.textContent=s[1].label;k0.setAttribute("aria-pressed",!pick);k1.setAttribute("aria-pressed",!!pick);
+  const w=arAmount(s[pick].v,s[pick].key);txt.textContent=w?(only.checked?"فقط "+w+" لا غير":w):"المبلغ كبير كتير";cp.hidden=!w;cp.textContent="انسخ النص"};
+ k0.onclick=()=>{pick=0;fill()};k1.onclick=()=>{pick=1;fill()};only.onchange=fill;
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt.textContent);cp.textContent="تم النسخ ✓"}catch(e){getSelection().selectAllChildren(txt)}};
+ bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
+ new MutationObserver(fill).observe(res,{childList:true,characterData:true,subtree:true});for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}}
+}}
 /* 4. sortable currency table with FLIP */
 {const tb=$("other"),th=document.querySelectorAll(".ct thead th");if(tb&&th.length>3){let key=null,dir=0;
  const mk=(i,k)=>{const t=th[i];t.innerHTML=`<button type="button" class="srt" data-k="${k}">${t.textContent}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="a1" d="m8 10 4-4 4 4"/><path class="a2" d="m8 14 4 4 4-4"/></svg></button>`;t.setAttribute("aria-sort","none")};mk(2,"s");mk(3,"c");
