@@ -1116,3 +1116,15 @@ const init=()=>document.querySelectorAll(SEL).forEach(mk);
 init();addEventListener("load",init);document.addEventListener("pointerover",init,{passive:true,once:false});document.addEventListener("focusin",init);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".stp button");if(!b)return;const i=b.parentElement.parentElement.querySelector("input");const st=Math.max(1,parseFloat(i.step)||1),mn=i.min!==""?parseFloat(i.min):-Infinity;let v=(parseFloat(i.value)||0)+st*(+b.dataset.d);v=Math.max(mn,Math.round(v*1e4)/1e4);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))});
 })();
+
+/* soft motion: the market box glides to the height of the new tab, the chart fades on currency/range change, extra currency rows slide in */
+(function(){if(!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const E="cubic-bezier(.22,1,.36,1)",box=document.querySelector(".mtp");
+ if(box){let h=box.offsetHeight,an=null;
+  const glide=()=>{const from=an?box.offsetHeight:h;if(an)an.cancel();h=box.offsetHeight;if(!from||!h||Math.abs(h-from)<=4)return;box.style.overflow="hidden";
+   an=box.animate({height:[from+"px",h+"px"]},{duration:420,easing:E});an.onfinish=()=>{an=null;box.style.overflow=""}};
+  const mo=new MutationObserver(glide);box.querySelectorAll(".tpn").forEach(p=>mo.observe(p,{attributes:true,attributeFilter:["class"]}));
+  if("ResizeObserver" in window)new ResizeObserver(()=>{if(!an)h=box.offsetHeight}).observe(box)}
+ ["cU","cE","rD","rM","rY"].forEach(id=>{const b=document.getElementById(id),v=document.getElementById("ch");b&&v&&b.addEventListener("click",()=>v.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"}))});
+ const all=document.getElementById("allc");
+ if(all)all.addEventListener("click",()=>{if(all.getAttribute("aria-expanded")!=="true")return;let i=0;document.querySelectorAll(".ct tbody tr").forEach(r=>{const t=r.getBoundingClientRect().top;if(t>all.getBoundingClientRect().top-1500&&r.offsetHeight&&t<innerHeight)r.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(i++,10)*25,easing:E,fill:"backwards"})})})})();
