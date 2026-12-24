@@ -1368,6 +1368,11 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 .hsc.on .hst{opacity:1}
 .hsh{margin:4px 0 0;font-size:12px;color:#9fb5ae;text-align:center}
 .hsc.on .hsh{visibility:hidden}
+/* two-finger measure */
+.hsr{fill:#e8c97a;fill-opacity:.16;display:none}.hss{stroke:#f6e2a6;stroke-width:3.5px;stroke-linecap:round;stroke-linejoin:round;display:none}
+.hsc .hsl2,.hsd2{display:none}
+.hsc.rg .hsr,.hsc.rg .hss,.hsc.rg .hsl2,.hsc.rg .hsd2{display:inline}.hsc.rg .hsd2{display:block}
+.hsc.rg .hst{font-size:14px;font-weight:700;color:#f6e2a6}
 /* v99 icon set: dark green badge, thin gold line (same on light and dark pages) */
 .hic{color:#e5d3a1;background:radial-gradient(circle at 30% 25%,#0e6a59,#043a32 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 1px rgba(185,167,121,.55),0 4px 10px -4px rgba(0,38,35,.5)}
 :root[data-theme=dark] .hic{background:radial-gradient(circle at 30% 25%,rgba(243,230,189,.18),rgba(185,167,121,.06));box-shadow:0 0 0 1px rgba(185,167,121,.5)}
