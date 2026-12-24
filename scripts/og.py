@@ -1,16 +1,9 @@
 """يرسم صورة المشاركة (og.png و en/og.png) بسعر اليوم من آخر سطر بـ data/daily.csv."""
-import csv, datetime, io, os
-from PIL import Image, ImageDraw, ImageFont, features
-from fontTools.ttLib import TTFont
-
-ROOT = os.path.join(os.path.dirname(__file__), "..")
-P = lambda *a: os.path.join(ROOT, "public", *a)  # static files live in public/ (Astro)
+import csv, datetime, os, sys
+from PIL import ImageDraw, features
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gold import *  # noqa: the gold-card look shared with week_img.py
 assert features.check("raqm"), "Pillow needs libraqm for Arabic text"
-
-def font(name, size):
-    t = TTFont(os.path.join(ROOT, "scripts", "fonts", name + ".woff2"))  # full original font (the site serves a lighter copy); t.flavor = None
-    b = io.BytesIO(); t.save(b); b.seek(0)
-    return ImageFont.truetype(b, size, layout_engine=ImageFont.Layout.RAQM)
 
 rows = list(csv.DictReader(open(P("data", "daily.csv"), encoding="utf-8")))
 row = next(r for r in reversed(rows) if r["usd_sell"])
@@ -31,95 +24,73 @@ def fmt(v, dec=2):
 
 MO_AR = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"]
 DAY_AR = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
-GOLD, CREAM, MUT, G = "#b9a779", "#edebe0", "#c9c3ad", (0, 38, 35)
-
-def base():
-    W, H = 1200, 630
-    im = Image.new("RGB", (W, H), G)
-    # soft green glow from the top corner, like the site's hero
-    glow = Image.new("L", (W, H), 0); gd = ImageDraw.Draw(glow)
-    for i in range(60):
-        r = 900 - i * 14
-        gd.ellipse((W * 0.85 - r, -r * 0.55, W * 0.85 + r, r * 0.55), fill=int(i * 2.2))
-    im.paste(Image.new("RGB", (W, H), (11, 90, 76)), (0, 0), glow)
-    ImageDraw.Draw(im).rectangle((0, H - 10, W, H), fill=GOLD)
-    return im
 
 def draw(lang, code="USD"):
     ar = lang == "ar"
-    im = base(); dr = ImageDraw.Draw(im)
-    B = lambda s: font("HayyakumAllah-Bold", s)
-    R = lambda s: font("HayyakumAllah-Regular", s)
-    eg = Image.open(P("assets", "og-mark.png")).convert("RGBA").resize((80, 80))  # Lira963 mark
-    fl = Image.open(P("assets", "og-flag.png")).resize((66, 44))
+    W, H = 1200, 630
+    im = background(W, H)
     dirn = "rtl" if ar else "ltr"
-    x0 = 1200 - 70 if ar else 70           # text edge
-    anc = "r" if ar else "l"
-    # header: eagle + name
-    if ar:
-        im.paste(eg, (x0 - eg.width, 42), eg)
-        dr.text((x0 - eg.width - 18, 82), "ليرة 963", font=B(48), fill=CREAM, anchor="rm", direction=dirn)
-        im.paste(fl, (70, 60))
-    else:
-        im.paste(eg, (x0, 42), eg)
-        dr.text((x0 + eg.width + 18, 82), "Lira963", font=B(48), fill=CREAM, anchor="lm")
-        im.paste(fl, (1200 - 70 - 66, 60))
+    X = lambda v: v if ar else W - v   # the layout is written right-to-left; English mirrors it
+    start, end = ("rm", "lm") if ar else ("lm", "rm")
+    # header: brand, site, date
+    mw = 44
+    mw = mark(im, X(1152) - (mw if ar else 0), 26, 64)
+    gold_card(im, (40, 112, 1160, 456))
+    for i in range(3):
+        l = 40 + i * 380
+        panel(im, (l, 478, l + 360, 598), 28)
+    dr = ImageDraw.Draw(im)
+    dr.text((X(1152 - mw - 16), 60), "ليرة 963" if ar else "Lira963", font=B(42), fill=INK, anchor=start, direction=dirn)
     date = f"{DAY_AR[d.weekday()]} {d.day} {MO_AR[d.month-1]} {d.year}" if ar else d.strftime("%A %-d %B %Y")
+    dr.text((X(48), 60), date, font=R(30), fill=SUB, anchor=end, direction=dirn)
+    dr.text((W / 2, 60), "lira963.com" + ("" if ar else "/en"), font=B(30), fill=SUB, anchor="mm")
+
     KICK = {"USD": ("سعر الدولار بدمشق، السوق الموازية", "US dollar in Damascus, market rate"),
             "EUR": ("سعر اليورو بدمشق اليوم", "Euro in Damascus today"),
             "TRY": ("سعر الليرة التركية بدمشق اليوم", "Turkish lira in Damascus today"),
             "G21": ("غرام الدهب عيار 21 بسوريا اليوم", "21K gold per gram in Syria today")}
-    kick = KICK[code][0 if ar else 1]
     VAL = {"USD": fmt(usd_s), "EUR": fmt(eur), "TRY": fmt(tl, 3), "G21": fmt(g21, 0)}
-    dr.text((x0, 190), kick, font=R(34), fill=MUT, anchor=anc + "m", direction=dirn)
-    # big sell number + unit
-    big = VAL[code]
-    unit = "ليرة جديدة" if ar else "new SYP"
-    bw = dr.textlength(big, font=B(150))
-    if ar:
-        dr.text((x0, 300), big, font=B(150), fill=GOLD, anchor="rm")
-        dr.text((x0 - bw - 24, 322), unit, font=R(40), fill=CREAM, anchor="rm", direction=dirn)
-    else:
-        dr.text((x0, 300), big, font=B(150), fill=GOLD, anchor="lm")
-        dr.text((x0 + bw + 24, 322), unit, font=R(40), fill=CREAM, anchor="lm")
+    # hero card: title, big number in the middle (survives a square crop), a green box on each side
+    dr.text((W / 2, 160), KICK[code][0 if ar else 1], font=B(40), fill=GREEN, anchor="mm", direction=dirn)
+    flag(im, int(X(1124)) - (72 if ar else 0), 136)
+    size = 220
+    while dr.textlength(VAL[code], font=B(size)) > 500: size -= 6
+    dr.text((W / 2, 290), VAL[code], font=B(size), fill=GREEN, anchor="mm")
+    dr.text((W / 2, 420), "ليرة جديدة" if ar else "new Syrian pounds", font=R(32), fill=GREEN, anchor="mm", direction=dirn)
+
+    def box(left, label, value=None, change=None):
+        panel(im, (left, 210, left + 270, 390), 28, fill=(0, 38, 35, 255), line=None)
+        d2 = ImageDraw.Draw(im); c = left + 135
+        d2.text((c, 248), label, font=R(30), fill=INK, anchor="mm", direction=dirn)
+        if value is not None:
+            d2.text((c, 326), value, font=B(70), fill=HI, anchor="mm")
+        elif change is None or abs(change) < 0.005:
+            d2.text((c, 326), "ثابت" if ar else "No change", font=B(52 if ar else 40), fill=HI, anchor="mm", direction=dirn)
+        else:
+            t = f"{abs(change):.2f}%"; tw = d2.textlength(t, font=B(54)); col = UP if change > 0 else DN
+            triangle(d2, c - tw / 2 - 8, 326, change > 0, col, 14)
+            d2.text((c + 16, 326), t, font=B(54), fill=col, anchor="mm")
+
+    right, left = 866, 64
     if code == "USD":
-        sub = (f"مبيع {fmt(usd_s)}   |   شراء {fmt(usd_b)}" if ar else f"Sell {fmt(usd_s)}   |   Buy {fmt(usd_b)}")
-        dr.text((x0, 400), sub, font=B(34), fill=CREAM, anchor=anc + "m", direction=dirn)
+        box(right if ar else left, "مبيع" if ar else "Sell", fmt(usd_s))
+        box(left if ar else right, "شراء" if ar else "Buy", fmt(usd_b))
     else:
-        c = chg(code)
-        if c is None or abs(c) < 0.005:
-            sub, col = ("ثابت عن مبارح" if ar else "Unchanged since yesterday"), CREAM
-        else:
-            sub = (f"{abs(c):.2f}% عن مبارح" if ar else f"{abs(c):.2f}% since yesterday")
-            col = "#e0707c" if c > 0 else "#5cc98d"
-        if c is None or abs(c) < 0.005:
-            dr.text((x0, 400), sub, font=B(34), fill=col, anchor=anc + "m", direction=dirn)
-        else:
-            # the font has no arrow glyphs, so draw the triangle
-            tx = x0 - 22 if ar else x0
-            tri = [(tx, 410), (tx + 22, 410), (tx + 11, 392)] if c > 0 else [(tx, 390), (tx + 22, 390), (tx + 11, 408)]
-            dr.polygon(tri, fill=col)
-            dr.text((x0 - 34 if ar else x0 + 34, 400), sub, font=B(34), fill=col, anchor=anc + "m", direction=dirn)
-    # chips row: euro, lira, gold
-    LAB = {"USD": ("دولار", "Dollar"), "EUR": ("يورو", "Euro"), "TRY": ("تركي", "Lira"), "G21": ("دهب 21", "Gold 21K")}
-    chips = [(LAB[k][0 if ar else 1], VAL[k]) for k in ("USD", "EUR", "TRY", "G21") if k != code]
-    x = x0; y = 480
-    for lab, v in chips:
-        t1, t2 = lab + "  ", v
-        w = dr.textlength(t1, font=R(30)) + dr.textlength(t2, font=B(34)) + 44
-        bx = (x - w, y - 32, x, y + 32) if ar else (x, y - 32, x + w, y + 32)
-        dr.rounded_rectangle(bx, radius=32, fill=(18, 60, 52), outline=(70, 95, 80), width=2)
-        if ar:
-            dr.text((x - 22, y), lab, font=R(30), fill=MUT, anchor="rm", direction="rtl")
-            dr.text((bx[0] + 22, y), t2, font=B(34), fill=GOLD, anchor="lm")
-            x = bx[0] - 16
-        else:
-            dr.text((x + 22, y), lab, font=R(30), fill=MUT, anchor="lm")
-            dr.text((bx[2] - 22, y), t2, font=B(34), fill=GOLD, anchor="rm")
-            x = bx[2] + 16
-    dr.text((x0, 572), date, font=R(28), fill=MUT, anchor=anc + "m", direction=dirn)
-    other = 70 if ar else 1130
-    dr.text((other, 572), "lira963.com" + ("" if ar else "/en"), font=R(26), fill=MUT, anchor=("lm" if ar else "rm"))
+        box(right if ar else left, "عن مبارح" if ar else "Since yesterday", change=chg(code))
+        box(left if ar else right, "الدولار" if ar else "Dollar", fmt(usd_s))
+
+    # tiles: the other prices
+    LAB = {"USD": ("دولار", "Dollar"), "EUR": ("يورو", "Euro"), "TRY": ("ليرة تركية", "Turkish lira"), "G21": ("غرام دهب 21", "Gold 21K")}
+    others = [k for k in ("USD", "EUR", "TRY", "G21") if k != code]
+    if code != "USD":  # the dollar already has its box in the card
+        others = [k for k in others if k != "USD"]
+    dr = ImageDraw.Draw(im)
+    if len(others) < 3: others.append("USDB")
+    LAB["USDB"], VAL["USDB"] = ("شراء الدولار", "Dollar buy"), fmt(usd_b)
+    for i, k in enumerate(others):
+        c = X(1160 - 180 - i * 380)
+        dr.text((c, 512), LAB[k][0 if ar else 1], font=R(30), fill=SUB, anchor="mm", direction=dirn)
+        dr.text((c, 564), VAL[k], font=B(52), fill=HI, anchor="mm")
     return im
 
 draw("ar").save(P("og.png"), optimize=True)
