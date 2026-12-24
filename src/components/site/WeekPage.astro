@@ -3,7 +3,7 @@ import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { CUR, P, dayName } from "../../i18n/pages";
-import { rows, series, stats, fmt, dp, type Code } from "../../lib/data";
+import { rows, series, stats, fmt, dp, moved, type Code } from "../../lib/data";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
@@ -18,6 +18,16 @@ const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
 const lead = lang === "ar"
   ? `الدولار ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% هالأسبوع، من ${fmt(usd.s!.first.v)} لـ ${fmt(usd.s!.last.v)} ليرة جديدة.`
   : `The dollar went ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% this week, from ${fmt(usd.s!.first.v)} to ${fmt(usd.s!.last.v)} new SYP.`;
+const on = (d: string) => dayName(d, lang);
+const NAME: Record<Code, string> = lang === "ar"
+  ? { USD: "الدولار", EUR: "اليورو", TRY: "الليرة التركية", G21: "غرام الدهب عيار 21" }
+  : { USD: "the US dollar", EUR: "the euro", TRY: "the Turkish lira", G21: "a gram of 21K gold" };
+const parts = cards.map(({ c, s }) => lang === "ar"
+  ? `${NAME[c]} ${fmt(s!.last.v, dp(c))} (${moved(s!.pct, lang)})`
+  : `${NAME[c]} ${fmt(s!.last.v, dp(c))} (${moved(s!.pct, lang)})`);
+const sum = lang === "ar"
+  ? `أسعار العملات والدهب في سوريا من ${on(from)} لـ ${on(to)}، مبيع دمشق بالليرة الجديدة: ${parts.join("، ")}. خلال هالأيام تراوح الدولار بين ${fmt(usd.s!.lo.v)} (${on(usd.s!.lo.d)}) و${fmt(usd.s!.hi.v)} (${on(usd.s!.hi.d)}).`
+  : `Currency and gold prices in Syria from ${on(from)} to ${on(to)}, Damascus sell rates in new SYP: ${parts.join(", ")}. The dollar ranged between ${fmt(usd.s!.lo.v)} (${on(usd.s!.lo.d)}) and ${fmt(usd.s!.hi.v)} (${on(usd.s!.hi.d)}).`;
 ---
 <SubPage lang={lang} title={p.weekT} description={p.weekD} path="week/">
 <header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
@@ -41,6 +51,11 @@ const lead = lang === "ar"
     </div>
     <p class="note"><a href={root + CUR[lang][c].slug + "/"} style="color:var(--g3)">{lang === "ar" ? `صفحة ${CUR[lang][c].name} ←` : `${CUR[lang][c].name} page →`}</a></p>
   </div>)}
+</div></section>
+<section style="padding-top:0"><div class="w">
+  <div class="sp-card">
+    <p class="note m-0!">{sum}</p>
+  </div>
 </div></section>
 <section style="padding-top:0"><div class="w">
   <div class="sp-card sp-best flex flex-wrap items-center justify-between gap-4">

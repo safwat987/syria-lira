@@ -3,7 +3,7 @@ import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { P, monthName, dayName } from "../../i18n/pages";
-import { rows, series, stats, fmt, months } from "../../lib/data";
+import { rows, series, stats, fmt, months, moved } from "../../lib/data";
 interface Props { lang: Lang; m: string }
 const { lang, m } = Astro.props;
 const p = P[lang], root = BASE + (lang === "en" ? "en/" : ""), mn = monthName(m, lang);
@@ -13,6 +13,10 @@ const days = rows.filter((r) => r.date.startsWith(m)).reverse();
 const all = months(), i = all.indexOf(m), newer = all[i - 1], older = all[i + 1];
 const v = (x: string | undefined, d = 2) => (x && +x > 0 ? fmt(+x, d) : "—");
 const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
+const on = (d: string) => dayName(d, lang);
+const sum = lang === "ar"
+  ? `سعر الدولار في سوريا خلال ${mn}: من ${fmt(st.first.v)} ليرة جديدة (${on(st.first.d)}) لـ ${fmt(st.last.v)} (${on(st.last.d)})، يعني ${moved(st.pct, lang)}. متوسط المبيع بدمشق ${fmt(st.avg)}، وأعلى سعر ${fmt(st.hi.v)} (${on(st.hi.d)}) وأقل سعر ${fmt(st.lo.v)} (${on(st.lo.d)}).`
+  : `The US dollar in Syria in ${mn}: ${fmt(st.first.v)} new SYP on ${on(st.first.d)} and ${fmt(st.last.v)} on ${on(st.last.d)}, so it ${moved(st.pct, lang)}. The average sell rate in Damascus was ${fmt(st.avg)}, with a high of ${fmt(st.hi.v)} (${on(st.hi.d)}) and a low of ${fmt(st.lo.v)} (${on(st.lo.d)}).`;
 ---
 <SubPage lang={lang} title={p.monthT(mn)} description={p.monthD(mn)} path={`archive/${m}/`}>
 <header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w">
@@ -25,6 +29,7 @@ const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs
   <div class="sp-card">
     <span class="kk">{lang === "ar" ? "الدولار" : "US dollar"}</span><h2 class="text-[24px]! mb-3!">{mn}</h2>
     <LineChart points={usd} rtl={lang === "ar"} label={p.monthH(mn)} id="lcM" height={280} wide />
+    <p class="note" style="margin-top:14px">{sum}</p>
   </div>
   <div class="sp-card [display:grid] grid-cols-2 gap-4">
     <div><div class="text-[13px]" style="color:var(--mut)">{lang === "ar" ? "أول الشهر" : "Start"}</div><div class="sp-num text-[26px]">{fmt(st.first.v)}</div></div>
