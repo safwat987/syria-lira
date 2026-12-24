@@ -8,6 +8,7 @@ const { t } = Astro.props;
     <p class="kick" style="margin:0 0 10px;color:#c9c3ad">{t.time_in_damascus}</p>
     <div class="clk" id="clk">--:--<small id="sec"></small></div>
     <p class="dt" id="dt"></p><p class="hj" id="hj"></p>
+    <button type="button" class="lfb" id="lfB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>{t.hreflang_ar === "en" ? "شارك ورقة اليوم" : "Share today's page"}</button>
     <div class="wx" id="wx"></div>
   </div>
   <div class="nx" id="nx"></div>

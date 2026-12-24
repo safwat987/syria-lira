@@ -5,6 +5,7 @@ import RzHero from "./roznama/RzHero.astro";
 import RzCards from "./roznama/RzCards.astro";
 import RzHolidays from "./roznama/RzHolidays.astro";
 import RzFooter from "./roznama/RzFooter.astro";
+import RzShare from "./roznama/RzShare.astro";
 import { BASE, type Lang } from "../i18n/ui";
 import { useRZ } from "../i18n/rz";
 import headAr from "../legacy/roznama.ar.head.html?raw";
@@ -27,6 +28,7 @@ const script = (ar ? txAr : txEn) + page;
 <RzHolidays t={t} />
 </main>
 <RzFooter t={t} />
+<RzShare lang={lang} />
 <script is:inline src={BASE + "rz.js"}></script>
 <script is:inline src={BASE + "assets/adhan.min.js"}></script>
 <script is:inline set:html={script}></script>
