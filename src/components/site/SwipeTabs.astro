@@ -1,0 +1,73 @@
+---
+/** Currency pages on a phone: swipe sideways to move between dollar, euro, lira and gold, with a small tab row showing where you are. */
+import { BASE, type Lang } from "../../i18n/ui";
+import { CUR } from "../../i18n/pages";
+import type { Code } from "../../lib/data";
+interface Props { lang: Lang; code: Code }
+const { lang, code } = Astro.props;
+const root = BASE + (lang === "en" ? "en/" : "");
+const order: Code[] = ["USD", "EUR", "TRY", "G21"];
+const names = lang === "ar" ? ["الدولار", "اليورو", "التركي", "الدهب"] : ["Dollar", "Euro", "Lira (TRY)", "Gold"];
+const links = order.map((c) => root + CUR[lang][c].slug + "/");
+const at = order.indexOf(code);
+---
+<!-- runs before the page is first drawn, so the incoming page knows which side to slide in from -->
+<script is:inline>
+(()=>{const h=document.documentElement;let d;try{d=sessionStorage.getItem("swp");sessionStorage.removeItem("swp")}catch(e){}
+if(d){h.classList.add("swp","swp-"+d);setTimeout(()=>h.classList.remove("swp","swp-l","swp-r"),900)}})();
+</script>
+<div role="navigation" class="swt md:col-span-2" aria-label={lang === "ar" ? "العملات" : "Currencies"}>
+  {order.map((c, i) => <a href={links[i]} data-i={i} aria-current={i === at ? "page" : undefined}>{names[i]}</a>)}
+</div>
+<style is:global>
+.swt{display:none}
+@media(max-width:999px){
+  .swt{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14)}
+  .swt a{flex:1;text-align:center;padding:7px 4px;border-radius:999px;color:#c9c3ad;text-decoration:none;font-size:14px;line-height:1.4}
+  .swt a[aria-current]{color:#3d3014;font-weight:700;background:linear-gradient(135deg,#f3d999,#c5a059 60%,#a8833f)}
+  .sp-hero,main{touch-action:pan-y pinch-zoom}
+  html,body{overflow-x:clip}
+}
+.swmv{transition:transform .28s cubic-bezier(.3,1,.4,1),opacity .28s}
+html.swp nav:not(.bnav){view-transition-name:topbar}
+html.swp::view-transition-group(topbar){z-index:5}
+html.swp-l::view-transition-old(root){animation:swOutL .26s cubic-bezier(.4,0,1,1) both}
+html.swp-l::view-transition-new(root){animation:swInR .42s cubic-bezier(.22,1,.36,1) both}
+html.swp-r::view-transition-old(root){animation:swOutR .26s cubic-bezier(.4,0,1,1) both}
+html.swp-r::view-transition-new(root){animation:swInL .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes swOutL{to{transform:translateX(-45%);opacity:0}}
+@keyframes swOutR{to{transform:translateX(45%);opacity:0}}
+@keyframes swInR{from{transform:translateX(55%);opacity:0}}
+@keyframes swInL{from{transform:translateX(-55%);opacity:0}}
+</style>
+<script is:inline define:vars={{ links, at }}>
+addEventListener("DOMContentLoaded",()=>{
+const phone=matchMedia("(max-width:999px)"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rtl=document.documentElement.dir==="rtl";
+const hero=document.querySelector(".sp-hero"),main=document.querySelector("main"),parts=[hero.querySelector(":scope>.w"),main];
+/* finger to the right = next page in Arabic (it sits on the left), finger to the left = next page in English */
+const target=dx=>at+((dx>0)===rtl?1:-1);
+const move=x=>parts.forEach(p=>{p.style.transform=x?`translateX(${x}px)`:"";p.style.opacity=x?String(1-Math.min(Math.abs(x)/innerWidth,.5)):""});
+const settle=()=>{parts.forEach(p=>p.classList.add("swmv"));move(0)};
+const go=(i,dir)=>{try{sessionStorage.setItem("swp",dir)}catch(e){}document.documentElement.classList.add("swp","swp-"+dir);location.replace(links[i])};
+/* leave alone anything that already uses a sideways drag */
+const busy=el=>{if(el.closest(".lcw,input,select,textarea,.swt"))return true;
+ for(let n=el;n&&n!==document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+2&&/auto|scroll/.test(getComputedStyle(n).overflowX))return true;return false};
+let s=null;
+const start=e=>{const t=e.touches[0];s=null;if(!phone.matches||e.touches.length>1||busy(e.target))return;
+ if(t.clientX<24||t.clientX>innerWidth-24||(window.visualViewport&&visualViewport.scale>1.05))return; /* edges belong to the phone's back gesture */
+ s={x:t.clientX,y:t.clientY,t:e.timeStamp,dx:0,lock:false};parts.forEach(p=>p.classList.remove("swmv"))};
+const drag=e=>{if(!s)return;if(e.touches.length>1){s=null;settle();return}
+ const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+ if(!s.lock){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;if(Math.abs(dx)<Math.abs(dy)*1.4){s=null;return}s.lock=true}
+ s.dx=dx;const i=target(dx);move(i<0||i>=links.length?dx*.18:dx*.85)};
+const end=e=>{if(!s||!s.lock){s=null;return}
+ const {dx}=s,i=target(dx),fast=Math.abs(dx)/(e.timeStamp-s.t)>.45&&Math.abs(dx)>40;s=null;
+ if(e.type==="touchend"&&i>=0&&i<links.length&&(Math.abs(dx)>innerWidth*.25||fast))go(i,dx>0?"r":"l");else settle()};
+[hero,main].forEach(a=>{a.addEventListener("touchstart",start,{passive:true});a.addEventListener("touchmove",drag,{passive:true});a.addEventListener("touchend",end);a.addEventListener("touchcancel",end)});
+/* tapping a tab slides the same way */
+document.querySelectorAll(".swt a").forEach(a=>a.addEventListener("click",e=>{const i=+a.dataset.i;if(e.metaKey||e.ctrlKey)return;e.preventDefault();if(i!==at)go(i,(i>at)===rtl?"r":"l")}));
+addEventListener("pageshow",()=>{parts.forEach(p=>p.classList.remove("swmv"));move(0)});
+if(phone.matches)[at-1,at+1].forEach(i=>{if(links[i]){const l=document.createElement("link");l.rel="prefetch";l.href=links[i];document.head.append(l)}});
+});
+</script>
