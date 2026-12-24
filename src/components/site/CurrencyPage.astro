@@ -1,6 +1,7 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
+import SwipeTabs from "./SwipeTabs.astro";
 import GoldConverter from "./GoldConverter.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { CUR, P, dayName } from "../../i18n/pages";
@@ -34,6 +35,7 @@ const jsonld = {
 ---
 <SubPage lang={lang} title={c.title} description={c.desc} path={c.slug + "/"} jsonld={jsonld} ogImage={"og/" + c.slug + ".png"} active={code === "G21" ? "gold" : undefined}>
 <header class="sp-hero"><div class="hglow" aria-hidden="true"><div class="aur"></div></div><div class="w [display:grid] gap-6 md:grid-cols-[1.1fr_1fr] items-center">
+  <SwipeTabs lang={lang} code={code} />
   <div>
     <p class="sp-crumb"><a href={root}>{p.home}</a> · {c.name}</p>
     <div class="sp-tl"><i class={code === "G21" ? "fg ing fgL" : "fg fgL fg-" + code} aria-hidden="true">{code === "G21" ? "21" : ""}</i><h1>{c.h1}</h1></div>
