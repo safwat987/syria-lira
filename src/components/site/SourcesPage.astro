@@ -21,7 +21,7 @@ const T = ar ? {
     ["الدولار", "سعر الشراء والمبيع بالسوق منجيبه جاهز من ليرتي، ومعه السعر الرسمي وأسعار المدن. هاد الرقم الوحيد يلّي ما منحسبه نحنا."],
     ["باقي العملات", "منضرب سعر الدولار بالسوق بسعر العملة مقابل الدولار عالمياً. مثلاً إذا الدولار 150 ليرة واليورو عالمياً 1.17 دولار، اليورو ≈ 175 ليرة. وكل 15 دقيقة منعيد الحساب."],
     ["تيثر USDT", "سعر USDT العالمي بالدولار (عادةً قريب كتير من 1) × سعر الدولار بالسوق. ما منضيف فرق محلي، فممكن يختلف شوي عند الصرّاف."],
-    ["الدهب", "سعر الأونصة العالمي بالدولار ÷ 31.1 غرام، × نسبة العيار (21 من 24 للعيار 21)، × سعر الدولار بالسوق. وبعدين منضيف فرق صغير (+0.64% عالشراء و+1.25% عالمبيع) لحتى يطلع السعر قريب من نشرة الهيئة العامة لإدارة المعادن الثمينة."],
+    ["الدهب", "سعر الأونصة العالمي بالدولار ÷ 31.1 غرام، × نسبة العيار (21 من 24 للعيار 21)، × سعر الدولار بالسوق. وبعدين منضيف فرق صغير (+0.64% عالشراء و+1.25% عالمبيع) لحتى يطلع السعر قريب من نشرة الهيئة العامة لإدارة المعادن الثمينة. وعيار 24 إلو فرق أكبر شوي (+1.65% عالشراء و+2% عالمبيع) لأن النشرة بتسعّره أعلى من نسبة العيار."],
     ["الليرة الجديدة", "كل الأسعار بالليرة الجديدة: 100 ليرة قديمة = 1 ليرة جديدة. بدك القديمة؟ اضرب الرقم بـ 100، أو استعمل أداة «عندك سعر بالليرة القديمة؟» بالصفحة الرئيسية."],
   ],
 } : {
@@ -38,7 +38,7 @@ const T = ar ? {
     ["Dollar", "The market buy and sell price comes ready from Liraty, along with the official rate and city prices. It is the only number we don't compute ourselves."],
     ["Other currencies", "We multiply the dollar market rate by the currency's global rate against the dollar. For example, if the dollar is 150 SYP and the euro is 1.17 USD globally, the euro ≈ 175 SYP. Recomputed every 15 minutes."],
     ["Tether USDT", "The global USDT price in dollars (usually very close to 1) × the dollar market rate. We add no local premium, so an exchanger's price may differ slightly."],
-    ["Gold", "Global ounce price in USD ÷ 31.1 grams, × karat purity (21/24 for 21K), × the dollar market rate. We then add a small margin (+0.64% on buy, +1.25% on sell) so it matches the official precious-metals authority bulletin."],
+    ["Gold", "Global ounce price in USD ÷ 31.1 grams, × karat purity (21/24 for 21K), × the dollar market rate. We then add a small margin (+0.64% on buy, +1.25% on sell) so it matches the official precious-metals authority bulletin. 24K gets a slightly larger margin (+1.65% on buy, +2% on sell) because the bulletin prices it above the karat ratio."],
     ["New lira", "All prices are in new Syrian pounds: 100 old pounds = 1 new pound. Want old pounds? Multiply by 100, or use the “Got a price in old pounds?” tool on the home page."],
   ],
 };
