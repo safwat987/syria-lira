@@ -556,6 +556,26 @@ function enAmount(v,key){if(!(v>=0)||v>=1e12)return "";const m=["KWD","IQD"].inc
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
  new MutationObserver(fill).observe(res,{childList:true,characterData:true,subtree:true});for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}}
 }}
+/* 3c. the result as a picture, ready to send */
+{const res=$("res");if(res&&window.self===window.top){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.textContent=L("صورة النتيجة","Result picture");$("cpl").before(bt);
+ const data=async()=>{const a=parseFloat($("amt").value)||0,fr=$("from").value,to=$("to").value;
+  const syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);let out=to==="SYP"?syp:syp/rateOf(to,true);if(to==="SYP"&&old)out*=100;
+  const nm=c=>c==="SYP"?L("ليرة سورية","Syrian pounds")+" "+(old?L("قديمة","(old)"):L("جديدة","(new)")):NAMES[c][0];
+  const fc=fr==="SYP"?to:fr,side=fr==="SYP"?true:false,one=fc==="SYP"?0:rateOf(fc,side)*(old?100:1);
+  const [mark,flag]=await Promise.all([loadPic("/assets/og-mark.png"),loadPic("/assets/og-flag.png")]);
+  try{await Promise.all([document.fonts.load('400 30px "HayyakumAllah"',"ليرة"),document.fonts.load('700 30px "HayyakumAllah"',"ليرة")])}catch(e){}
+  const U=updLabel(),cut=U.indexOf(TX.x);
+  return{rtl:TX.false,theme:imgTheme,brand:TX.liratna,mark,flag,date:cut>0?U.slice(0,cut):U,time:cut>0?U.slice(cut).replace(/^[\s,،·]+/,""):"",
+   amount:f(a,a%1?2:0),from:nm(fr),result:f(out,to==="SYP"?0:(out<1?4:2)),to:nm(to),
+   old:to==="SYP"&&!old?L("بالليرة القديمة: ","In old pounds: ")+f(out*100,0):"",oldTop:fr==="SYP"&&!old?L("بالليرة القديمة: ","In old pounds: ")+f(a*100,0):"",
+   rateLine:one?"1 "+(NAMES[fc]?NAMES[fc][0]:fc)+" = "+f(one,one<10?3:one>=1000?0:2)+" "+L("ل.س","SYP"):"",
+   kind:mk?L("سعر السوق","Market rate"):L("السعر الرسمي","Official rate")}};
+ window.CONVX=data;
+ bt.onclick=async()=>{const c=document.createElement("canvas");c.width=CONV_W;c.height=CONV_H;drawConv(c.getContext("2d"),await data());
+  const u=c.toDataURL("image/png"),name="lira963-"+($("from").value+"-"+$("to").value).toLowerCase()+".png";
+  const bin=atob(u.split(",")[1]),file=new File([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}
+  const l=document.createElement("a");l.href=u;l.download=name;document.body.append(l);l.click();l.remove()}}}
 /* 4. sortable currency table with FLIP */
 {const tb=$("other"),th=document.querySelectorAll(".ct thead th");if(tb&&th.length>3){let key=null,dir=0;
  const mk=(i,k)=>{const t=th[i];t.innerHTML=`<button type="button" class="srt" data-k="${k}">${t.textContent}<svg viewBox="0 0 24 24" aria-hidden="true"><path class="a1" d="m8 10 4-4 4 4"/><path class="a2" d="m8 14 4 4 4-4"/></svg></button>`;t.setAttribute("aria-sort","none")};mk(2,"s");mk(3,"c");
