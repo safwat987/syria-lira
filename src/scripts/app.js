@@ -166,7 +166,7 @@ function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.U
  const nw=all[all.length-1],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1]+" "+d.slice(0,4);
  const ev=[["2026-01-01",TX.the_new_pound_begins,TX.the_new_notes_were],[lo.d,TX.lowest_dollar_rate_of,"","dn",lo.s],["2026-07-31",TX.last_day_for_old,TX.they_stopped_being_legal],[hi.d,TX.highest_dollar_rate_of,"","up",hi.s]].sort((x,y)=>x[0]<y[0]?-1:1);
  ev.push([nw.d,TX.today_s_rate,"","now",nw.s]);
- const sv=$("tline"),rtl=document.documentElement.dir==="rtl",W=Math.max(340,Math.min(900,sv.parentNode.clientWidth||900)),H=W<600?240:300,ax=44,pe=18,pt=26,pb=30;
+ const sv=$("tline"),rtl=document.documentElement.dir==="rtl",W=Math.max(340,Math.min(900,sv.parentNode.clientWidth||900)),H=W<600?240:300,ax=old?58:44,pe=18,pt=26,pb=30;
  const t0=Date.parse("2025-12-24"),t1=Math.max(Date.parse(nw.d),t0+864e5)+12*864e5,st=hi.s-lo.s>60?20:10,vlo=Math.floor((lo.s-2)/st)*st,vhi=Math.ceil((hi.s+2)/st)*st;
  const fr=d=>(Date.parse(d)-t0)/(t1-t0),X=d=>rtl?W-ax-fr(d)*(W-ax-pe):ax+fr(d)*(W-ax-pe),Y=v=>pt+(1-(v-vlo)/(vhi-vlo))*(H-pt-pb);
  const yAt=d=>{if(d<=all[0].d)return all[0].s;for(let n=1;n<all.length;n++){const p=all[n-1],q=all[n];if(d<=q.d){const A=Date.parse(p.d),Bq=Date.parse(q.d);return p.s+(q.s-p.s)*(Date.parse(d)-A)/Math.max(1,Bq-A)}}return nw.s};
@@ -319,8 +319,8 @@ $("save").onclick=()=>{const m={};for(const x of FIELDS){const v=parseFloat($("e
   applyManual(m);manual=true;live=false;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}$("saved").textContent=TX.saved;render()};
 $("reset").onclick=()=>{S=JSON.parse(JSON.stringify(SNAP));manual=false;try{localStorage.removeItem(KEY)}catch(e){}fillEd();$("saved").textContent=TX.original_rates_restored;render();loadLive()};
 const tg=(a,b,v)=>{$(a).setAttribute("aria-pressed",v);$(b).setAttribute("aria-pressed",!v)};
-$("uNew").onclick=()=>{old=false;tg("uNew","uOld",true);render()};
-$("uOld").onclick=()=>{old=true;tg("uNew","uOld",false);render()};
+$("uNew").onclick=()=>{old=false;document.documentElement.classList.toggle("oldl",false);tg("uNew","uOld",true);render()};
+$("uOld").onclick=()=>{old=true;document.documentElement.classList.toggle("oldl",true);tg("uNew","uOld",false);render()};
 $("tMk").onclick=()=>{mk=true;tg("tMk","tOf",true);conv()};
 $("tOf").onclick=()=>{mk=false;tg("tMk","tOf",false);conv()};
 $("cU").onclick=()=>{cc="USD";tg("cU","cE",true);draw()};
@@ -588,7 +588,7 @@ async function sendPic(c,name){
   const c=document.createElement("canvas");c.width=CONV_W;c.height=CONV_H;
   drawGold(c.getContext("2d"),Object.assign(picHead(mark),{grams:f(g,2),what:L("غرام دهب · عيار "+kr,(g===1?"gram":"grams")+" of "+kr+"K gold"),note:L("بلا أجرة الصياغة","Making charges not included"),
    rows:[row(TX.if_you_buy,+r[1]),row(TX.if_you_sell,+r[0])],
-   rateLine:L("سعر الغرام: شرا ","Per gram: buy ")+f(k(+r[1]),0)+L(" · مبيع "," · sell ")+f(k(+r[0]),0)+" "+unit()}));
+   rateLine:L("سعر الغرام: مبيع ","Per gram: sell ")+f(k(+r[1]),0)+L(" · شرا "," · buy ")+f(k(+r[0]),0)+" "+unit()}));
   sendPic(c,"lira963-gold-"+kr+"k.png")}}}
 /* 4. sortable currency table with FLIP */
 {const tb=$("other"),th=document.querySelectorAll(".ct thead th");if(tb&&th.length>3){let key=null,dir=0;
