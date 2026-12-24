@@ -193,8 +193,12 @@ function scrR(){if($("scrm").hidden)return;const rows=[[TX.dollar_2,S.cur.USD,2,
  $("scG").innerHTML=rows.map(r=>`<div class="sci"><span>${pfl(r[3])}${r[0].replace(/[$€₺]/g,"").trim()}${TX.span_div_i_buy}${f(+r[1][0],r[2])}${TX.b_div_div_i}${f(+r[1][1],r[2])}</b></div></div>`).join("");
  $("scU").textContent=(live?TX.live:"")+updLabel()}
 const tick=()=>{$("scClock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
-$("scr").onclick=()=>{$("scrm").hidden=false;scrR();tick();try{$("scrm").requestFullscreen&&$("scrm").requestFullscreen().catch(()=>{})}catch(e){}$("scX").focus()};
-$("scX").onclick=()=>{$("scrm").hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
+/* Keep the phone or tablet awake while the shop screen is open. The browser drops the lock when the page is hidden, so ask again on return (or on a tap). */
+let wl=null;
+const awake=async()=>{if($("scrm").hidden||document.hidden||!navigator.wakeLock)return;try{const l=await navigator.wakeLock.request("screen");if($("scrm").hidden||wl&&!wl.released)l.release();else wl=l}catch(e){}};
+document.addEventListener("visibilitychange",awake);$("scrm").addEventListener("click",awake);
+$("scr").onclick=()=>{$("scrm").hidden=false;scrR();tick();try{$("scrm").requestFullscreen&&$("scrm").requestFullscreen().catch(()=>{})}catch(e){}$("scX").focus();awake()};
+$("scX").onclick=()=>{$("scrm").hidden=true;wl&&wl.release().catch(()=>{});wl=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
 setInterval(()=>{if(!$("scrm").hidden)tick()},20000);
 (()=>{const q=new URLSearchParams(location.search),ok=c=>c==="SYP"||CODES.includes(c);if(q.get("a")){$("amt").value=+q.get("a")||0;if(ok(q.get("f")))$("from").value=q.get("f");if(ok(q.get("t")))$("to").value=q.get("t");if(q.get("r")==="o"){mk=false;$("tMk").setAttribute("aria-pressed",false);$("tOf").setAttribute("aria-pressed",true)}}})();
 /* The Central Bank publishes no bulletin on Friday and Saturday (Syrian weekend): say so, so the official rate doesn't look stuck. */
