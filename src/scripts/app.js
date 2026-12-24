@@ -710,25 +710,50 @@ if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new Intersectio
   /* PT: room at the top of the chart for the date label, so it never covers the line above the chart */
   const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PT+(H-PT-PD)*(1-(v-lo)/rg);
   const ln=D.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.s).toFixed(1)).join("");
-  sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c97a" stop-opacity=".42"/><stop offset=".6" stop-color="#b9a779" stop-opacity=".1"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="hsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0b9"/><stop offset=".55" stop-color="#edebe0"/><stop offset="1" stop-color="#e8c97a"/></linearGradient></defs><g class="hgr">${[20,40,60].map(y=>`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`).join("")}</g><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path class="hln" d="${ln}" fill="none" stroke="url(#hsl)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
+  sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c97a" stop-opacity=".42"/><stop offset=".6" stop-color="#b9a779" stop-opacity=".1"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="hsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0b9"/><stop offset=".55" stop-color="#edebe0"/><stop offset="1" stop-color="#e8c97a"/></linearGradient></defs><g class="hgr">${[20,40,60].map(y=>`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`).join("")}</g><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path class="hln" d="${ln}" fill="none" stroke="url(#hsl)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><rect class="hsr" y="0" width="0" height="${H}"/><path class="hss" fill="none" vector-effect="non-scaling-stroke"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/><line class="hsl hsl2" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
   box._d={D,X,Y,W,H,c};
   const dt=box.querySelector(".hsd");dt.style.left=(X(n)/W*100)+"%";dt.style.top=(Y(D[n].s)/H*100)+"%";
   if(box._on)return;box._on=1;
-  const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,act=false,li=-1;
-  const show=e=>{const o=box._d;if(!o)return;const rc=sv.getBoundingClientRect();let q=(e.clientX-rc.left)/rc.width;q=Math.max(0,Math.min(1,q));if(RTL)q=1-q;
-   const i=Math.round(q*(o.D.length-1)),p=o.D[i];if(!sav){window.SCRUB=true;sav=[big.innerHTML,kk.textContent,hb.textContent];box.classList.add("on")}
-   const x=o.X(i)/o.W*100,y=o.Y(p.s)/o.H*100;const l=sv.querySelector(".hsl");l.setAttribute("x1",o.X(i));l.setAttribute("x2",o.X(i));
-   dt.style.left=x+"%";dt.style.top=y+"%";tip.style.left=Math.max(12,Math.min(88,x))+"%";
-   const ds=+p.d.slice(8,10)+" "+MO[+p.d.slice(5,7)-1],last=o.D[o.D.length-1].s,ch=(p.s-last)/last*100,isT=i===o.D.length-1;
+  const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,li=-1;
+  const at=(o,cx)=>{const rc=sv.getBoundingClientRect();let q=(cx-rc.left)/rc.width;q=Math.max(0,Math.min(1,q));if(RTL)q=1-q;return Math.round(q*(o.D.length-1))};
+  const dt2=dt.cloneNode();dt2.classList.add("hsd2");dt.after(dt2);
+  const day=p=>+p.d.slice(8,10)+" "+MO[+p.d.slice(5,7)-1];
+  const hold=()=>{if(!sav){window.SCRUB=true;sav=[big.innerHTML,kk.textContent,hb.textContent];box.classList.add("on")}};
+  const mark=(sel,o,i)=>{const l=sv.querySelector(sel);l.setAttribute("x1",o.X(i));l.setAttribute("x2",o.X(i))};
+  const put=(el,o,i)=>{el.style.left=(o.X(i)/o.W*100)+"%";el.style.top=(o.Y(o.D[i].s)/o.H*100)+"%"};
+  /* two fingers: the span between two days and how much the price changed */
+  const range=(c1,c2)=>{const o=box._d;if(!o)return;let a=at(o,c1),b=at(o,c2);if(a>b)[a,b]=[b,a];hold();box.classList.add("rg");
+   mark(".hsl",o,a);mark(".hsl2",o,b);put(dt,o,a);put(dt2,o,b);
+   const r=sv.querySelector(".hsr");r.setAttribute("x",Math.min(o.X(a),o.X(b)));r.setAttribute("width",Math.abs(o.X(b)-o.X(a)));
+   sv.querySelector(".hss").setAttribute("d",o.D.slice(a,b+1).map((p,j)=>(j?"L":"M")+o.X(a+j).toFixed(1)+" "+o.Y(p.s).toFixed(1)).join(""));
+   const A=o.D[a],B=o.D[b],d=B.s-A.s,sg=d>0?"+":d<0?"−":"",iso=t=>"\u2066"+t+"\u2069",
+    diff=iso(sg+hsv(o.c,Math.abs(d))),pc=iso(sg+f(Math.abs(d)/A.s*100,2)+"%");
+   tip.textContent=diff+" · "+pc;tip.style.left=Math.max(17,Math.min(83,(o.X(a)+o.X(b))/2/o.W*100))+"%";
+   if(a+"-"+b!==li){li=a+"-"+b;window.setBig(big,hsv(o.c,B.s));
+    kk.textContent=(RTL?"من ":"From ")+day(A)+(RTL?" إلى ":" to ")+day(B);
+    hb.textContent=(RTL?"كان ":"was ")+iso(hsv(o.c,A.s))+" · "+(d>0?(RTL?"طلع ":"up "):d<0?(RTL?"نزل ":"down "):(RTL?"ما تغيّر ":"no change "))+(d?iso(hsv(o.c,Math.abs(d)))+" ("+pc+")":"");
+    if(navigator.vibrate)try{navigator.vibrate(4)}catch(_){}}};
+  const show=cx=>{const o=box._d;if(!o)return;
+   const i=at(o,cx),p=o.D[i];hold();
+   const x=o.X(i)/o.W*100;mark(".hsl",o,i);
+   put(dt,o,i);tip.style.left=Math.max(12,Math.min(88,x))+"%";
+   const ds=day(p),last=o.D[o.D.length-1].s,ch=(p.s-last)/last*100,isT=i===o.D.length-1;
    tip.textContent=isT?(RTL?"اليوم":"Today"):ds;
    if(i!==li){li=i;window.setBig(big,hsv(o.c,p.s));kk.textContent=TX.rateOf(HC[o.c][0])+(isT?TX.in_damascus_market_sell:(RTL?" يوم ":" on ")+ds);
     hb.textContent=isT?(RTL?"سعر اليوم":"Today's rate"):(RTL?"الفرق عن اليوم ":"vs today ")+(ch>0?"+":"")+f(ch,2)+"%";if(navigator.vibrate)try{navigator.vibrate(4)}catch(_){}}};
-  const end=()=>{act=false;li=-1;if(!sav)return;big.innerHTML=sav[0];kk.textContent=sav[1];hb.textContent=sav[2];sav=null;box.classList.remove("on");
+  const P=new Map();let two=false;
+  const end=()=>{P.clear();two=false;li=-1;if(!sav)return;big.innerHTML=sav[0];kk.textContent=sav[1];hb.textContent=sav[2];sav=null;box.classList.remove("on","rg");
    const o=box._d;if(o){const n=o.D.length-1;dt.style.left=(o.X(n)/o.W*100)+"%";dt.style.top=(o.Y(o.D[n].s)/o.H*100)+"%"}setTimeout(()=>{window.SCRUB=false},50)};
   const area=box.querySelector(".hsw");
-  area.addEventListener("pointerdown",e=>{act=true;try{area.setPointerCapture(e.pointerId)}catch(_){}show(e)});
-  area.addEventListener("pointermove",e=>{if(act||e.pointerType==="mouse")show(e)});
-  area.addEventListener("pointerup",end);area.addEventListener("pointercancel",end);area.addEventListener("pointerleave",()=>{if(!act)end()});
+  /* once a second finger has touched, the span stays until both fingers lift */
+  const draw=()=>{const x=[...P.values()];if(x.length>1){if(!two){two=true;li=-1}range(x[0],x[1])}else if(x.length&&!two)show(x[0])};
+  area.addEventListener("pointerdown",e=>{if(e.isPrimary&&P.size)end();P.set(e.pointerId,e.clientX);try{area.setPointerCapture(e.pointerId)}catch(_){}draw()});
+  area.addEventListener("pointermove",e=>{if(P.has(e.pointerId)){P.set(e.pointerId,e.clientX);draw()}else if(e.pointerType==="mouse"&&!P.size)show(e.clientX)});
+  const up=e=>{if(P.delete(e.pointerId)&&!P.size)end()};
+  area.addEventListener("pointerup",up);area.addEventListener("pointercancel",up);area.addEventListener("pointerleave",()=>{if(!P.size)end()});
+  /* keep iPhone from zooming or scrolling the page while two fingers are on the chart */
+  for(const n of["touchstart","touchmove"])area.addEventListener(n,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+  area.addEventListener("gesturestart",e=>e.preventDefault());
  }
  try{hScrub()}catch(_){}
 }
