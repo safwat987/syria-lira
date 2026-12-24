@@ -16,7 +16,7 @@ var TX={
  day_to_go:"day to go",
  data_y_0_upcoming:"\" data-y=\"0\">Upcoming</button>",
  passed:"Passed",
- span_class_est_expected_2:"<span class=\"est\">expected</span>",
+ span_class_est_expected_2:" <span class=\"est\">expected</span>",
  days:" days",
  fajr:"Fajr",
  sunrise:"Sunrise",
