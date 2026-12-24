@@ -177,10 +177,28 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .tl2 time{font-size:13px;color:var(--mut)}.tl2 b{font-size:18px}.tl2 span{color:var(--mut)}.tl2 li.up b{color:#b0303f}.tl2 li.dn b{color:#1f7a4a}.tl2 li.now::before{background:var(--gold);border-color:var(--gold)}
 .shc{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1.5px dashed var(--gold);border-radius:18px;padding:20px 22px}.shc h2{margin:0 0 4px}.shc .sub{margin:0}.shb{display:flex;gap:10px;flex-wrap:wrap}
 .pmod{position:fixed;inset:0;z-index:60;background:#d9d4c4;overflow:auto;padding:16px}.pmod[hidden],.scrm[hidden]{display:none}.pbar{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
-.poster{background:#fff;color:#161616;width:min(100%,794px);margin:0 auto;aspect-ratio:210/297;padding:6% 7%;display:flex;flex-direction:column;gap:5%;box-shadow:0 4px 30px rgba(0,0,0,.2);border-top:14px solid #002623}
-.poster .pt{display:flex;gap:18px;align-items:center}.poster .pt .eg{width:110px;height:83px;color:#988561;flex:none}.poster h1{margin:0;font-size:clamp(22px,4.2vw,40px);color:#002623}.poster .pt p{margin:4px 0 0;color:#5b5750;font-size:clamp(12px,1.8vw,17px)}
-.poster table{width:100%;border-collapse:collapse;font-size:clamp(16px,3.2vw,30px)}.poster th{font-size:.55em;color:#5b5750;text-align:start;padding-bottom:6px}.poster td{padding:.45em 0;border-bottom:2px solid #edebe0}.poster td+td,.poster th+th{text-align:end;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-weight:700;color:#002623;direction:ltr}.poster td:last-child{color:#988561}
-.poster .pf{margin-top:auto;display:flex;gap:20px;align-items:center;border-top:3px solid #b9a779;padding-top:4%}.poster .pf .qr{width:22%;flex:none}.poster .pf div{display:grid;gap:4px}.poster .pf b{font-size:clamp(15px,2.6vw,26px);color:#002623}.poster .pf span{font-size:clamp(13px,2vw,20px);text-align:start}.poster .pf em{font-style:normal;color:#5b5750;font-size:clamp(11px,1.6vw,15px)}
+/* shop price sheet: the gold card, on white paper to save ink. Sized in cqw so screen and A4 match */
+.poster{container-type:inline-size;background:#fff;color:#002623;width:min(100%,794px);margin:0 auto;aspect-ratio:210/297;box-shadow:0 4px 30px rgba(0,0,0,.2);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:6cqw 6.5cqw;box-sizing:border-box;text-align:start;font-family:"HayyakumAllah","IBM Plex Sans Arabic",sans-serif}
+.poster *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster .ph{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
+.poster .pbr{display:inline-flex;align-items:center;gap:1.6cqw;font-weight:700;font-size:4.6cqw;line-height:1}.poster .pbr img{height:8cqw;width:auto}
+.poster .pd{font-size:2.3cqw;color:#6d6650;text-align:end}
+.poster h1{margin:4cqw 0 0;font-family:inherit;font-weight:700;font-size:6cqw;line-height:1.25;letter-spacing:0;color:#002623;text-align:center;background:none;-webkit-text-fill-color:currentColor}
+.poster .psub{margin:.6cqw 0 0;text-align:center;font-size:2.6cqw;color:#6d6650}
+.poster .phero{margin-top:3.5cqw;border:.5cqw solid #b9a779;border-radius:4.4cqw;background:linear-gradient(150deg,#fffaea,#f4e9c4 55%,#eadba9);padding:3.5cqw 3.5cqw 4cqw}
+.poster .pht{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:4.6cqw}.poster .pht img{width:8cqw;height:auto;border-radius:.9cqw;box-shadow:0 0 0 1px rgba(0,38,35,.18)}
+.poster .phv{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:2cqw}
+.poster .pq{display:grid;justify-items:center;line-height:1}.poster .pq span{color:#6d6650}.poster .pq b{direction:ltr;font-weight:700;unicode-bidi:isolate}
+.poster .phv .pq{background:#fff;border:1px solid #d6c89c;border-radius:3cqw;padding:2.2cqw 1cqw 1.6cqw}.poster .phv span{font-size:3.2cqw}.poster .phv b{font-size:14.5cqw;line-height:1.15}
+.poster .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;margin:2.6cqw 0}
+.poster .pt2{border:1.5px solid #cdbc8a;border-radius:3.4cqw;background:#fffdf7;padding:2.7cqw 2cqw 2.9cqw}
+.poster .pn{display:flex;align-items:center;justify-content:center;gap:1.6cqw;font-weight:700;font-size:3.3cqw;white-space:nowrap}
+.poster .pn i{font-style:normal;font-weight:400;display:grid;place-items:center;flex:none;width:6.2cqw;height:6.2cqw;border-radius:50%;border:1.5px solid #b9a779;background:#f6efda;color:#05563f;font-size:3.1cqw;line-height:1}
+.poster .pv{display:grid;grid-template-columns:1fr 1fr;margin-top:1.8cqw}.poster .pv .pq+.pq{border-inline-start:1px solid #e2d6b0}
+.poster .pv span{font-size:2.2cqw;margin-bottom:.8cqw}.poster .pv b{font-size:6.6cqw;line-height:1.1}.poster .pv .pq:first-child b{color:#05563f}
+.poster .pf{margin-top:auto;display:flex;gap:3.5cqw;align-items:center;border-top:.35cqw solid #b9a779;padding-top:3.5cqw}
+.poster .pf .qr{width:19cqw;height:19cqw;flex:none;padding:.8cqw;border:1.5px solid #d6c89c;border-radius:2cqw;background:#fff}
+.poster .pf div{display:grid;gap:.8cqw;justify-items:start}.poster .pf b{font-size:3.6cqw}.poster .pf span{font-size:4.4cqw;font-weight:700;color:#05563f}.poster .pf em{font-style:normal;font-size:2.1cqw;color:#6d6650}
 @media print{@page{size:A4;margin:0}body.pr>*:not(#pmod){display:none!important}body.pr{background:#fff}.pmod{position:static;padding:0;background:#fff}.pbar{display:none}.poster{box-shadow:none;width:210mm;height:297mm;aspect-ratio:auto}}
 .scrm{position:fixed;inset:0;z-index:70;background:#002623;color:#edebe0;display:flex;flex-direction:column;padding:clamp(16px,3vw,40px);gap:clamp(12px,2vw,28px)}
 .scx{all:unset;cursor:pointer;position:absolute;inset-inline-end:14px;top:10px;font-size:22px;opacity:.6;padding:6px}.scx:focus-visible{outline:3px solid #b9a779}
@@ -748,7 +766,7 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .cptst.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:701px){.cptst{bottom:28px}}
 @media(prefers-reduced-motion:reduce){.cpf{animation:none}}
-/* v50 screen mode + print poster polish */
+/* v50 screen mode */
 .scrm{background:radial-gradient(90% 70% at 88% 0%,#0b5a4c 0%,transparent 60%),radial-gradient(55% 60% at 0% 100%,rgba(185,167,121,.13),transparent 70%),#002623}
 .scx{all:unset;cursor:pointer;position:absolute;inset-inline-end:16px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:#edebe0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(237,235,224,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);opacity:.85;z-index:2}
 .scx:hover{opacity:1}
@@ -764,19 +782,6 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 .sci i{letter-spacing:.02em}
 .scf .qr{padding:6px;background:#fff;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 #scU{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14)}
-.poster{position:relative;border-top:14px solid #002623;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.poster *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.poster::before{content:"";position:absolute;inset:calc(14px + 2.2%) 3.2% 3.2%;border:1.5px solid #d6c89c;border-radius:10px;pointer-events:none}
-.poster::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#b9a779,#e8dcb4,#b9a779)}
-.poster table{flex:1}
-.poster tbody tr:nth-child(odd) td{background:#faf8f1}
-.poster td{padding:.5em .4em;vertical-align:middle}
-.poster td:first-child{font-weight:700;color:#1d2a27}
-.poster td:first-child .pfg{width:1.15em;height:1.15em;margin-inline-end:.45em;vertical-align:-.2em;box-shadow:0 0 0 1.5px #d6c89c}
-.poster td .pfg.ing{display:inline-grid;font-size:.42em;width:2.75em;height:2.75em;vertical-align:-.45em}
-.poster td:last-child{color:#8a7448;font-size:1.08em}
-.poster th{padding-inline:.4em}
-.poster .pf .qr{padding:6px;border:1.5px solid #d6c89c;border-radius:12px}
 .scx:focus-visible{outline:2px solid #b9a779;outline-offset:2px}
 @media(max-width:700px){.scx{top:14px;width:38px;height:38px;font-size:15px}.sch{padding-inline-end:50px}.scrm{overflow:auto}.sci{padding:12px 16px}.scf{gap:12px}#scU{font-size:12px}}
 /* v51 gold hallmark chip + sheet */
@@ -1330,12 +1335,10 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 .fwm2{font:700 34px/1 "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;color:#edebe0;transform:translateY(6px)}
 .fwm2 b{background:linear-gradient(180deg,#fbf3d6 0%,#e2d4a6 40%,#b9a779 75%,#9c895c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* shop screen + poster: new mark, no eagle */
+/* shop screen: new mark, no eagle */
 .sch .scl{display:inline-flex;align-items:center;gap:.12em}
 .sch .egm{fill:url(#lmP);width:1.25em;height:1.45em}
 .sch .fwm2{font-size:1em;transform:translateY(.14em)}
-.poster .pt .egm{width:74px;height:93px;fill:url(#lmP);flex:none}
-@media print{.poster .pt .egm{fill:#988561}}
 
 /* pearl "Lira" + light sweep (option 4) */
 .lp{font-style:normal;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 100% 0/300% 100% no-repeat,linear-gradient(180deg,#fff 0%,#f3f0e6 45%,#d3ccb6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1347,9 +1350,6 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 
 .pcv{margin:8px 0 0;color:#c9c3ad;font-size:15px}.pcv b{color:#d6c89c;font-weight:700}
 :root[data-theme=light] .pcv{color:#5b5750}:root[data-theme=light] .pcv b{color:#7a6a40}
-.poster .pt{padding-top:12px}
-.poster .pt .egm{margin-inline-start:6px}
-@media(max-width:600px){.poster .pt .egm{width:56px;height:70px}}
 
 /* Telegram channel pill under the hero share row */
 .tgc{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(185,167,121,.3);color:#d6c89c;text-decoration:none;font-size:13px;transition:background .2s,border-color .2s}.tgc:hover{background:rgba(237,235,224,.12);border-color:rgba(185,167,121,.6)}.tgc:focus-visible{outline:2px solid var(--gold)}.tgc .ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d6c89c,#988561);color:#002623}
