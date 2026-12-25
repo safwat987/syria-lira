@@ -9,5 +9,7 @@ self.addEventListener("fetch",e=>{
   // ملفات التنسيق والكود المختومة بـ ?v= ما بتتغير أبداً: من الذاكرة أول، وإذا مو موجودة من الشبكة
   if(u.searchParams.has("v")&&/\.(css|js)$/.test(u.pathname)){e.respondWith(caches.open(C).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
   const nv=e.request.mode==="navigate";
-  e.respondWith((nv?fetch(u.href,{cache:"no-cache"}):fetch(e.request)).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)));
+  // رابط صفحة بلا / بالآخر بيتحوّل من السيرفر: سفاري وكروم بيرفضوا الرد المحوَّل لصفحة، فمنعيد التوجيه نحنا
+  const fix=r=>nv&&r&&r.redirected?Response.redirect(r.url,302):r;
+  e.respondWith((nv?fetch(u.href,{cache:"no-cache"}):fetch(e.request)).then(r=>{if(!r.redirected){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return fix(r)}).catch(()=>caches.match(e.request).then(fix)));
 });
