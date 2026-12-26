@@ -460,9 +460,9 @@ updB();
 {const L=(a,e)=>RTL?a:e,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* 5. custom keypad for the amount */
 {const am=$("amt");if(am&&matchMedia("(pointer:coarse)").matches){am.setAttribute("inputmode","none");am.readOnly=true;am.classList.add("kpi");
- const kd=document.createElement("div");kd.innerHTML=`<div class="shd" id="kpD" hidden></div><div class="kpd" id="kpS" role="dialog" aria-modal="true" aria-label="${L("لوحة الأرقام","Keypad")}" hidden><div class="gr"></div><div class="kpv"><span class="kpc"></span><b id="kpV" dir="ltr">0</b></div><div class="kpq">${[100,500,1000,5000].map(n=>`<button type="button" data-q="${n}">${f(n,0)}</button>`).join("")}</div><div class="kpg">${["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(x=>`<button type="button" data-k="${x}"${x==="⌫"?' aria-label="'+L("امسح","Delete")+'"':""}>${x}</button>`).join("")}</div><button type="button" class="kpok">${L("تمام","Done")}</button></div>`;document.body.appendChild(kd);
+ const kd=document.createElement("div");kd.innerHTML=`<div class="shd" id="kpD" hidden></div><div class="kpd" id="kpS" role="dialog" aria-modal="true" aria-label="${L("لوحة الأرقام","Keypad")}" hidden><div class="gr"></div><div class="kpv"><span class="kpc"></span><b id="kpV" dir="ltr">0</b></div><p class="kpr" id="kpR" aria-live="polite"></p><div class="kpq">${[100,500,1000,5000].map(n=>`<button type="button" data-q="${n}">${f(n,0)}</button>`).join("")}</div><div class="kpg">${["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(x=>`<button type="button" data-k="${x}"${x==="⌫"?' aria-label="'+L("امسح","Delete")+'"':""}>${x}</button>`).join("")}</div><button type="button" class="kpok">${L("تمام","Done")}</button></div>`;document.body.appendChild(kd);
  const sh=$("kpS"),dm=$("kpD"),vv=$("kpV");let s="",fresh=true;
- const put=()=>{vv.textContent=s?(s.endsWith(".")?f(+s.slice(0,-1),0)+".":(s.includes(".")?f(+s.split(".")[0],0)+"."+s.split(".")[1]:f(+s,0))):"0";am.value=s||"0";am.dispatchEvent(new Event("input",{bubbles:true}));sh.querySelector(".kpc").textContent=$("from").value};
+ const put=()=>{vv.textContent=s?(s.endsWith(".")?f(+s.slice(0,-1),0)+".":(s.includes(".")?f(+s.split(".")[0],0)+"."+s.split(".")[1]:f(+s,0))):"0";am.value=s||"0";am.dispatchEvent(new Event("input",{bubbles:true}));sh.querySelector(".kpc").textContent=$("from").value;$("kpR").textContent="= "+$("res").textContent};
  const open=()=>{s=String(+am.value||"");fresh=true;put();dm.hidden=sh.hidden=false;requestAnimationFrame(()=>sh.classList.add("on"))},close=()=>{sh.classList.remove("on");setTimeout(()=>{dm.hidden=sh.hidden=true},260)};
  am.addEventListener("click",open);dm.onclick=close;sh.querySelector(".kpok").onclick=close;
  sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{if(navigator.vibrate)navigator.vibrate(5)}catch(_){}
@@ -612,25 +612,6 @@ async function sendPic(c,name){
    toast.classList.remove("on");void toast.offsetWidth;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),4500)}};
  setTimeout(()=>chk(!q),q?1500:0);setInterval(()=>chk(false),60000)}
 }
-/* v69: first-visit tour */
-{const L=(a,e)=>RTL?a:e,TKY="syp-tour1",force=/[?&]tour=1/.test(location.search);let seen=false;try{seen=!!localStorage.getItem(TKY)}catch(e){}
- if((!seen||force)&&window.self===window.top){const coarse=matchMedia("(pointer:coarse)").matches;
-  const ST=[["#hUsd",L("اكبس على أي رقم بالموقع لتنسخه، وبعدين الزقه بالواتس","Tap any number on the site to copy it")],
-   ["#tiles",L("من هون بتبدّل بين الدولار واليورو والتركي والدهب","Switch between dollar, euro, Turkish lira and gold here")],
-   ["#amt",coarse?L("اكبس عالمبلغ بتطلعلك لوحة أرقام، وتحت النتيجة فيك تشوفه بكل العملات","Tap the amount for a keypad; below the result see it in every currency"):L("اكتب المبلغ، وتحت النتيجة فيك تشوفه بكل العملات","Type an amount; below the result see it in every currency")],
-   [".ct .srt",L("اكبس هون لترتّب العملات حسب السعر أو حسب تغيّر اليوم","Tap to sort currencies by price or today's change")],
-   ["#thm",L("الموقع بيصير ليلي لحالو مع غياب الشمس بدمشق، ومن هون بتختار بإيدك","Night mode follows Damascus sunset; pick it yourself here")]];
-  const run=()=>{const steps=ST.filter(s=>{const e=document.querySelector(s[0]);return e&&e.getClientRects().length});if(!steps.length)return;
-   const ov=document.createElement("div");ov.className="tour";ov.innerHTML=`<div class="tsp"></div><div class="tbb" role="dialog" aria-live="polite" aria-label="${document.documentElement.lang==="en"?"Quick tour":"جولة سريعة"}"><p class="tbt"></p><div class="tbf"><span class="tdt">${steps.map(()=>"<i></i>").join("")}</span><button type="button" class="tsk">${L("تخطّي","Skip")}</button><button type="button" class="tnx"></button></div></div>`;document.body.appendChild(ov);
-   const sp=ov.querySelector(".tsp"),bb=ov.querySelector(".tbb");let i=0;
-   const end=()=>{try{localStorage.setItem(TKY,"1")}catch(e){}ov.classList.remove("on");setTimeout(()=>ov.remove(),350);removeEventListener("resize",place);removeEventListener("scroll",place)};
-   const place=()=>{const e=document.querySelector(steps[i][0]);if(!e)return;const r=e.getBoundingClientRect(),p=8;sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px`;
-    const bw=Math.min(320,innerWidth-24),below=r.bottom+p+14+150<innerHeight;bb.style.width=bw+"px";bb.style.left=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2))+"px";bb.style.top=(below?r.bottom+p+14:Math.max(12,r.top-p-14-bb.offsetHeight))+"px";bb.classList.toggle("up",!below)};
-   const go=n=>{i=n;if(i>=steps.length){end();return}const e=document.querySelector(steps[i][0]);ov.querySelector(".tbt").textContent=steps[i][1];ov.querySelectorAll(".tdt i").forEach((d,j)=>d.classList.toggle("on",j===i));ov.querySelector(".tnx").textContent=i===steps.length-1?L("يلا نبلّش","Got it"):L("التالي","Next");
-    const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-180)e.scrollIntoView({block:"center",behavior:"smooth"});bb.classList.remove("in");setTimeout(()=>{place();bb.classList.add("in")},r.top<80||r.bottom>innerHeight-180?450:60)};
-   ov.querySelector(".tnx").onclick=()=>go(i+1);ov.querySelector(".tsk").onclick=end;ov.addEventListener("click",e=>{if(e.target===ov)go(i+1)});addEventListener("keydown",function k(e){if(!ov.isConnected){removeEventListener("keydown",k);return}if(e.key==="Escape")end()});
-   addEventListener("resize",place);addEventListener("scroll",place,{passive:true});requestAnimationFrame(()=>ov.classList.add("on"));go(0)};
-  setTimeout(()=>{if(document.documentElement.classList.contains("ld"))setTimeout(run,1500);else run()},2200)}}
 }
 {/* ١ الرسم البياني بيرسم حالو */
 const chv=$("ch");let chSeen=false;
@@ -1181,3 +1162,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* banknote result: one light sweep when the amount changes */
 {const r=document.getElementById("res");if(r){const b=r.parentElement;new MutationObserver(()=>{b.classList.remove("go");void b.offsetWidth;b.classList.add("go")}).observe(r,{childList:true,characterData:true,subtree:true})}}
+
+/* phone Back button closes the open panel instead of leaving the site */
+if(window.self===window.top){const SEL="#shs,#cpS,#kpS,.cxs,#gsh,#imod,#smod,#pmod,#scrm,#mod,.vmod";
+ let held=!!(history.state&&history.state.lp),popping=false,stack=[];
+ const open=()=>[...document.querySelectorAll(SEL)].filter(e=>!e.hidden);
+ const sync=()=>{const now=open();stack=stack.filter(e=>now.includes(e)).concat(now.filter(e=>!stack.includes(e)));if(popping)return;
+  if(stack.length&&!held){held=true;history.pushState({lp:1},"")}else if(!stack.length&&held){held=false;if(history.state&&history.state.lp){popping=true;history.back()}}};
+ const shut=e=>{const b=e.querySelector("#iX,#sX,#pX,#scX,#mX,.vx")||e.previousElementSibling;if(b)b.click()};
+ addEventListener("popstate",()=>{if(popping){popping=false;sync();return}if(!held)return;held=false;const top=stack.pop();if(!top)return;shut(top);
+  if(stack.length){held=true;history.pushState({lp:1},"")}else{popping=true;setTimeout(()=>{popping=false;sync()},400)}});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["hidden"],subtree:true});
+ new MutationObserver(sync).observe(document.body,{childList:true})}
