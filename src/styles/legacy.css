@@ -1853,3 +1853,35 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/
 #conv .bn .eng::after{content:"";position:absolute;inset:12px;border:1px solid rgba(185,167,121,.25);border-radius:5px}
 #conv .bn .eng i{position:absolute;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-14%20-14%2028%2028%22%20fill%3D%22none%22%20stroke%3D%22%23b9a779%22%20stroke-width%3D%22.6%22%3E%3Ccircle%20r%3D%2212.6%22%20fill%3D%22%230a352e%22%20stroke-width%3D%221%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%2822.5%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%2867.5%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%28112.5%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cellipse%20rx%3D%2210.8%22%20ry%3D%224%22%20transform%3D%22rotate%28157.5%29%22/%3E%3Ccircle%20r%3D%223%22%20fill%3D%22%23b9a779%22%20stroke%3D%22none%22/%3E%3C/svg%3E") center/contain no-repeat;z-index:1}
 #conv .bn .eng i:nth-child(1){left:-3px;top:-3px}#conv .bn .eng i:nth-child(2){right:-3px;top:-3px}#conv .bn .eng i:nth-child(3){left:-3px;bottom:-3px}#conv .bn .eng i:nth-child(4){right:-3px;bottom:-3px}
+
+/* 26 Dec: first screen actions on one row */
+.hero .hact{display:flex;align-items:center;gap:8px;margin-top:18px}
+.hero .hact .share{margin:0!important;gap:8px!important;flex-wrap:nowrap!important;flex:none}
+.hero .hact .tgc{margin:0!important;min-height:44px;white-space:nowrap;flex:none}
+.hero .hact .inst2[hidden]{display:none!important}
+.hero .hact .tgt{font-style:normal}
+@media(max-width:699px){
+.hero .hact{gap:6px;justify-content:space-between}
+.hero .hact .share{gap:6px!important}
+.hero .hact .shb,.hero .hact .inst2{padding:0 12px!important;font-size:14px!important;min-height:44px!important;gap:6px!important;white-space:nowrap}
+.hero .hact .tgc{padding:0 10px 0 7px;gap:6px;font-size:13px}
+.hero .hact .tgt{display:none}
+}
+.hero .hact{flex-wrap:wrap}
+/* long English labels and narrow phones: Telegram shrinks to its round icon */
+@media(max-width:699px){html[lang=en] .hero .hact .tgc{width:44px;padding:0;justify-content:center}html[lang=en] .hero .hact .tgc>span:last-child{display:none}}
+@media(max-width:379px){.hero .hact .shb,.hero .hact .inst2{padding:0 9px!important;font-size:13px!important}.hero .hact .tgc{width:44px;padding:0!important;justify-content:center}.hero .hact .tgc>span:last-child{display:none}}
+
+/* 26 Dec: one card shape on the home page */
+#conv.conv,#cards .c2,.hm2 #fxsec .scroll,.hm2 details.rdet,.hm2 .shops .shc,.hm2 .story .sc,.hm2 .gcal{border-radius:22px!important}
+#cards .c2,.hm2 #fxsec .scroll,.hm2 details.rdet,.hm2 .shops .shc,.hm2 .story .sc{border-color:transparent!important;box-shadow:0 0 0 1px rgba(185,167,121,.45),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.07)),0 14px 28px -18px rgba(0,38,35,.45)!important}
+
+/* 26 Dec: lighter headings, one thin gold line instead of the small word and the ornament */
+.hm2 .kk{display:none!important}
+.hm2 .bk .kk,.hm2 .gauge .kk{display:block!important}
+.hm2 section>.w>h2::after,.hm2 .oldc h2::after{width:44px!important;height:2px!important;border-radius:2px!important;background:linear-gradient(90deg,#d6c89c,#b9a779)!important}
+
+/* 26 Dec: bottom bar gets out of the way */
+.bnav{transition:transform .28s ease}
+.bnav.away{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)))}
+@media(prefers-reduced-motion:reduce){.bnav{transition:none}}

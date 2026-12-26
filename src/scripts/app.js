@@ -770,6 +770,13 @@ window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LF
  const upd=()=>{rq=0;if(Date.now()<lock)return;const y=innerWidth>=1000?120:innerHeight*.35;let k=0,bt=-1e9;tg.forEach((s,i)=>{const t=s?s.getBoundingClientRect().top:1e9;if(t<=y&&t>bt){bt=t;k=i}});const end=k?tg[k].getBoundingClientRect().bottom:0;if(k===1&&end<=y)k=0;else if(k>1&&end<=(innerWidth>=1000?y:innerHeight*.5))k=-1;set(k)};
  addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
  bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(i===0)scrollTo({top:0,behavior:"smooth"});else if(s)s.scrollIntoView({behavior:"smooth",block:"start"});set(i);lock=Date.now()+900;setTimeout(upd,950)}));requestAnimationFrame(upd)})();
+/* the bottom bar slides away while you scroll down and comes back as soon as you scroll up */
+(function(){const bn=document.querySelector(".bnav");if(!bn)return;let last=scrollY,acc=0,rq=0,hold=0;const show=v=>bn.classList.toggle("away",!v);
+ const upd=()=>{rq=0;const y=Math.max(0,scrollY),d=y-last;last=y;if(Date.now()<hold||y<300||y+innerHeight>=document.documentElement.scrollHeight-80){acc=0;show(1);return}
+  acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)show(0);else if(acc<-12)show(1)};
+ addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
+ addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[href^='#'],.bnav")){hold=Date.now()+1200;show(1)}},true);
+ bn.addEventListener("focusin",()=>show(1))})();
 /* ٣ كبسولة منزلقة بالشريط السفلي */
 (function(){const bn=document.querySelector(".bnav");if(!bn)return;const p=document.createElement("span");p.className="bpill";p.setAttribute("aria-hidden","true");bn.prepend(p);bn.classList.add("hasp");
  const mv=()=>{const a=bn.querySelector("a.on");if(!a){p.style.opacity=0;return}const br=bn.getBoundingClientRect(),r=a.getBoundingClientRect();p.style.opacity=1;p.style.width=r.width+"px";p.style.height=r.height+"px";p.style.transform=`translate(${r.left-br.left-bn.clientLeft}px,${r.top-br.top-bn.clientTop}px)`};
