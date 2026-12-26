@@ -69,7 +69,7 @@ a.mo:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px
   <PageHead slot="head" lang={lang} title={title} description={description} path={path} hasAlt={hasAlt} jsonld={jsonld} ogImage={ogImage} />
   <SiteNav lang={lang} path={path} hasAlt={hasAlt} />
   <slot />
-  <SiteFooter lang={lang} />
+  <SiteFooter lang={lang} path={path} hasAlt={hasAlt} />
   <SiteBottomNav lang={lang} active={active} />
   <script is:inline>
 (()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://www.w3.org/2000/svg";

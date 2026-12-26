@@ -1891,3 +1891,13 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 /* the market pill lines up with the pills above and below it when it wraps */
 .hero .upd .mht{margin-inline-start:0!important}
 @media(max-width:339px){html[lang=en] .hero .hact .shb,html[lang=en] .hero .hact .inst2{padding:0 6px!important;font-size:12px!important;gap:4px!important}}
+
+/* 26 Dec: inner pages follow the home page: soft card edge, thin gold line under card headings */
+.sp-card{border:1px solid rgba(168,143,88,.28)!important;border-radius:22px!important}
+.sp-card h2:not(.flex)::after{content:"";display:block;width:44px;height:2px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,#d6c89c,#b9a779)}
+/* week page: low and high in two boxes (the single line wrapped on phones) */
+.wkhl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wkhl>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 6px;border-radius:14px;border:1px solid rgba(168,143,88,.28);background:rgba(185,167,121,.08);font-size:14px}
+.wkhl b{font-size:20px}
+/* narrow phones: long footer labels wrap inside their pill instead of spilling out */
+@media(max-width:360px){footer .fgr:first-child>div>*{white-space:normal!important;line-height:1.3}}

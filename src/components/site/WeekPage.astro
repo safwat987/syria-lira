@@ -45,9 +45,12 @@ const sum = lang === "ar"
     </div>
     <div class="flex flex-wrap items-end justify-between gap-2 mt-2"><div class="sp-num text-[40px] leading-tight">{fmt(s!.last.v, dp(c))}</div>{c === "USD" && <span class="sp-badge">{lang === "ar" ? "أرخص يوم" : "Cheapest"}: {dayName(s!.lo.d, lang)}</span>}</div>
     <LineChart points={pts} rtl={lang === "ar"} dp={dp(c)} label={CUR[lang][c].name} id={"lw" + c} height={170} />
-    <div class="[display:grid] grid-cols-2 gap-3 mt-3 text-[14px]">
-      <div><span style="color:var(--mut)">{p.low}</span> <b class="sp-num dn">{fmt(s!.lo.v, dp(c))}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(s!.lo.d, lang)}</span></div>
-      <div><span style="color:var(--mut)">{p.high}</span> <b class="sp-num up">{fmt(s!.hi.v, dp(c))}</b> <span class="text-[12px]" style="color:var(--mut)">{dayName(s!.hi.d, lang)}</span></div>
+    <div class="wkhl">
+      {[[p.low, s!.lo, "dn"], [p.high, s!.hi, "up"]].map(([k, x, tone]: any) => <div>
+        <span style="color:var(--mut)">{k}</span>
+        <b class={"sp-num " + tone}>{fmt(x.v, dp(c))}</b>
+        <span class="text-[12px]" style="color:var(--mut)">{dayName(x.d, lang)}</span>
+      </div>)}
     </div>
     <p class="note"><a href={root + CUR[lang][c].slug + "/"} style="color:var(--g3)">{lang === "ar" ? `صفحة ${CUR[lang][c].name} ←` : `${CUR[lang][c].name} page →`}</a></p>
   </div>)}
