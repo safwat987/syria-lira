@@ -82,3 +82,6 @@
 /* readability of small and faint text */
 .kick{opacity:1}
 .nx .k{color:#dccb96}
+
+/* 26 Dec: same soft card edge as the rest of the site */
+.rc2{border:1px solid rgba(168,143,88,.28)!important;border-radius:22px!important}

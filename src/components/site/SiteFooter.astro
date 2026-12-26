@@ -1,22 +1,19 @@
 ---
-import { BASE, type Lang } from "../../i18n/ui";
-import { CUR, P } from "../../i18n/pages";
-import type { Code } from "../../lib/data";
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const root = BASE + (lang === "en" ? "en/" : "");
-const p = P[lang];
-const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
+/** Footer of the secondary pages: same grouped links as the home page. */
+import { BASE, useUI, type Lang } from "../../i18n/ui";
+interface Props { lang: Lang; path: string; hasAlt?: boolean }
+const { lang, path, hasAlt = true } = Astro.props;
+const t = useUI(lang);
+const ar = lang === "ar";
+const root = BASE + (ar ? "" : "en/");
+const alt = BASE + (ar ? "en/" : "") + (hasAlt ? path : "");
 ---
 <footer><div class="w ft"><div class="fb"><svg class="egm" viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg><span class="fwm2" dir="ltr"><em class="lp">Lira</em><b>963</b></span><svg class="flag" aria-hidden="true"><use href="#fl"/></svg></div><div>
-  <p style="margin:0">{lang === "ar" ? "الأسعار تقريبية للاطّلاع بس. من وين بتجي وكيف منحسبها: " : "Rates are indicative only. Where they come from and how we compute them: "}<a href={root + "sources/"}>{lang === "ar" ? "مصادر الأسعار" : "Rate sources"}</a>.</p>
-  <p class="fl2">
-    <a href={root}>{p.home}</a>
-    {codes.map((c) => <a href={root + CUR[lang][c].slug + "/"}>{CUR[lang][c].name}</a>)}
-    <a href={root + "week/"}>{p.week}</a>
-    <a href={root + "archive/"}>{p.archive}</a>
-    <a href={root + "roznama/"}>{lang === "ar" ? "الروزنامة" : "Calendar"}</a>
-    <a href={root + "embed/"}>{lang === "ar" ? "ضيف السعر لموقعك" : "Rate widget"}</a>
-  </p>
+  <p style="margin:0">{ar ? "الأسعار تقريبية للاطّلاع بس. من وين بتجي وكيف منحسبها: " : "Rates are indicative only. Where they come from and how we compute them: "}<a href={root + "sources/"}>{ar ? "مصادر الأسعار" : "Rate sources"}</a>.</p>
+  <div class="fl2" style="margin-top:16px">
+    <div class="fgr"><b>{t.fg_prices}</b><div><a href={root + "usd/"}>{t.nav_usd}</a><a href={root + "eur/"}>{t.nav_eur}</a><a href={root + "try/"}>{t.nav_try}</a><a href={root + "gold/"}>{t.nav_gold}</a><a href={root + "week/"}>{t.nav_week}</a><a href={root + "archive/"}>{t.nav_archive}</a></div></div>
+    <div class="fgr"><b>{t.fg_tools}</b><div><a href={root}>{ar ? "الرئيسية" : "Home"}</a><a href={root + "roznama/"}>{ar ? "الروزنامة" : "Calendar"}</a><a href={root + "embed/"}>{t.nav_embed}</a></div></div>
+    <div class="fgr"><b>{t.fg_follow}</b><div><a href="https://t.me/lira963_sy" target="_blank" rel="noopener" dir="ltr">Telegram</a><a href={alt} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><a href="#top">{t.back_to_top}</a></div></div>
+  </div>
   <p class="by"><bdi dir="ltr">© 2026 Lira963</bdi></p>
 </div></div></footer>
