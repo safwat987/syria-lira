@@ -6,6 +6,10 @@ const { t } = Astro.props;
 <footer><div class="w ft"><div class="fb"><svg class="egm" viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg><span class="fwm2" dir="ltr"><em class="lp">Lira</em><b>963</b></span><svg class="flag" aria-hidden="true"><use href="#fl"/></svg></div><div>
   <p style="margin:0 0 6px">{t.k1_new_pound_100}</p>
   <p style="margin:0">{t.indicative_see}<a href="sources/">{t.rate_source}</a>.</p>
-  <p class="fl2"><a href={t.href} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><button type="button" data-go="pst">{t.shop_poster}</button><button type="button" data-go="inst">{t.install_the_app}</button><a href="usd/">{t.nav_usd}</a><a href="eur/">{t.nav_eur}</a><a href="try/">{t.nav_try}</a><a href="gold/">{t.nav_gold}</a><a href="week/">{t.nav_week}</a><a href="archive/">{t.nav_archive}</a><a href="embed/">{t.nav_embed}</a><a href="https://t.me/lira963_sy" target="_blank" rel="noopener" dir="ltr">Telegram</a><a href="#top">{t.back_to_top}</a></p>
+  <div class="fl2">
+    <div class="fgr"><b>{t.fg_prices}</b><div><a href="usd/">{t.nav_usd}</a><a href="eur/">{t.nav_eur}</a><a href="try/">{t.nav_try}</a><a href="gold/">{t.nav_gold}</a><a href="week/">{t.nav_week}</a><a href="archive/">{t.nav_archive}</a></div></div>
+    <div class="fgr"><b>{t.fg_tools}</b><div><button type="button" data-go="pst">{t.shop_poster}</button><button type="button" data-go="inst">{t.install_the_app}</button><a href="embed/">{t.nav_embed}</a></div></div>
+    <div class="fgr"><b>{t.fg_follow}</b><div><a href="https://t.me/lira963_sy" target="_blank" rel="noopener" dir="ltr">Telegram</a><a href={t.href} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><a href="#top">{t.back_to_top}</a></div></div>
+  </div>
   <p class="by"><bdi dir="ltr">© 2026 Lira963</bdi></p>
 </div></div></footer>
