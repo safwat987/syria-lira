@@ -1876,3 +1876,18 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/
 .bnav{transition:transform .28s ease}
 .bnav.away{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)))}
 @media(prefers-reduced-motion:reduce){.bnav{transition:none}}
+
+/* phones: the action buttons share the row evenly, with two buttons (installed app) or three */
+@media(max-width:699px){
+.hero .hact{gap:8px;align-items:stretch}
+.hero .hact .share{display:contents!important}
+.hero .hact .shb,.hero .hact .inst2,.hero .hact .tgc{flex:1 1 auto;justify-content:center!important;box-sizing:border-box;height:46px;min-height:46px!important}
+}
+@media(max-width:379px){.hero .hact{gap:6px}.hero .hact .tgc{flex:none;width:46px}}
+@media(max-width:699px){html[lang=en] .hero .hact .tgc{flex:none;width:46px}
+/* only two buttons: equal halves, and Telegram keeps its name */
+.hero .hact:has(.inst2[hidden]) .shb,html .hero .hact:has(.inst2[hidden]) .tgc{flex:1 1 0;width:auto!important;padding:0 12px!important;gap:8px;font-size:14px!important}
+html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!important}}
+/* the market pill lines up with the pills above and below it when it wraps */
+.hero .upd .mht{margin-inline-start:0!important}
+@media(max-width:339px){html[lang=en] .hero .hact .shb,html[lang=en] .hero .hact .inst2{padding:0 6px!important;font-size:12px!important;gap:4px!important}}
