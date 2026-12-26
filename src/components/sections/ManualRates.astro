@@ -5,7 +5,7 @@ const { t } = Astro.props;
 ---
 <section style="padding-top:0"><div class="w">
   <details class="rdet">
-    <summary class="fs"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><span class="sx"><b>{t.update_rates_yourself}</b><small>{t.if_live_rates_don}</small></span></summary>
+    <summary class="fs"><span class="si drawn"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ti-pen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5cd"/><stop offset=".5" stop-color="#e2c171"/><stop offset="1" stop-color="#9c752d"/></linearGradient></defs><path d="M8 40l3-11 22-22 8 8-22 22z" fill="url(#ti-pen)"/><path d="M29 11l8 8" stroke="#7a581d" stroke-width="2.4"/><path d="M8 40l3-11 8 8z" fill="#f7ead0"/><path d="M8 40l1.4-5 3.600 3.600z" fill="#3a2a08"/><path d="M22 41h19" stroke="#e2c171" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="sx"><b>{t.update_rates_yourself}</b><small>{t.if_live_rates_don}</small></span></summary>
     <p class="note">{t.if_the_page_can}</p>
     <div class="ed" id="ed"></div>
     <button class="btn" id="save">{t.save}</button><button class="btn s" id="reset">{t.restore_original_rates}</button>

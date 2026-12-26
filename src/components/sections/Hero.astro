@@ -2,6 +2,10 @@
 import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
+/* guilloche of the banknote-style result box */
+const gx = [20, 280];
+const rose = gx.map((cx) => Array.from({ length: 12 }, (_, i) => `<ellipse cx="${cx}" cy="50" rx="46" ry="19" transform="rotate(${i * 15} ${cx} 50)"/>`).join("")).join("");
+const waves = [14, 86].map((y) => Array.from({ length: 5 }, (_, j) => `<path d="M0 ${y}` + Array.from({ length: 21 }, (_, n) => ` Q${n * 15 + 7.5} ${y + ((n + j) % 2 ? -7 : 7)} ${n * 15 + 15} ${y}`).join("") + `"/>`).join("")).join("");
 import { series } from "../../lib/data";
 const u = series("USD").at(-1)?.v;
 /* Last archived USD sell price, so the static HTML (what Google first sees) is close to live. */
@@ -35,7 +39,7 @@ const usd0 = u ? u.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "";
     <div class="row" style="grid-template-columns:minmax(0,1fr)">
       <div><label for="to">{t.to}</label><select id="to"></select></div>
     </div>
-    <div class="out"><b id="res">—</b><span id="resNote"></span></div>
+    <div class="out bn"><svg class="gu" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#d9bd78" stroke-width=".5" opacity=".28" set:html={rose + waves}></g><rect x="5" y="5" width="290" height="90" rx="9" fill="none" stroke="#d9bd78" stroke-width="1.4" opacity=".8" vector-effect="non-scaling-stroke"/><rect x="9" y="9" width="282" height="82" rx="6" fill="none" stroke="#d9bd78" stroke-width=".6" opacity=".6" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/></svg><b id="res">—</b><span id="resNote"></span></div>
   </div>
 </div><svg class="sky" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M0 118 C90 108 170 92 260 84 C360 75 420 58 520 52 C600 47 650 36 740 30 C830 24 900 34 980 46 C1060 58 1130 74 1200 82"/>
