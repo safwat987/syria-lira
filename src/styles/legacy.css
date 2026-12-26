@@ -1776,3 +1776,11 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 @container (max-width:130px){.cpk{gap:6px;padding-inline:8px}}
 /* the top ticker starts from the prices built into the script: keep its numbers hidden until live ones arrive */
 .ld .tkr-r :is(.tv,.tc){visibility:hidden}
+
+/* one meaning per colour: the 7-day line in the currency table is neutral, red/green there is only today's change badge */
+.ct .fx7 polyline{stroke:#988561!important}
+.ct .fx7 circle{fill:#988561!important}
+/* tool cards sit at one even gap */
+#zakat,#zakat+#notesec+section{padding-bottom:0}
+/* shorter phone page: less air between sections */
+@media(max-width:700px){section{padding-block:30px}}
