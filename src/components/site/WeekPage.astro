@@ -1,12 +1,13 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
-import LineChart from "./LineChart.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { CUR, P, dayName } from "../../i18n/pages";
 import { rows, series, stats, fmt, dp, moved, type Code } from "../../lib/data";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
+/* one bar per saved day: the lowest day stands 30px high, the highest 120px */
+const barH = (v: number, lo: number, hi: number) => Math.round(30 + 90 * (hi > lo ? (v - lo) / (hi - lo) : 0.5));
 const span = rows.slice(-7).map((r) => r.date);
 const from = span[0], to = span[span.length - 1];
 const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
@@ -44,7 +45,9 @@ const sum = lang === "ar"
       <span class={"pl inline-flex items-center " + cls(s!.pct)}><i class={"sp-arw not-italic " + (cls(s!.pct) || "fl")} aria-hidden="true">{s!.pct > 0 ? "▲" : s!.pct < 0 ? "▼" : "•"}</i>{fmt(Math.abs(s!.pct), 2)}%</span>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-2 mt-2"><div class="sp-num text-[40px] leading-tight">{fmt(s!.last.v, dp(c))}</div>{c === "USD" && <span class="sp-badge">{lang === "ar" ? "أرخص يوم" : "Cheapest"}: {dayName(s!.lo.d, lang)}</span>}</div>
-    <LineChart points={pts} rtl={lang === "ar"} dp={dp(c)} label={CUR[lang][c].name} id={"lw" + c} height={170} />
+    <div class={"wkb" + (c === "G21" ? " wkbg" : "")} role="list" aria-label={CUR[lang][c].name}>
+      {pts.map((x) => <div role="listitem" aria-label={`${dayName(x.d, lang)}: ${fmt(x.v, dp(c))}`}><span class="sp-num">{fmt(x.v, dp(c))}</span><i style={`height:${barH(x.v, s!.lo.v, s!.hi.v)}px`}></i><em>{+x.d.slice(8)}</em></div>)}
+    </div>
     <div class="wkhl">
       {[[p.low, s!.lo, "dn"], [p.high, s!.hi, "up"]].map(([k, x, tone]: any) => <div>
         <span style="color:var(--mut)">{k}</span>
@@ -64,4 +67,10 @@ const sum = lang === "ar"
   <p class="note m-0! text-center">{lang === "ar" ? "الملخص بيتحدّث كل يوم بآخر 7 أيام، وكل جمعة بينزل عالقناة بالتيليغرام." : "This summary updates daily with the last 7 days, and is posted to the Telegram channel every Friday."}</p>
 </div></section>
 </main>
+<style is:global>
+.wkb{direction:ltr;display:flex;gap:6px;align-items:flex-end;margin:16px 0 4px}.wkb>div{flex:1;min-width:0;text-align:center}
+.wkb span{display:block;font-size:11px;font-weight:700;margin-bottom:5px}.wkb em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:5px}
+.wkb i{display:block;border-radius:9px;background:linear-gradient(#2f8d7a,#135246)}.wkb>div:last-child i{background:linear-gradient(#fdf1c4,#c4a35c)}
+@media(max-width:379px){.wkb{gap:4px}.wkb span{font-size:9.5px}.wkbg span{font-size:8.5px}}
+</style>
 </SubPage>
