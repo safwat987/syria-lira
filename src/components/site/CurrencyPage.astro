@@ -23,6 +23,15 @@ const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
 const wk = all.slice(-8);
 const wkPct = wk.length > 1 ? ((wk[wk.length - 1].v - wk[0].v) / wk[0].v) * 100 : 0;
 const nm = (v: number) => fmt(v, d);
+const gold = code === "G21";
+/* other karats and pieces: build-time estimate from 21K, replaced by the live file (the ounce has no estimate) */
+const karats = [
+  { k: "G24", t: lang === "ar" ? "غرام عيار 24" : "24K gram", v: (last.v * 24) / 21 },
+  { k: "G18", t: lang === "ar" ? "غرام عيار 18" : "18K gram", v: (last.v * 18) / 21 },
+  { k: "GLR", t: lang === "ar" ? "الليرة الدهب" : "Gold lira", v: last.v * 8, x: lang === "ar" ? "8 غ" : "8 g" },
+  { k: "GOZ", t: lang === "ar" ? "الأونصة" : "Ounce", v: 0 },
+];
+const toName = lang === "ar" ? (code === "TRY" ? "التركي" : c.name) : c.short;
 const mv = (x: number) => (Math.abs(x) < 0.05 ? (lang === "ar" ? "ما تغيّر تقريباً" : "was flat") : (x > 0 ? (lang === "ar" ? "ارتفع " : "rose ") : (lang === "ar" ? "نزل " : "fell ")) + fmt(Math.abs(x), 2) + "%");
 const same = fmt(Math.abs(wkPct), 2) === fmt(Math.abs(st.pct), 2);
 const sum = lang === "ar"
@@ -55,12 +64,21 @@ const jsonld = {
   </div>
 </div></header>
 <main>
+{gold && <section style="padding-bottom:0"><div class="w"><div class="sp-card">
+  <span class="kk">{lang === "ar" ? "كل العيارات" : "All karats"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "سعر الدهب اليوم" : "Gold prices today"}</h2>
+  <div class="ktg">{karats.map((g) => <div data-g={g.k}><small>{g.t}</small><b class="sp-num">{g.v ? fmt(g.v, 0) : "—"}</b><span>{p.buy} <bdi data-gb>—</bdi>{g.x ? " · " + g.x : ""}</span></div>)}</div>
+  <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق. عيار 21 فوق." : "Sell prices in new SYP, Damascus market. 21K is shown above."}</p>
+</div></div></section>}
 <section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start">
   <div class="sp-card">
-    <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`}</h2>
-    <label for="cA">{p.amount} ({c.short})</label>
+    <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{gold ? (lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`) : (lang === "ar" ? `حوّل بين ${toName} والليرة` : `${c.short} and SYP`)}</h2>
+    {!gold && <div class="swd" role="group">
+      <button type="button" data-dir="f" aria-pressed="true">{lang === "ar" ? `${c.short} ← ليرة` : `${c.short} → SYP`}</button>
+      <button type="button" data-dir="r" aria-pressed="false">{lang === "ar" ? `ليرة ← ${c.short}` : `SYP → ${c.short}`}</button>
+    </div>}
+    <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{p.amount} ({c.short})</label>
     <input id="cA" type="number" inputmode="decimal" value={code === "G21" ? "1" : "100"} min="0">
-    <div class="out mt-3"><span>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * last.v, 0)}</b></div>
+    <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * last.v, 0)}</b></div>
     <p class="note">{lang === "ar" ? "على سعر المبيع. للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "At the sell rate. The home page has the full converter for every currency."}</p>
   </div>
   <div class="sp-card">
@@ -99,9 +117,12 @@ const jsonld = {
 let rate=+q("sell").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
 const A=document.getElementById("cA"),R=document.getElementById("cR");
-const conv=()=>{const a=+A.value||0;R.textContent=fm(a*rate,code==="G21"?0:2)};A.addEventListener("input",conv);
+let rev=false;const conv=()=>{const a=+A.value||0;R.textContent=fm(rev?a/rate:a*rate,code==="G21"?0:2)};A.addEventListener("input",conv);
+const dirs=[...document.querySelectorAll(".swd button")];dirs.forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.dir==="r";if(r===rev)return;rev=r;
+ dirs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));for(const id of["cL","cO"]){const e=document.getElementById(id);e.textContent=e.dataset[rev?"r":"f"]}A.value=rev?"10000":"100";conv()}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
-(code==="G21"?get("gold?city=damascus").then(j=>(j.items||[]).find(i=>i.code==="G21")&&{r:(j.items||[]).find(i=>i.code==="G21"),t:j.updated_at}):get("latest?city=damascus").then(j=>({r:(j.rates||[]).find(x=>x.code===code),t:j.updated_at})))
+const tiles=items=>items.forEach(i=>{const t=document.querySelector(`.ktg [data-g="${i.code}"]`);if(!t||!(+i.sell>0))return;t.querySelector("b").textContent=fm(+i.sell,0);if(+i.buy>0)t.querySelector("[data-gb]").textContent=fm(+i.buy,0)});
+(code==="G21"?get("gold?city=damascus").then(j=>{const items=j.items||[];tiles(items);const r=items.find(i=>i.code==="G21");return r&&{r,t:j.updated_at}}):get("latest?city=damascus").then(j=>({r:(j.rates||[]).find(x=>x.code===code),t:j.updated_at})))
 .then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){q("buy").textContent=fm(+o.r.buy,d);q("buyw").style.visibility=""}
  const ch=+o.r.change_pct||0,c=q("ch");c.className="pl "+(ch>0?"up":ch<0?"dn":"");c.textContent=(ch>0?"▲ ":ch<0?"▼ ":"")+fm(Math.abs(ch),2)+"%";
  if(o.t){const t=new Date(o.t);if(!isNaN(t))q("upd").textContent=t.toLocaleTimeString(lang==="ar"?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})}

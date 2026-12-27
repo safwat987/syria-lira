@@ -61,6 +61,21 @@ a.mo:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px
 .mo .mr b{font-family:"HayyakumAllah",sans-serif}
 .mo svg{width:100%;height:44px;display:block}
 .mo.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ktg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:760px){.ktg{grid-template-columns:repeat(4,1fr)}}
+.ktg>div{border:1.5px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center}
+.ktg small{display:block;color:var(--mut);font-size:13px}.ktg b{display:block;font-size:24px;margin:4px 0}.ktg span{font-size:12px;color:var(--mut)}
+[dir=rtl] .ktg b.sp-num{text-align:center}
+.swd,.cch{display:grid;gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:999px;margin-bottom:12px}
+.swd{grid-template-columns:1fr 1fr}.cch{grid-template-columns:repeat(4,1fr)}
+.swd button,.cch button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 4px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.swd button[aria-pressed=true],.cch button[aria-pressed=true]{background:linear-gradient(180deg,#e9d79c,#c9ae68);color:#10312a}
+.am-m{display:none}
+@media(max-width:639px){.am-d{display:none}.am-m{display:block}.am-m .sp-tbl th,.am-m .sp-tbl td{padding-inline:6px!important;white-space:nowrap}}
+/* phones: months with a single reading sit three to a row */
+@media(max-width:520px){.mo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}a.mo{grid-column:1/-1}
+  div.mo{align-items:center;text-align:center;gap:3px;padding:10px 4px;border-radius:16px}
+  div.mo .mn{font-size:13px;font-weight:400;color:var(--mut);justify-content:center}div.mo .mn>span+span,div.mo .mr,div.mo .yr{display:none}
+  div.mo>.flex{flex-direction:column;align-items:center;gap:2px}div.mo .mv{font-size:20px;text-align:center!important}div.mo>.flex>span{font-size:12px}}
 @media(max-width:700px){footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.lcw.pre .ln{stroke-dasharray:none}.lcw.pre .ar,.lcw.pre .lp{opacity:1}}
 `;
