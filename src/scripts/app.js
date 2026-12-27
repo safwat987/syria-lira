@@ -316,6 +316,14 @@ async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;cons
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 window.CARDX=story=>cardData(hc,story);
+/* معاينة صورة السعر بلوحة المشاركة */
+let pvKey="";
+window.SHPV=async()=>{const img=$("shpvI"),box=$("shpv");if(!img||!box)return;box.classList.toggle("story",imgStory);
+  const key=[hc,imgTheme,imgStory,S.upd,JSON.stringify(S.cur[hc]||S.gold.G21)].join();if(key===pvKey)return;pvKey=key;img.hidden=true;
+  try{const c=document.createElement("canvas");c.width=CARD_W;c.height=cardHeight(imgStory);drawCard(c.getContext("2d"),await cardData(hc,imgStory));
+    const m=document.createElement("canvas");m.width=420;m.height=Math.round(420*c.height/c.width);m.getContext("2d").drawImage(c,0,0,m.width,m.height);
+    if(key===pvKey){img.src=m.toDataURL("image/png");img.hidden=false}}catch(e){pvKey=""}};
+$("shpv").onclick=()=>$("img").click();
 $("img").onclick=makeImg;$("mX").onclick=()=>{$("mod").hidden=true};document.querySelectorAll(".modal .mx").forEach(b=>b.onclick=()=>{b.closest(".modal").hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.hidden=true)});$("mod").onclick=e=>{if(e.target.id==="mod")$("mod").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("mod").hidden=true});
 const FIELDS=[["usdB",TX.dollar_market_buy,()=>S.cur.USD[0]],["usdS",TX.dollar_market_sell,()=>S.cur.USD[1]],["eurB",TX.euro_market_buy,()=>S.cur.EUR[0]],["eurS",TX.euro_market_sell,()=>S.cur.EUR[1]],["offB",TX.dollar_official_buy,()=>S.off.USD[0]],["offS",TX.dollar_official_sell,()=>S.off.USD[1]]];
@@ -785,7 +793,7 @@ const h=document.documentElement;if(h.classList.contains("ld")){new MutationObse
 (function(){const g=id=>document.getElementById(id),shs=g("shs"),shd=g("shd"),btn=g("shb");if(!shs||!btn)return;
 const SL={p:(s,b)=>TX.usd_in_damascus_sell+s+TX.buy_3+b,cp:TX.copy_text,ok:TX.copied,t:TX.syrian_pound_rate_today};
 let last=null;const open=()=>{last=document.activeElement;try{shareLinks()}catch(e){}const S0=window.LS&&LS(),U=S0&&S0.cur&&S0.cur.USD;g("shP").textContent=U?SL.p(LF(U[1]),LF(U[0])):"";
- shd.hidden=false;shs.hidden=false;requestAnimationFrame(()=>{shd.classList.add("on");shs.classList.add("on")});document.documentElement.classList.add("shon");setTimeout(()=>{const a=shs.querySelector("a,button:not([hidden])");a&&a.focus({preventScroll:true})},250)};
+ shd.hidden=false;shs.hidden=false;window.SHPV&&window.SHPV();requestAnimationFrame(()=>{shd.classList.add("on");shs.classList.add("on")});document.documentElement.classList.add("shon");setTimeout(()=>{const a=shs.querySelector("a,button:not([hidden])");a&&a.focus({preventScroll:true})},250)};
 const close=()=>{shd.classList.remove("on");shs.classList.remove("on");shs.style.transform="";document.documentElement.classList.remove("shon");setTimeout(()=>{shd.hidden=true;shs.hidden=true},320);last&&last.focus&&last.focus({preventScroll:true})};
 btn.onclick=open;shd.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape"&&!shs.hidden)close()});
 shs.querySelectorAll("#wa,#tgm").forEach(a=>a.addEventListener("click",()=>setTimeout(close,200)));g("img").addEventListener("click",close);

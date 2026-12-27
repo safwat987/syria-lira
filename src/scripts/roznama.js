@@ -11,6 +11,7 @@ let day="";
 function tick(){const p=tf.format(new Date()).split(":");$("clk").firstChild.nodeValue=p[0]+":"+p[1];$("sec").textContent=":"+p[2];
  const t=R.today();if(t!==day){day=t;daily()}prayers()}
 function daily(){const t=day;$("dt").textContent=R.fmt(t,TX.en);$("hj").textContent=R.fmtH(t,TX.en);
+ {const d=new Date(t+"T12:00:00Z"),ar=TX.en==="ar";$("tlM").textContent=(ar?R.MO_AR:R.MO_EN)[d.getUTCMonth()]+" "+d.getUTCFullYear();$("tlD").textContent=d.getUTCDate();$("tlW").textContent=(ar?R.DAY_AR:R.DAY_EN)[d.getUTCDay()]}
  const u=R.upcoming(t);let h="";
  if(u.cur)h=`${TX.span_class_today_public}${u.cur[TX.L]}</h2><p>${u.cur["note_"+TX.L]||""}${TX.exchange_offices_and_banks}`;
  if(u.next)h+=`${u.cur?'<hr style="border:0;border-top:1px solid rgba(185,167,121,.3);width:100%;margin:8px 0">':""}${TX.span_class_k_next}${u.next[TX.L]}</h2><p>${R.fmt(u.next.d,TX.en)}${u.next.est?TX.span_class_est_expected:""}</p><div class="cd"><b>${u.inDays}</b><span>${u.inDays===1?TX.day_that_s_tomorrow:TX.days_to_go}</span></div>`;
@@ -33,7 +34,17 @@ function prayers(){if(!window.adhan)return;const t=day;if(ptDay!==t){ptDay=t;con
   const tm=new a.PrayerTimes(c,new Date(Y,M-1,D+1,12),p);PT._nextFajr=tm.fajr;$("pS").textContent=R.fmtH(t,TX.en)}
  const now=new Date();let nx=null;for(const k of Object.keys(NM))if(PT[k]>now){nx=k;break}
  const nt=nx?PT[nx]:PT._nextFajr,left=Math.max(0,nt-now),hh=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4);
- $("pt").innerHTML=Object.keys(NM).map(k=>`<li class="${k===(nx||"fajr")?"nxt":""}"><span data-left="${k===(nx||"fajr")?TX.in+(hh?hh+TX.h:"")+mm+TX.m:""}">${NM[k]}</span><b>${hm.format(PT[k])}</b></li>`).join("")}
+ $("pt").innerHTML=Object.keys(NM).map(k=>`<li class="${k===(nx||"fajr")?"nxt":""}"><span data-left="${k===(nx||"fajr")?TX.in+(hh?hh+TX.h:"")+mm+TX.m:""}">${NM[k]}</span><b>${hm.format(PT[k])}</b></li>`).join("")
+ sunArc(nx||"fajr",now,(hh?hh+TX.h:"")+mm+TX.m)}
+/* قوس الشمس: من الشروق للمغرب، والصلاة الجاية بنصه. العربي من اليمين لليسار */
+let arcKey="";
+function sunArc(nx,now,left){const el=$("parc");if(!el)return;const rise=+PT.sunrise,set=+PT.maghrib,rtl=document.documentElement.dir==="rtl";
+ const f=(+now-rise)/(set-rise),day=f>=0&&f<=1,pos=g=>{const a=Math.PI*g,c=130*Math.cos(a);return[(160+(rtl?c:-c)).toFixed(1),(130-100*Math.sin(a)).toFixed(1)]};
+ const sun=pos(Math.min(1,Math.max(0,f))),nt=hm.format(nx==="fajr"&&now>PT.isha?PT._nextFajr:PT[nx]);
+ const key=[nx,nt,left,sun.join(),day].join();if(key===arcKey)return;arcKey=key;
+ const dots=["sunrise","dhuhr","asr","maghrib"].map(k=>{const p=pos((+PT[k]-rise)/(set-rise));return `<circle class="ad" cx="${p[0]}" cy="${p[1]}" r="5"/>`}).join("");
+ const xr=rtl?270:50,xs=rtl?50:270;
+ el.innerHTML=`<svg viewBox="0 0 320 172" aria-hidden="true"><path class="al" d="M30 130 A130 100 0 0 1 290 130"/><line class="ah" x1="8" x2="312" y1="130" y2="130"/>${dots}<g class="su${day?"":" off"}"><circle class="sg" cx="${sun[0]}" cy="${sun[1]}" r="17"/><circle class="sc" cx="${sun[0]}" cy="${sun[1]}" r="9"/></g><text class="an" x="160" y="80">${NM[nx]}</text><text class="at" x="160" y="116">${nt}</text><text class="ae" x="${xr}" y="160">${NM.sunrise}</text><text class="ae" x="${xs}" y="160">${NM.maghrib}</text></svg><p>${TX.in}${left}</p>`}
 const WC={0:TX.clear_sky,1:TX.mostly_clear,2:TX.partly_cloudy,3:TX.overcast,45:TX.fog,48:TX.fog,51:TX.light_drizzle,53:TX.drizzle,55:TX.heavy_drizzle,61:TX.light_rain,63:TX.rain,65:TX.heavy_rain,66:TX.freezing_rain,67:TX.freezing_rain,71:TX.light_snow,73:TX.snow,75:TX.heavy_snow,77:TX.snow,80:TX.rain_showers,81:TX.rain_showers,82:TX.heavy_showers,85:TX.snow_showers,86:TX.snow_showers,95:TX.thunderstorm,96:TX.storm_with_hail,99:TX.storm_with_hail};
 const WI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=67||(c>=80&&c<=82)?"🌧️":c<=86?"🌨️":"⛈️";
 async function weather(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);
