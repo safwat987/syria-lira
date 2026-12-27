@@ -405,8 +405,6 @@ footer .ft::before{top:-41px;bottom:auto}
 /* v24 */
 @media(min-width:900px){#fxsec .scroll{max-width:780px}#fxsec .ct th,#fxsec .ct td{padding-inline:12px}}
 .story .kk,.story h2,.story>.w>.sub{text-align:start!important;display:block}
-.cspk{display:block;width:100%;height:40px;margin:10px 0 2px}
-.cspk circle{vector-effect:non-scaling-stroke}
 .story .sc{max-width:none}
 
 nav .flag.lf{width:27px;height:18px;border-radius:2px;margin-inline-start:2px;align-self:center}
@@ -1412,7 +1410,6 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 :root[data-theme=light] .c2 .ofr{background:rgba(185,167,121,.12);border-radius:14px;padding:10px 12px;border-top:0}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .c2{background:linear-gradient(180deg,#fffdf7,#f7f2e3)!important;border-color:transparent!important;border-radius:24px;box-shadow:0 0 0 1px rgba(185,167,121,.4),inset 0 1px 0 #fff,0 22px 44px -22px rgba(0,38,35,.45),0 4px 10px rgba(0,38,35,.08)}
 :root:not([data-theme=dark]) .c2 .ofr{background:rgba(185,167,121,.12);border-radius:14px;padding:10px 12px;border-top:0}}
-.c2 .cspk{height:64px;overflow:visible}
 #ch .cln{stroke-width:3;filter:drop-shadow(0 3px 5px rgba(66,129,119,.4))}
 #ch .cud{opacity:.38}
 #ch .spb2{opacity:.4}
@@ -1901,3 +1898,26 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 .wkhl b{font-size:20px}
 /* narrow phones: long footer labels wrap inside their pill instead of spilling out */
 @media(max-width:360px){footer .fgr:first-child>div>*{white-space:normal!important;line-height:1.3}}
+
+/* 27 Dec: market vs central bank inside the USD/EUR cards */
+.c2 .ofr.gp{display:block}
+.gp .gr{display:grid;grid-template-columns:76px 1fr 64px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.gp .gr i{display:block;height:9px;border-radius:9px;background:rgba(185,167,121,.18);overflow:hidden}
+.gp .gr u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b9a267,#e3d19c)}
+.gp .gr.of u{background:linear-gradient(90deg,#1f7a60,#3f9c80)}
+.c2 .ofr.gp .gr b{font-size:17px;color:var(--ink);text-align:end}
+.gp p{margin:9px 0 0;text-align:center;font-size:13.5px}
+.gp p em{font-style:normal;font-weight:700;font-size:16px;color:var(--ink)}
+.c2 .ofr.gp small{display:block;text-align:center;font-size:12.5px;margin-top:3px}
+.c2 .ofr.gp small b{font-size:13.5px}
+/* 27 Dec: the lira story as swipeable cards below the desktop layout */
+.sdots{display:none}
+@media(max-width:999px){
+ section ol.sl#tlist{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 2px 10px;box-shadow:none!important}
+ section ol.sl#tlist::-webkit-scrollbar{display:none}
+ section ol.sl#tlist::before{display:none}
+ section ol.sl#tlist li{flex:0 0 min(80%,320px);scroll-snap-align:start;padding:14px 12px;border-radius:18px;border:1px solid rgba(168,143,88,.32);background:rgba(185,167,121,.09)}
+ .sdots{display:flex;justify-content:center;gap:2px;margin-top:2px}
+ .sdots i{width:7px;height:7px;box-sizing:content-box;padding:6px 3px;background:rgba(185,167,121,.4);background-clip:content-box;border-radius:12px;cursor:pointer;transition:width .2s}
+ .sdots i.on{width:22px;background-color:#b9a267}
+}

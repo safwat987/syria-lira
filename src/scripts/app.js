@@ -177,7 +177,11 @@ function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.U
  ev.forEach((e,n)=>{const x=X(e[0]),y=Y(e[4]??yAt(e[0]));const cy=e[3]==="up"?y-20:e[3]==="dn"?y+20:y;g+=`<g class="mk ${e[3]||""}"><line x1="${x}" x2="${x}" y1="${Math.min(y,cy)}" y2="${H-pb}"/><circle class="dt" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${cy}" r="12"/><text x="${x}" y="${cy+5}" text-anchor="middle">${n+1}</text></g>`});
  [0,3,6,9].forEach(m=>{const d="2026-"+String(m+1).padStart(2,"0")+"-01";if(fr(d)<.97)g+=`<text x="${X(d)}" y="${H-8}" text-anchor="middle">${MO[m]}</text>`});
  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g;
- $("tlist").innerHTML=ev.map((e,n)=>`<li class="${e[3]||""}"><i>${n+1}</i><div><time>${e[3]==="now"?TX.now:dd(e[0])}</time><b>${e[1]}</b>${e[4]!=null?`<span class="big">${fk(e[4])}</span><small>${unit()}${TX.per_dollar_market_small}`:`<span>${e[2]}</span>`}</div></li>`).join("")}
+ $("tlist").innerHTML=ev.map((e,n)=>`<li class="${e[3]||""}"><i>${n+1}</i><div><time>${e[3]==="now"?TX.now:dd(e[0])}</time><b>${e[1]}</b>${e[4]!=null?`<span class="big">${fk(e[4])}</span><small>${unit()}${TX.per_dollar_market_small}`:`<span>${e[2]}</span>`}</div></li>`).join("");
+ $("tdots").innerHTML="<i></i>".repeat(ev.length);tdot()}
+/* Phones: the story is a sideways strip of cards, the dots follow the one in view. */
+function tdot(){const l=$("tlist"),li=l.children;if(li.length<2)return;const step=Math.abs(li[1].offsetLeft-li[0].offsetLeft),n=step?Math.min(li.length-1,Math.round(Math.abs(l.scrollLeft)/step)):0;[...$("tdots").children].forEach((d,i)=>d.classList.toggle("on",i===n))}
+$("tlist").addEventListener("scroll",tdot,{passive:true});$("tdots").addEventListener("click",e=>{const i=[...$("tdots").children].indexOf(e.target),li=$("tlist").children[i];if(li)li.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})});
 const pfl=c=>c==="G21"?'<i class="fg ing pfg" aria-hidden="true">21</i>':`<i class="fg pfg fg-${c}" aria-hidden="true"></i>`;
 function posterR(){const v=(c,n)=>f(+n,c==="G21"?0:dg(+n));
  const pair=(c,r)=>`<div class="pq"><span>${TX.poster_sell}</span><b>${v(c,r[1])}</b></div><div class="pq"><span>${TX.poster_buy}</span><b>${v(c,r[0])}</b></div>`;
@@ -213,14 +217,17 @@ function render(){
    $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc(i>0?L.slice(0,i):L)}${RTL?" · بتوقيت دمشق":" · Damascus time"}</small>`}}$("live").hidden=!live;
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
-  $("cards").innerHTML=cards.map(c=>`<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(c[2][1])}${TX.b_div_div_p}${fk(c[3][0])}${TX.b_span_span_sell}${fk(c[3][1])}</b></span>${offWk()}</p></div>`).join("");
+  /* Market vs central bank: two bars on one scale plus the gap between the two sell prices. */
+  $("cards").innerHTML=cards.map(c=>{const m=c[2][1],o=c[3][1],top=Math.max(m,o),bar=v=>`<i aria-hidden="true"><u style="width:${(v/top*100).toFixed(1)}%"></u></i>`,pc=((m/o-1)*100).toFixed(1),diff=fk(Math.round(Math.abs(m-o)*100)/100),more=+pc>0;
+   const gap=!+pc?(RTL?"السوق متل المركزي":"Market matches the central bank"):RTL?`السوق ${more?"أعلى":"أقل"} من المركزي بـ <em><bdi>${Math.abs(pc)}%</bdi></em> (<bdi>${diff}</bdi> ليرة)`:`Market is <em>${Math.abs(pc)}%</em> ${more?"above":"below"} the central bank (${diff})`;
+   return `<div class="c c2"><h3><span><i class="fg fg-${c[1]}"></i>${c[0]}${TX.span_span_class_tag}${fk(c[2][0])}${TX.b_div_div_sell}${fk(m)}</b></div></div><div class="ofr gp"><div class="gr"><span>${RTL?"السوق":"Market"}</span>${bar(m)}<b>${fk(m)}</b></div><div class="gr of"><span>${RTL?"المركزي":"Central bank"}</span>${bar(o)}<b>${fk(o)}</b></div><p>${gap}</p><small>${RTL?"أسعار المبيع · المركزي بيشتري بـ":"Sell prices · central bank buys at"} <b>${fk(c[3][0])}</b></small>${offWk()}</div></div>`}).join("");
   {const r=utR(),U=S.cur.USD,tu=$("otherU");if(tu&&U){const ch=+U[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";tu.innerHTML=`<tr><td><div class="cn"><i class="fg fg-USDT" aria-hidden="true"></i>${RTL?"تيثر":"Tether"} <span class="cd">USDT</span><span class="tag ut-t">${RTL?"رقمي":"Digital"}</span></div></td><td><b>${fk(U[0]*r)}</b></td><td><b>${fk(U[1]*r)}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td><button class="shr" data-c="USDT" hidden tabindex="-1" aria-hidden="true"></button></td></tr>`}}
   $("other").innerHTML=ORDER.filter(c=>S.cur[c]).map((c,ix)=>{const r=S.cur[c],ch=+r[2]||0,cl=ch>0?"up":ch<0?"dn":"eq";return `<tr${ix>5?' class="more"':''}><td><div class="cn"><i class="fg fg-${c}"></i>${NAMES[c][0]} <span class="cd">${c}</span></div></td><td><b>${fk(+r[0])}</b></td><td><b>${fk(+r[1])}</b></td><td dir="ltr"><span class="pl ${cl}">${ch>0?"▲ ":ch<0?"▼ ":""}${f(Math.abs(ch),2)}%</span></td><td><button class="shr" data-c="${c}${TX.aria_label_share}${NAMES[c][0]}${TX.rate_button_td_tr}`}).join("");
   $("gSub").textContent=TX.damascus_in+unit()+TX.world_ounce_price+f(S.oz,0)+".";
   $("gold").innerHTML=["G21","G18","G24","GLR"].filter(c=>S.gold[c]).map(c=>{const g=S.gold[c];return `<div class="c"><h3>${GN[c].replace(" (","<small>").replace(")","</small>")}${TX.h3_div_class_bs}${f(k(+g[0]),0)}${TX.b_div_div_sell}${f(k(+g[1]),0)}</b></div></div></div>`}).join("");
   {const ps=S.cities.map(c=>+c[2]).filter(v=>v>0);if(ps.length>1){const lo=Math.min(...ps),hi=Math.max(...ps),pc=(hi-lo)/lo*100;$("mapS").textContent=pc<1?TX.rates_are_almost_the:TX.gap_between_the_highest+f(pc,1)+"%."}}
   $("cities").innerHTML=S.cities.map(c=>{const nm=CITY[c[0]]||c[0];return `<div class="city"><div><h3>${esc(nm)}${TX.h3_p_buy}${fk(+c[1])}${TX.sell_b}${fk(+c[2])}</b></p></div></div>`}).join("");
-  shareLinks();conv();draw();remit();notesR();payR();goldC();oldC();mapR();tlineR();scrR();cardSpk();if(!$("pmod").hidden)posterR();
+  shareLinks();conv();draw();remit();notesR();payR();goldC();oldC();mapR();tlineR();scrR();if(!$("pmod").hidden)posterR();
 }
 function tspk(c){const D=(window.SPK7&&SPK7[c]||[]).slice();if(D.length<3)return "";const v=val(c);if(v&&+v[1]>0)D[D.length-1]=+v[1];const lo=Math.min(...D),hi=Math.max(...D),rg=(hi-lo)||1,W=100,H=22,n=D.length-1,d=D[n]-D[0],col=d>0?"#ff8a96":d<0?"#6fd3a0":"#d6c89c";
   const pts=D.map((x,i)=>((RTL?W-i*W/n:i*W/n)).toFixed(1)+","+(H-(x-lo)/rg*H).toFixed(1)),gid="tg"+c;
@@ -351,7 +358,7 @@ async function loadLive(){
     const dms=t=>{const p=dmf.formatToParts(new Date(t)).reduce((o,x)=>(o[x.type]=x.value,o),{});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute};
     for(const c of["USD","EUR"]){try{const h=await get("history?code="+c+"&city=damascus&range=1d");const pts=(h.points||[]).filter(p=>+p.sell>0&&!isNaN(new Date(p.t))).map(p=>({d:dms(p.t),s:+p.sell})).sort((x,y)=>x.d<y.d?-1:1);if(pts.length>=3)DAY[c]=pts}catch(e){}}
     $("rD").hidden=!DAY[cc];if(rg==="D"&&!DAY[cc]){rg="M";tg3("M")}
-    hero();cardSpk();
+    hero();
     const last=YEAR[YEAR.length-1],today=S.upd.slice(0,10);if(today>last.d)YEAR.push({d:today,s:S.cur.USD[1]});
     draw();
   }catch(e){document.documentElement.classList.remove("ld");showOff()}
@@ -402,13 +409,6 @@ const ldEnd=()=>document.documentElement.classList.remove("ld");
 if(window.self===window.top&&!manual&&navigator.onLine!==false){document.documentElement.classList.add("ld");setTimeout(ldEnd,9000)}
 render();loadLive();loadArchive();
 setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
-function cardSpk(){document.querySelectorAll("#cards .c2").forEach((el,i)=>{const code=i?"EUR":"USD",h=(HIST[code]||[]).slice(-7);let sv=el.querySelector(".cspk");if(h.length<3){if(sv)sv.remove();return}
- if(!sv){sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","cspk");sv.setAttribute("aria-hidden","true");el.querySelector(".bs").after(sv)}
- const W=300,H=40,v=h.map(p=>p.s),lo=Math.min(...v),hi=Math.max(...v),rg=hi-lo||1,rtl=document.documentElement.dir==="rtl";
- const P=v.map((y,j)=>{const t=j/(v.length-1);return[(rtl?1-t:t)*(W-8)+4,4+(1-(y-lo)/rg)*(H-10)]});const up=v[v.length-1]>=v[0],col=up?"#c23a49":"#2f9e63",id="cg"+code;
- sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("preserveAspectRatio","none");
- const sm=P=>{let d="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;d+="C"+(p1[0]+(p2[0]-p0[0])*t).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])*t).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])*t).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])*t).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1)}return d},d=sm(P);
- sv.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".38"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${P[P.length-1][0].toFixed(1)},${H}L${P[0][0].toFixed(1)},${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`})}
 {const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;if(!e.classList.contains("odo"))setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
  if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
