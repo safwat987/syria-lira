@@ -48,7 +48,7 @@ const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
     <span class="kk">{lang === "ar" ? "الأشهر" : "Months"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل شهر" : "Month by month"}</h2>
     <div class="mo-grid">{cards.map((r, i) => { const Tag = r.daily ? "a" : "div"; return (
       <Tag class={"mo" + (i === 0 ? " on" : "")} href={r.daily ? root + "archive/" + r.m + "/" : undefined}>
-        <div class="mn"><span>{monthName(r.m, lang)}</span>{r.daily ? <span class="sp-badge" style="font-size:11px;padding:3px 9px">{p.daily}</span> : <span class="text-[12px] font-normal" style="color:var(--mut)">{p.oneA}</span>}</div>
+        <div class="mn"><span>{monthName(r.m, lang).replace(/ \d{4}$/, "")}<span class="yr"> {r.m.slice(0, 4)}</span></span>{r.daily ? <span class="sp-badge" style="font-size:11px;padding:3px 9px">{p.daily}</span> : <span class="text-[12px] font-normal" style="color:var(--mut)">{p.oneA}</span>}</div>
         <div class="flex items-end justify-between gap-2"><div class="mv">{fmt(r.s.last.v)}</div>{r.ch !== null && <span class={"text-[14px] " + cls(r.ch)}>{r.ch > 0.05 ? "▲" : r.ch < -0.05 ? "▼" : "•"} {fmt(Math.abs(r.ch), 1)}%</span>}</div>
         {r.sp && <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d={r.sp} fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
         {r.daily ? <div class="mr"><span>{p.low} <b class="dn">{fmt(r.s.lo.v)}</b></span><span>{p.high} <b class="up">{fmt(r.s.hi.v)}</b></span></div> : <div class="mr"><span>{dayName(r.s.last.d, lang)}</span></div>}

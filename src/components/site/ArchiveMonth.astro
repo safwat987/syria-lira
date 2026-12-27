@@ -14,6 +14,14 @@ const all = months(), i = all.indexOf(m), newer = all[i - 1], older = all[i + 1]
 const v = (x: string | undefined, d = 2) => (x && +x > 0 ? fmt(+x, d) : "—");
 const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
 const on = (d: string) => dayName(d, lang);
+/* phones show one currency at a time, with its daily change */
+const tabs = ([["USD", "usd_sell", 2], ["EUR", "eur_sell", 2], ["TRY", "try_sell", 3], ["G21", "g21_sell", 0]] as const).map(([code, col, d], n) => {
+  const all = series(code);
+  const at = new Map(all.map((x, k) => [x.d, k ? ((x.v - all[k - 1].v) / all[k - 1].v) * 100 : null]));
+  const name = lang === "ar" ? ["دولار", "يورو", "تركي", "دهب 21"][n] : ["Dollar", "Euro", "Lira", "Gold 21K"][n];
+  return { code, col, d, name, ch: at };
+});
+const cls = (x: number | null | undefined) => (x == null ? "" : x > 0 ? "up" : x < 0 ? "dn" : "");
 const sum = lang === "ar"
   ? `سعر الدولار في سوريا خلال ${mn}: من ${fmt(st.first.v)} ليرة جديدة (${on(st.first.d)}) لـ ${fmt(st.last.v)} (${on(st.last.d)})، يعني ${moved(st.pct, lang)}. متوسط المبيع بدمشق ${fmt(st.avg)}، وأعلى سعر ${fmt(st.hi.v)} (${on(st.hi.d)}) وأقل سعر ${fmt(st.lo.v)} (${on(st.lo.d)}).`
   : `The US dollar in Syria in ${mn}: ${fmt(st.first.v)} new SYP on ${on(st.first.d)} and ${fmt(st.last.v)} on ${on(st.last.d)}, so it ${moved(st.pct, lang)}. The average sell rate in Damascus was ${fmt(st.avg)}, with a high of ${fmt(st.hi.v)} (${on(st.hi.d)}) and a low of ${fmt(st.lo.v)} (${on(st.lo.d)}).`;
@@ -42,7 +50,14 @@ const sum = lang === "ar"
 <section style="padding-top:0"><div class="w">
   <div class="sp-card">
     <span class="kk">{p.daily}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل يوم" : "Day by day"}</h2>
-    <div class="scroll"><table class="sp-tbl">
+    <div class="am-m">
+      <div class="cch" role="group">{tabs.map((t, n) => <button type="button" data-c={t.code} aria-pressed={n === 0 ? "true" : "false"}>{t.name}</button>)}</div>
+      {tabs.map((t, n) => <table class="sp-tbl" data-t={t.code} hidden={n > 0}>
+        <thead><tr><th>{p.date}</th>{t.code === "USD" && <th>{p.buy}</th>}<th>{p.sell}</th><th>{p.change}</th></tr></thead>
+        <tbody>{days.map((r) => { const ch = t.ch.get(r.date); return <tr><td>{dayName(r.date, lang)}</td>{t.code === "USD" && <td class="sp-num">{v(r.usd_buy)}</td>}<td><b class="sp-num">{v(r[t.col], t.d)}</b></td><td class={cls(ch)}>{ch == null ? "—" : pct(ch)}</td></tr>; })}</tbody>
+      </table>)}
+    </div>
+    <div class="scroll am-d"><table class="sp-tbl">
       <thead><tr><th>{p.date}</th><th>{lang === "ar" ? "دولار شراء" : "USD buy"}</th><th>{lang === "ar" ? "دولار مبيع" : "USD sell"}</th><th>{lang === "ar" ? "يورو" : "EUR"}</th><th>{lang === "ar" ? "تركي" : "TRY"}</th><th>{lang === "ar" ? "دهب 21" : "Gold 21K"}</th></tr></thead>
       <tbody>{days.map((r) => <tr><td>{dayName(r.date, lang)}</td><td class="sp-num">{v(r.usd_buy)}</td><td><b class="sp-num">{v(r.usd_sell)}</b></td><td class="sp-num">{v(r.eur_sell)}</td><td class="sp-num">{v(r.try_sell, 3)}</td><td class="sp-num">{v(r.g21_sell, 0)}</td></tr>)}</tbody>
     </table></div>
@@ -55,4 +70,7 @@ const sum = lang === "ar"
   </div>
 </div></section>
 </main>
+<script is:inline>
+document.querySelectorAll(".cch button").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".am-m");w.querySelectorAll(".cch button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));w.querySelectorAll("table").forEach(t=>t.hidden=t.dataset.t!==b.dataset.c)}));
+</script>
 </SubPage>
