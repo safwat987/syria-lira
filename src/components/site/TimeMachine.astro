@@ -1,0 +1,84 @@
+---
+/** "Time machine" on the dollar page: drag the ruler to a past day and see what $100 was worth then. */
+import type { Lang } from "../../i18n/ui";
+import { dayName } from "../../i18n/pages";
+import { series } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const days = series("USD").map((p) => ({ d: p.d, v: p.v, n: dayName(p.d, lang) }));
+const T = ar
+  ? { kk: "من الأرشيف", h: "آلة الزمن", s: "اسحب المسطرة وشوف 100 دولار قديش كانت", was: "ليرة جديدة كانت قيمة 100$", now: "ليرة جديدة قيمة 100$ اليوم", today: "اليوم", oldest: "الأقدم", drag: "‹ اسحب ›", same: "نفس قيمتها اليوم", t1: "اليوم نفس الـ100$ بتسوى", more: "أكتر بـ", less: "أقل بـ", lira: "ليرة", prev: "يوم لورا", next: "يوم لقدام" }
+  : { kk: "From the archive", h: "Time machine", s: "Drag the ruler to see what $100 was worth", was: "new SYP was what $100 came to", now: "new SYP is what $100 comes to today", today: "Today", oldest: "Oldest", drag: "‹ drag ›", same: "Same as it is worth today", t1: "Today the same $100 is worth", more: "", less: "", lira: "new SYP", prev: "Previous day", next: "Next day" };
+---
+<section style="padding-bottom:0"><div class="w"><div class="sp-card tm" data-tm>
+  <span class="kk">{T.kk}</span><h2 class="text-[24px]! mb-1!">{T.h}</h2>
+  <p class="sub mb-3!">{T.s}</p>
+  <div class="tmd" data-k="date"></div>
+  <div class="tmv sp-num" data-k="val"></div>
+  <div class="tmc" data-k="cap"></div>
+  <div class="tmw">
+    <button type="button" data-s="-1" aria-label={T.prev}>‹</button>
+    <div class="tmr" tabindex="0" role="slider" aria-label={T.h}></div>
+    <button type="button" data-s="1" aria-label={T.next}>›</button>
+  </div>
+  <div class="tml"><span>{T.oldest}</span><span aria-hidden="true">{T.drag}</span><span>{T.today}</span></div>
+  <div class="tmn" data-k="now"></div>
+</div></div></section>
+<style is:global>
+.tm{max-width:640px;margin-inline:auto;text-align:center}
+.tm>.kk,.tm>h2,.tm>.sub{display:block;text-align:start}
+.tmd{font-size:17px;font-weight:700;color:light-dark(#05563f,#dccb96);min-height:1.5em}
+.tmv{font-size:clamp(46px,14vw,66px);line-height:1.25;color:light-dark(#8a6b2e,#f7e6b0)}
+[dir=rtl] div.tmv.sp-num{text-align:center}
+.tmc{font-size:13px;color:var(--mut)}
+.tmw{display:flex;align-items:center;gap:4px;margin-top:12px}
+.tmw button{flex:none;width:36px;height:52px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
+.tmw button:disabled{opacity:.3}
+.tmr{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;height:62px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.tmr::-webkit-scrollbar{display:none}
+.tmr::before,.tmr::after{content:"";flex:none;width:calc(50% - 5.5px)}
+.tmr.drag{scroll-snap-type:none;cursor:grabbing}
+.tmr i{flex:none;width:11px;height:100%;display:flex;justify-content:center;align-items:flex-end;scroll-snap-align:center}
+.tmr i::before{content:"";width:2px;height:18px;border-radius:2px;background:light-dark(#9a8c66,#8fb5a8);transition:height .15s,width .15s,background .15s}
+.tmr i.m::before{height:30px}
+.tmr i.on::before{width:4px;height:54px;background:light-dark(#8a6b2e,#f0dca4)}
+.tml{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px;padding-inline:40px}
+.tmn{margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid var(--line);font-size:15px}
+.tmn span{display:block}
+</style>
+<script is:inline define:vars={{ days, T, ar }}>
+(()=>{const box=document.querySelector("[data-tm]"),q=k=>box.querySelector(`[data-k=${k}]`),r=box.querySelector(".tmr"),W=11;
+const hero=document.querySelector('[data-cur] [data-k=sell]'),today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(new Date());
+const past=days.filter(x=>x.d<today);if(!past.length||!hero){box.closest("section").hidden=true;return}
+/* the last tick is today, on the live price shown at the top of the page */
+const now=()=>+hero.textContent.replace(/,/g,"")||past[past.length-1].v;
+const all=[...past,{d:today,n:T.today,v:0}],N=all.length-1,fm=v=>Math.round(v).toLocaleString("en-US");
+r.append(...all.map((x,i)=>{const e=document.createElement("i");if((+x.d.slice(8))%5===0||+x.d.slice(8)===1)e.className="m";return e}));
+const ticks=[...r.children];let at=-1;
+const paint=i=>{at=i;const x=all[i],v=(i===N?now():x.v)*100,t=now()*100,diff=Math.round(v-t);
+ ticks.forEach((e,j)=>e.classList.toggle("on",j===i));
+ q("date").textContent=x.n;q("val").textContent=fm(v);q("cap").textContent=i===N?T.now:T.was;
+ const n=q("now");n.textContent="";
+ if(i===N||!diff)n.textContent=T.same;
+ else{const a=document.createElement("div"),b=document.createElement("b"),c=document.createElement("span"),m=Math.abs(diff);b.textContent=fm(t);a.append(T.t1+" ",b);
+  c.className=diff>0?"dn":"up";c.textContent=ar?(diff>0?T.less:T.more)+" "+fm(m)+" "+T.lira:fm(m)+" "+T.lira+(diff>0?" less":" more");n.append(a,c)}
+ r.setAttribute("aria-valuemin","0");r.setAttribute("aria-valuemax",String(N));r.setAttribute("aria-valuenow",String(i));r.setAttribute("aria-valuetext",x.n+": "+fm(v));
+ box.querySelectorAll("[data-s]").forEach(b=>b.disabled=+b.dataset.s<0?i===0:i===N)};
+const index=()=>Math.max(0,Math.min(N,Math.round(Math.abs(r.scrollLeft)/W)));
+const go=(i,smooth)=>{i=Math.max(0,Math.min(N,i));r.scrollTo({left:(ar?-1:1)*i*W,behavior:smooth?"smooth":"auto"});paint(i)};
+let want=null,tm=0;
+r.addEventListener("scroll",()=>{if(want!==null){clearTimeout(tm);tm=setTimeout(()=>want=null,150);return}const i=index();if(i!==at)paint(i)},{passive:true});
+const step=d=>{const i=Math.max(0,Math.min(N,at+d));want=i;clearTimeout(tm);tm=setTimeout(()=>want=null,500);go(i,true)};
+box.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>step(+b.dataset.s)));
+r.addEventListener("keydown",e=>{const older=ar?"ArrowRight":"ArrowLeft",newer=ar?"ArrowLeft":"ArrowRight";if(e.key===older)step(-1);else if(e.key===newer)step(1);else return;e.preventDefault()});
+/* mouse drag (touch scrolls by itself) */
+let md=null;
+r.addEventListener("pointerdown",e=>{want=null;if(e.pointerType!=="mouse")return;md={x:e.clientX,s:r.scrollLeft};r.classList.add("drag");r.setPointerCapture(e.pointerId)});
+r.addEventListener("pointermove",e=>{if(md)r.scrollLeft=md.s-(e.clientX-md.x)});
+for(const ev of["pointerup","pointercancel"])r.addEventListener(ev,()=>{if(md){md=null;r.classList.remove("drag");go(index(),true)}});
+/* start a month back, so there is something to compare straight away */
+go(Math.max(0,N-30),false);
+new MutationObserver(()=>paint(at)).observe(hero,{childList:true,characterData:true,subtree:true});
+})();
+</script>
