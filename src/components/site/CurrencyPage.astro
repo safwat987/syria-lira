@@ -24,6 +24,11 @@ const wk = all.slice(-8);
 const wkPct = wk.length > 1 ? ((wk[wk.length - 1].v - wk[0].v) / wk[0].v) * 100 : 0;
 const nm = (v: number) => fmt(v, d);
 const gold = code === "G21";
+/* converter: foreign -> SYP uses the buy price (what you get), SYP -> foreign the sell price, same as the home page */
+const convRate = gold ? last.v : buy0 ?? last.v;
+const sideBuy = lang === "ar" ? "على سعر الشراء (اللي بيدفعه الصراف)." : "At the buy rate (what an exchanger pays you).";
+const sideSell = lang === "ar" ? "على سعر المبيع." : "At the sell rate.";
+const sideNote = gold || !buy0 ? sideSell : sideBuy;
 /* other karats and pieces: build-time estimate from 21K, replaced by the live file (the ounce has no estimate) */
 const karats = [
   { k: "G24", t: lang === "ar" ? "غرام عيار 24" : "24K gram", v: (last.v * 24) / 21 },
@@ -78,8 +83,8 @@ const jsonld = {
     </div>}
     <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{p.amount} ({c.short})</label>
     <input id="cA" type="number" inputmode="decimal" value={code === "G21" ? "1" : "100"} min="0">
-    <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * last.v, 0)}</b></div>
-    <p class="note">{lang === "ar" ? "على سعر المبيع. للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "At the sell rate. The home page has the full converter for every currency."}</p>
+    <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * convRate, 0)}</b></div>
+    <p class="note"><span id="cS" data-b={sideBuy} data-s={sideSell}>{sideNote}</span> {lang === "ar" ? "للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "The home page has the full converter for every currency."}</p>
   </div>
   <div class="sp-card">
     <span class="kk">{p.month}</span><h2 class="text-[24px]! mb-1!">{lang === "ar" ? `${c.name} خلال آخر شهر` : `${c.name}, last month`}</h2>
@@ -114,18 +119,18 @@ const jsonld = {
 </main>
 <script is:inline define:vars={{ code, d, lang, liveTxt: p.live }}>
 (()=>{const box=document.querySelector("[data-cur]"),q=k=>box.querySelector(`[data-k=${k}]`);
-let rate=+q("sell").textContent.replace(/,/g,"");
+let rate=+q("sell").textContent.replace(/,/g,""),buy=q("buyw").style.visibility==="hidden"?0:+q("buy").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
 const A=document.getElementById("cA"),R=document.getElementById("cR");
-let rev=false;const conv=()=>{const a=+A.value||0;R.textContent=fm(rev?a/rate:a*rate,code==="G21"?0:2)};A.addEventListener("input",conv);
+let rev=false;const S=document.getElementById("cS");const conv=()=>{const a=+A.value||0,b=code!=="G21"&&!rev&&buy>0;R.textContent=fm(rev?a/rate:a*(b?buy:rate),code==="G21"?0:2);S.textContent=S.dataset[b?"b":"s"]};A.addEventListener("input",conv);
 const dirs=[...document.querySelectorAll(".swd button")];dirs.forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.dir==="r";if(r===rev)return;rev=r;
  dirs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));for(const id of["cL","cO"]){const e=document.getElementById(id);e.textContent=e.dataset[rev?"r":"f"]}A.value=rev?"10000":"100";conv()}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 const tiles=items=>items.forEach(i=>{const t=document.querySelector(`.ktg [data-g="${i.code}"]`);if(!t||!(+i.sell>0))return;t.querySelector("b").textContent=fm(+i.sell,0);if(+i.buy>0)t.querySelector("[data-gb]").textContent=fm(+i.buy,0)});
 (code==="G21"?get("gold?city=damascus").then(j=>{const items=j.items||[];tiles(items);const r=items.find(i=>i.code==="G21");return r&&{r,t:j.updated_at}}):get("latest?city=damascus").then(j=>({r:(j.rates||[]).find(x=>x.code===code),t:j.updated_at})))
-.then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){q("buy").textContent=fm(+o.r.buy,d);q("buyw").style.visibility=""}
+.then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){buy=+o.r.buy;q("buy").textContent=fm(+o.r.buy,d);q("buyw").style.visibility=""}
  const ch=+o.r.change_pct||0,c=q("ch");c.className="pl "+(ch>0?"up":ch<0?"dn":"");c.textContent=(ch>0?"▲ ":ch<0?"▼ ":"")+fm(Math.abs(ch),2)+"%";
- if(o.t){const t=new Date(o.t);if(!isNaN(t))q("upd").textContent=t.toLocaleTimeString(lang==="ar"?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})}
+ if(o.t){const t=new Date(o.t);if(!isNaN(t))q("upd").textContent=t.toLocaleString(lang==="ar"?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}
  const s=q("st");s.textContent="● "+liveTxt;s.style.color="#8fe0b5";conv()}).catch(()=>{});
 })();
 </script>

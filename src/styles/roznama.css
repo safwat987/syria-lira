@@ -112,3 +112,7 @@
 .rc2 .pt li span{font-size:14px}
 .rc2 .pt li.nxt span::after{content:none}
 .tlf .dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* phones: the header hides "today's rates", so the calendar gets its own way back at the top of the page */
+.rzback{display:none!important}
+@media(max-width:640px){a.backr.rzback{display:inline-flex!important;justify-self:start;margin-bottom:-6px}}
