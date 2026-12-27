@@ -61,10 +61,7 @@ const sum = lang === "ar"
   </div>
 </div></section>
 <section style="padding-top:0"><div class="w">
-  <div class="sp-card sp-best flex flex-wrap items-center justify-between gap-4">
-    <div><span class="sp-badge">{p.bestBuy}</span><div class="sp-num text-[30px] mt-2">{fmt(usd.s!.lo.v)}</div><div style="color:var(--mut)">{dayName(usd.s!.lo.d, lang)}</div></div>
-    <p class="m-0! max-w-[46ch]" style="color:var(--mut)">{lang === "ar" ? "الملخص بيتحدّث كل يوم بآخر 7 أيام، وكل جمعة بينزل عالقناة بالتيليغرام." : "This summary updates daily with the last 7 days, and is posted to the Telegram channel every Friday."}</p>
-  </div>
+  <p class="note m-0! text-center">{lang === "ar" ? "الملخص بيتحدّث كل يوم بآخر 7 أيام، وكل جمعة بينزل عالقناة بالتيليغرام." : "This summary updates daily with the last 7 days, and is posted to the Telegram channel every Friday."}</p>
 </div></section>
 </main>
 </SubPage>
