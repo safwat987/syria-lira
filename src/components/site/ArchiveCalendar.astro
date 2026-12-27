@@ -1,0 +1,60 @@
+---
+/** The dollar as a coloured calendar: red on days it went up, green on days it went down, stronger for bigger moves. */
+import { BASE, type Lang } from "../../i18n/ui";
+import { monthName, dayName } from "../../i18n/pages";
+import { series, fmt, months } from "../../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar", root = BASE + (ar ? "" : "en/");
+const daily = series("USD");
+/* change against the previous saved day */
+const by = new Map(daily.map((p, i) => [p.d, { v: p.v, c: i ? p.v - daily[i - 1].v : 0 }]));
+const week = ar ? ["سبت", "أحد", "تنين", "تلاتا", "أربعا", "خميس", "جمعة"] : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+const list = months().map((m) => {
+  const [y, mo] = m.split("-").map(Number);
+  const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 1) % 7; /* the week starts on Saturday */
+  const days = Array.from({ length: new Date(Date.UTC(y, mo, 0)).getUTCDate() }, (_, i) => {
+    const d = `${m}-${String(i + 1).padStart(2, "0")}`, x = by.get(d);
+    if (!x) return { n: i + 1, v: "", bg: "", t: "" };
+    const a = Math.round(22 + Math.min(Math.abs(x.c) / 4, 1) * 50);
+    const bg = x.c > 0 ? `color-mix(in srgb,#e85464 ${a}%,transparent)` : x.c < 0 ? `color-mix(in srgb,#2ebe8c ${a}%,transparent)` : "color-mix(in srgb,#c5a059 24%,transparent)";
+    const move = x.c > 0 ? (ar ? "طلع " : "up ") + fmt(x.c) : x.c < 0 ? (ar ? "نزل " : "down ") + fmt(-x.c) : ar ? "ثابت" : "unchanged";
+    return { n: i + 1, v: fmt(x.v), bg, t: `${dayName(d, lang)}: ${fmt(x.v)} (${move})` };
+  });
+  return { m, lead, days };
+});
+const last = daily[daily.length - 1]?.d;
+const shown = list.slice(0, 2), older = list.slice(2);
+---
+<div class="sp-card">
+  <span class="kk">{ar ? "يوم بيوم" : "Day by day"}</span><h2 class="text-[24px]! mb-1!">{ar ? "رزنامة الدولار" : "Dollar calendar"}</h2>
+  <p class="hcl"><span><i class="u"></i>{ar ? "طلع" : "Up"}</span><span><i class="d"></i>{ar ? "نزل" : "Down"}</span><span><i class="f"></i>{ar ? "ثابت" : "Same"}</span><span>{ar ? "اللون الأقوى يعني فرق أكبر" : "Stronger colour, bigger move"}</span></p>
+  {[shown, older].map((group, g) => {
+    const grid = <div class="hcm">{group.map((o) => <div>
+      <h3><a href={root + "archive/" + o.m + "/"}>{monthName(o.m, lang)} {ar ? "←" : "→"}</a></h3>
+      <div class="hc">
+        {week.map((w) => <small aria-hidden="true">{w}</small>)}
+        {Array.from({ length: o.lead }, () => <span></span>)}
+        {o.days.map((x, i) => <div class={(x.v ? "" : "no") + (`${o.m}-${String(i + 1).padStart(2, "0")}` === last ? " on" : "")} style={x.bg ? "background:" + x.bg : undefined} title={x.t || undefined}><em>{x.n}</em><b class="sp-num">{x.v}</b></div>)}
+      </div>
+    </div>)}</div>;
+    return g === 0 ? grid : group.length > 0 && <details class="hco"><summary>{ar ? "أشهر أقدم" : "Older months"}</summary>{grid}</details>;
+  })}
+</div>
+<style is:global>
+.hcl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:13px;color:var(--mut)}
+.hcl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}.hcl .u{background:#e85464}.hcl .d{background:#2ebe8c}.hcl .f{background:#c5a059}
+.hcm{display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),480px));justify-content:center;align-items:start}
+.hcm>div{max-width:480px;width:100%}
+.hcm h3{font-size:16px;margin:16px 0 8px}.hcm h3 a{color:light-dark(#05563f,#dccb96);text-decoration:none}
+.hc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.hc small{font-size:10px;color:var(--mut)}
+.hc>div{height:46px;border-radius:11px;padding-top:5px;line-height:1.3}
+.hc>div.no{background:color-mix(in srgb,currentColor 5%,transparent)}
+.hc>div.on{outline:2px solid var(--gold);outline-offset:-2px}
+.hc em{display:block;font-style:normal;font-size:10px;opacity:.65;line-height:12px}
+.hc b{display:block;font-size:13px;line-height:19px}
+[dir=rtl] .hc div>b.sp-num{text-align:center}
+@media(max-width:359px){.hc b{font-size:11px}.hc{gap:3px}}
+.hco summary{cursor:pointer;margin-top:14px;font-weight:700;color:light-dark(#05563f,#dccb96)}
+</style>

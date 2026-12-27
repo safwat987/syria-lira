@@ -1,6 +1,7 @@
 ---
 import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
+import ArchiveCalendar from "./ArchiveCalendar.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { P, monthName, dayName } from "../../i18n/pages";
 import { series, stats, fmt, months, moved, MONTHLY_2026 } from "../../lib/data";
@@ -36,6 +37,7 @@ const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
   <p class="sub">{p.archiveSub}</p>
 </div></header>
 <main>
+<section style="padding-bottom:0"><div class="w"><ArchiveCalendar lang={lang} /></div></section>
 <section><div class="w">
   <div class="sp-card">
     <span class="kk">2026</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "الدولار خلال 2026" : "The dollar in 2026"}</h2>

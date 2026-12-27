@@ -3,6 +3,7 @@ import SubPage from "../../layouts/SubPage.astro";
 import LineChart from "./LineChart.astro";
 import SwipeTabs from "./SwipeTabs.astro";
 import GoldConverter from "./GoldConverter.astro";
+import TimeMachine from "./TimeMachine.astro";
 import { BASE, type Lang } from "../../i18n/ui";
 import { CUR, P, dayName } from "../../i18n/pages";
 import { series, stats, fmt, dp, usdBuy, type Code } from "../../lib/data";
@@ -74,6 +75,7 @@ const jsonld = {
   <div class="ktg">{karats.map((g) => <div data-g={g.k}><small>{g.t}</small><b class="sp-num">{g.v ? fmt(g.v, 0) : "—"}</b><span>{p.buy} <bdi data-gb>—</bdi>{g.x ? " · " + g.x : ""}</span></div>)}</div>
   <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق. عيار 21 فوق." : "Sell prices in new SYP, Damascus market. 21K is shown above."}</p>
 </div></div></section>}
+{code === "USD" && <TimeMachine lang={lang} />}
 <section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start">
   <div class="sp-card">
     <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{gold ? (lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`) : (lang === "ar" ? `حوّل بين ${toName} والليرة` : `${c.short} and SYP`)}</h2>
