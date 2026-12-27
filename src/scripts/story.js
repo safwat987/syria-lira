@@ -1,4 +1,5 @@
-/* قصة اليوم: a gold ring around the header logo (home page only) opens full-screen story screens.
+/* قصة اليوم: a small button beside the header logo (home page only) opens full-screen story screens.
+   The logo itself is left alone: it replays its own animation, on tap too.
    Plain script appended after app.js, so it reads the same live numbers (S, HIST, f, k, unit). */
 {const logo=document.querySelector("nav .logo"),mark=logo&&logo.querySelector("svg.lm");
 if(mark&&window.STORY&&document.getElementById("hUsd")&&window.self===window.top){
@@ -6,13 +7,13 @@ const A=()=>window.STORY();
 const L=(a,e)=>RTL?a:e,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,KEY="syp-story",DUR=6000,N=3;
 const dayOf=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(t);
 const css=document.createElement("style");css.textContent=`
-nav .logo{position:relative}
-nav .logo svg.lm{margin-inline:6px}
-.dsr{position:absolute;z-index:3;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;width:60px;height:60px;-webkit-tap-highlight-color:transparent}
-.dsr::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5e3ac,#b8924a,#4fd1a5,#f5e3ac);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
-.dsr i{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);font:700 9px/15px "HayyakumAllah",sans-serif;font-style:normal;white-space:nowrap;padding:0 7px;border-radius:9px;background:#e8d49a;color:#08332c}
-.dsr.seen::before{background:rgba(185,167,121,.5)}.dsr.seen i{display:none}
+.dsr{flex:none;align-self:center;position:relative;padding:0 9px;height:24px;border:1px solid transparent;border-radius:12px;background:#e8d49a;color:#08332c;font:700 11px/1 "HayyakumAllah",sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dsr::after{content:"";position:absolute;inset:-10px -4px}
+.dsr.seen{background:none;border-color:rgba(185,167,121,.55);color:#d6c89c}
+:root[data-theme=light] .dsr.seen{color:#6f5e36}
 .dsr:focus-visible{outline:2px solid #e8d49a;outline-offset:2px}
+/* narrow phones: no room beside the name, so it sits under the mark instead of squeezing it onto two lines */
+@media(max-width:389px){nav .logo{position:relative}nav .dsr{position:absolute;inset-inline-start:-4px;bottom:-9px;height:17px;padding:0 6px;font-size:9px}nav .dsr.seen{background:#06312b}}
 .dst{position:fixed;inset:0;z-index:200;display:flex;justify-content:center;background:#021411;font-family:"HayyakumAllah",sans-serif;color:#f3ead0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dst[hidden]{display:none}
 .dsw{width:100%;max-width:440px;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 0,#12655a,#06312b 55%,#031c19)}
@@ -36,16 +37,10 @@ nav .logo svg.lm{margin-inline:6px}
 @media(max-height:620px){.dsk{margin-top:8px;padding:8px 18px}.dsk b{font-size:34px}.dsn{font-size:88px}}`;
 document.head.append(css);
 
-const ring=document.createElement("button");ring.type="button";ring.className="dsr";ring.setAttribute("aria-label",L("قصة اليوم","Today's story"));
-ring.innerHTML=`<i aria-hidden="true">${L("قصة اليوم","Today")}</i>`;logo.append(ring);
-/* sits centred on the logo mark, whatever size the header gives it */
-const place=()=>{const r=mark.getBoundingClientRect(),p=logo.getBoundingClientRect();if(!r.width)return;const z=Math.max(r.width,r.height)+3;
- ring.style.cssText=`width:${z}px;height:${z}px;left:${r.left-p.left+r.width/2-z/2}px;top:${r.top-p.top+r.height/2-z/2}px`};
-place();addEventListener("load",place);addEventListener("resize",place);
-if("ResizeObserver" in window)new ResizeObserver(place).observe(logo);
-logo.addEventListener("transitionend",place);
+const chip=document.createElement("button");chip.type="button";chip.className="dsr";chip.setAttribute("aria-label",L("قصة اليوم","Today's story"));
+chip.textContent=L("قصة اليوم","Today");logo.append(chip);
 const seen=()=>{try{return localStorage.getItem(KEY)===dayOf(new Date())}catch(e){return false}};
-const mk=()=>ring.classList.toggle("seen",seen());mk();
+const mk=()=>chip.classList.toggle("seen",seen());mk();
 
 const el=document.createElement("div");el.className="dst vmod";el.hidden=true;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",L("قصة اليوم","Today's story"));
 el.innerHTML=`<div class="dsw"><div class="dsp">${"<i><b></b></i>".repeat(N)}</div><div class="dsh"><span></span><button type="button" class="vx" aria-label="${L("سكّر","Close")}">×</button></div><div class="dsb" tabindex="0" aria-live="polite"></div><button type="button" class="dsf">${L("شارك صورة السعر","Share the rate picture")}</button></div>`;
@@ -78,8 +73,7 @@ const loop=ts=>{if(el.hidden)return;if(!held&&!document.hidden&&last){t+=Math.mi
 const open=()=>{ret=document.activeElement;when.textContent=A().updLabel();el.hidden=false;el.style.display="flex";document.documentElement.style.overflow="hidden";held=false;show(0);last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);el.querySelector(".vx").focus({preventScroll:true});
  try{localStorage.setItem(KEY,dayOf(new Date()))}catch(e){}mk()};
 const close=()=>{el.hidden=true;hide();document.documentElement.style.overflow="";cancelAnimationFrame(raf);ret&&ret.focus&&ret.focus({preventScroll:true})};
-/* the whole logo opens it (it still replays its animation, as before) */
-logo.style.cursor="pointer";logo.addEventListener("click",open);
+chip.addEventListener("click",e=>{e.stopPropagation();open()});
 el.querySelector(".vx").onclick=close;
 /* wide screens: a click beside the column closes it */
 el.addEventListener("click",e=>{if(e.target===el)close()});
