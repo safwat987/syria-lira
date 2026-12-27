@@ -116,3 +116,14 @@
 /* phones: the header hides "today's rates", so the calendar gets its own way back at the top of the page */
 .rzback{display:none!important}
 @media(max-width:640px){a.backr.rzback{display:inline-flex!important;justify-self:start;margin-bottom:-6px}}
+
+/* the year's holidays at a glance */
+.hyr h3{margin:0 0 10px;font-size:17px;text-align:center}.hyr p{margin:8px 0 14px;font-size:13px;color:var(--mut);text-align:center}
+.hyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(min-width:700px){.hyg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.hyg>*{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:88px;padding:9px 4px;border-radius:16px;border:1.5px solid var(--line);font:inherit;font-size:13px;color:inherit;background:none}
+.hyg>div{opacity:.45}
+.hyg>button{cursor:pointer;background:var(--card);border-color:var(--gold);touch-action:manipulation}.hyg>button.old{opacity:.5}
+.hyg i{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-style:normal}
+.hyg b{min-width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(180deg,#f3e2ac,#c5a558);color:#0a332c;font-size:14px}
+.hl li.hit{animation:hyhit 1.6s ease}
+@keyframes hyhit{0%,60%{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}}

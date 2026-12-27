@@ -2,46 +2,60 @@
 /** The dollar as a coloured calendar: red on days it went up, green on days it went down, stronger for bigger moves. */
 import { BASE, type Lang } from "../../i18n/ui";
 import { monthName, dayName } from "../../i18n/pages";
-import { series, fmt, months } from "../../lib/data";
+import { series, fmt, months, type Code } from "../../lib/data";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ar = lang === "ar", root = BASE + (ar ? "" : "en/");
-const daily = series("USD");
-/* change against the previous saved day */
-const by = new Map(daily.map((p, i) => [p.d, { v: p.v, c: i ? p.v - daily[i - 1].v : 0 }]));
 const week = ar ? ["سبت", "أحد", "تنين", "تلاتا", "أربعا", "خميس", "جمعة"] : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
-const list = months().map((m) => {
-  const [y, mo] = m.split("-").map(Number);
-  const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 1) % 7; /* the week starts on Saturday */
-  const days = Array.from({ length: new Date(Date.UTC(y, mo, 0)).getUTCDate() }, (_, i) => {
-    const d = `${m}-${String(i + 1).padStart(2, "0")}`, x = by.get(d);
-    if (!x) return { n: i + 1, v: "", bg: "", t: "" };
-    const a = Math.round(22 + Math.min(Math.abs(x.c) / 4, 1) * 50);
-    const bg = x.c > 0 ? `color-mix(in srgb,#e85464 ${a}%,transparent)` : x.c < 0 ? `color-mix(in srgb,#2ebe8c ${a}%,transparent)` : "color-mix(in srgb,#c5a059 24%,transparent)";
-    const move = x.c > 0 ? (ar ? "طلع " : "up ") + fmt(x.c) : x.c < 0 ? (ar ? "نزل " : "down ") + fmt(-x.c) : ar ? "ثابت" : "unchanged";
-    return { n: i + 1, v: fmt(x.v), bg, t: `${dayName(d, lang)}: ${fmt(x.v)} (${move})` };
+/* one calendar per currency; the change is against the previous saved day */
+const cals = ([["USD", ar ? "الدولار" : "Dollar"], ["EUR", ar ? "اليورو" : "Euro"], ["G21", ar ? "الدهب 21" : "Gold 21K"]] as [Code, string][]).map(([code, name]) => {
+  const daily = series(code);
+  const by = new Map(daily.map((p, i) => [p.d, { v: p.v, c: i ? p.v - daily[i - 1].v : 0, pct: i ? ((p.v - daily[i - 1].v) / daily[i - 1].v) * 100 : 0 }]));
+  const list = months().filter((m) => daily.some((p) => p.d.startsWith(m))).map((m) => {
+    const [y, mo] = m.split("-").map(Number);
+    const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 1) % 7; /* the week starts on Saturday */
+    const days = Array.from({ length: new Date(Date.UTC(y, mo, 0)).getUTCDate() }, (_, i) => {
+      const d = `${m}-${String(i + 1).padStart(2, "0")}`, x = by.get(d);
+      if (!x) return { n: i + 1, d, v: "", bg: "", t: "" };
+      const a = Math.round(22 + Math.min(Math.abs(x.pct) / 2.5, 1) * 50);
+      const bg = x.c > 0 ? `color-mix(in srgb,#e85464 ${a}%,transparent)` : x.c < 0 ? `color-mix(in srgb,#2ebe8c ${a}%,transparent)` : "color-mix(in srgb,#c5a059 24%,transparent)";
+      const move = x.c > 0 ? (ar ? "طلع " : "up ") + fmt(x.c) : x.c < 0 ? (ar ? "نزل " : "down ") + fmt(-x.c) : ar ? "ثابت" : "unchanged";
+      return { n: i + 1, d, v: fmt(x.v), bg, t: `${dayName(d, lang)}: ${fmt(x.v)} (${move})` };
+    });
+    return { m, lead, days };
   });
-  return { m, lead, days };
-});
-const last = daily[daily.length - 1]?.d;
-const shown = list.slice(0, 2), older = list.slice(2);
+  return { code, name, list, last: daily[daily.length - 1]?.d };
+}).filter((c) => c.list.length);
 ---
 <div class="sp-card">
-  <span class="kk">{ar ? "يوم بيوم" : "Day by day"}</span><h2 class="text-[24px]! mb-1!">{ar ? "رزنامة الدولار" : "Dollar calendar"}</h2>
+  <span class="kk">{ar ? "يوم بيوم" : "Day by day"}</span><h2 class="text-[24px]! mb-1!">{ar ? "رزنامة الأسعار" : "Price calendar"}</h2>
+  <div class="hct" role="group" aria-label={ar ? "العملة" : "Currency"}>
+    {cals.map((c, i) => <button type="button" data-c={c.code} aria-pressed={i === 0 ? "true" : "false"}>{c.name}</button>)}
+  </div>
   <p class="hcl"><span><i class="u"></i>{ar ? "طلع" : "Up"}</span><span><i class="d"></i>{ar ? "نزل" : "Down"}</span><span><i class="f"></i>{ar ? "ثابت" : "Same"}</span><span>{ar ? "اللون الأقوى يعني فرق أكبر" : "Stronger colour, bigger move"}</span></p>
-  {[shown, older].map((group, g) => {
-    const grid = <div class="hcm">{group.map((o) => <div>
-      <h3><a href={root + "archive/" + o.m + "/"}>{monthName(o.m, lang)} {ar ? "←" : "→"}</a></h3>
-      <div class="hc">
-        {week.map((w) => <small aria-hidden="true">{w}</small>)}
-        {Array.from({ length: o.lead }, () => <span></span>)}
-        {o.days.map((x, i) => <div class={(x.v ? "" : "no") + (`${o.m}-${String(i + 1).padStart(2, "0")}` === last ? " on" : "")} style={x.bg ? "background:" + x.bg : undefined} title={x.t || undefined}><em>{x.n}</em><b class="sp-num">{x.v}</b></div>)}
-      </div>
-    </div>)}</div>;
-    return g === 0 ? grid : group.length > 0 && <details class="hco"><summary>{ar ? "أشهر أقدم" : "Older months"}</summary>{grid}</details>;
-  })}
+  {cals.map((c, ci) => <div data-cal={c.code} class={c.code === "G21" ? "hcg" : undefined} hidden={ci > 0}>
+    {[c.list.slice(0, 2), c.list.slice(2)].map((group, g) => {
+      const grid = <div class="hcm">{group.map((o) => <div>
+        <h3><a href={root + "archive/" + o.m + "/"}>{monthName(o.m, lang)} {ar ? "←" : "→"}</a></h3>
+        <div class="hc">
+          {week.map((w) => <small aria-hidden="true">{w}</small>)}
+          {Array.from({ length: o.lead }, () => <span></span>)}
+          {o.days.map((x) => <div class={(x.v ? "" : "no") + (x.d === c.last ? " on" : "")} style={x.bg ? "background:" + x.bg : undefined} title={x.t || undefined}><em>{x.n}</em><b class="sp-num">{x.v}</b></div>)}
+        </div>
+      </div>)}</div>;
+      return g === 0 ? grid : group.length > 0 && <details class="hco"><summary>{ar ? "أشهر أقدم" : "Older months"}</summary>{grid}</details>;
+    })}
+  </div>)}
 </div>
+<script is:inline>
+(()=>{const bs=[...document.querySelectorAll(".hct button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll("[data-cal]").forEach(c=>c.hidden=c.dataset.cal!==b.dataset.c)}))})();
+</script>
 <style is:global>
+.hct{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;margin:0 auto 12px;max-width:480px;border:1.5px solid var(--line);border-radius:999px}
+.hct button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 4px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;touch-action:manipulation}
+.hct button[aria-pressed=true]{background:linear-gradient(180deg,#e9d79c,#c9ae68);color:#10312a}
+.hcg .hc b{font-size:11.5px}
+@media(max-width:359px){.hcg .hc b{font-size:9.5px}}
 .hcl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:13px;color:var(--mut)}
 .hcl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}.hcl .u{background:#e85464}.hcl .d{background:#2ebe8c}.hcl .f{background:#c5a059}
 .hcm{display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),480px));justify-content:center;align-items:start}

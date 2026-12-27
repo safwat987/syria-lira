@@ -1,15 +1,19 @@
 ---
-/** "Time machine" on the dollar page: drag the ruler to a past day and see what $100 was worth then. */
+/** "Time machine": drag the ruler to a past day. Dollar page: what $100 came to. Gold page: what 10 g of 21K cost. */
 import type { Lang } from "../../i18n/ui";
 import { dayName } from "../../i18n/pages";
 import { series } from "../../lib/data";
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; code?: "USD" | "G21" }
+const { lang, code = "USD" } = Astro.props;
+const gold = code === "G21", qty = gold ? 10 : 100;
 const ar = lang === "ar";
-const days = series("USD").map((p) => ({ d: p.d, v: p.v, n: dayName(p.d, lang) }));
+const days = series(code).map((p) => ({ d: p.d, v: p.v, n: dayName(p.d, lang) }));
 const T = ar
   ? { kk: "من الأرشيف", h: "آلة الزمن", s: "اسحب المسطرة وشوف 100 دولار قديش كانت", was: "ليرة جديدة كانت قيمة 100$", now: "ليرة جديدة قيمة 100$ اليوم", today: "اليوم", oldest: "الأقدم", drag: "‹ اسحب ›", same: "نفس قيمتها اليوم", t1: "اليوم نفس الـ100$ بتسوى", more: "أكتر بـ", less: "أقل بـ", lira: "ليرة", prev: "يوم لورا", next: "يوم لقدام" }
   : { kk: "From the archive", h: "Time machine", s: "Drag the ruler to see what $100 was worth", was: "new SYP was what $100 came to", now: "new SYP is what $100 comes to today", today: "Today", oldest: "Oldest", drag: "‹ drag ›", same: "Same as it is worth today", t1: "Today the same $100 is worth", more: "", less: "", lira: "new SYP", prev: "Previous day", next: "Next day" };
+if (gold) Object.assign(T, ar
+  ? { s: "اسحب المسطرة وشوف 10 غرام دهب 21 قديش كانت", was: "ليرة جديدة كان سعر 10 غرام", now: "ليرة جديدة سعر 10 غرام اليوم", same: "نفس سعرها اليوم", t1: "اليوم نفس الـ10 غرام بتسوى" }
+  : { s: "Drag the ruler to see what 10 g of 21K gold cost", was: "new SYP was the price of 10 g", now: "new SYP is the price of 10 g today", same: "Same as they are worth today", t1: "Today the same 10 g are worth" });
 ---
 <section style="padding-bottom:0"><div class="w"><div class="sp-card tm" data-tm>
   <span class="kk">{T.kk}</span><h2 class="text-[24px]! mb-1!">{T.h}</h2>
@@ -47,7 +51,7 @@ const T = ar
 .tmn{margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid var(--line);font-size:15px}
 .tmn span{display:block}
 </style>
-<script is:inline define:vars={{ days, T, ar }}>
+<script is:inline define:vars={{ days, T, ar, qty }}>
 (()=>{const box=document.querySelector("[data-tm]"),q=k=>box.querySelector(`[data-k=${k}]`),r=box.querySelector(".tmr"),W=11;
 const hero=document.querySelector('[data-cur] [data-k=sell]'),today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(new Date());
 const past=days.filter(x=>x.d<today);if(!past.length||!hero){box.closest("section").hidden=true;return}
@@ -56,7 +60,7 @@ const now=()=>+hero.textContent.replace(/,/g,"")||past[past.length-1].v;
 const all=[...past,{d:today,n:T.today,v:0}],N=all.length-1,fm=v=>Math.round(v).toLocaleString("en-US");
 r.append(...all.map((x,i)=>{const e=document.createElement("i");if((+x.d.slice(8))%5===0||+x.d.slice(8)===1)e.className="m";return e}));
 const ticks=[...r.children];let at=-1;
-const paint=i=>{at=i;const x=all[i],v=(i===N?now():x.v)*100,t=now()*100,diff=Math.round(v-t);
+const paint=i=>{at=i;const x=all[i],v=(i===N?now():x.v)*qty,t=now()*qty,diff=Math.round(v-t);
  ticks.forEach((e,j)=>e.classList.toggle("on",j===i));
  q("date").textContent=x.n;q("val").textContent=fm(v);q("cap").textContent=i===N?T.now:T.was;
  const n=q("now");n.textContent="";
