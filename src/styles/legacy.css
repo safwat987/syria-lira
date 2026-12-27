@@ -1921,3 +1921,11 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
  .sdots i{width:7px;height:7px;box-sizing:content-box;padding:6px 3px;background:rgba(185,167,121,.4);background-clip:content-box;border-radius:12px;cursor:pointer;transition:width .2s}
  .sdots i.on{width:22px;background-color:#b9a267}
 }
+
+/* لوحة المشاركة: معاينة صورة السعر (المساحة محجوزة حتى ما تقفز اللوحة) */
+.shpv{display:block;margin:-6px auto 16px;padding:0;height:min(232px,32vh);aspect-ratio:4/5;border-radius:14px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(214,200,156,.5);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.shpv.story{aspect-ratio:9/16}
+.shpv img{display:block;width:100%;height:100%;object-fit:cover}
+.shpv img[hidden]{display:none}
+@media(max-height:520px){.shpv{display:none}}
+@media(max-width:380px){.shs .g{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}}
