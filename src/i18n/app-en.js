@@ -127,8 +127,6 @@ var TX={
  us_dollar_4:"US dollar",
  span_span_class_tag:"</span><span class=\"tag\">Parallel market</span></h3><div class=\"bs\"><div>Buy<b>",
  b_div_div_sell:"</b></div><div>Sell<b>",
- b_div_div_p:"</b></div></div><p class=\"ofr\"><span class=\"tag o\">Central Bank</span><span>Buy <b>",
- b_span_span_sell:"</b></span><span>Sell <b>",
  aria_label_share:"\" aria-label=\"Share ",
  rate_button_td_tr:" rate\">↗</button></td></tr>",
  damascus_in:"Damascus, in ",

@@ -127,8 +127,6 @@ var TX={
  us_dollar_4:"الدولار الأمريكي",
  span_span_class_tag:"</span><span class=\"tag\">سوق موازية</span></h3><div class=\"bs\"><div>شراء<b>",
  b_div_div_sell:"</b></div><div>مبيع<b>",
- b_div_div_p:"</b></div></div><p class=\"ofr\"><span class=\"tag o\">المصرف المركزي</span><span>شراء <b>",
- b_span_span_sell:"</b></span><span>مبيع <b>",
  aria_label_share:"\" aria-label=\"شارك سعر ",
  rate_button_td_tr:"\">↗</button></td></tr>",
  damascus_in:"بدمشق، بال",
