@@ -1411,7 +1411,6 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .c2{background:linear-gradient(180deg,#fffdf7,#f7f2e3)!important;border-color:transparent!important;border-radius:24px;box-shadow:0 0 0 1px rgba(185,167,121,.4),inset 0 1px 0 #fff,0 22px 44px -22px rgba(0,38,35,.45),0 4px 10px rgba(0,38,35,.08)}
 :root:not([data-theme=dark]) .c2 .ofr{background:rgba(185,167,121,.12);border-radius:14px;padding:10px 12px;border-top:0}}
 #ch .cln{stroke-width:3;filter:drop-shadow(0 3px 5px rgba(66,129,119,.4))}
-#ch .cud{opacity:.38}
 #ch .spb2{opacity:.4}
 #ch .cpu{r:9px;opacity:.28}
 #ch line[stroke="var(--line)"]{stroke-dasharray:2 6;opacity:.8}
