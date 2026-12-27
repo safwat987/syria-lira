@@ -1929,3 +1929,19 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 .shpv img[hidden]{display:none}
 @media(max-height:520px){.shpv{display:none}}
 @media(max-width:380px){.shs .g{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}}
+
+/* 27 Dec: live time, date and market state in one framed row */
+.hero .upd{flex-wrap:nowrap;justify-content:space-between;gap:10px;box-sizing:border-box;max-width:460px;min-height:54px!important;padding:8px 10px;border-radius:18px;border:1px solid rgba(214,200,156,.28);background:rgba(255,255,255,.05)}
+.hero .upd #hUpd b{flex:none;white-space:nowrap}
+.hero .upd #hUpd small{flex:1;min-width:0;line-height:1.5}
+.hero .upd .mht{flex:none;margin-inline-start:auto!important;white-space:nowrap}
+@media(max-width:389px){.hero .upd{gap:6px;padding:8px 6px}.hero .upd #hUpd b{padding:4px 8px;font-size:12px}.hero .upd #hUpd small{font-size:11px}.hero .upd .mht{font-size:11.5px!important;gap:6px!important;padding:3px 9px 3px 4px!important}}
+@media(max-width:359px){.hero .upd{flex-wrap:wrap;justify-content:center}.hero .upd .mht{margin-inline:auto!important}.hero .upd #hUpd small{flex:0 1 auto}.cvbr>.cvab{font-size:13px}.cvbr>.cvab svg{display:none}}
+/* 27 Dec: the calculator's extra actions in one even row */
+.cvbr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}
+.cvbr>.cvab{width:100%!important;min-width:0;margin:0!important;justify-content:center!important;padding-inline:6px!important;white-space:nowrap}
+/* 27 Dec: chart currency and period toggles on one row */
+#tp0 .tools{justify-content:space-between;align-items:center;gap:8px}
+#tp0 .tools .chips{flex:none;flex-wrap:nowrap;margin:0}
+@media(max-width:420px){#tp0 .tools .chips button{padding-inline:10px!important;font-size:13.5px!important;white-space:nowrap}}
+@media(min-width:700px){#tp0 .tools{justify-content:flex-start;gap:18px}}

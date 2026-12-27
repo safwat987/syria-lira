@@ -214,7 +214,7 @@ function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
   {const t=new Date(S.upd),ok=!S.updText&&!isNaN(t);if(!ok)$("hUpd").textContent=(live?TX.live_rates:manual?"":TX.last_update)+updLabel();else{const L=updLabel(),i=L.lastIndexOf(TX.x),hm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(t);
-   $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc(i>0?L.slice(0,i):L)}${RTL?" · بتوقيت دمشق":" · Damascus time"}</small>`}}$("live").hidden=!live;
+   $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc((i>0?L.slice(0,i):L).replace(/,?\s*20\d\d$/,""))}<br>${RTL?"بتوقيت دمشق":"Damascus time"}</small>`}}$("live").hidden=!live;
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
   /* Market vs central bank: two bars on one scale plus the gap between the two sell prices. */
@@ -498,9 +498,11 @@ updB();
 }
 /* v67: convert-all, table sort, skyline depth, sunset theme */
 {const L=(a,e)=>RTL?a:e,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* The three extra actions under the result share one even row; their panels open below it. */
+const cvRow=()=>{const p=$("res").closest(".out").parentNode;return p.querySelector(".cvbr")||p.appendChild(Object.assign(document.createElement("div"),{className:"cvbr"}))};
 /* 3. convert into every currency */
-{const out=$("res")&&$("res").closest(".out");if(out){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>${L("شوف المبلغ بكل العملات","See it in every currency")}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
- const box=document.createElement("div");box.className="cva";box.hidden=true;$("res").closest(".out").parentNode.append(bt);bt.after(box);
+{const out=$("res")&&$("res").closest(".out");if(out){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>${L("كل العملات","Currencies")}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+ const box=document.createElement("div");box.className="cva";box.hidden=true;cvRow().append(bt);$("res").closest(".out").parentNode.append(box);
  const LIST=["SYP","USD","EUR","TRY","SAR","AED","GBP","JOD","G21"];
  const fill=()=>{if(box.hidden)return;const a=parseFloat($("amt").value)||0,fr=$("from").value,syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);
   box.innerHTML=`<p class="cvh">${f(a,a%1?2:0)} ${fr==="SYP"?unit():NAMES[fr][0]} ${L("بتساوي:","is worth:")}</p>`+LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<svg class="fg fsy" aria-hidden="true"><use href="#fl"/></svg>';nd=old?0:2}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
@@ -550,9 +552,9 @@ function enAmount(v,key){if(!(v>=0)||v>=1e12)return "";const m=["KWD","IQD"].inc
  one=(x,k)=>{const [s,pl]=EN_N[k];return enInt(x)+" "+(x===1?s:pl||s+"s")};
  let w;if(c&&!sub)w=one(Math.round(v),key);else if(c&&!n)w=one(c,sub);else w=one(n,key)+(c?" and "+one(c,sub):"");
  return w[0].toUpperCase()+w.slice(1)}
-{const res=$("res");if(res){{const res=$("res"),bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>${L("المبلغ بالكلمات","Amount in words")}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+{const res=$("res");if(res){{const res=$("res"),bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.setAttribute("aria-expanded","false");bt.innerHTML=`<span>${L("بالكلمات","In words")}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
  const box=document.createElement("div");box.className="wds";box.hidden=true;box.innerHTML=`<div class="wdsk" role="group" aria-label="${L("أي مبلغ","Which amount")}"><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button></div><p class="wdst" aria-live="polite"></p><div class="wdsf"><label><input type="checkbox" checked> ${L("فقط … لا غير","Add “only”")}</label><button type="button" class="wdsc">${L("انسخ النص","Copy text")}</button></div>`;
- $("res").closest(".out").parentNode.append(bt);bt.after(box);
+ cvRow().append(bt);$("res").closest(".out").parentNode.append(box);
  const [k0,k1]=box.querySelectorAll(".wdsk button"),txt=box.querySelector(".wdst"),only=box.querySelector("input"),cp=box.querySelector(".wdsc");let pick=0;
  const side=i=>{const c=$(i?"to":"from").value;let v=parseFloat($("amt").value)||0;
   if(i){const fr=$("from").value,syp=fr==="SYP"?(old?v/100:v):v*rateOf(fr,false);v=c==="SYP"?(old?syp*100:syp):syp/rateOf(c,true);const d=c==="SYP"&&old?1:100;v=Math.round(v*d)/d}
@@ -573,7 +575,7 @@ async function sendPic(c,name){
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}
   const l=document.createElement("a");l.href=u;l.download=name;document.body.append(l);l.click();l.remove()}
 /* 3c. the result as a picture, ready to send */
-{const res=$("res");if(res&&window.self===window.top){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.textContent=L("صورة النتيجة","Result picture");$("res").closest(".out").parentNode.append(bt);
+{const res=$("res");if(res&&window.self===window.top){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.textContent=L("صورة","Picture");bt.setAttribute("aria-label",L("صورة النتيجة","Result picture"));cvRow().append(bt);
  const data=async()=>{const a=parseFloat($("amt").value)||0,fr=$("from").value,to=$("to").value;
   const syp=fr==="SYP"?(old?a/100:a):a*rateOf(fr,false);let out=to==="SYP"?syp:syp/rateOf(to,true);if(to==="SYP"&&old)out*=100;
   const nm=c=>c==="SYP"?L("ليرة سورية","Syrian pounds")+" "+(old?L("قديمة","(old)"):L("جديدة","(new)")):NAMES[c][0];
