@@ -316,6 +316,8 @@ async function makeImg(c0,story){if(typeof story!=="boolean")story=imgStory;cons
   const u=c.toDataURL("image/png");$("mImg").src=u;const top=window.self===window.top;$("mDl").hidden=!top;$("mDl").href=u;$("mDl").setAttribute("download","lira-"+S.upd.slice(0,10)+".png");$("mod").hidden=false;$("mX").focus();
 }
 window.CARDX=story=>cardData(hc,story);
+/* what the header story (story.js) reads; this code is wrapped in a block, so it has to be handed out */
+window.STORY=()=>({S,HIST,f,k,unit,updLabel,cardData});
 /* معاينة صورة السعر بلوحة المشاركة */
 let pvKey="";
 window.SHPV=async()=>{const img=$("shpvI"),box=$("shpv");if(!img||!box)return;box.classList.toggle("story",imgStory);
@@ -574,6 +576,7 @@ async function sendPic(c,name){
   const bin=atob(u.split(",")[1]),file=new File([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],name,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}
   const l=document.createElement("a");l.href=u;l.download=name;document.body.append(l);l.click();l.remove()}
+window.SENDPIC=sendPic;
 /* 3c. the result as a picture, ready to send */
 {const res=$("res");if(res&&window.self===window.top){const bt=document.createElement("button");bt.type="button";bt.className="lnk cvab";bt.textContent=L("صورة","Picture");bt.setAttribute("aria-label",L("صورة النتيجة","Result picture"));cvRow().append(bt);
  const data=async()=>{const a=parseFloat($("amt").value)||0,fr=$("from").value,to=$("to").value;
