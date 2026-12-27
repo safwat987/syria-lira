@@ -26,9 +26,9 @@ const nm = (v: number) => fmt(v, d);
 const gold = code === "G21";
 /* converter: foreign -> SYP uses the buy price (what you get), SYP -> foreign the sell price, same as the home page */
 const convRate = gold ? last.v : buy0 ?? last.v;
-const sideBuy = lang === "ar" ? "على سعر الشراء (اللي بيدفعه الصراف)." : "At the buy rate (what an exchanger pays you).";
+const sideBuy = lang === "ar" ? (gold ? "على سعر الشراء (اللي بيدفعه الصايغ)." : "على سعر الشراء (اللي بيدفعه الصراف).") : gold ? "At the buy rate (what a jeweller pays you)." : "At the buy rate (what an exchanger pays you).";
 const sideSell = lang === "ar" ? "على سعر المبيع." : "At the sell rate.";
-const sideNote = gold || !buy0 ? sideSell : sideBuy;
+const sideNote = !buy0 ? sideSell : sideBuy;
 /* other karats and pieces: build-time estimate from 21K, replaced by the live file (the ounce has no estimate) */
 const karats = [
   { k: "G24", t: lang === "ar" ? "غرام عيار 24" : "24K gram", v: (last.v * 24) / 21 },
@@ -122,7 +122,7 @@ const jsonld = {
 let rate=+q("sell").textContent.replace(/,/g,""),buy=q("buyw").style.visibility==="hidden"?0:+q("buy").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
 const A=document.getElementById("cA"),R=document.getElementById("cR");
-let rev=false;const S=document.getElementById("cS");const conv=()=>{const a=+A.value||0,b=code!=="G21"&&!rev&&buy>0;R.textContent=fm(rev?a/rate:a*(b?buy:rate),code==="G21"?0:2);S.textContent=S.dataset[b?"b":"s"]};A.addEventListener("input",conv);
+let rev=false;const S=document.getElementById("cS");const conv=()=>{const a=+A.value||0,b=!rev&&buy>0;R.textContent=fm(rev?a/rate:a*(b?buy:rate),code==="G21"?0:2);S.textContent=S.dataset[b?"b":"s"]};A.addEventListener("input",conv);
 const dirs=[...document.querySelectorAll(".swd button")];dirs.forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.dir==="r";if(r===rev)return;rev=r;
  dirs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));for(const id of["cL","cO"]){const e=document.getElementById(id);e.textContent=e.dataset[rev?"r":"f"]}A.value=rev?"10000":"100";conv()}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
