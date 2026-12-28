@@ -1,5 +1,14 @@
 var RTL=document.documentElement.dir==="rtl";
 var TX={
+ al_title:"Dollar price alert · Lira963",
+ al_wait_up:"Alert on: waiting for the dollar to rise to ",
+ al_wait_down:"Alert on: waiting for the dollar to drop to ",
+ al_hit_up:"The dollar went up and reached ",
+ al_hit_down:"The dollar went down and reached ",
+ al_not_live:"Live rates aren't available right now. Try again shortly.",
+ al_bad:"Enter a price different from the current one: ",
+ al_no_store:"The browser didn't allow saving the alert.",
+ al_removed:"Alert removed.",
  us_dollar:"US dollar",
  euro:"Euro",
  turkish_lira:"Turkish lira",

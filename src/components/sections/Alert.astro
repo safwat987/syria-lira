@@ -1,0 +1,15 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section id="alert" style="padding-top:0"><div class="w"><details class="rdet"><summary class="fs"><span class="si drawn"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ti-bell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5cd"/><stop offset=".5" stop-color="#e2c171"/><stop offset="1" stop-color="#9c752d"/></linearGradient></defs><path d="M24 5a13 13 0 0 0-13 13v10l-5 8h36l-5-8V18A13 13 0 0 0 24 5z" fill="url(#ti-bell)"/><path d="M19 39a5 5 0 0 0 10 0z" fill="#7a581d"/></svg></span><span class="sx"><b>{t.al_h}</b><small>{t.al_sub}</small></span></summary>
+<form id="alF" style="margin-top:14px">
+<label for="alT">{t.al_label}</label>
+<div class="fl"><input id="alT" type="number" inputmode="decimal" step="any" min="0" required><button class="btn" type="submit">{t.al_set}</button></div>
+</form>
+<p id="alS" role="status" style="margin:0;font-weight:700"></p>
+<button class="btn s" id="alOff" hidden>{t.al_off}</button>
+<p class="note">{t.al_note}</p>
+</details></div></section>
+<div id="alB" class="alb" role="alert" hidden><span id="alM"></span><button id="alX" aria-label={t.close}>✕</button></div>

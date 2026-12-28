@@ -7,6 +7,7 @@ import Cards from "./sections/Cards.astro";
 import FxTable from "./sections/FxTable.astro";
 import Gold from "./sections/Gold.astro";
 import Chart from "./sections/Chart.astro";
+import Alert from "./sections/Alert.astro";
 import Remit from "./sections/Remit.astro";
 import Zakat from "./sections/Zakat.astro";
 import Notes from "./sections/Notes.astro";
@@ -38,6 +39,7 @@ const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? a
 <FxTable t={t} />
 <Gold t={t} />
 <Chart t={t} />
+<Alert t={t} />
 <Remit t={t} />
 <Zakat t={t} />
 <Notes t={t} />
