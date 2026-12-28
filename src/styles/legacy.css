@@ -1903,15 +1903,10 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 
 /* 27 Dec: market vs central bank inside the USD/EUR cards */
 .c2 .ofr.gp{display:block}
-.gp .gr{display:grid;grid-template-columns:76px 1fr 64px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
-.gp .gr i{display:block;height:9px;border-radius:9px;background:rgba(185,167,121,.18);overflow:hidden}
-.gp .gr u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b9a267,#e3d19c)}
-.gp .gr.of u{background:linear-gradient(90deg,#1f7a60,#3f9c80)}
-.c2 .ofr.gp .gr b{font-size:17px;color:var(--ink);text-align:end}
-.gp p{margin:9px 0 0;text-align:center;font-size:13.5px}
-.gp p em{font-style:normal;font-weight:700;font-size:16px;color:var(--ink)}
-.c2 .ofr.gp small{display:block;text-align:center;font-size:12.5px;margin-top:3px}
-.c2 .ofr.gp small b{font-size:13.5px}
+.gp p{margin:0;text-align:center;font-size:13.5px}
+.gp p em{display:block;font-style:normal;font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.c2 .ofr.gp small{display:block;text-align:center;font-size:13px;margin-top:8px}
+.c2 .ofr.gp small b{font-size:15px}
 /* 27 Dec: the lira story as swipeable cards below the desktop layout */
 .sdots{display:none}
 @media(max-width:999px){

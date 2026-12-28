@@ -103,14 +103,14 @@ const tkUrl = site + "ticker/" + (ar ? "" : "?l=en");
 .tk-cfg{display:grid;gap:12px;margin-top:8px}
 .tk-cfg .emb-pairs{margin-bottom:0}
 </style>
-<script is:inline define:vars={{ base: BASE, site, ok: T.ok, copyT: T.copy, tkCp: K.cp, ttl: T.ttl, lk: ar ? "سعر الدولار اليوم في سوريا · ليرة 963" : "Syrian pound rate today · Lira963" }}>
+<script is:inline define:vars={{ base: BASE, site, ok: T.ok, copyT: T.copy, tkCp: K.cp, lk: ar ? "سعر الدولار اليوم في سوريا · ليرة 963" : "Syrian pound rate today · Lira963" }}>
 (()=>{const $=i=>document.getElementById(i),copy=(btn,text,orig)=>((navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=text;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()})).finally(()=>{btn.textContent=ok;setTimeout(()=>btn.textContent=orig,1600)});
 const bindSeg=(id,cb)=>{const el=$(id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb()});return()=>el.querySelector("[aria-pressed=true]").dataset.v};
 const F=$("eF"),X=$("eX");let h=250;
 const gT=bindSeg("eT",()=>upd()),gL=bindSeg("eL",()=>upd());
 const opts=()=>{const c=[...document.querySelectorAll("#eC input:checked")].map(x=>x.value);return{c:c.length?c:["USD"],t:gT(),l:gL()}};
 const src=(o,abs)=>(abs?site:base)+"widget/?c="+o.c.join(",")+(o.t==="light"?"&t=light":"")+(o.l==="en"?"&l=en":"");
-const code=()=>{const o=opts();X.value=`<iframe src="${src(o,true)}" title="${ttl}" width="100%" height="${h}" style="max-width:380px;border:0" loading="lazy"></iframe>\n<p style="margin:4px 0 0;font-size:12px"><a href="${site}">${lk}</a></p>`};
+const code=()=>{const o=opts();X.value=`<iframe src="${src(o,true)}" title="Syrian pound rate - Lira963" width="100%" height="${h}" style="max-width:380px;border:0" loading="lazy"></iframe>\n<p style="margin:4px 0 0;font-size:12px"><a href="${site}">${lk}</a></p>`;X.style.height="auto";X.style.height=X.scrollHeight+X.offsetHeight-X.clientHeight+"px"};
 const upd=()=>{F.src=src(opts(),false);code()};
 addEventListener("message",e=>{if(e.source===F.contentWindow&&e.data&&e.data.liratna){h=Math.ceil(e.data.h);F.height=h;code()}});
 document.querySelectorAll("#eC input").forEach(i=>i.addEventListener("change",upd));

@@ -75,7 +75,7 @@ const jsonld = {
   <div class="ktg">{karats.map((g) => <div data-g={g.k}><small>{g.t}</small><b class="sp-num">{g.v ? fmt(g.v, 0) : "—"}</b><span>{p.buy} <bdi data-gb>—</bdi>{g.x ? " · " + g.x : ""}</span></div>)}</div>
   <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق. عيار 21 فوق." : "Sell prices in new SYP, Damascus market. 21K is shown above."}</p>
 </div></div></section>}
-{(code === "USD" || code === "G21") && <TimeMachine lang={lang} code={code} />}
+{code === "USD" && <TimeMachine lang={lang} code={code} />}
 <section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start">
   <div class="sp-card">
     <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{gold ? (lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`) : (lang === "ar" ? `حوّل بين ${toName} والليرة` : `${c.short} and SYP`)}</h2>
@@ -83,7 +83,7 @@ const jsonld = {
       <button type="button" data-dir="f" aria-pressed="true">{lang === "ar" ? `${c.short} ← ليرة` : `${c.short} → SYP`}</button>
       <button type="button" data-dir="r" aria-pressed="false">{lang === "ar" ? `ليرة ← ${c.short}` : `SYP → ${c.short}`}</button>
     </div>}
-    <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{p.amount} ({c.short})</label>
+    <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{gold ? (lang === "ar" ? "كم غرام؟" : "How many grams?") : `${p.amount} (${c.short})`}</label>
     <input id="cA" type="number" inputmode="decimal" value={code === "G21" ? "1" : "100"} min="0">
     <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * convRate, 0)}</b></div>
     <p class="note"><span id="cS" data-b={sideBuy} data-s={sideSell}>{sideNote}</span> {lang === "ar" ? "للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "The home page has the full converter for every currency."}</p>
@@ -100,6 +100,7 @@ const jsonld = {
     <p class="note" style="margin-top:14px">{sum}</p>
   </div>
 </div></section>
+{gold && <TimeMachine lang={lang} code={code} />}
 {code === "G21" && <section style="padding-top:0"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>}
 <section style="padding-top:0"><div class="w [display:grid] gap-5 lg:grid-cols-[1.4fr_1fr] items-start">
   <div class="sp-card">
