@@ -6,7 +6,7 @@ import { dayName } from "../../i18n/pages";
 interface Props { points: Point[]; rtl: boolean; label: string; dp?: number; height?: number; id?: string; wide?: boolean }
 const { points, rtl, label, dp = 2, height = 240, id = "lc", wide = false } = Astro.props;
 const lang = rtl ? "ar" : "en";
-const W = wide ? 900 : 560, H = height, padT = 24, padB = 20, ax = wide ? 96 : 64, pe = 14;
+const W = wide ? 900 : 560, H = height, padT = 24, padB = 20, ax = wide ? 96 : 64, pe = wide ? 86 : 74;
 const vs = points.map((p) => p.v);
 let lo = Math.min(...vs), hi = Math.max(...vs);
 const pad = (hi - lo) * 0.15 || hi * 0.01 || 1; lo -= pad; hi += pad;
@@ -31,6 +31,11 @@ const line = smooth(P);
 const area = P.length ? `${line}L${P[P.length - 1][0].toFixed(1)} ${H - padB}L${P[0][0].toFixed(1)} ${H - padB}Z` : "";
 const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
 const last = P[P.length - 1];
+const lastVal = points.length ? fmt(points[points.length - 1].v, dp) : "";
+const tagW = Math.max(wide ? 62 : 52, lastVal.length * (wide ? 9.5 : 8.5) + 16);
+const tagH = wide ? 26 : 24;
+const tagX = last ? (rtl ? Math.max(2, last[0] - tagW - 8) : Math.min(W - tagW - 2, last[0] + 8)) : 0;
+const tagY = last ? Math.max(4, Math.min(H - tagH - 4, last[1] - tagH / 2)) : 0;
 const lx = rtl ? W - ax + 10 : ax - 10;
 /* points for the hover/touch tooltip: x, y, value, date label */
 const tip = JSON.stringify(P.map((q, i) => [+q[0].toFixed(1), +q[1].toFixed(1), fmt(points[i].v, dp), dayName(points[i].d, lang)]));
@@ -43,14 +48,17 @@ const tip = JSON.stringify(P.map((q, i) => [+q[0].toFixed(1), +q[1].toFixed(1), 
   <path class="ln" pathLength="1" d={line} fill="none" stroke={`url(#${id}l)`} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
   {last && <circle cx={last[0]} cy={last[1]} r="13" fill="#b9a779" opacity=".25" />}
   {last && <circle class="lp" cx={last[0]} cy={last[1]} r="6.5" fill="#b9a779" stroke="var(--card)" stroke-width="2.5" />}
+  {last && <g class="ltag"><rect x={tagX} y={tagY} width={tagW} height={tagH} rx={tagH / 2} fill="#002623" stroke="#b9a779" stroke-width="1.4" /><text x={tagX + tagW / 2} y={tagY + tagH / 2 + 5} text-anchor="middle" font-size={wide ? 14 : 13} font-weight="700" fill="#f3e6bd">{lastVal}</text></g>}
 </svg>
 </div>
 <style is:global>
-  :root[data-theme=dark] .lc{--lcs:#b9a779;--lc2:#b9a779}
+  :root[data-theme=dark] .lc{--lc2:#b9a779}
   /* readable axis numbers on phones: the viewBox shrinks to about half size there */
-  @media (max-width:600px){.lc{overflow:visible}.lc text{font-size:20px}.lc.w text{font-size:40px}
+  @media (max-width:600px){.lc{overflow:visible}.lc text{font-size:20px}.lc.w text{font-size:40px}.lc .ltag text,.lc.w .ltag text{font-size:13px}
     /* archive charts: only the highest and lowest number (the middle gridline stays) */
     .lc.w g:nth-of-type(2) text{display:none}}
   .lc .ln{filter:drop-shadow(0 3px 5px rgba(47,143,120,.4))}
-  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lcs:#b9a779;--lc2:#b9a779}}
+  .lcw.pre .ltag{opacity:0}.lcw.dn .ltag{opacity:1;transition:opacity .35s 1.2s}
+  @media (prefers-reduced-motion:reduce){.lcw.pre .ltag{opacity:1}}
+  @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .lc{--lc2:#b9a779}}
 </style>

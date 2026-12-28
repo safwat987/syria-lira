@@ -7,7 +7,7 @@ const L = ar
 ---
 <dialog class="lfd" id="lfd" aria-labelledby="lfT">
   <div class="lfh"><h2 id="lfT">{L.title}</h2><button type="button" class="lfx" id="lfX" aria-label={L.close}>✕</button></div>
-  <img id="lfImg" alt={L.alt}>
+  <div class="lfimgw"><img id="lfImg" alt={L.alt}><span class="lfspin" aria-hidden="true"></span></div>
   <div class="lfc" role="group" aria-label={L.colors}>
     <button type="button" data-th="d" aria-pressed="true">{L.d}</button><button type="button" data-th="l" aria-pressed="false">{L.l}</button><button type="button" data-th="g" aria-pressed="false">{L.g}</button>
   </div>
@@ -22,7 +22,12 @@ const L = ar
 .lfh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .lfh h2{margin:0;font-size:18px;color:inherit}
 .lfx{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:inherit;font-size:17px;cursor:pointer}
-.lfd img{display:block;margin:0 auto;height:min(58dvh,640px);aspect-ratio:9/16;max-width:100%;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lfimgw{position:relative;display:flex;justify-content:center;align-items:center;min-height:min(58dvh,640px)}
+.lfd img{display:block;margin:0 auto;height:min(58dvh,640px);aspect-ratio:9/16;max-width:100%;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:opacity .2s ease}
+.lfspin{position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid rgba(214,200,156,.25);border-top-color:#e2c171;opacity:0;pointer-events:none;transition:opacity .15s;animation:lfsp .7s linear infinite}
+.lfd.busy img{opacity:.4}.lfd.busy .lfspin{opacity:1}
+@keyframes lfsp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lfd img,.lfspin{transition:none}.lfspin{animation:none}}
 .lfc{display:flex;justify-content:center;gap:8px;margin:12px 0}
 .lfc button{min-height:40px;padding:6px 18px;border-radius:999px;border:1px solid rgba(185,167,121,.45);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .lfc button[aria-pressed=true]{background:#b9a779;border-color:#b9a779;color:#002623;font-weight:700}
@@ -65,13 +70,15 @@ function data() {
 }
 
 async function make() {
-  const n = ++run; file = null; $("lfS").hidden = true;
+  const n = ++run; file = null; $("lfS").hidden = true; dlg.classList.add("busy");
   try { await Promise.all([document.fonts.load('400 30px "HayyakumAllah"', "ليرة"), document.fonts.load('700 30px "HayyakumAllah"', "ليرة")]); } catch (e) {}
   mark = mark || await loadMark();
   const c = document.createElement("canvas"); c.width = LEAF_W; c.height = LEAF_H;
   const d = data(); drawLeaf(c.getContext("2d"), { ...d, theme });
   c.toBlob(b => {
-    if (!b || n !== run) return;
+    if (n !== run) return;
+    dlg.classList.remove("busy");
+    if (!b) return;
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(b); $("lfImg").src = url;
     const name = `lira963-roznama-${d.date}.png`;
