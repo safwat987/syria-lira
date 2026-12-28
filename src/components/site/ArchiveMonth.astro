@@ -22,6 +22,7 @@ const tabs = ([["USD", "usd_sell", 2], ["EUR", "eur_sell", 2], ["TRY", "try_sell
   return { code, col, d, name, ch: at };
 });
 const cls = (x: number | null | undefined) => (x == null ? "" : x > 0 ? "up" : x < 0 ? "dn" : "");
+const pos = st.hi.v > st.lo.v ? Math.max(0, Math.min(100, ((st.last.v - st.lo.v) / (st.hi.v - st.lo.v)) * 100)) : 50;
 const sum = lang === "ar"
   ? `سعر الدولار في سوريا خلال ${mn}: من ${fmt(st.first.v)} ليرة جديدة (${on(st.first.d)}) لـ ${fmt(st.last.v)} (${on(st.last.d)})، يعني ${moved(st.pct, lang)}. متوسط المبيع بدمشق ${fmt(st.avg)}، وأعلى سعر ${fmt(st.hi.v)} (${on(st.hi.d)}) وأقل سعر ${fmt(st.lo.v)} (${on(st.lo.d)}).`
   : `The US dollar in Syria in ${mn}: ${fmt(st.first.v)} new SYP on ${on(st.first.d)} and ${fmt(st.last.v)} on ${on(st.last.d)}, so it ${moved(st.pct, lang)}. The average sell rate in Damascus was ${fmt(st.avg)}, with a high of ${fmt(st.hi.v)} (${on(st.hi.d)}) and a low of ${fmt(st.lo.v)} (${on(st.lo.d)}).`;
@@ -45,6 +46,10 @@ const sum = lang === "ar"
     <div><div class="text-[13px]" style="color:var(--mut)">{p.low}</div><div class="sp-num text-[26px] dn">{fmt(st.lo.v)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.lo.d, lang)}</div></div>
     <div><div class="text-[13px]" style="color:var(--mut)">{p.high}</div><div class="sp-num text-[26px] up">{fmt(st.hi.v)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.hi.d, lang)}</div></div>
     <div class="col-span-2"><div class="text-[13px]" style="color:var(--mut)">{p.change}</div><div class={"sp-num text-[26px] " + (st.pct > 0 ? "up" : st.pct < 0 ? "dn" : "")}>{pct(st.pct)}</div></div>
+    <div class="col-span-2">
+      <div class="text-[12px] mb-1" style="color:var(--mut)">{lang === "ar" ? "إغلاق الشهر بين الأدنى والأعلى" : "Month close within range"}</div>
+      <div class="bkrg" role="img" aria-label={lang === "ar" ? "موقع آخر سعر بالشهر بين الأدنى والأعلى" : "Position of month close between low and high"}><i style={`inset-inline-start:${pos.toFixed(1)}%`}></i></div>
+    </div>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="w">
@@ -54,12 +59,12 @@ const sum = lang === "ar"
       <div class="cch" role="group">{tabs.map((t, n) => <button type="button" data-c={t.code} aria-pressed={n === 0 ? "true" : "false"}>{t.name}</button>)}</div>
       {tabs.map((t, n) => <table class="sp-tbl" data-t={t.code} hidden={n > 0}>
         <thead><tr><th>{p.date}</th>{t.code === "USD" && <th>{p.buy}</th>}<th>{p.sell}</th><th>{p.change}</th></tr></thead>
-        <tbody>{days.map((r) => { const ch = t.ch.get(r.date); return <tr><td>{dayName(r.date, lang)}</td>{t.code === "USD" && <td class="sp-num">{v(r.usd_buy)}</td>}<td><b class="sp-num">{v(r[t.col], t.d)}</b></td><td class={cls(ch)}>{ch == null ? "—" : pct(ch)}</td></tr>; })}</tbody>
+        <tbody>{days.map((r) => { const ch = t.ch.get(r.date); const isHi = t.code === "USD" && r.date === st.hi.d, isLo = t.code === "USD" && r.date === st.lo.d; return <tr><td>{dayName(r.date, lang)}{isHi && <span class="mhl up">{p.high}</span>}{isLo && <span class="mhl dn">{p.low}</span>}</td>{t.code === "USD" && <td class="sp-num">{v(r.usd_buy)}</td>}<td><b class="sp-num">{v(r[t.col], t.d)}</b></td><td class={cls(ch)}>{ch == null ? "—" : pct(ch)}</td></tr>; })}</tbody>
       </table>)}
     </div>
     <div class="scroll am-d"><table class="sp-tbl">
       <thead><tr><th>{p.date}</th><th>{lang === "ar" ? "دولار شراء" : "USD buy"}</th><th>{lang === "ar" ? "دولار مبيع" : "USD sell"}</th><th>{lang === "ar" ? "يورو" : "EUR"}</th><th>{lang === "ar" ? "تركي" : "TRY"}</th><th>{lang === "ar" ? "دهب 21" : "Gold 21K"}</th></tr></thead>
-      <tbody>{days.map((r) => <tr><td>{dayName(r.date, lang)}</td><td class="sp-num">{v(r.usd_buy)}</td><td><b class="sp-num">{v(r.usd_sell)}</b></td><td class="sp-num">{v(r.eur_sell)}</td><td class="sp-num">{v(r.try_sell, 3)}</td><td class="sp-num">{v(r.g21_sell, 0)}</td></tr>)}</tbody>
+      <tbody>{days.map((r) => { const isHi = r.date === st.hi.d, isLo = r.date === st.lo.d; return <tr><td>{dayName(r.date, lang)}{isHi && <span class="mhl up">{p.high}</span>}{isLo && <span class="mhl dn">{p.low}</span>}</td><td class="sp-num">{v(r.usd_buy)}</td><td><b class="sp-num">{v(r.usd_sell)}</b></td><td class="sp-num">{v(r.eur_sell)}</td><td class="sp-num">{v(r.try_sell, 3)}</td><td class="sp-num">{v(r.g21_sell, 0)}</td></tr>; })}</tbody>
     </table></div>
     <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق، سعر واحد بآخر اليوم. الخانات الفاضية يعني ما كان في سعر محفوظ." : "Sell rates in new SYP, Damascus market, one rate at the end of each day. Empty cells mean no saved rate."}</p>
     <div class="flex flex-wrap gap-2 mt-3">
@@ -70,6 +75,14 @@ const sum = lang === "ar"
   </div>
 </div></section>
 </main>
+<style is:inline>
+.bkrg{position:relative;height:7px;border-radius:999px;background:linear-gradient(90deg,rgba(46,190,140,.45),rgba(185,167,121,.45),rgba(232,84,100,.45))}
+[dir=rtl] .bkrg{background:linear-gradient(270deg,rgba(46,190,140,.45),rgba(185,167,121,.45),rgba(232,84,100,.45))}
+.bkrg i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(185,167,121,.65),0 2px 6px rgba(0,0,0,.3)}
+[dir=rtl] .bkrg i{transform:translate(50%,-50%)}
+.mhl{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;vertical-align:middle}
+.mhl.up{background:color-mix(in srgb,#e85464 16%,transparent)}.mhl.dn{background:color-mix(in srgb,#2ebe8c 16%,transparent)}
+</style>
 <script is:inline>
 document.querySelectorAll(".cch button").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".am-m");w.querySelectorAll(".cch button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));w.querySelectorAll("table").forEach(t=>t.hidden=t.dataset.t!==b.dataset.c)}));
 </script>

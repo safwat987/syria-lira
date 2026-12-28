@@ -28,6 +28,8 @@ const spark = (m: string) => {
   return pts.map((x, i) => { const fx = (i / (pts.length - 1)) * 96 + 2; return (i ? "L" : "M") + (rtl ? 100 - fx : fx).toFixed(1) + " " + (27 - ((x.v - lo) / r) * 24).toFixed(1); }).join("");
 };
 const cards = rows.map((r, i) => { const prev = rows[i + 1]; const ch = prev ? ((r.s.last.v - prev.s.last.v) / prev.s.last.v) * 100 : null; return { ...r, ch, sp: r.daily ? spark(r.m) : "" }; });
+const dailyCards = cards.filter((r) => r.daily);
+const monthlyCards = cards.filter((r) => !r.daily);
 const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
 ---
 <SubPage lang={lang} title={p.archiveT} description={p.archiveD} path="archive/">
@@ -48,13 +50,25 @@ const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
 <section style="padding-top:0"><div class="w">
   <div class="sp-card">
     <span class="kk">{lang === "ar" ? "الأشهر" : "Months"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل شهر" : "Month by month"}</h2>
-    <div class="mo-grid">{cards.map((r, i) => { const Tag = r.daily ? "a" : "div"; return (
-      <Tag class={"mo" + (i === 0 ? " on" : "")} href={r.daily ? root + "archive/" + r.m + "/" : undefined}>
-        <div class="mn"><span>{monthName(r.m, lang).replace(/ \d{4}$/, "")}<span class="yr"> {r.m.slice(0, 4)}</span></span>{r.daily ? <span class="sp-badge" style="font-size:11px;padding:3px 9px">{p.daily}</span> : <span class="text-[12px] font-normal" style="color:var(--mut)">{p.oneA}</span>}</div>
-        <div class="flex items-end justify-between gap-2"><div class="mv">{fmt(r.s.last.v)}</div>{r.ch !== null && <span class={"text-[14px] " + cls(r.ch)}>{r.ch > 0.05 ? "▲" : r.ch < -0.05 ? "▼" : "•"} {fmt(Math.abs(r.ch), 1)}%</span>}</div>
-        {r.sp && <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d={r.sp} fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
-        {r.daily ? <div class="mr"><span>{p.low} <b class="dn">{fmt(r.s.lo.v)}</b></span><span>{p.high} <b class="up">{fmt(r.s.hi.v)}</b></span></div> : <div class="mr"><span>{dayName(r.s.last.d, lang)}</span></div>}
-      </Tag>); })}</div>
+    {dailyCards.length > 0 && <div class="mb-5">
+      <p class="text-[13px] font-bold mb-2" style="color:var(--mut)">{lang === "ar" ? "أرشيف يومي مفصّل" : "Detailed daily archive"}</p>
+      <div class="mo-grid mo-daily">{dailyCards.map((r, i) => (
+        <a class={"mo" + (i === 0 ? " on" : "")} href={root + "archive/" + r.m + "/"}>
+          <div class="mn"><span>{monthName(r.m, lang).replace(/ \d{4}$/, "")}<span class="yr"> {r.m.slice(0, 4)}</span></span><span class="sp-badge" style="font-size:11px;padding:3px 9px">{p.daily}</span></div>
+          <div class="flex items-end justify-between gap-2"><div class="mv">{fmt(r.s.last.v)}</div>{r.ch !== null && <span class={"text-[14px] " + cls(r.ch)}>{r.ch > 0.05 ? "▲" : r.ch < -0.05 ? "▼" : "•"} {fmt(Math.abs(r.ch), 1)}%</span>}</div>
+          {r.sp && <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d={r.sp} fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /></svg>}
+          <div class="mr"><span>{p.low} <b class="dn">{fmt(r.s.lo.v)}</b></span><span>{p.high} <b class="up">{fmt(r.s.hi.v)}</b></span></div>
+        </a>))}</div>
+    </div>}
+    {monthlyCards.length > 0 && <div>
+      <p class="text-[13px] font-bold mb-2" style="color:var(--mut)">{lang === "ar" ? "قراءة شهرية واحدة" : "Single monthly reading"}</p>
+      <div class="mo-grid">{monthlyCards.map((r) => (
+        <div class="mo">
+          <div class="mn"><span>{monthName(r.m, lang).replace(/ \d{4}$/, "")}<span class="yr"> {r.m.slice(0, 4)}</span></span><span class="text-[12px] font-normal" style="color:var(--mut)">{p.oneA}</span></div>
+          <div class="flex items-end justify-between gap-2"><div class="mv">{fmt(r.s.last.v)}</div>{r.ch !== null && <span class={"text-[14px] " + cls(r.ch)}>{r.ch > 0.05 ? "▲" : r.ch < -0.05 ? "▼" : "•"} {fmt(Math.abs(r.ch), 1)}%</span>}</div>
+          <div class="mr"><span>{dayName(r.s.last.d, lang)}</span></div>
+        </div>))}</div>
+    </div>}
     <p class="note">{lang === "ar" ? "الأشهر قبل تشرين الثاني 2026 فيها سعر واحد من تقارير شام والعين وتلفزيون سوريا. من تشرين الثاني الموقع عم يحفظ سعر كل يوم." : "Months before November 2026 have one rate from Shaam, Al-Ain and Syria TV reports. Since November the site saves a rate every day."}</p>
   </div>
 </div></section>

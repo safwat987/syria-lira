@@ -16,7 +16,7 @@ function daily(){const t=day;$("dt").textContent=R.fmt(t,TX.en);$("hj").textCont
  if(u.cur)h=`${TX.span_class_today_public}${u.cur[TX.L]}</h2><p>${u.cur["note_"+TX.L]||""}${TX.exchange_offices_and_banks}`;
  if(u.next)h+=`${u.cur?'<hr style="border:0;border-top:1px solid rgba(185,167,121,.3);width:100%;margin:8px 0">':""}${TX.span_class_k_next}${u.next[TX.L]}</h2><p>${R.fmt(u.next.d,TX.en)}${u.next.est?TX.span_class_est_expected:""}</p><div class="cd"><b>${u.inDays}</b><span>${u.inDays===1?TX.day_that_s_tomorrow:TX.days_to_go}</span></div>`;
  $("nx").innerHTML=h;
- const r=R.ramadan(t);if(r){$("rT").textContent=TX.how_long_until_ramadan+r.hy+TX.ah;$("rS").textContent=TX.expected_first_day+R.fmt(r.d,TX.en);$("rN").textContent=r.inDays;$("rU").textContent=r.inDays===1?TX.day_to_go:TX.days_to_go}
+ const r=R.ramadan(t);if(r){$("rT").textContent=TX.how_long_until_ramadan+r.hy+TX.ah;$("rS").textContent=TX.expected_first_day+R.fmt(r.d,TX.en);$("rN").textContent=r.inDays;$("rU").textContent=r.inDays===1?TX.day_to_go:TX.days_to_go;const rb=$("rBar");if(rb){const p=Math.max(4,Math.min(100,Math.round((1-r.inDays/354)*100)));rb.style.width=p+"%"}}
  years();holis()}
 let yrSel=0;
 function years(){const y=+day.slice(0,4);$("yrs").innerHTML=`<button aria-pressed="${yrSel===0}${TX.data_y_0_upcoming}`+[y,y+1].map(v=>`<button aria-pressed="${v===yrSel}" data-y="${v}">${v}</button>`).join("")}

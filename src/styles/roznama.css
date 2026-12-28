@@ -127,3 +127,6 @@
 .hyg b{min-width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(180deg,#f3e2ac,#c5a558);color:#0a332c;font-size:14px}
 .hl li.hit{animation:hyhit 1.6s ease}
 @keyframes hyhit{0%,60%{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}}
+.rbar{height:6px;margin-top:12px;border-radius:999px;background:rgba(185,167,121,.22);overflow:hidden}
+.rbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c5a059,#f3e2ac);transition:width .5s ease}
+@media(max-width:700px){footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}

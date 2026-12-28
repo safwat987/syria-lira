@@ -48,6 +48,11 @@ const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? a
 <Notes t={t} />
 <ManualRates t={t} />
 </div>
+<div class="qlinks" aria-label={t.fg_prices}>
+  <a href="week/">{t.nav_week}</a>
+  <a href="archive/">{t.nav_archive}</a>
+  <a href="gold-guide/">{lang === "ar" ? "دليل الدهب" : "Gold guide"}</a>
+</div>
 </div></section>
 <Shops t={t} />
 <Story t={t} />
