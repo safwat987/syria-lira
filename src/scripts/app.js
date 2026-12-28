@@ -150,8 +150,11 @@ $("sIm").onclick=()=>{$("smod").hidden=true;makeImg(shc)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("smod").hidden=true});
 let imgStory=false,lastImg="USD",imgTheme="d";
 for(const [id,v] of [["tDk","d"],["tLt","l"],["tGd","g"]]){const b=document.getElementById(id);if(b)b.onclick=()=>{imgTheme=v;for(const z of ["tDk","tLt","tGd"])$(z).setAttribute("aria-pressed",z===id);makeImg(lastImg)}}
-$("fP").onclick=()=>{imgStory=false;$("fP").setAttribute("aria-pressed",true);$("fS").setAttribute("aria-pressed",false);makeImg(lastImg,false)};
-$("fS").onclick=()=>{imgStory=true;$("fS").setAttribute("aria-pressed",true);$("fP").setAttribute("aria-pressed",false);makeImg(lastImg,true)};
+const setImgStory=st=>{imgStory=st;["fP","sfP"].forEach(i=>{const e=$(i);if(e)e.setAttribute("aria-pressed",String(!st))});["fS","sfS"].forEach(i=>{const e=$(i);if(e)e.setAttribute("aria-pressed",String(st))})};
+$("fP").onclick=()=>{setImgStory(false);makeImg(lastImg,false)};
+$("fS").onclick=()=>{setImgStory(true);makeImg(lastImg,true)};
+if($("sfP"))$("sfP").onclick=()=>{setImgStory(false);window.SHPV&&window.SHPV()};
+if($("sfS"))$("sfS").onclick=()=>{setImgStory(true);window.SHPV&&window.SHPV()};
 
 const QRN=29,QRD=TX.m0_0h7v1h_7zm8_0h1v1h,SITE_URL=TX.https_safwat987_github_io;
 const qrSvg=()=>`<svg class="qr" viewBox="-2 -2 ${QRN+4} ${QRN+4}" aria-hidden="true"><rect x="-2" y="-2" width="${QRN+4}" height="${QRN+4}" fill="#fff"/><path d="${QRD}"/></svg>`;

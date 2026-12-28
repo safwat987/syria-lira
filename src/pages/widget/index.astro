@@ -3,7 +3,7 @@
 import { series, usdBuy, dp, type Code } from "../../lib/data";
 import { BASE } from "../../i18n/ui";
 const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
-const snap = Object.fromEntries(codes.map((c) => { const s = series(c), l = s[s.length - 1]; return [c, { s: l.v, b: c === "USD" ? usdBuy(l.d) ?? null : null, d: l.d, dp: dp(c) }]; }));
+const snap = Object.fromEntries(codes.map((c) => { const s = series(c), l = s[s.length - 1], pv = s[s.length - 2]; const ch = pv && pv.v > 0 ? ((l.v - pv.v) / pv.v) * 100 : null; return [c, { s: l.v, b: c === "USD" ? usdBuy(l.d) ?? null : null, ch, d: l.d, dp: dp(c) }]; }));
 const FLAGS = ".fg-USD{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='flag-icons-us' viewBox='0 0 512 512'%3E %3Cpath fill='%23bd3d44' d='M0 0h512v512H0'/%3E %3Cpath stroke='%23fff' stroke-width='40' d='M0 58h512M0 137h512M0 216h512M0 295h512M0 374h512M0 453h512'/%3E %3Cpath fill='%23192f5d' d='M0 0h390v275H0z'/%3E %3Cmarker id='us-a' markerHeight='30' markerWidth='30'%3E %3Cpath fill='%23fff' d='m15 0 9.3 28.6L0 11h30L5.7 28.6'/%3E %3C/marker%3E %3Cpath fill='none' marker-mid='url(%23us-a)' d='m0 0 18 11h65 65 65 65 66L51 39h65 65 65 65L18 66h65 65 65 65 66L51 94h65 65 65 65L18 121h65 65 65 65 66L51 149h65 65 65 65L18 177h65 65 65 65 66L51 205h65 65 65 65L18 232h65 65 65 65 66z'/%3E %3C/svg%3E \")}.fg-EUR{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' id='flag-icons-eu' viewBox='0 0 512 512'%3E %3Cdefs%3E %3Cg id='eu-d'%3E %3Cg id='eu-b'%3E %3Cpath id='eu-a' d='m0-1-.3 1 .5.1z'/%3E %3Cuse xlink:href='%23eu-a' transform='scale(-1 1)'/%3E %3C/g%3E %3Cg id='eu-c'%3E %3Cuse xlink:href='%23eu-b' transform='rotate(72)'/%3E %3Cuse xlink:href='%23eu-b' transform='rotate(144)'/%3E %3C/g%3E %3Cuse xlink:href='%23eu-c' transform='scale(-1 1)'/%3E %3C/g%3E %3C/defs%3E %3Cpath fill='%23039' d='M0 0h512v512H0z'/%3E %3Cg fill='%23fc0' transform='translate(256 258.4)scale(25.28395)'%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' y='-6'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' y='6'/%3E %3Cg id='eu-e'%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' x='-6'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(-144 -2.3 -2.1)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(144 -2.1 -2.3)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(72 -4.7 -2)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(72 -5 .5)'/%3E %3C/g%3E %3Cuse xlink:href='%23eu-e' width='100%25' height='100%25' transform='scale(-1 1)'/%3E %3C/g%3E %3C/svg%3E \")}.fg-TRY{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='flag-icons-tr' viewBox='0 0 512 512'%3E %3Cpath fill='%23e30a17' d='M0 0h512v512H0z'/%3E %3Ccircle cx='212' cy='256' r='128' fill='%23fff'/%3E %3Ccircle cx='244' cy='256' r='102.4' fill='%23e30a17'/%3E %3Cpath fill='%23fff' d='M312.2 256 428 218.4l-71.5 98.5V195.1l71.5 98.5z'/%3E %3C/svg%3E \")}";
 const EG = '<symbol id="lmk" viewBox="24 2 152 192" fill="currentColor"><path fill-rule="evenodd" d="M90 6 H96 V12 H104 V6 H110 C 110 60, 112 96, 124 112 C 136 126, 152 132, 172 134 V139 H168 V142 H172 V146 C 150 148, 128 158, 114 176 L 112 190 H 88 L 86 176 C 72 158, 50 148, 28 146 V142 H32 V139 H28 V134 C 48 132, 64 126, 76 112 C 88 96, 90 60, 90 6 Z M100 66 C 101 98, 112 124, 150 140 C 122 148, 106 162, 100 182 C 94 162, 78 148, 50 140 C 88 124, 99 98, 100 66 Z"/></symbol>';
 const css = `
@@ -23,6 +23,9 @@ body{font-family:"HayyakumAllah","IBM Plex Sans Arabic",system-ui,sans-serif;-we
 .fg{width:28px;height:28px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(214,200,156,.6);display:grid;place-items:center}
 .fg.ing{font:700 11px/1 "HayyakumAllah",sans-serif;color:#5a4a26;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
 .nm{font-weight:700;font-size:15px}.nm small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.chg{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:99px;font-size:10.5px;font-weight:700;direction:ltr;unicode-bidi:isolate;vertical-align:middle}
+.chg.up{color:#ff9aa6;background:rgba(176,35,58,.24)}.chg.dn{color:#8fe0b5;background:rgba(29,122,79,.24)}.chg.eq{color:var(--mut);background:rgba(127,127,127,.16)}
+.lt .chg.up{color:#b0233a;background:#fbe6e9}.lt .chg.dn{color:#1d7a4f;background:#e3f3ea}
 .v{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}.v i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);text-align:end}
 .v b{font-size:17px}.v.s b{font-size:21px;background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .lt .v.s b{background:none;color:#8a7448;-webkit-text-fill-color:#8a7448}
@@ -51,20 +54,21 @@ const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{
  :{n:{USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"},u:{G21:"الغرام"},b:"شراء",s:"مبيع",live:"● مباشر",saved:"آخر سعر محفوظ",more:"كل الأسعار ←",site:"ليرة 963",up:"آخر تحديث",unit:"بالليرة الجديدة"};
 const url=base+(en?"en/":"")+"?utm_source=widget";
 const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});
+const chgBadge=v=>{if(v==null||isNaN(+v))return "";const n=+v,cl=n>0.05?"up":n<-0.05?"dn":"eq",arw=n>0.05?"▲ ":n<-0.05?"▼ ":"";return `<span class="chg ${cl}">${arw}${fm(Math.abs(n),2)}%</span>`};
 const draw=(D,live,t)=>{const w=document.getElementById("wg");
  w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:T.saved}</span></div>`+
- cs.map(c=>{const r=D[c]||{};return `<div class="rw"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}<small>${T.u[c]||T.unit}</small></div>`+
+ cs.map(c=>{const r=D[c]||{};return `<div class="rw"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}${chgBadge(r.ch)}<small>${T.u[c]||T.unit}</small></div>`+
   (r.b?`<div class="v"><i>${T.b}</i><b>${fm(r.b,snap[c].dp)}</b></div>`:"<div></div>")+`<div class="v s"><i>${T.s}</i><b>${fm(r.s,snap[c].dp)}</b></div></div>`}).join("")+
  `<div class="ft"><span>${t?T.up+" "+t:""}</span><a href="${url}" target="_blank" rel="noopener">${T.more}</a></div>`;
  try{parent.postMessage({liratna:1,h:w.offsetHeight+2},"*")}catch(e){}};
-const D0={};for(const c of ALL)D0[c]={s:snap[c].s,b:snap[c].b};const d0=snap.USD.d;
+const D0={};for(const c of ALL)D0[c]={s:snap[c].s,b:snap[c].b,ch:snap[c].ch};const d0=snap.USD.d;
 draw(D0,false,new Date(d0+"T12:00:00").toLocaleDateString(en?"en-GB":"ar-SY-u-nu-latn",{day:"numeric",month:"long"}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
 const tm=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleTimeString(en?"en-GB":"ar-SY-u-nu-latn",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
 const load=()=>Promise.all([get("latest?city=damascus").catch(()=>null),cs.includes("G21")?get("gold?city=damascus").catch(()=>null):null]).then(([L,G])=>{
  if(!L&&!G)return;const D={...D0};let t="";
- if(L){for(const r of L.rates||[])if(ALL.includes(r.code)&&+r.sell>0)D[r.code]={s:+r.sell,b:+r.buy||null};t=tm(L.updated_at)}
- if(G){const g=(G.items||[]).find(i=>i.code==="G21");if(g&&+g.sell>0)D.G21={s:+g.sell,b:+g.buy||null};t=t||tm(G.updated_at)}
+ if(L){for(const r of L.rates||[])if(ALL.includes(r.code)&&+r.sell>0)D[r.code]={s:+r.sell,b:+r.buy||null,ch:r.change_pct!=null?+r.change_pct:null};t=tm(L.updated_at)}
+ if(G){const g=(G.items||[]).find(i=>i.code==="G21");if(g&&+g.sell>0)D.G21={s:+g.sell,b:+g.buy||null,ch:g.change_pct!=null?+g.change_pct:null};t=t||tm(G.updated_at)}
  draw(D,true,t)});
 load();setInterval(load,5*60*1000);
 })();

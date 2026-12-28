@@ -5,6 +5,7 @@ import RzHero from "./roznama/RzHero.astro";
 import RzCards from "./roznama/RzCards.astro";
 import RzHolidays from "./roznama/RzHolidays.astro";
 import SiteFooter from "./site/SiteFooter.astro";
+import SiteBottomNav from "./site/SiteBottomNav.astro";
 import RzShare from "./roznama/RzShare.astro";
 import { BASE, type Lang } from "../i18n/ui";
 import { useRZ } from "../i18n/rz";
@@ -28,9 +29,10 @@ const script = (ar ? txAr : txEn) + page;
 <RzHolidays t={t} />
 </main>
 <SiteFooter lang={lang} path="roznama/" />
+<SiteBottomNav lang={lang} />
 <RzShare lang={lang} />
 <script is:inline src={BASE + "rz.js"}></script>
 <script is:inline src={BASE + "assets/adhan.min.js"}></script>
 <script is:inline set:html={script}></script>
-<script is:inline>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();})();</script>
+<script is:inline>(function(){const h=document.documentElement;const f=()=>h.classList.toggle("glsc",scrollY>10);addEventListener("scroll",f,{passive:true});f();const bn=document.querySelector(".bnav");if(bn){let last=scrollY,acc=0,rq=0;const show=v=>bn.classList.toggle("away",!v);const u=()=>{rq=0;const y=Math.max(0,scrollY),d=y-last;last=y;if(y<60){acc=0;show(0);return}if(y<260||y+innerHeight>=document.documentElement.scrollHeight-80){acc=0;show(1);return}acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)show(0);else if(acc<-12)show(1)};addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(u)},{passive:true});bn.addEventListener("focusin",()=>show(1));u()}})();</script>
 </Base>

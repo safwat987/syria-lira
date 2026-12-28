@@ -7,7 +7,7 @@ interface Props { lang: Lang; code: Code }
 const { lang, code } = Astro.props;
 const root = BASE + (lang === "en" ? "en/" : "");
 const order: Code[] = ["USD", "EUR", "TRY", "G21"];
-const names = lang === "ar" ? ["الدولار", "اليورو", "التركي", "الدهب"] : ["Dollar", "Euro", "Lira (TRY)", "Gold"];
+const names = lang === "ar" ? ["الدولار", "اليورو", "التركي", "الدهب"] : ["Dollar", "Euro", "TRY", "Gold"];
 const links = order.map((c) => root + CUR[lang][c].slug + "/");
 const at = order.indexOf(code);
 ---
@@ -20,11 +20,12 @@ if(d){h.classList.add("swp","swp-"+d);setTimeout(()=>h.classList.remove("swp","s
   {order.map((c, i) => <a href={links[i]} data-i={i} aria-current={i === at ? "page" : undefined}>{names[i]}</a>)}
 </div>
 <style is:global>
-.swt{display:none}
+.swt{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14);max-width:460px;width:100%}
+.swt a{flex:1;text-align:center;padding:7px 6px;border-radius:999px;color:#c9c3ad;text-decoration:none;font-size:14px;line-height:1.4;white-space:nowrap;transition:background-color .2s,color .2s}
+.swt a:hover:not([aria-current]){background:rgba(237,235,224,.08);color:#edebe0}
+.swt a[aria-current]{color:#3d3014;font-weight:700;background:linear-gradient(135deg,#f3d999,#c5a059 60%,#a8833f)}
 @media(max-width:999px){
-  .swt{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14)}
-  .swt a{flex:1;text-align:center;padding:7px 4px;border-radius:999px;color:#c9c3ad;text-decoration:none;font-size:14px;line-height:1.4}
-  .swt a[aria-current]{color:#3d3014;font-weight:700;background:linear-gradient(135deg,#f3d999,#c5a059 60%,#a8833f)}
+  .swt{max-width:none}
   .sp-hero,main{touch-action:pan-y pinch-zoom}
   html,body{overflow-x:clip}
 }

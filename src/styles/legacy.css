@@ -1977,3 +1977,21 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 #cards .bkrg i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(185,167,121,.65),0 2px 6px rgba(0,0,0,.3)}
 [dir=rtl] #cards .bkrg i{transform:translate(50%,-50%)}
 @media(max-width:999px){.bnav{transition:transform .28s ease}}
+
+/* 28 Dec (batch 2): ShareSheet size toggle, Modals controls, Shop screen live dot, quick discovery links */
+.shfm{display:flex;width:fit-content;gap:4px;padding:3px;margin:-4px auto 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(214,200,156,.35)}
+.shfm button{all:unset;cursor:pointer;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#c9c3ad;touch-action:manipulation;transition:background-color .15s,color .15s}
+.shfm button[aria-pressed=true]{background:linear-gradient(180deg,#e9d79c,#c9ae68);color:#10312a}
+.shfm button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#shs:has(.shfm) .shpv{margin-bottom:12px}
+.mctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.mctrl .seg2{margin:0!important}
+.mact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.mact .btn{margin:0;flex:1 1 130px;justify-content:center}
+.sclk{display:inline-flex;align-items:center;gap:10px}
+.sdot{width:10px;height:10px;border-radius:50%;background:#3fd18b;box-shadow:0 0 0 0 rgba(63,209,139,.65);animation:spulse 2s infinite}
+@keyframes spulse{0%{box-shadow:0 0 0 0 rgba(63,209,139,.65)}70%{box-shadow:0 0 0 9px rgba(63,209,139,0)}100%{box-shadow:0 0 0 0 rgba(63,209,139,0)}}
+@media(prefers-reduced-motion:reduce){.sdot{animation:none}}
+.qlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.qlinks a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(185,167,121,.42);background:rgba(185,167,121,.08);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;transition:border-color .15s,background-color .15s,transform .15s}
+.qlinks a:hover{border-color:var(--gold);background:rgba(185,167,121,.16);transform:translateY(-1px)}

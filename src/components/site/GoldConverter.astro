@@ -17,6 +17,13 @@ const T = ar
     <div><label for={id + "U"}>{T.u}</label><select id={id + "U"}><option value="1">{T.units[0]}</option><option value="4.25">{T.units[1]}</option><option value="31.1035">{T.units[2]}</option><option value="1000">{T.units[3]}</option></select></div>
     <div><label for={id + "K"}>{T.k}</label><select id={id + "K"}><option value="24">{ar ? "عيار 24" : "24K"}</option><option value="22">{ar ? "عيار 22" : "22K"}</option><option value="21" selected>{ar ? "عيار 21" : "21K"}</option><option value="18">{ar ? "عيار 18" : "18K"}</option></select></div>
   </div>
+  <div class="gcv-p" role="group" aria-label={ar ? "أوزان شائعة" : "Common weights"}>
+    <button type="button" data-a="1" data-u="1">{ar ? "1 غ" : "1 g"}</button>
+    <button type="button" data-a="5" data-u="1">{ar ? "5 غ" : "5 g"}</button>
+    <button type="button" data-a="10" data-u="1">{ar ? "10 غ" : "10 g"}</button>
+    <button type="button" data-a="8" data-u="1">{ar ? "ليرة 8 غ" : "Lira 8 g"}</button>
+    <button type="button" data-a="1" data-u="31.1035">{ar ? "أونصة" : "1 oz"}</button>
+  </div>
   <div class="gcv-val"><span>{T.val}</span><div class="flex flex-wrap items-baseline gap-x-2"><b data-o="val"></b><em class="not-italic text-[15px]" style="color:#c9c3ad">{T.syp}</em></div><small data-o="pure"></small></div>
   <p class="gcv-h">{T.inU}</p><div class="gcv-u" data-o="u"></div>
   <p class="gcv-h">{T.inK}</p><div class="gcv-k" data-o="k"></div>
@@ -25,6 +32,10 @@ const T = ar
 <style is:global>
 .gcv-in{display:grid;gap:10px;grid-template-columns:1.2fr 1.2fr 1fr}
 @media(max-width:520px){.gcv-in{grid-template-columns:1fr 1fr}.gcv-in>div:first-child{grid-column:1/-1}}
+.gcv-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gcv-p button{all:unset;box-sizing:border-box;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;touch-action:manipulation;transition:border-color .15s,background-color .15s}
+.gcv-p button:hover,.gcv-p button.on{border-color:#c5a059;background:rgba(197,160,89,.18)}
+.gcv-p button:focus-visible{outline:2px solid #c5a059;outline-offset:2px}
 .gcv-val{display:grid;gap:2px;margin-top:14px;padding:16px 18px;border-radius:18px;color:#edebe0;background:radial-gradient(120% 90% at 90% 0%,#0b5a4c,transparent 60%),#002623;border:1px solid rgba(185,167,121,.45)}
 .gcv-val span{font-size:13px;color:#c9c3ad}.gcv-val small{font-size:13px;color:#c9c3ad}
 .gcv-val b{font:700 clamp(30px,6vw,40px)/1.15 "HayyakumAllah",sans-serif;direction:ltr;unicode-bidi:isolate;text-align:start;background:linear-gradient(180deg,#fbf3d6,#e2d4a6 40%,#b9a779 75%,#9c895c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -48,7 +59,10 @@ const go=()=>{const a=Math.max(+$("A").value||0,0),u=+$("U").value,k=+$("K").val
  o("val").textContent=f(pure/(21/24)*p21,0);o("pure").textContent=f(pure,3)+" "+T.g+" "+T.pure;
  o("u").innerHTML=[[1,0],[4.25,1],[31.1035,2],[1000,3]].map(([m,i])=>`<div><b>${f(g/m,m>=1000?4:3)}</b><span>${T.short[i]}</span></div>`).join("");
  o("k").innerHTML=[24,22,21,18].map(x=>`<div class="${x===k?"on":""}"><span><i>${x}</i>${T.kar?T.kar+" "+x+" · "+T.short[0]:x+"K · g"}</span><b>${f(pure*24/x,3)}</b></div>`).join("")};
+const syncP=()=>{const a=+$("A").value,u=+$("U").value;R.querySelectorAll(".gcv-p button").forEach(b=>b.classList.toggle("on",+b.dataset.a===a&&+b.dataset.u===u))};
+R.querySelectorAll(".gcv-p button").forEach(b=>b.addEventListener("click",()=>{$("A").value=b.dataset.a;$("U").value=b.dataset.u;go()}));
 ["A","U","K"].forEach(s=>$(s).addEventListener("input",go));go();
+const _go=go;const g2=()=>{_go();syncP()};["A","U","K"].forEach(s=>{$(s).removeEventListener("input",go);$(s).addEventListener("input",g2)});R.querySelectorAll(".gcv-p button").forEach(b=>b.addEventListener("click",syncP));syncP();
 {const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));get("gold?city=damascus").catch(()=>null).then(j=>{const g=j&&(j.items||[]).find(i=>i.code==="G21");if(g&&+g.sell>0){p21=+g.sell;go()}}).catch(()=>{});}
 })();
 </script>
