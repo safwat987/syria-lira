@@ -357,13 +357,14 @@ async function loadLive(){
     S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");window.TKR&&window.TKR();
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();alCheck();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");window.TKR&&window.TKR();
     try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx,ut:S.ut}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
     const dmf=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
     const dms=t=>{const p=dmf.formatToParts(new Date(t)).reduce((o,x)=>(o[x.type]=x.value,o),{});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute};
     for(const c of["USD","EUR"]){try{const h=await get("history?code="+c+"&city=damascus&range=1d");const pts=(h.points||[]).filter(p=>+p.sell>0&&!isNaN(new Date(p.t))).map(p=>({d:dms(p.t),s:+p.sell})).sort((x,y)=>x.d<y.d?-1:1);if(pts.length>=3)DAY[c]=pts}catch(e){}}
+    window.CBK&&CBK();
     $("rD").hidden=!DAY[cc];if(rg==="D"&&!DAY[cc]){rg="M";tg3("M")}
     hero();
     const last=YEAR[YEAR.length-1],today=S.upd.slice(0,10);if(today>last.d)YEAR.push({d:today,s:S.cur.USD[1]});
@@ -399,11 +400,11 @@ function remit(){
   const c=$("rc").value;if(!S.cur[c])return;
   const a=+$("ra").value||0,m=S.cur[c][1],g=(+$("rg").value||0)/(rOld?100:1),dd=m<10?3:2;
   $("rH").textContent=TX.market_rate_now+f(m,dd)+TX.new_syp_per+NAMES[c][0]+".";
-  const ideal=a*m,eff=a?g/a:0,loss=ideal-g,pc=ideal?loss/ideal*100:0;
+  const ideal=a*m,eff=a?g/a:0,loss=ideal-g,dl=Math.round(loss),pc=ideal?loss/ideal*100:0;
   $("rOut").textContent=f(Math.max(pc,0),1)+"%";
   const v=!a||!g?[TX.enter_both_numbers,"#c9c3ad"]:pc<0?[TX.better_than_market,"#8fe0b5"]:pc<2?[TX.excellent,"#8fe0b5"]:pc<5?[TX.fair,"#e8d9a8"]:[TX.expensive_try_another_company,"#ff9aa6"];
   $("rVd").textContent=v[0];$("rVd").style.color=v[1];
-  const st=[["1",TX.you_paid,f(a,2)+" "+NAMES[c][1],""],["2",TX.company_s_real_rate,f(eff,dd)+TX.syp,""],["3",TX.market_rate,f(m,dd)+TX.syp,""],["!",TX.should_have_received+f(ideal,0)+TX.got+f(g,0),"-"+f(Math.max(loss,0),0)+TX.syp,"loss"]];
+  const st=[["1",TX.you_paid,f(a,2)+" "+NAMES[c][1],""],["2",TX.company_s_real_rate,f(eff,dd)+TX.syp,""],["3",TX.market_rate,f(m,dd)+TX.syp,""],[dl>0?"!":"✓",TX.should_have_received+f(ideal,0)+TX.got+f(g,0),(dl>0?"-":dl<0?"+":"")+f(Math.abs(dl),0)+TX.syp,dl>0?"loss":""]];
   $("rFlow").innerHTML=st.map(x=>`<div class="st ${x[3]}"><i>${x[0]}</i><span>${x[1]}</span><b>${x[2]}</b></div>`).join("");
   try{localStorage.setItem(RK,JSON.stringify({a:$("ra").value,c,g:$("rg").value,o:rOld}))}catch(e){}
 }
@@ -414,8 +415,25 @@ for(const i of["ra","rg"])$(i).addEventListener("input",remit);
 if(window.self!==window.top){const l=document.querySelector(".lang");if(l)l.hidden=true}
 const ldEnd=()=>document.documentElement.classList.remove("ld");
 if(window.self===window.top&&!manual&&navigator.onLine!==false){document.documentElement.classList.add("ld");setTimeout(ldEnd,9000)}
+/* Price alert: one dollar target kept on this device, checked after every live update. up = waiting for a rise. */
+const AK="syp-alert-v1",alGet=()=>{try{const a=JSON.parse(localStorage.getItem(AK)||"null");return a&&a.t>0?a:null}catch(e){return null}};
+const alHit=(a,p)=>a.up?p>=a.t:p<=a.t;
+function alShow(){const a=alGet();$("alOff").hidden=!a;if(a){$("alT").value=a.t;$("alS").textContent=(a.up?TX.al_wait_up:TX.al_wait_down)+f(a.t,2)+TX.syp}}
+function alCheck(){const a=alGet(),p=S.cur.USD[1];if(!a||!alHit(a,p))return;
+  try{localStorage.removeItem(AK)}catch(e){}alShow();
+  const m=(a.up?TX.al_hit_up:TX.al_hit_down)+f(p,2)+TX.syp;$("alS").textContent=m;$("alM").textContent=m;$("alB").hidden=false;
+  if("Notification" in window&&Notification.permission==="granted"){const o={body:m,icon:"/icon-512.png",tag:AK};
+    (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve()).then(r=>r?r.showNotification(TX.al_title,o):new Notification(TX.al_title,o)).catch(()=>{})}}
+$("alF").onsubmit=async e=>{e.preventDefault();const t=+$("alT").value,p=S.cur.USD[1];
+  if(!live){$("alS").textContent=TX.al_not_live;return}
+  if(!(t>0)||t===p){$("alS").textContent=TX.al_bad+f(p,2)+TX.syp;return}
+  try{localStorage.setItem(AK,JSON.stringify({t,up:t>p}))}catch(x){$("alS").textContent=TX.al_no_store;return}
+  $("alB").hidden=true;alShow();if("Notification" in window&&Notification.permission==="default")try{await Notification.requestPermission()}catch(x){}};
+$("alOff").onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}alShow();$("alS").textContent=TX.al_removed};
+$("alX").onclick=()=>{$("alB").hidden=true};
+alShow();
 render();loadLive();loadArchive();
-setInterval(()=>{if(!document.hidden)loadLive()},5*60*1000);
+setInterval(()=>{if(!document.hidden||alGet())loadLive()},5*60*1000);
 {const _h=hero,pv={};hero=function(){_h();const e=$("hUsd");if(!e)return;if(!e.classList.contains("odo"))setBig(e,e.textContent);const r=val(hc),sv=+r[1],ch=+r[2]||0,d=$("hDl");
  if(d){const a=sv-sv/(1+ch/100);if(!(Math.abs(a)>=0.005))d.hidden=true;else{d.hidden=false;d.className="dlt "+(a>0?"up":"dn");d.textContent=(a>0?"▲ ":"▼ ")+(hc==="G21"?f(k(Math.abs(a)),0):k(Math.abs(a)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))}}
  if(pv[hc]!=null&&pv[hc]!==sv&&performance.now()>20000){e.classList.remove("fup","fdn");void e.offsetWidth;e.classList.add(sv>pv[hc]?"fup":"fdn");setTimeout(()=>e.classList.remove("fup","fdn"),1800)}pv[hc]=sv}}
@@ -925,10 +943,11 @@ const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e;
 
 /* 4. flip USD/EUR cards */
 const cs=G("cards"),BK=[L("آخر 30 يوم","Last 30 days"),L("أعلى سعر","Highest"),L("أوطى سعر","Lowest"),L("المعدّل","Average"),L("اكبس لترجع","Tap to flip back"),L("اكبس لتشوف الشهر","Tap for the month")];
-const addBk=()=>{if(!cs)return;cs.querySelectorAll(".c2").forEach((el,i)=>{if(el.querySelector(".bk"))return;const code=i?"EUR":"USD",h=(window.LH&&window.LH()[code]||[]).slice(-30).map(p=>+p.s).filter(v=>v>0);if(h.length<3)return;
-  const hi=Math.max(...h),lo=Math.min(...h),av=h.reduce((a,b)=>a+b,0)/h.length,fm=v=>window.LFK(v);
+const addBk=()=>{if(!cs)return;cs.querySelectorAll(".c2").forEach((el,i)=>{const code=i?"EUR":"USD",h=(window.LH&&window.LH()[code]||[]).slice(-30).map(p=>+p.s).filter(v=>v>0);if(h.length<3)return;
+  const now=+window.LS().cur[code][1],hi=Math.max(...h,now),lo=Math.min(...h,now),av=h.reduce((a,b)=>a+b,0)/h.length,fm=v=>window.LFK(v),old=el.querySelector(".bk");
+  if(old){old.querySelectorAll("b").forEach((b,j)=>{b.textContent=fm([hi,lo,av][j])});return}
   el.insertAdjacentHTML("beforeend",`<div class="bk"><span class="kk">${BK[0]}</span><div class="bkr"><span>${BK[1]}</span><b class="up">${fm(hi)}</b></div><div class="bkr"><span>${BK[2]}</span><b class="dn">${fm(lo)}</b></div><div class="bkr"><span>${BK[3]}</span><b>${fm(av)}</b></div><small>${BK[4]}</small></div><button type="button" class="flb" aria-label="${BK[5]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg></button>`)})};
-if(cs){addBk();new MutationObserver(addBk).observe(cs,{childList:true});
+if(cs){addBk();window.CBK=addBk;new MutationObserver(addBk).observe(cs,{childList:true});
  cs.addEventListener("click",e=>{const c=e.target.closest(".c2");if(!c||!c.querySelector(".bk")||e.target.closest("a"))return;const RMf=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(RMf||!c.animate){c.classList.toggle("flp");return}const up=matchMedia("(hover:hover)").matches&&c.matches(":hover")?"translateY(-5px) ":"",rY=d=>({transform:up+"perspective(900px) rotateY("+d+")"});c.classList.add("flg");c._f=(c._f||0)+1;const a=c.animate([rY("0deg"),rY("90deg")],{duration:170,easing:"ease-in",fill:up?"forwards":"none"});a.onfinish=()=>{c.classList.toggle("flp");const z=c.animate([rY("-90deg"),rY("0deg")],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)",fill:up?"forwards":"none"});a.cancel();z.onfinish=()=>{if(!--c._f)c.classList.remove("flg");z.cancel()}}})}
 /* 5. market heat */

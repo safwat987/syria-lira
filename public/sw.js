@@ -13,3 +13,5 @@ self.addEventListener("fetch",e=>{
   const fix=r=>nv&&r&&r.redirected?Response.redirect(r.url,302):r;
   e.respondWith((nv?fetch(u.href,{cache:"no-cache"}):fetch(e.request)).then(r=>{if(!r.redirected){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return fix(r)}).catch(()=>caches.match(e.request).then(fix)));
 });
+// كبسة على تنبيه السعر: رجّع التبويب المفتوح أو افتح الموقع
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l.length?l[0].focus():self.clients.openWindow("/")))});
