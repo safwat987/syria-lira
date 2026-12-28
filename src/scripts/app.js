@@ -333,8 +333,8 @@ $("save").onclick=()=>{const m={};for(const x of FIELDS){const v=parseFloat($("e
   applyManual(m);manual=true;live=false;try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}$("saved").textContent=TX.saved;render()};
 $("reset").onclick=()=>{S=JSON.parse(JSON.stringify(SNAP));manual=false;try{localStorage.removeItem(KEY)}catch(e){}fillEd();$("saved").textContent=TX.original_rates_restored;render();loadLive()};
 const tg=(a,b,v)=>{$(a).setAttribute("aria-pressed",v);$(b).setAttribute("aria-pressed",!v)};
-$("uNew").onclick=()=>{old=false;document.documentElement.classList.toggle("oldl",false);tg("uNew","uOld",true);render()};
-$("uOld").onclick=()=>{old=true;document.documentElement.classList.toggle("oldl",true);tg("uNew","uOld",false);render()};
+$("uNew").onclick=()=>{old=false;document.documentElement.classList.toggle("oldl",false);tg("uNew","uOld",true);render();alShow()};
+$("uOld").onclick=()=>{old=true;document.documentElement.classList.toggle("oldl",true);tg("uNew","uOld",false);render();alShow()};
 $("tMk").onclick=()=>{mk=true;tg("tMk","tOf",true);conv()};
 $("tOf").onclick=()=>{mk=false;tg("tMk","tOf",false);conv()};
 $("cU").onclick=()=>{cc="USD";tg("cU","cE",true);draw()};
@@ -357,7 +357,7 @@ async function loadLive(){
     S.cur=cur;{const t=(L.rates||[]).find(r=>r.code==="USDT");if(t&&+t.sell>0&&cur.USD[1]>0)S.ut=+t.sell/cur.USD[1]}if(L.official&&+L.official.sell){S.off.USD=[+L.official.buy,+L.official.sell];S.off.EUR=[+(S.off.USD[0]*ratio).toFixed(2),+(S.off.USD[1]*ratio).toFixed(2)]}
     if(Array.isArray(L.usd_by_city)&&L.usd_by_city.length)S.cities=L.usd_by_city.map(c=>[String(c.city),+c.buy,+c.sell]);
     const g={};for(const it of G.items||[])if(GN[it.code])g[it.code]=[+it.buy,+it.sell,+it.change_pct||0];if(g.G21)S.gold=g;if(+G.ounce_usd)S.oz=+G.ounce_usd;
-    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();alCheck();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");window.TKR&&window.TKR();
+    S.upd=L.updated_at||S.upd;live=true;$("offl").hidden=true;render();alShow();alCheck();try{const nv=S.cur.USD[1];if(window._lpv!=null&&window._lpv!==nv&&window.LOGOP)LOGOP();window._lpv=nv}catch(_){}document.documentElement.classList.remove("ld");window.TKR&&window.TKR();
     try{localStorage.setItem(LK,JSON.stringify({cur:S.cur,off:S.off,gold:S.gold,oz:S.oz,cities:S.cities,upd:S.upd,fx:S.fx,ut:S.ut}))}catch(e){}
     try{const c2=new AbortController();setTimeout(()=>c2.abort(),8000);const X=await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,TRY",{signal:c2.signal}).then(r=>r.json());if(+X.rates.EUR&&+X.rates.TRY)S.fx={EUR:+X.rates.EUR,TRY:+X.rates.TRY,d:X.date}}catch(e){}
     for(const c of["USD","EUR","TRY","G21"]){try{const h=await get("history?code="+c+"&city=damascus&range=30d");const byDay={};for(const p of h.points||[])byDay[String(p.t).slice(0,10)]={s:+p.sell,b:+p.buy};const arr=Object.keys(byDay).sort().map(d=>({d,s:byDay[d].s,b:byDay[d].b>0?byDay[d].b:undefined}));if(arr.length>5)HIST[c]=arr}catch(e){}}
@@ -415,21 +415,30 @@ for(const i of["ra","rg"])$(i).addEventListener("input",remit);
 if(window.self!==window.top){const l=document.querySelector(".lang");if(l)l.hidden=true}
 const ldEnd=()=>document.documentElement.classList.remove("ld");
 if(window.self===window.top&&!manual&&navigator.onLine!==false){document.documentElement.classList.add("ld");setTimeout(ldEnd,9000)}
-/* Price alert: one dollar target kept on this device, checked after every live update. up = waiting for a rise. */
+/* Price alert: one dollar target kept on this device (in new SYP), displayed in the active pound unit, checked after every live update. */
 const AK="syp-alert-v1",alGet=()=>{try{const a=JSON.parse(localStorage.getItem(AK)||"null");return a&&a.t>0?a:null}catch(e){return null}};
 const alHit=(a,p)=>a.up?p>=a.t:p<=a.t;
-function alShow(){const a=alGet();$("alOff").hidden=!a;if(a){$("alT").value=a.t;$("alS").textContent=(a.up?TX.al_wait_up:TX.al_wait_down)+f(a.t,2)+TX.syp}}
+const alFmt=v=>old?f(v*100,0):f(v,2);
+const alUnit=()=>old?" "+TX.old_syp:TX.syp;
+function alShow(){const a=alGet(),bd=$("alBd"),lbl=$("alLbl"),inp=$("alT"),p=S.cur.USD&&S.cur.USD[1];
+  if(lbl)lbl.textContent=old?TX.al_label_old:TX.al_label_new;
+  if(inp&&p>0)inp.placeholder=alFmt(p);
+  $("alOff").hidden=!a;
+  if(bd){bd.hidden=!a;if(a)bd.textContent=TX.al_on_short+alFmt(a.t)}
+  if(a){if(inp&&document.activeElement!==inp)inp.value=old?Math.round(a.t*100):a.t;$("alS").textContent=(a.up?TX.al_wait_up:TX.al_wait_down)+alFmt(a.t)+alUnit()}
+  else if(inp&&!inp.value)$("alS").textContent=""}
 function alCheck(){const a=alGet(),p=S.cur.USD[1];if(!a||!alHit(a,p))return;
   try{localStorage.removeItem(AK)}catch(e){}alShow();
-  const m=(a.up?TX.al_hit_up:TX.al_hit_down)+f(p,2)+TX.syp;$("alS").textContent=m;$("alM").textContent=m;$("alB").hidden=false;
+  const m=(a.up?TX.al_hit_up:TX.al_hit_down)+alFmt(p)+alUnit();$("alS").textContent=m;$("alM").textContent=m;$("alB").hidden=false;
   if("Notification" in window&&Notification.permission==="granted"){const o={body:m,icon:"/icon-512.png",tag:AK};
     (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve()).then(r=>r?r.showNotification(TX.al_title,o):new Notification(TX.al_title,o)).catch(()=>{})}}
-$("alF").onsubmit=async e=>{e.preventDefault();const t=+$("alT").value,p=S.cur.USD[1];
+$("alF").onsubmit=async e=>{e.preventDefault();const raw=+$("alT").value,t=old?raw/100:raw,p=S.cur.USD[1];
   if(!live){$("alS").textContent=TX.al_not_live;return}
-  if(!(t>0)||t===p){$("alS").textContent=TX.al_bad+f(p,2)+TX.syp;return}
+  if(!(t>0)||Math.abs(t-p)<0.001){$("alS").textContent=TX.al_bad+alFmt(p)+alUnit();return}
   try{localStorage.setItem(AK,JSON.stringify({t,up:t>p}))}catch(x){$("alS").textContent=TX.al_no_store;return}
   $("alB").hidden=true;alShow();if("Notification" in window&&Notification.permission==="default")try{await Notification.requestPermission()}catch(x){}};
-$("alOff").onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}alShow();$("alS").textContent=TX.al_removed};
+document.querySelectorAll(".alqs button").forEach(b=>b.onclick=()=>{const p=S.cur.USD&&S.cur.USD[1];if(!(p>0))return;const pct=+b.dataset.p,v=p*(1+pct/100);$("alT").value=old?Math.round(v*100):+(v.toFixed(2));$("alT").focus()});
+$("alOff").onclick=()=>{try{localStorage.removeItem(AK)}catch(e){}$("alT").value="";alShow();$("alS").textContent=TX.al_removed};
 $("alX").onclick=()=>{$("alB").hidden=true};
 alShow();
 render();loadLive();loadArchive();
@@ -942,11 +951,11 @@ const G=id=>document.getElementById(id),L=(a,e)=>RTL?a:e;
 /* 3. eagle draws itself on first visit */
 
 /* 4. flip USD/EUR cards */
-const cs=G("cards"),BK=[L("آخر 30 يوم","Last 30 days"),L("أعلى سعر","Highest"),L("أوطى سعر","Lowest"),L("المعدّل","Average"),L("اكبس لترجع","Tap to flip back"),L("اكبس لتشوف الشهر","Tap for the month")];
+const cs=G("cards"),BK=[L("آخر 30 يوم","Last 30 days"),L("أعلى سعر","Highest"),L("أوطى سعر","Lowest"),L("المعدّل","Average"),L("اكبس لترجع","Tap to flip back"),L("اكبس لتشوف الشهر","Tap for the month"),L("اليوم بين الأدنى والأعلى","Today in the 30-day range")];
 const addBk=()=>{if(!cs)return;cs.querySelectorAll(".c2").forEach((el,i)=>{const code=i?"EUR":"USD",h=(window.LH&&window.LH()[code]||[]).slice(-30).map(p=>+p.s).filter(v=>v>0);if(h.length<3)return;
-  const now=+window.LS().cur[code][1],hi=Math.max(...h,now),lo=Math.min(...h,now),av=h.reduce((a,b)=>a+b,0)/h.length,fm=v=>window.LFK(v),old=el.querySelector(".bk");
-  if(old){old.querySelectorAll("b").forEach((b,j)=>{b.textContent=fm([hi,lo,av][j])});return}
-  el.insertAdjacentHTML("beforeend",`<div class="bk"><span class="kk">${BK[0]}</span><div class="bkr"><span>${BK[1]}</span><b class="up">${fm(hi)}</b></div><div class="bkr"><span>${BK[2]}</span><b class="dn">${fm(lo)}</b></div><div class="bkr"><span>${BK[3]}</span><b>${fm(av)}</b></div><small>${BK[4]}</small></div><button type="button" class="flb" aria-label="${BK[5]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg></button>`)})};
+  const now=+window.LS().cur[code][1],hi=Math.max(...h,now),lo=Math.min(...h,now),av=h.reduce((a,b)=>a+b,0)/h.length,pos=hi>lo?Math.max(0,Math.min(100,((now-lo)/(hi-lo))*100)):50,fm=v=>window.LFK(v),old=el.querySelector(".bk");
+  if(old){old.querySelectorAll(".bkr b").forEach((b,j)=>{b.textContent=fm([hi,lo,av][j])});const dot=old.querySelector(".bkrg i");if(dot)dot.style.insetInlineStart=pos.toFixed(1)+"%";return}
+  el.insertAdjacentHTML("beforeend",`<div class="bk"><span class="kk">${BK[0]}</span><div class="bkr"><span>${BK[1]}</span><b class="up">${fm(hi)}</b></div><div class="bkr"><span>${BK[2]}</span><b class="dn">${fm(lo)}</b></div><div class="bkr"><span>${BK[3]}</span><b>${fm(av)}</b></div><div class="bkrg" aria-label="${BK[6]}"><i style="inset-inline-start:${pos.toFixed(1)}%"></i></div><small>${BK[4]}</small></div><button type="button" class="flb" aria-label="${BK[5]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg></button>`)})};
 if(cs){addBk();window.CBK=addBk;new MutationObserver(addBk).observe(cs,{childList:true});
  cs.addEventListener("click",e=>{const c=e.target.closest(".c2");if(!c||!c.querySelector(".bk")||e.target.closest("a"))return;const RMf=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(RMf||!c.animate){c.classList.toggle("flp");return}const up=matchMedia("(hover:hover)").matches&&c.matches(":hover")?"translateY(-5px) ":"",rY=d=>({transform:up+"perspective(900px) rotateY("+d+")"});c.classList.add("flg");c._f=(c._f||0)+1;const a=c.animate([rY("0deg"),rY("90deg")],{duration:170,easing:"ease-in",fill:up?"forwards":"none"});a.onfinish=()=>{c.classList.toggle("flp");const z=c.animate([rY("-90deg"),rY("0deg")],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)",fill:up?"forwards":"none"});a.cancel();z.onfinish=()=>{if(!--c._f)c.classList.remove("flg");z.cancel()}}})}

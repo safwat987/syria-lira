@@ -9,8 +9,8 @@ const gold = code === "G21", qty = gold ? 10 : 100;
 const ar = lang === "ar";
 const days = series(code).map((p) => ({ d: p.d, v: p.v, n: dayName(p.d, lang) }));
 const T = ar
-  ? { kk: "من الأرشيف", h: "آلة الزمن", s: "اسحب المسطرة وشوف 100 دولار قديش كانت", was: "ليرة جديدة كانت قيمة 100$", now: "ليرة جديدة قيمة 100$ اليوم", today: "اليوم", oldest: "الأقدم", drag: "‹ اسحب ›", same: "نفس قيمتها اليوم", t1: "اليوم نفس الـ100$ بتسوى", more: "أكتر بـ", less: "أقل بـ", lira: "ليرة", prev: "يوم لورا", next: "يوم لقدام" }
-  : { kk: "From the archive", h: "Time machine", s: "Drag the ruler to see what $100 was worth", was: "new SYP was what $100 came to", now: "new SYP is what $100 comes to today", today: "Today", oldest: "Oldest", drag: "‹ drag ›", same: "Same as it is worth today", t1: "Today the same $100 is worth", more: "", less: "", lira: "new SYP", prev: "Previous day", next: "Next day" };
+  ? { kk: "من الأرشيف", h: "آلة الزمن", s: "اسحب المسطرة وشوف 100 دولار قديش كانت", was: "ليرة جديدة كانت قيمة 100$", now: "ليرة جديدة قيمة 100$ اليوم", today: "اليوم", back: "رجوع لليوم", oldest: "الأقدم", drag: "‹ اسحب ›", same: "نفس قيمتها اليوم", t1: "اليوم نفس الـ100$ بتسوى", more: "أكتر بـ", less: "أقل بـ", lira: "ليرة", prev: "يوم لورا", next: "يوم لقدام" }
+  : { kk: "From the archive", h: "Time machine", s: "Drag the ruler to see what $100 was worth", was: "new SYP was what $100 came to", now: "new SYP is what $100 comes to today", today: "Today", back: "Back to today", oldest: "Oldest", drag: "‹ drag ›", same: "Same as it is worth today", t1: "Today the same $100 is worth", more: "", less: "", lira: "new SYP", prev: "Previous day", next: "Next day" };
 if (gold) Object.assign(T, ar
   ? { s: "اسحب المسطرة وشوف 10 غرام دهب 21 قديش كانت", was: "ليرة جديدة كان سعر 10 غرام", now: "ليرة جديدة سعر 10 غرام اليوم", same: "نفس سعرها اليوم", t1: "اليوم نفس الـ10 غرام بتسوى" }
   : { s: "Drag the ruler to see what 10 g of 21K gold cost", was: "new SYP was the price of 10 g", now: "new SYP is the price of 10 g today", same: "Same as they are worth today", t1: "Today the same 10 g are worth" });
@@ -27,6 +27,7 @@ if (gold) Object.assign(T, ar
     <button type="button" data-s="1" aria-label={T.next}>›</button>
   </div>
   <div class="tml"><span>{T.oldest}</span><span aria-hidden="true">{T.drag}</span><span>{T.today}</span></div>
+  <button type="button" class="tmb" data-k="today">{T.back}</button>
   <div class="tmn" data-k="now"></div>
 </div></div></section>
 <style is:global>
@@ -48,6 +49,9 @@ if (gold) Object.assign(T, ar
 .tmr i.m::before{height:30px}
 .tmr i.on::before{width:4px;height:54px;background:light-dark(#8a6b2e,#f0dca4)}
 .tml{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px;padding-inline:40px}
+.tmb{display:inline-flex;align-items:center;justify-content:center;margin:10px auto 0;min-height:36px;padding:4px 16px;border-radius:999px;border:1.5px solid rgba(185,167,121,.55);background:rgba(185,167,121,.12);color:light-dark(#05563f,#eadba6);font:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:opacity .2s,transform .15s}
+.tmb:active{transform:scale(.96)}
+.tmb[hidden]{display:none}
 .tmn{margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid var(--line);font-size:15px}
 .tmn span{display:block}
 </style>
@@ -68,13 +72,14 @@ const paint=i=>{at=i;const x=all[i],v=(i===N?now():x.v)*qty,t=now()*qty,diff=Mat
  else{const a=document.createElement("div"),b=document.createElement("b"),c=document.createElement("span"),m=Math.abs(diff);b.textContent=fm(t);a.append(T.t1+" ",b);
   c.className=diff>0?"dn":"up";c.textContent=ar?(diff>0?T.less:T.more)+" "+fm(m)+" "+T.lira:fm(m)+" "+T.lira+(diff>0?" less":" more");n.append(a,c)}
  r.setAttribute("aria-valuemin","0");r.setAttribute("aria-valuemax",String(N));r.setAttribute("aria-valuenow",String(i));r.setAttribute("aria-valuetext",x.n+": "+fm(v));
- box.querySelectorAll("[data-s]").forEach(b=>b.disabled=+b.dataset.s<0?i===0:i===N)};
+ box.querySelectorAll("[data-s]").forEach(b=>b.disabled=+b.dataset.s<0?i===0:i===N);q("today").hidden=i===N};
 const index=()=>Math.max(0,Math.min(N,Math.round(Math.abs(r.scrollLeft)/W)));
 const go=(i,smooth)=>{i=Math.max(0,Math.min(N,i));r.scrollTo({left:(ar?-1:1)*i*W,behavior:smooth?"smooth":"auto"});paint(i)};
 let want=null,tm=0;
 r.addEventListener("scroll",()=>{if(want!==null){clearTimeout(tm);tm=setTimeout(()=>want=null,150);return}const i=index();if(i!==at)paint(i)},{passive:true});
 const step=d=>{const i=Math.max(0,Math.min(N,at+d));want=i;clearTimeout(tm);tm=setTimeout(()=>want=null,500);go(i,true)};
 box.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>step(+b.dataset.s)));
+q("today").addEventListener("click",()=>{want=N;clearTimeout(tm);tm=setTimeout(()=>want=null,600);go(N,true)});
 r.addEventListener("keydown",e=>{const older=ar?"ArrowRight":"ArrowLeft",newer=ar?"ArrowLeft":"ArrowRight";if(e.key===older)step(-1);else if(e.key===newer)step(1);else return;e.preventDefault()});
 /* mouse drag (touch scrolls by itself) */
 let md=null;
