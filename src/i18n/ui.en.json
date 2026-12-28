@@ -69,6 +69,7 @@
  "al_h": "Dollar price alert",
  "al_sub": "We tell you when it reaches the price you want.",
  "al_label": "Tell me when the sell rate reaches (new pounds)",
+ "al_presets": "Quick target suggestions",
  "al_set": "Set alert",
  "al_off": "Remove alert",
  "al_note": "The alert works while the site is open, even in another tab. If you close it or your phone pauses it, the rate is checked when you come back.",

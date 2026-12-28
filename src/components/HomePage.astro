@@ -39,14 +39,20 @@ const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? a
 <FxTable t={t} />
 <Gold t={t} />
 <Chart t={t} />
+<section class="tgrp"><div class="w">
+<h2 class="tgh">{t.tools}</h2>
+<div class="tgrid">
 <Alert t={t} />
 <Remit t={t} />
 <Zakat t={t} />
 <Notes t={t} />
 <ManualRates t={t} />
+</div>
+</div></section>
 <Shops t={t} />
 <Story t={t} />
 </main>
+<div id="alB" class="alb" role="alert" hidden><span class="albi" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span id="alM"></span><button id="alX" type="button" aria-label={t.close}>✕</button></div>
 <ShareSheet t={t} />
 <BottomNav t={t} />
 <Modals t={t} />

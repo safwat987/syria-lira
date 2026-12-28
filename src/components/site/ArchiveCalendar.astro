@@ -40,15 +40,17 @@ const cals = ([["USD", ar ? "الدولار" : "Dollar"], ["EUR", ar ? "اليو
         <div class="hc">
           {week.map((w) => <small aria-hidden="true">{w}</small>)}
           {Array.from({ length: o.lead }, () => <span></span>)}
-          {o.days.map((x) => <div class={(x.v ? "" : "no") + (x.d === c.last ? " on" : "")} style={x.bg ? "background:" + x.bg : undefined} title={x.t || undefined}><em>{x.n}</em><b class="sp-num">{x.v}</b></div>)}
+          {o.days.map((x) => x.v ? <button type="button" class={"hc-b" + (x.d === c.last ? " on" : "")} style={x.bg ? "background:" + x.bg : undefined} title={x.t} data-t={x.t} aria-pressed="false"><em>{x.n}</em><b class="sp-num">{x.v}</b></button> : <div class="no"><em>{x.n}</em><b class="sp-num"></b></div>)}
         </div>
+        <p class="hcd" aria-live="polite" data-hint={ar ? "اضغط على أي يوم لتشوف الفرق عن اليوم اللي قبلو" : "Tap any day to see the change from the day before"}>{ar ? "اضغط على أي يوم لتشوف الفرق عن اليوم اللي قبلو" : "Tap any day to see the change from the day before"}</p>
       </div>)}</div>;
       return g === 0 ? grid : group.length > 0 && <details class="hco"><summary>{ar ? "أشهر أقدم" : "Older months"}</summary>{grid}</details>;
     })}
   </div>)}
 </div>
 <script is:inline>
-(()=>{const bs=[...document.querySelectorAll(".hct button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll("[data-cal]").forEach(c=>c.hidden=c.dataset.cal!==b.dataset.c)}))})();
+(()=>{const bs=[...document.querySelectorAll(".hct button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll("[data-cal]").forEach(c=>c.hidden=c.dataset.cal!==b.dataset.c)}));
+document.querySelectorAll("[data-cal]").forEach(cal=>{cal.addEventListener("click",e=>{const b=e.target.closest("button.hc-b");if(!b)return;const was=b.getAttribute("aria-pressed")==="true",out=b.closest(".hc").nextElementSibling;cal.querySelectorAll("button.hc-b[aria-pressed='true']").forEach(x=>x.setAttribute("aria-pressed","false"));cal.querySelectorAll(".hcd.sel").forEach(x=>{x.textContent=x.dataset.hint;x.classList.remove("sel")});if(!was&&out){b.setAttribute("aria-pressed","true");out.textContent=b.dataset.t;out.classList.add("sel")}})})})();
 </script>
 <style is:global>
 .hct{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;margin:0 auto 12px;max-width:480px;border:1.5px solid var(--line);border-radius:999px}
@@ -63,12 +65,17 @@ const cals = ([["USD", ar ? "الدولار" : "Dollar"], ["EUR", ar ? "اليو
 .hcm h3{font-size:16px;margin:16px 0 8px}.hcm h3 a{color:light-dark(#05563f,#dccb96);text-decoration:none}
 .hc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .hc small{font-size:10px;color:var(--mut)}
-.hc>div{height:46px;border-radius:11px;padding-top:5px;line-height:1.3}
+.hc>div,.hc>button.hc-b{height:46px;border-radius:11px;padding:5px 1px 0;line-height:1.3;font:inherit;color:inherit;border:0;text-align:center;min-width:0}
+.hc>button.hc-b{cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .15s}
+.hc>button.hc-b:active{transform:scale(.95)}
+.hc>button.hc-b[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
 .hc>div.no{background:color-mix(in srgb,currentColor 5%,transparent)}
-.hc>div.on{outline:2px solid var(--gold);outline-offset:-2px}
+.hc>.on{outline:2px solid var(--gold);outline-offset:-2px}
 .hc em{display:block;font-style:normal;font-size:10px;opacity:.65;line-height:12px}
 .hc b{display:block;font-size:13px;line-height:19px}
-[dir=rtl] .hc div>b.sp-num{text-align:center}
+[dir=rtl] .hc b.sp-num{text-align:center}
+.hcd{margin:14px auto 0;max-width:480px;padding:10px 14px;border-radius:14px;border:1px dashed var(--line);text-align:center;font-size:13.5px;color:var(--mut);transition:background-color .2s,border-color .2s,color .2s}
+.hcd.sel{border-style:solid;border-color:rgba(185,167,121,.55);background:rgba(185,167,121,.12);color:var(--ink);font-weight:700}
 @media(max-width:359px){.hc b{font-size:11px}.hc{gap:3px}}
 .hco summary{cursor:pointer;margin-top:14px;font-weight:700;color:light-dark(#05563f,#dccb96)}
 </style>

@@ -7,7 +7,7 @@ import SiteFooter from "../components/site/SiteFooter.astro";
 import SiteBottomNav from "../components/site/SiteBottomNav.astro";
 import type { Lang } from "../i18n/ui";
 import { BASE } from "../i18n/ui";
-interface Props { lang: Lang; title: string; description: string; path: string; hasAlt?: boolean; jsonld?: object; active?: "gold"; ogImage?: string }
+interface Props { lang: Lang; title: string; description: string; path: string; hasAlt?: boolean; jsonld?: object; active?: "home" | "convert" | "gold" | "currencies"; ogImage?: string }
 const { lang, title, description, path, hasAlt = true, jsonld, active, ogImage } = Astro.props;
 const css = `
 /* Same font, but no fallback-then-swap: the swap re-wrapped the hero title on phones (layout shift). */
@@ -107,5 +107,12 @@ document.querySelectorAll(".lcw").forEach(w=>{const svg=w.querySelector("svg"),P
 const els=[...document.querySelectorAll("main section")].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
 els.forEach(e=>e.classList.add("srv"));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -6% 0px"});els.forEach(e=>io.observe(e));
 addEventListener("beforeprint",()=>els.forEach(e=>e.classList.add("in")));setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
+/* subpage bottom bar: slides away while scrolling down and returns on scroll up or near bottom */
+(()=>{const bn=document.querySelector(".bnav");if(!bn)return;let last=scrollY,acc=0,rq=0,hold=0;const show=v=>bn.classList.toggle("away",!v);
+ const upd=()=>{rq=0;const y=Math.max(0,scrollY),d=y-last;last=y;if(Date.now()>=hold&&y<60){acc=0;show(0);return}
+  if(Date.now()<hold||y<260||y+innerHeight>=document.documentElement.scrollHeight-80){acc=0;show(1);return}
+  acc=(d>0)===(acc>0)?acc+d:d;if(acc>24)show(0);else if(acc<-12)show(1)};
+ addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
+ bn.addEventListener("focusin",()=>show(1));upd()})();
 </script>
 </Base>
