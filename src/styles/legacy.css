@@ -309,11 +309,11 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 @media(max-width:700px){.rzbar .rzy,.rzbar .rzl{display:none}.rzbar a>span:not(.rzgo){flex:none}}
 
 /* زجاج خفيف */
-@media(min-width:1000px){.glsc nav:not(.bnav){background:rgba(0,38,35,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 -1px 0 rgba(237,235,224,.08),0 6px 20px rgba(0,0,0,.18)}}
+@media(min-width:1000px){.glsc nav:not(.bnav){background:linear-gradient(180deg,rgba(10,68,59,.82),rgba(0,30,27,.9));backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border-bottom-color:rgba(214,200,156,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(214,200,156,.18),0 10px 28px -8px rgba(0,0,0,.42)}}
 @media(max-width:999px){.bnav{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(0,38,35,.78);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(237,235,224,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.2),0 10px 30px rgba(0,0,0,.3)}}
-.tl{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%);border:1px solid rgba(237,235,224,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s}
-.tl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),transparent 70%);opacity:.9}
-.tl[aria-pressed=true]{background:linear-gradient(150deg,#d6c89c,#b9a779 55%,#a8956a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.25)}
+.tl{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 58%);border:1px solid rgba(237,235,224,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 8px 20px -12px rgba(0,0,0,.35);backdrop-filter:blur(14px) saturate(145%);-webkit-backdrop-filter:blur(14px) saturate(145%);transition:transform .2s,box-shadow .2s,border-color .2s}
+.tl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.18),transparent 70%);opacity:.9}
+.tl[aria-pressed=true]{background:linear-gradient(150deg,#e6d7a5,#c4ae72 52%,#a8925e);border-color:rgba(255,244,205,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 0 22px -6px rgba(232,201,122,.48),0 8px 20px -6px rgba(0,0,0,.38)}
 .tl:hover{transform:translateY(-1px)}
 .tl[aria-pressed=true]::after,.rzbar .rzgo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:gsh 1.4s .6s ease-out 1 both}
 .rzbar .rzgo{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
@@ -378,7 +378,9 @@ td b,.ct td b,#ch text,.mc text,.days b,.pt li b{font-family:"HayyakumAllah","Re
 @media print{.rv{opacity:1!important;transform:none!important}}
 .hero,.goldb{position:relative}
 .hero{border-bottom:0;overflow:visible}
-.hero::after,.goldb::after,footer::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);z-index:2;pointer-events:none}
+.hero::after,.goldb::after,footer::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,rgba(138,118,72,.35),#b9a779 18%,#f3e2aa 38%,#fff4cf 50%,#f3e2aa 62%,#b9a779 82%,rgba(138,118,72,.35));background-size:220% 100%;box-shadow:0 0 18px 1px rgba(232,201,122,.4);animation:hairlineGlow 9s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes hairlineGlow{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.hero::after,.goldb::after,footer::before{animation:none;background-size:100% 100%}}
 .hero::before,.goldb::before,footer .ft::before{content:"";position:absolute;left:50%;bottom:-15px;width:30px;height:30px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%23b9a779'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23002623'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .hero::before{top:auto}
 footer{position:relative;border-top:0;background:radial-gradient(90% 120% at 85% 0%,#0b5a4c 0%,transparent 60%),linear-gradient(180deg,#003a33,#001f1c)}
@@ -1398,9 +1400,9 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 :root[data-theme=light] .c2 .ofr{background:rgba(185,167,121,.12);border-radius:14px;padding:10px 12px;border-top:0}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .c2{background:linear-gradient(180deg,#fffdf7,#f7f2e3)!important;border-color:transparent!important;border-radius:24px;box-shadow:0 0 0 1px rgba(185,167,121,.4),inset 0 1px 0 #fff,0 22px 44px -22px rgba(0,38,35,.45),0 4px 10px rgba(0,38,35,.08)}
 :root:not([data-theme=dark]) .c2 .ofr{background:rgba(185,167,121,.12);border-radius:14px;padding:10px 12px;border-top:0}}
-#ch .cln{stroke-width:3;filter:drop-shadow(0 3px 5px rgba(66,129,119,.4))}
+#ch .cln{stroke-width:3;filter:drop-shadow(0 0 6px rgba(214,190,120,.38)) drop-shadow(0 3px 6px rgba(5,66,57,.38))}
 #ch .spb2{opacity:.4}
-#ch .cpu{r:9px;opacity:.28}
+#ch .cpu{r:9px;opacity:.32;animation-duration:2.8s}
 #ch line[stroke="var(--line)"]{stroke-dasharray:2 6;opacity:.8}
 #ch .bln{stroke-dasharray:3 5}
 .fl2{display:flex!important;flex-wrap:wrap;max-width:none!important}
@@ -1994,3 +1996,8 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
   .hero .upd{margin-top:10px}
   .hero .hact{margin-top:12px}
 }
+/* 29 Dec: warm ambient halo behind hero price & dark-mode specular card rims */
+.hero .w>div:has(>.big){position:relative;isolation:isolate}
+.hero .w>div:has(>.big)::before{content:"";position:absolute;top:-22px;inset-inline-start:-24px;width:min(110%,420px);height:190px;background:radial-gradient(closest-side,rgba(232,201,122,.16),rgba(15,106,90,.09) 52%,transparent 100%);pointer-events:none;z-index:-1}
+:root[data-theme=dark] :is(.c2,#conv.conv,.sp-card){border-color:rgba(185,167,121,.34)!important;box-shadow:inset 0 1px 0 rgba(233,215,156,.2),0 20px 42px -20px rgba(0,0,0,.78),0 0 0 1px rgba(185,167,121,.12)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.c2,#conv.conv,.sp-card){border-color:rgba(185,167,121,.34)!important;box-shadow:inset 0 1px 0 rgba(233,215,156,.2),0 20px 42px -20px rgba(0,0,0,.78),0 0 0 1px rgba(185,167,121,.12)!important}}

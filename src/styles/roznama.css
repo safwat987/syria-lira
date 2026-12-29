@@ -89,9 +89,9 @@
 .rc2{border:1px solid rgba(168,143,88,.28)!important;border-radius:22px!important}
 
 /* ورقة اليوم بأعلى الروزنامة */
-.tlf{width:230px;margin:16px 0 18px;border-radius:18px;overflow:hidden;text-align:center;color:#002623;background:linear-gradient(#fbf6e6,#f1e8cd);box-shadow:0 6px 0 -2px #d9ceae,0 11px 0 -5px #c4b891,0 20px 34px rgba(0,0,0,.35)}
+.tlf{width:230px;margin:16px 0 18px;border-radius:18px;overflow:hidden;text-align:center;color:#002623;background:linear-gradient(#fffdf5,#f1e8cd);box-shadow:0 6px 0 -2px #d9ceae,0 11px 0 -5px #c4b891,0 24px 44px -8px rgba(0,0,0,.45),0 0 36px -10px rgba(232,201,122,.28)}
 .tlf p{margin:0}
-.tlf .tlm{position:relative;background:linear-gradient(135deg,#d6c89c,#b09a68);padding:14px 8px 10px;font-size:18px;font-weight:700}
+.tlf .tlm{position:relative;background:linear-gradient(135deg,#e6d8a8,#b8a16b 58%,#9e8650);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);padding:14px 8px 10px;font-size:18px;font-weight:700}
 .tlm::before,.tlm::after{content:"";position:absolute;top:5px;width:9px;height:9px;border-radius:9px;background:#002623}
 .tlm::before{right:34px}.tlm::after{left:34px}
 .tlf .tld{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:96px;font-weight:700;line-height:1.15}
