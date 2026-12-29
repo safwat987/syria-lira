@@ -697,7 +697,6 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 #ch .clg text{font-size:14px;fill:var(--mut)}
 #ch{touch-action:pan-y}
 .tip small{display:block;font-size:12px;color:#c9c3ad;margin-top:2px}
-.v41g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
 .v41c{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 20px rgba(0,38,35,.06)}
 .v41c h3{margin:0 0 4px;font-size:19px}
 .gauge{text-align:center}.gauge .kk,.gauge h3{text-align:center}
@@ -706,7 +705,6 @@ details.opn>*:not(summary){animation:dtin .4s ease-out}
 .gar{fill:none;stroke-width:12;stroke-linecap:round}
 .gtk{stroke:var(--mut);stroke-width:1.5;opacity:.5}
 .gnd{transform-origin:120px 120px;transform:rotate(var(--a));transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
-.v41g.pre .gnd{transform:rotate(-90deg)}
 .gnd path{fill:#002623}.gnd circle{fill:#002623}.gnd .gcn{fill:#d6c89c}
 .glb{font:700 14px "HayyakumAllah","Reem Kufi",sans-serif;fill:var(--ink)}.gls{font-size:11px;fill:var(--mut)}
 .gtx{margin:6px 0 0;font-size:15px}.gtx b{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:26px;color:var(--g3);margin-inline-end:6px}

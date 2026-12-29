@@ -17,25 +17,29 @@ const L = ar
 <style is:global>
 .lfb{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 22px;border:0;border-radius:999px;cursor:pointer;font:700 16px/1.2 "HayyakumAllah",sans-serif;color:#002623;background:linear-gradient(135deg,#f6ecc8,#d3bd82 45%,#a89260);box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s}
 .lfb:active{transform:scale(.96)}
-.lfd{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid rgba(185,167,121,.4);border-radius:24px;background:#032e29;color:#edebe0;overflow:auto;text-align:center}
+.lfd{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:18px;border:1px solid rgba(185,167,121,.42);border-radius:26px;background:radial-gradient(120% 70% at 85% 0%,rgba(11,90,76,.65),transparent 65%),linear-gradient(180deg,#043630,#00211e);color:#edebe0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.55);overflow:auto;text-align:center}
 .lfd::backdrop{background:rgba(0,14,12,.72);backdrop-filter:blur(5px)}
 .lfh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.lfh h2{margin:0;font-size:18px;color:inherit}
-.lfx{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:inherit;font-size:17px;cursor:pointer}
+.lfh h2{margin:0;font-size:18px;color:#ecdca6}
+.lfx{width:44px;height:44px;border:1px solid rgba(185,167,121,.3);border-radius:50%;background:rgba(255,255,255,.08);color:inherit;font-size:17px;cursor:pointer;transition:background-color .15s,transform .15s}
+.lfx:hover{background:rgba(255,255,255,.14)}.lfx:active{transform:scale(.94)}
 .lfimgw{position:relative;display:flex;justify-content:center;align-items:center;min-height:min(58dvh,640px)}
 .lfd img{display:block;margin:0 auto;height:min(58dvh,640px);aspect-ratio:9/16;max-width:100%;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:opacity .2s ease}
 .lfspin{position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid rgba(214,200,156,.25);border-top-color:#e2c171;opacity:0;pointer-events:none;transition:opacity .15s;animation:lfsp .7s linear infinite}
 .lfd.busy img{opacity:.4}.lfd.busy .lfspin{opacity:1}
 @keyframes lfsp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.lfd img,.lfspin{transition:none}.lfspin{animation:none}}
-.lfc{display:flex;justify-content:center;gap:8px;margin:12px 0}
-.lfc button{min-height:40px;padding:6px 18px;border-radius:999px;border:1px solid rgba(185,167,121,.45);background:transparent;color:inherit;font:inherit;cursor:pointer}
-.lfc button[aria-pressed=true]{background:#b9a779;border-color:#b9a779;color:#002623;font-weight:700}
+.lfc{display:flex;width:fit-content;gap:4px;padding:4px;margin:14px auto;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(214,200,156,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.22)}
+.lfc button{min-height:38px;padding:5px 18px;border:0;border-radius:999px;background:transparent;color:#c9c3ad;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s,box-shadow .18s}
+.lfc button[aria-pressed=true]{background:linear-gradient(180deg,#e9d79c,#c9ae68);color:#10312a;box-shadow:0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55)}
+.lfc button:focus-visible{outline:2px solid #e9d79c;outline-offset:2px}
 .lfa{display:flex;gap:10px}
-.lfa>*{flex:1;min-height:48px;display:grid;place-items:center;border-radius:14px;font:700 16px/1.2 "HayyakumAllah",sans-serif;cursor:pointer;text-decoration:none}
+.lfa>*{flex:1;min-height:48px;display:grid;place-items:center;border-radius:999px;font:700 16px/1.2 "HayyakumAllah",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+.lfa>*:active{transform:scale(.97)}
 .lfa>[hidden]{display:none}
-.lfa button{border:0;color:#002623;background:linear-gradient(135deg,#f6ecc8,#d3bd82 45%,#a89260)}
-.lfa a{border:1px solid rgba(185,167,121,.55);color:#e8d9a8}
+.lfa button{border:0;color:#002623;background:linear-gradient(135deg,#f6ecc8,#d3bd82 45%,#a89260);box-shadow:0 6px 18px -6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.lfa a{border:1px solid rgba(185,167,121,.55);background:rgba(255,255,255,.06);color:#e8d9a8}
+.lfa a:hover{background:rgba(185,167,121,.15)}
 </style>
 
 <script>

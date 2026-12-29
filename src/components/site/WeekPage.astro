@@ -14,7 +14,6 @@ const codes: Code[] = ["USD", "EUR", "TRY", "G21"];
 const cards = codes.map((c) => ({ c, s: stats(series(c).filter((x) => x.d >= from)) , pts: series(c).filter((x) => x.d >= from) })).filter((x) => x.s && x.pts.length >= 2);
 const usd = cards.find((x) => x.c === "USD")!;
 const word = (v: number) => (v > 0.05 ? p.rose : v < -0.05 ? p.fell : p.flat);
-const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
 const cls = (v: number) => (v > 0 ? "up" : v < 0 ? "dn" : "");
 const lead = lang === "ar"
   ? `الدولار ${word(usd.s!.pct)} ${fmt(Math.abs(usd.s!.pct), 2)}% هالأسبوع، من ${fmt(usd.s!.first.v)} لـ ${fmt(usd.s!.last.v)} ليرة جديدة.`
@@ -68,9 +67,10 @@ const sum = lang === "ar"
 </div></section>
 </main>
 <style is:global>
-.wkb{direction:ltr;display:flex;gap:6px;align-items:flex-end;margin:16px 0 4px}.wkb>div{flex:1;min-width:0;text-align:center}
-.wkb span{display:block;font-size:11px;font-weight:700;margin-bottom:5px}.wkb em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:5px}
-.wkb i{display:block;border-radius:9px;background:linear-gradient(#2f8d7a,#135246)}.wkb>div:last-child i{background:linear-gradient(#fdf1c4,#c4a35c)}
-@media(max-width:379px){.wkb{gap:4px}.wkb span{font-size:9.5px}.wkbg span{font-size:8.5px}}
+.wkb{direction:ltr;display:flex;gap:6px;align-items:flex-end;margin:16px 0 4px;padding-top:4px;overflow-x:auto;scrollbar-width:none}.wkb::-webkit-scrollbar{display:none}.wkb>div{flex:1 0 36px;min-width:0;text-align:center}
+.wkb span{display:block;font-size:11px;font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums;white-space:nowrap}.wkb em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:6px}
+.wkb i{display:block;border-radius:9px;background:linear-gradient(#2f8d7a,#135246);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .2s,filter .2s}.wkb>div:last-child i{background:linear-gradient(#fdf1c4,#c4a35c);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 14px -2px rgba(214,185,104,.55)}
+@media(hover:hover){.wkb>div:hover i{filter:brightness(1.12);transform:translateY(-2px)}}
+@media(max-width:379px){.wkb{gap:5px}.wkb>div{flex:1 0 44px}.wkb span{font-size:10px}.wkbg>div{flex:1 0 48px}.wkbg span{font-size:10px}}
 </style>
 </SubPage>

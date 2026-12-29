@@ -13,7 +13,6 @@ const days = rows.filter((r) => r.date.startsWith(m)).reverse();
 const all = months(), i = all.indexOf(m), newer = all[i - 1], older = all[i + 1];
 const v = (x: string | undefined, d = 2) => (x && +x > 0 ? fmt(+x, d) : "—");
 const pct = (x: number) => (x > 0 ? "▲ " : x < 0 ? "▼ " : "") + fmt(Math.abs(x), 2) + "%";
-const on = (d: string) => dayName(d, lang);
 /* phones show one currency at a time, with its daily change */
 const tabs = ([["USD", "usd_sell", 2], ["EUR", "eur_sell", 2], ["TRY", "try_sell", 3], ["G21", "g21_sell", 0]] as const).map(([code, col, d], n) => {
   const all = series(code);

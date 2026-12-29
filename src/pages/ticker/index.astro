@@ -19,7 +19,9 @@ body{font-family:"HayyakumAllah","IBM Plex Sans Arabic",system-ui,sans-serif;-we
 .br svg{width:1em;height:1.25em}
 .br .tm{font-size:.62em;font-weight:700;padding:.15em .55em;border-radius:99px;background:rgba(0,38,35,.14);direction:ltr;font-variant-numeric:tabular-nums}
 .br::after{content:"";position:absolute;inset-block:0;inset-inline-end:-.9em;width:.9em;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)}
+.lt .br::after{background:linear-gradient(90deg,rgba(0,0,0,.09),transparent)}
 [dir=rtl] .br::after{background:linear-gradient(270deg,rgba(0,0,0,.25),transparent)}
+[dir=rtl] .lt .br::after{background:linear-gradient(270deg,rgba(0,0,0,.09),transparent)}
 .lv{width:.5em;height:.5em;border-radius:50%;background:#1d7a4f;box-shadow:0 0 0 0 rgba(29,122,79,.6);animation:pu 2s infinite}
 .lv.off{background:#9a8f73;animation:none}
 @keyframes pu{70%{box-shadow:0 0 0 .45em rgba(29,122,79,0)}100%{box-shadow:0 0 0 0 rgba(29,122,79,0)}}
@@ -41,6 +43,7 @@ body{font-family:"HayyakumAllah","IBM Plex Sans Arabic",system-ui,sans-serif;-we
 .ch.u{color:#ff8a80;background:rgba(200,40,40,.18)}.ch.d{color:#8fe0b5;background:rgba(29,122,79,.22)}
 .lt .ch.u{color:#b3261e;background:#fbe3e1}.lt .ch.d{color:#1d7a4f;background:#e3f3ea}
 .st{font-size:.55em;color:var(--mut);padding-inline:1.2em}
+@media(prefers-reduced-motion:reduce){.rl,.lv{animation:none!important}.vp{overflow-x:auto;-webkit-mask:none;mask:none}}
 ${FLAGS}
 `;
 ---
