@@ -829,12 +829,12 @@ h1,h2,.logo,.big,.pair b,.bs b,.out b,.bar b,.city p b,.city .ph,.tip b{font-fam
 @media (prefers-reduced-motion:reduce){.tkr-v{overflow-x:auto}}
 /* v53 mobile nav: logo + language/theme on one row, pound toggle full width under them */
 @media(max-width:640px){
-nav:not(.bnav) .w{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px 8px;padding-block:10px}
+nav:not(.bnav) .w{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 8px;padding-block:7px}
 nav:not(.bnav) .navr{display:contents}
 nav:not(.bnav) .logo{grid-column:1;grid-row:1;font-size:20px;min-width:0}
 nav:not(.bnav) .lang{grid-column:2;grid-row:1;justify-self:end}nav:not(.bnav) .thm{grid-column:3;grid-row:1}
 nav:not(.bnav) .seg{grid-column:1/-1;grid-row:2;display:flex}
-nav:not(.bnav) .seg{padding:2px}nav:not(.bnav) .seg button{flex:1;text-align:center;padding:4px 10px;min-height:0;font-size:13px;line-height:1.6}
+nav:not(.bnav) .seg{padding:2px}nav:not(.bnav) .seg button{flex:1;text-align:center;padding:3px 10px;min-height:0;font-size:12.5px;line-height:1.5}
 nav:not(.bnav) .tnav{display:none}
 }
 /* v54 sub-page top bar on mobile: logo + language + theme on one row (logo already goes home) */
@@ -1683,6 +1683,8 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .ut-t{font-size:11px}
 .note2.bn2 .m{font-size:13.5px!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .sp-glass .pl:not(.up):not(.dn){color:#edebe0!important;background:rgba(255,255,255,.14)!important}
+.sp-glass .pl.up{color:#ffc2ca!important;background:rgba(214,76,94,.24)!important;border:1px solid rgba(255,140,155,.35)!important;box-shadow:none!important}
+.sp-glass .pl.dn{color:#9ff0c2!important;background:rgba(79,209,139,.18)!important;border:1px solid rgba(120,230,170,.35)!important;box-shadow:none!important}
 /* الأرقام الطويلة (دهب بالليرة القديمة): الرقم الكبير بيصغر ليضل ضمن عموده، وشراء/مبيع بالمربعات بينزلوا سطرين */
 .hero .w>div:has(>.big){container-type:inline-size}
 .big #hUsd{font-size:min(1em,calc(100cqi / var(--nw,1)))}
@@ -1771,11 +1773,13 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 #fxsec .scroll{overflow:hidden!important}
 #fxsec table.ct{table-layout:fixed!important}
 #fxsec table.ct th{padding:13px 4px 11px!important;font-size:13px!important;text-align:center!important;white-space:nowrap}
-#fxsec table.ct th:first-child{width:37%;text-align:start!important;padding-inline-start:14px!important}
-#fxsec table.ct th:nth-child(4){width:22%}
+#fxsec table.ct th:first-child{width:31%;text-align:start!important;padding-inline-start:12px!important}
+#fxsec table.ct th:nth-child(4){width:21%}
 #fxsec table.ct th:nth-child(5),#fxsec table.ct td:nth-child(5){display:none!important}
 #fxsec table.ct th svg,#fxsec table.ct th:after{display:none!important}
 #fxsec table.ct td{padding:14px 3px!important;text-align:center!important;vertical-align:middle!important;height:74px}
+#fxsec table.ct td:nth-child(2),#fxsec table.ct td:nth-child(3){padding-inline:5px!important}
+#fxsec table.ct td:nth-child(2) b,#fxsec table.ct td:nth-child(3) b{font-size:18.5px!important}
 #fxsec table.ct td:first-child{padding-inline-start:12px!important;text-align:start!important}
 #fxsec .cn{display:grid!important;grid-template-columns:34px minmax(0,1fr);column-gap:8px;align-items:center;justify-content:start;font-size:15px!important;line-height:1.3;white-space:normal!important;text-align:start}
 #fxsec .cn .fg{margin:0!important;grid-row:1/span 2}
@@ -1979,6 +1983,14 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
   .hero .w{gap:16px}
   .hero .tiles{margin-top:12px}
   .hero .ago{margin:10px 0 2px}
+  .hero .upd{margin-top:10px}
+  .hero .hact{margin-top:12px}
+}
+/* 29 Dec: fit desktop hero and action row cleanly inside laptop viewports */
+@media(min-width:1000px){
+  .hero{padding-block:16px 24px}
+  .hero .w{gap:clamp(20px,3vw,40px)}
+  .hero .tiles{margin-top:12px}
   .hero .upd{margin-top:10px}
   .hero .hact{margin-top:12px}
 }
