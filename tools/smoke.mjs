@@ -72,8 +72,26 @@ for (const file of pages) {
   const rel = file.slice(dist.length + 1).replace(/\\/g, "/");
   const html = readFileSync(file, "utf8");
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${rel}: missing or empty <title>`);
-  const styleLen = (html.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).reduce((a, b) => a + b.length, 0);
+  const styleBlocks = html.match(/<style[^>]*>[\s\S]*?<\/style>/g) || [];
+  const styleLen = styleBlocks.reduce((a, b) => a + b.length, 0);
   totalStyleBytes += styleLen;
+  // light-dark() only accepts <color>, never gradients/images (balanced-paren check)
+  for (const sb of styleBlocks) {
+    let i = 0;
+    while ((i = sb.indexOf("light-dark(", i)) !== -1) {
+      let depth = 1, j = i + 11;
+      while (j < sb.length && depth > 0) {
+        if (sb[j] === "(") depth++;
+        else if (sb[j] === ")") depth--;
+        j++;
+      }
+      if (/gradient\(/i.test(sb.slice(i + 11, j - 1))) {
+        errors.push(`${rel}: invalid light-dark() containing gradient()`);
+        break;
+      }
+      i = j;
+    }
+  }
 
   // Check build stamp on core pages
   if (["index.html", "en/index.html", "roznama/index.html", "en/roznama/index.html"].includes(rel)) {
