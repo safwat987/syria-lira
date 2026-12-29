@@ -43,7 +43,6 @@ const SNAP={
  gold:{G21:[16244,16297,0.29],G18:[13924,13969,0.29],G24:[18565,18625,0.29],GLR:[129955,130375,0.29]},oz:3731.42,fx:{EUR:0.92421,TRY:51.207,d:"2026-12-11"}
 };
 const CITY={damascus:TX.damascus,aleppo:TX.aleppo,idlib:TX.idlib,hasakah:TX.hasakah,homs:TX.homs,hama:TX.hama,latakia:TX.latakia,tartous:TX.tartus,daraa:TX.daraa};
-const ICON={damascus:"damascus-sword",aleppo:"aleppo-citadel",idlib:"idlib-ruweiha",hasakah:"hasakah-ain-diwar",homs:"homs-clock",hama:"hama-norias",latakia:"latakia-triumph-arch",tartous:"tartous-arwad",daraa:"daraa-omari-mosque"};
 const GN={G21:TX.k21k_per_gram,G18:TX.k18k_per_gram,G24:TX.k24k_per_gram,GLR:TX.gold_lira_8_g};
 const H30={USD:"2026-11-11,147;2026-11-12,147.25;2026-11-13,147.25;2026-11-14,149.5;2026-11-15,150;2026-11-16,149.75;2026-11-17,150;2026-11-20,150;2026-11-21,150.5;2026-11-22,151.25;2026-11-23,152;2026-11-24,151.75;2026-11-25,152.75;2026-11-26,153.5;2026-11-27,153.5;2026-11-28,154.75;2026-11-29,157.75;2026-11-30,159;2026-12-01,159.25;2026-12-02,156.25;2026-12-03,154.5;2026-12-04,154.5;2026-12-05,156.25;2026-12-06,155.5;2026-12-07,155;2026-12-08,155;2026-12-09,155.25;2026-12-10,155.25;2026-12-11,155.25",
  EUR:"2026-11-11,164.44;2026-11-12,163.64;2026-11-13,162.98;2026-11-14,165.02;2026-11-15,165.57;2026-11-16,165.17;2026-11-17,165.09;2026-11-18,164.98;2026-11-20,164.7;2026-11-21,165.25;2026-11-22,165.98;2026-11-23,166.83;2026-11-24,165.73;2026-11-25,167.41;2026-11-26,168.29;2026-11-27,168.44;2026-11-28,169.38;2026-11-29,172.66;2026-11-30,173.9;2026-12-01,173.42;2026-12-02,169.96;2026-12-03,167.59;2026-12-04,167.18;2026-12-05,169.14;2026-12-06,168.32;2026-12-07,167.72;2026-12-08,168.42;2026-12-09,168.62;2026-12-10,168.92;2026-12-11,167.77"};
@@ -158,7 +157,7 @@ $("fS").onclick=()=>{setImgStory(true);makeImg(lastImg,true)};
 if($("sfP"))$("sfP").onclick=()=>{setImgStory(false);window.SHPV&&window.SHPV()};
 if($("sfS"))$("sfS").onclick=()=>{setImgStory(true);window.SHPV&&window.SHPV()};
 
-const QRN=29,QRD=TX.m0_0h7v1h_7zm8_0h1v1h,SITE_URL=TX.https_safwat987_github_io;
+const QRN=29,QRD=TX.m0_0h7v1h_7zm8_0h1v1h;
 const qrSvg=()=>`<svg class="qr" viewBox="-2 -2 ${QRN+4} ${QRN+4}" aria-hidden="true"><rect x="-2" y="-2" width="${QRN+4}" height="${QRN+4}" fill="#fff"/><path d="${QRD}"/></svg>`;
 const CPX={"damascus": [67.6, 411.1], "aleppo": [140.8, 135.3], "idlib": [96.2, 163], "hasakah": [443, 104.6], "homs": [103.8, 286], "hama": [106.3, 245], "latakia": [24.6, 205], "tartous": [33.9, 269.6], "daraa": [51.6, 502.3], "raqqa": [296.5, 160.9], "deirezzor": [391.6, 223.5], "qamishli": [483.4, 48.2], "sweida": [91.1, 493.1]},CSIDE={damascus:"r",aleppo:"r",idlib:"b",hasakah:"b",homs:"r",hama:"r",latakia:"b",tartous:"b",daraa:"r",raqqa:"b",deirezzor:"b",qamishli:"l",sweida:"r"};
 function mapR(){let g="";for(const c of S.cities){const p=CPX[c[0]];if(!p)continue;const Z=innerWidth<700?1.3:1,nm=CITY[c[0]]||c[0],t=nm+"  "+fk(+c[2]),s=CSIDE[c[0]]||"r",w=(t.length*8.6+22)*Z;
@@ -282,13 +281,13 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   const X=i=>RTL?W-P.r-((T[i]-t0)/(t1-t0||1))*(W-P.l-P.r):P.l+((T[i]-t0)/(t1-t0||1))*(W-P.l-P.r),Y=y=>P.t+(1-(y-lo)/(hi-lo))*(Ht-P.t-P.b);
   sv.setAttribute("viewBox","0 0 "+W+" "+Ht);let g=`<defs><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a779" stop-opacity=".45"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="cln2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a779"/><stop offset="1" stop-color="#428177"/></linearGradient></defs>`;
   const raw=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),stp=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw),endY=Y(v[v.length-1]);for(let y=Math.ceil(lo/stp)*stp;y<=hi;y+=stp){g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/>`;if(Math.abs(Y(y)-endY)>=16)g+=`<text x="${W-P.r+6}" y="${Y(y)+4}" text-anchor="start" direction="ltr">${f(y,old?0:2)}</text>`}
-  const pts=D.map((x,i)=>X(i)+","+Y(v[i])).join(" ");
-  const L=D.length-1,n=W<500?3:6,step=Math.max(1,Math.ceil(D.length/n));
+  const pts=D.map((_,i)=>X(i)+","+Y(v[i])).join(" ");
+  const L=D.length-1,n=W<500?3:6;
   {const ix=[];for(let j=0;j<n;j++){const tt=t0+(t1-t0)*(n>1?j/(n-1):0);let bi=0,bd=1e18;for(let i=0;i<D.length;i++){const dd=Math.abs(T[i]-tt);if(dd<bd){bd=dd;bi=i}}if(!ix.includes(bi))ix.push(bi)}ix.sort((a,b)=>X(a)-X(b));let lx=-1e9,lab="";for(const i of ix){const tx=rg==="Y"?MO[+D[i].d.slice(5,7)-1]:rg==="D"?D[i].d.slice(11,16):dl(D[i].d);if(Math.abs(X(i)-lx)<62||tx===lab)continue;lx=X(i);lab=tx;g+=`<text x="${Math.min(W-P.r-4,Math.max(32,X(i)))}" y="${Ht-8}" text-anchor="middle">${tx}</text>`}}
   const hasB=rg!=="Y"&&D.length>1&&D.every(x=>x.b>0),vb=hasB?D.map(x=>k(x.b)):null;
   g+=`<polygon points="${X(0)},${Ht-P.b} ${pts} ${X(L)},${Ht-P.b}" fill="url(#cgr)"/><polyline class="cln" points="${pts}" fill="none" stroke="url(#cln2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if(hasB){const pb=D.map((x,i)=>X(i)+","+Y(vb[i])).join(" ");const band=pts+" "+D.map((x,i)=>X(L-i)+","+Y(vb[L-i])).join(" ");g=g.replace('<polyline class="cln"',`<polygon class="spb2" points="${band}"/><polyline class="bln" points="${pb}" fill="none"/><polyline class="cln"`);g+=`<g class="clg" transform="translate(${P.l+4},12)"><rect width="14" height="4" y="-6" rx="2" fill="#b9a779"/><text x="20" y="0" direction="ltr" text-anchor="start">${V41L[13]}</text><rect x="84" width="14" height="4" y="-6" rx="2" fill="var(--g3)"/><text x="104" y="0" direction="ltr" text-anchor="start">${V41L[14]}</text></g>`}
-  if(rg==="Y")g+=D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
+  if(hasB){const pb=D.map((_,i)=>X(i)+","+Y(vb[i])).join(" ");const band=pts+" "+D.map((_,i)=>X(L-i)+","+Y(vb[L-i])).join(" ");g=g.replace('<polyline class="cln"',`<polygon class="spb2" points="${band}"/><polyline class="bln" points="${pb}" fill="none"/><polyline class="cln"`);g+=`<g class="clg" transform="translate(${P.l+4},12)"><rect width="14" height="4" y="-6" rx="2" fill="#b9a779"/><text x="20" y="0" direction="ltr" text-anchor="start">${V41L[13]}</text><rect x="84" width="14" height="4" y="-6" rx="2" fill="var(--g3)"/><text x="104" y="0" direction="ltr" text-anchor="start">${V41L[14]}</text></g>`}
+  if(rg==="Y")g+=D.map((_,i)=>`<circle cx="${X(i)}" cy="${Y(v[i])}" r="3.5" fill="var(--g3)"/>`).join("");
   g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g transform="translate(0,${Y(v[L])})"><rect x="${W-P.r+2}" y="-11" width="${P.r-4}" height="22" rx="5" fill="#054239" stroke="#b9a779"/><text x="${W-P.r/2}" y="4" text-anchor="middle" direction="ltr" style="fill:#f3ead0;font-weight:700">${f(v[L],old?0:2)}</text></g><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><line id="hh" x1="${P.l}" x2="${W-P.r}" stroke="var(--gold)" stroke-dasharray="3 3" opacity=".7"/><g id="hy"><rect x="${W-P.r+2}" y="-11" width="${P.r-4}" height="22" rx="11" fill="var(--g)"/><text id="hyt" x="${W-P.r+P.r/2}" y="4" text-anchor="middle" direction="ltr" fill="#e2d4a6" style="font-weight:700"></text></g><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
   const name=cc==="USD"?TX.the_dollar:TX.the_euro,ch=(v[L]/v[0]-1)*100,mxv=Math.max(...v),mi=v.indexOf(mxv),mnv=Math.min(...v),ni=v.indexOf(mnv);
@@ -464,10 +463,10 @@ window.LHC=()=>hc;window.LVAL=c=>val(c);{let sv0=false;const _h2=hero;hero=funct
   box.hidden=false;if(head+sub===last)return;last=head+sub;
   box.classList.toggle("up",d>0);box.classList.toggle("dn",d<0);box.querySelector(".svl-a").textContent=d>0?"▲":"▼";box.querySelector("b").textContent=head;box.querySelector("small").textContent=sub};
  const _h3=hero;hero=function(){_h3();show()}}
-{const TT={t:v=>TX.usd+v+TX.liratna_2};const _r=render;render=function(){_r();
+{const _r=render;render=function(){_r();
  const K={G21:"21",G18:"18",G24:"24",GLR:"21"};document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3");if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})};document.querySelectorAll("#gold .c").forEach((c,i)=>{const code=["G21","G18","G24","GLR"].filter(x=>S.gold[x])[i],h=c.querySelector("h3"),K={G21:"21",G18:"18",G24:"24",GLR:"21"};if(h&&code&&!h.querySelector(".kr")){const b=document.createElement("span");b.className="kr";b.textContent=K[code];b.setAttribute("aria-hidden","true");h.prepend(b)}})}
 {const tf=()=>document.querySelectorAll("#tiles .tl").forEach(t=>{const sp=t.querySelector("span");if(sp&&!sp.querySelector(".fg")){const i=document.createElement("i");i.className=t.dataset.c==="G21"?"fg ing":"fg fg-"+t.dataset.c;i.setAttribute("aria-hidden","true");sp.prepend(i)}});const _r3=render;render=function(){_r3();tf()};tf()}
-{const PL=[TX.pull_to_refresh,TX.release_to_refresh,TX.refreshing,TX.rates_updated];const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]ptr=1/.test(location.search);if(sa&&"ontouchstart" in window){const el=document.createElement("div");el.id="ptr";el.innerHTML='<span class="pc"><svg class="eg egm" viewBox="0 0 152 192"><use href="#lmk"/></svg></span><span class="pt"></span>';document.body.appendChild(el);const pt=el.querySelector(".pt"),pc=el.querySelector(".pc");let y0=null,d=0,busy=false;const T=72,set=v=>{d=v;el.style.setProperty("--d",v+"px");el.style.setProperty("--r",(Math.min(v,T)/T*360)+"deg");el.style.opacity=Math.min(1,v/40);pt.textContent=v>=T?PL[1]:PL[0];el.classList.toggle("rdy",v>=T)};
+{const PL=[TX.pull_to_refresh,TX.release_to_refresh,TX.refreshing,TX.rates_updated];const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]ptr=1/.test(location.search);if(sa&&"ontouchstart" in window){const el=document.createElement("div");el.id="ptr";el.innerHTML='<span class="pc"><svg class="eg egm" viewBox="0 0 152 192"><use href="#lmk"/></svg></span><span class="pt"></span>';document.body.appendChild(el);const pt=el.querySelector(".pt");let y0=null,d=0,busy=false;const T=72,set=v=>{d=v;el.style.setProperty("--d",v+"px");el.style.setProperty("--r",(Math.min(v,T)/T*360)+"deg");el.style.opacity=Math.min(1,v/40);pt.textContent=v>=T?PL[1]:PL[0];el.classList.toggle("rdy",v>=T)};
 addEventListener("touchstart",e=>{if(busy||scrollY>2||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;el.classList.remove("bk")},{passive:true});
 addEventListener("touchmove",e=>{if(y0===null)return;const dy=e.touches[0].clientY-y0;if(dy<=0){if(d)set(0);return}if(scrollY>2){y0=null;return}e.preventDefault();set(Math.min(120,dy*.5))},{passive:false});
 addEventListener("touchend",async()=>{if(y0===null)return;y0=null;el.classList.add("bk");if(d<T){set(0);return}busy=true;el.classList.add("on");set(T);pt.textContent=PL[2];try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}await Promise.all([Promise.resolve(loadLive()).catch(()=>{}),new Promise(r=>setTimeout(r,800))]);el.classList.remove("on");el.classList.add("ok");pt.textContent=PL[3];setTimeout(()=>{set(0);el.classList.remove("ok");busy=false},900)},{passive:true})}}
@@ -662,7 +661,7 @@ if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new Intersect
 }
 {const V39L=[TX.buy_2,TX.sell_2,TX.pricier_than_damascus_by,TX.cheaper_than_damascus_by,TX.same_as_damascus];const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ١ قصة الليرة بترسم حالها */
-{const tv=$("tline");let seen=false,done=false;const prep=()=>{const l=tv&&tv.querySelector(".ln");if(l)l.setAttribute("pathLength","1");if(tv)[...tv.querySelectorAll(".mk")].forEach((m,i)=>m.style.setProperty("--i",i))};
+{const tv=$("tline");const prep=()=>{const l=tv&&tv.querySelector(".ln");if(l)l.setAttribute("pathLength","1");if(tv)[...tv.querySelectorAll(".mk")].forEach((m,i)=>m.style.setProperty("--i",i))};
  const _t39=tlineR;tlineR=function(){_t39.apply(this,arguments);prep()};prep();
  if(tv&&!RM){tv.classList.add("scd");let mx=0,raf=0;const upd=()=>{raf=0;const r=tv.getBoundingClientRect(),vh=innerHeight,pr=tv.classList.contains("full")||scrollY+vh>=document.documentElement.scrollHeight-4?1:Math.max(0,Math.min(1,(vh*.92-r.top)/(r.height+vh*.45)));if(pr<=mx&&mx>0)return;mx=pr;const l=tv.querySelector(".ln");if(l){l.setAttribute("pathLength","1");l.style.strokeDashoffset=String(1-pr)}const ar=tv.querySelector(".ar");if(ar){ar.style.opacity="1";const c=((1-pr)*100).toFixed(1)+"%";ar.style.clipPath=document.documentElement.dir==="rtl"?`inset(0 0 0 ${c})`:`inset(0 ${c} 0 0)`}
   const W=tv.viewBox.baseVal&&tv.viewBox.baseVal.width||tv.clientWidth,rtl=document.documentElement.dir==="rtl";tv.querySelectorAll(".mk").forEach(m=>{let x=0;try{const b=m.getBBox();x=b.x+b.width/2}catch(_){}const fr=(rtl?W-x:x)/W;m.classList.toggle("on",pr>=fr-.02)});if(pr>=1){tv.classList.add("full");removeEventListener("scroll",on)}};
@@ -694,7 +693,6 @@ if(0&&host){/* gauge+heatmap removed 14 Dec: not built any more */gW=document.cr
 const gauge=()=>{if(!gW)return;const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").map(p=>k(p.s));const now=k(+S.cur.USD[1]);all.push(now);const lo=Math.min(...all),hi=Math.max(...all),fr=hi>lo?(now-lo)/(hi-lo):.5;
  const R=96,cx=120,cy=120,pt=a=>[cx+R*Math.cos(Math.PI*(1-a)),cy-R*Math.sin(Math.PI*(1-a))];const [x0,y0]=pt(0),[x1,y1]=pt(1);
  const tk=[0,.25,.5,.75,1].map(a=>{const [ax,ay]=[cx+(R-16)*Math.cos(Math.PI*(1-a)),cy-(R-16)*Math.sin(Math.PI*(1-a))],[bx,by]=[cx+(R-9)*Math.cos(Math.PI*(1-a)),cy-(R-9)*Math.sin(Math.PI*(1-a))];return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="gtk"/>`}).join("");
- const rtl=document.documentElement.dir==="rtl";
  gW.querySelector(".gsv").innerHTML=`<defs><linearGradient id="ggr" x1="0" x2="1"><stop offset="0" stop-color="#2f9e63"/><stop offset=".5" stop-color="#d6c89c"/><stop offset="1" stop-color="#c23a49"/></linearGradient></defs><path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" class="gtr"/><path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" class="gar" stroke="url(#ggr)"/>${tk}<g class="gnd" style="--a:${(fr*180-90).toFixed(1)}deg"><path d="M${cx-5} ${cy}L${cx} ${cy-R+20}L${cx+5} ${cy}Z"/><circle cx="${cx}" cy="${cy}" r="9"/><circle cx="${cx}" cy="${cy}" r="3.5" class="gcn"/></g><text x="${x0}" y="${cy+22}" text-anchor="middle" class="glb">${f(lo,old?0:2)}</text><text x="${x1}" y="${cy+22}" text-anchor="middle" class="glb">${f(hi,old?0:2)}</text><text x="${x0}" y="${cy+36}" text-anchor="middle" class="gls">${V41L[2]}</text><text x="${x1}" y="${cy+36}" text-anchor="middle" class="gls">${V41L[3]}</text>`;
  gW.querySelector(".gtx").innerHTML=`<b>${f(now,old?0:2)}</b> <span class="${fr<1/3?"dn":fr>2/3?"up":""}">${fr<1/3?V41L[4]:fr>2/3?V41L[6]:V41L[5]}</span>`};
 const heat=()=>{if(!gW)return;const D=(HIST[cc]||[]).slice(-31);if(D.length<2)return;const ch2=D.map((p,i)=>i?k(p.s)-k(D[i-1].s):0),mx=Math.max(...ch2.map(Math.abs),.01);
@@ -821,7 +819,7 @@ const visitFx=(e,dl)=>{e.classList.remove("fup","fdn");void e.offsetWidth;e.clas
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let done=false;
 const go=()=>{if(done)return;done=true;const Q="#hUsd,.tiles b,#cards .bs b";const items=[...document.querySelectorAll(Q)].map(e=>{const t=e.textContent,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return null;const fin=+m[0].replace(/,/g,""),dec=(m[1]||"").length-(m[1]?1:0);if(!(fin>0))return null;let from=null,dl=0;if(e.id==="hUsd"&&SEEN&&SEEN.v&&window.LHC){const c=LHC(),ps=+SEEN.v[c],raw=+(LVAL(c)||[])[1];if(ps>0&&raw>0&&Math.abs(raw-ps)>=0.005&&raw/ps<1.5&&raw/ps>.66){from=ps*fin/raw;dl=raw-ps}}return{t,m:m[0],fin,dec,from,dl,last:t,off:false}});
 const D=1800,t0=performance.now();{const e=document.getElementById("hUsd"),all=[...document.querySelectorAll(Q)],i=all.indexOf(e),it=items[i];if(it&&window.ODO&&e.animate){const v=it.from!=null?it.from:it.fin*.82;it.off=true;window.ODO(e,it.t.replace(it.m,v.toLocaleString("en-US",{minimumFractionDigits:it.dec,maximumFractionDigits:it.dec})),it.t,D);if(it.from!=null)setTimeout(()=>visitFx(e,it.dl),D)}}const tick=()=>{const q=Math.min(1,(performance.now()-t0)/D),k=1-Math.pow(1-q,3);const els=document.querySelectorAll(Q);items.forEach((it,i)=>{const e=els[i];if(!it||it.off||!e)return;const cur=e.textContent;if(cur!==it.last&&cur!==it.t){it.off=true;return}const v=it.from!=null?it.from+(it.fin-it.from)*k:it.fin*(.82+.18*k);it.last=q<1?it.t.replace(it.m,v.toLocaleString("en-US",{minimumFractionDigits:it.dec,maximumFractionDigits:it.dec})):it.t;if(cur!==it.last){e.id==="hUsd"?setBig(e,it.last):e.textContent=it.last}if(q>=1&&it.from!=null)visitFx(e,it.dl)});if(q<1)requestAnimationFrame(tick)};tick()};
-const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((r,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
+const h=document.documentElement;if(h.classList.contains("ld")){new MutationObserver((_,o)=>{if(!h.classList.contains("ld")){o.disconnect();go()}}).observe(h,{attributes:true,attributeFilter:["class"]})}else go()})();
 
 // زر المشاركة الواحد: لوحة من تحت
 (function(){const g=id=>document.getElementById(id),shs=g("shs"),shd=g("shd"),btn=g("shb");if(!shs||!btn)return;
@@ -889,7 +887,7 @@ let G=0;document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.tar
  requestAnimationFrame(()=>{if(g!==G)return;const els=[...document.querySelectorAll(SEL)];const t0=performance.now(),D=650;
   els.forEach((e,i)=>{const t=e.textContent,m=t.match(RX);if(!m)return;const to=+m[0].replace(/,/g,""),fr=before[i];if(!(fr>0)||!(to>0)||fr===to)return;
    const dec=m[1]?m[1].length-1:0,fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});let last=null;
-   const st=n=>{if(g!==G||e.textContent!==(last===null?t:last))return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);
+   const st=()=>{if(g!==G||e.textContent!==(last===null?t:last))return;const q=Math.min(1,Math.max(0,performance.now()-t0)/D),k=1-Math.pow(1-q,3);
     const s=q<1?t.replace(m[0],fmt(Math.exp(Math.log(fr)+(Math.log(to)-Math.log(fr))*k))):t;
     if(e.id==="hUsd"&&window.setBig)setBig(e,s);else e.textContent=s;last=e.textContent;if(q<1)requestAnimationFrame(st)};
    requestAnimationFrame(st)})})},true)})();
@@ -1015,7 +1013,7 @@ window.openCx=open;
 }
 /* v74 zakat calculator, market activity clock, animated status video */
 {const D=document,G=id=>D.getElementById(id),RT=D.documentElement.dir==="rtl",L=(a,e)=>RT?a:e,S=()=>window.LS&&window.LS()||{};
-const n2=(v,d=0)=>(+v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),sl=(o,c)=>o&&o[c]&&+o[c][1]||0,by=(o,c)=>o&&o[c]&&+o[c][0]||0;
+const n2=(v,d=0)=>(+v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),sl=(o,c)=>o&&o[c]&&+o[c][1]||0;
 const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(onLive.t);onLive.t=setTimeout(fn,400)}).observe(h,{childList:true,characterData:true,subtree:true})};
 /* zakat */
 {const ids=["zSyp","zUsd","zEur","zTry","zG21","zG18","zG24","zGlr"];
@@ -1130,14 +1128,13 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
    blob(o,u=>{au.style.backgroundImage=`url(${u})`;done()});blob(b,u=>{au.style.setProperty("--aurb",`url(${u})`);done()});
   }catch(e){}};
   if(au){bake();if("ResizeObserver" in window)new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(bake,400)}).observe(au)}}
- const RMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
   new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo")||performance.now()-(window.SWT||-1e4)<2000){last=e.textContent;return}const t=e.textContent,c=window.LHC&&window.LHC();
    if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;window.ODO(e,last,t);setTimeout(()=>busy=false,1900)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
 /* v80 graphics: drawing icons, eagle draw (rotating tile edge is CSS) */
-{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,D=document.documentElement;
+{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!RM&&"IntersectionObserver"in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add(e.target.classList.contains("hic")?"on":"bzin");io.unobserve(e.target)}),{rootMargin:"0px 0px -12% 0px"});
   const icons=()=>document.querySelectorAll(".hic:not(.drw)").forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.querySelectorAll("svg *").forEach(p=>p.setAttribute("pathLength","1"));h.classList.add("drw");io.observe(h)});
@@ -1145,7 +1142,7 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   const eg=document.querySelector(".logo svg.eg"),dk=new Date().toDateString();try{if(eg&&(localStorage.getItem("syp-egd")!==dk||/egd=1/.test(location.search))){localStorage.setItem("syp-egd",dk);eg.classList.add("egd");setTimeout(()=>eg.classList.remove("egd"),3300)}}catch(e){}}
 }
 /* v82 aesthetics: bottom-nav icon pop, press tilt, table cascade (result roll is CSS on the existing digit flip) */
-{const D=document,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,AR=D.documentElement.lang!=="en";
+{const D=document,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!RM){
   D.querySelectorAll(".bnav a").forEach(a=>{const s=a.querySelector("svg");if(!s)return;s.querySelectorAll("*").forEach(p=>p.setAttribute("pathLength","1"));a.addEventListener("click",()=>{s.classList.remove("bpop");void s.getBoundingClientRect();s.classList.add("bpop")})});
   const TS="#cards .c2,#gold .c,#tiles .tl,.shc,.sp-card";let cur=null;

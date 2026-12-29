@@ -64,7 +64,7 @@ const past=days.filter(x=>x.d<today);if(!past.length||!hero){box.closest("sectio
 /* the last tick is today, on the live price shown at the top of the page */
 const now=()=>+hero.textContent.replace(/,/g,"")||past[past.length-1].v;
 const all=[...past,{d:today,n:T.today,v:0}],N=all.length-1,fm=v=>Math.round(v).toLocaleString("en-US");
-r.append(...all.map((x,i)=>{const e=document.createElement("i");if((+x.d.slice(8))%5===0||+x.d.slice(8)===1)e.className="m";return e}));
+r.append(...all.map((x)=>{const e=document.createElement("i");if((+x.d.slice(8))%5===0||+x.d.slice(8)===1)e.className="m";return e}));
 const ticks=[...r.children];let at=-1;
 const paint=i=>{at=i;const x=all[i],v=(i===N?now():x.v)*qty,t=now()*qty,diff=Math.round(v-t);
  ticks.forEach((e,j)=>e.classList.toggle("on",j===i));

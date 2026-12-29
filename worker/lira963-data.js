@@ -66,7 +66,7 @@ async function watch(env) {
   }
 }
 export default {
-  async fetch(req, env, ctx) {
+  async fetch(req, _env, ctx) {
     const f = new URL(req.url).pathname.replace(/^\/+/, "");
     const h = { "access-control-allow-origin": "*", "cache-control": "public, max-age=60" };
     if (!/^[\w-]+\.(json|csv)$/.test(f)) return new Response("not found", { status: 404, headers: h });
