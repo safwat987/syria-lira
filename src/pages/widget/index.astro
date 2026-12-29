@@ -20,6 +20,7 @@ body{font-family:"HayyakumAllah","IBM Plex Sans Arabic",system-ui,sans-serif;-we
 .st{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(127,127,127,.14);color:var(--mut);white-space:nowrap}
 .st.on{color:#8fe0b5;background:rgba(29,122,79,.22)}.lt .st.on{color:#1d7a4f;background:#e3f3ea}
 .rw{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:4px 12px;padding:9px 14px;border-top:1px solid var(--ln)}
+.rw.no-b{grid-template-columns:auto 1fr auto}
 .fg{width:28px;height:28px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(214,200,156,.6);display:grid;place-items:center}
 .fg.ing{font:700 11px/1 "HayyakumAllah",sans-serif;color:#5a4a26;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
 .nm{font-weight:700;font-size:15px}.nm small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
@@ -31,7 +32,8 @@ body{font-family:"HayyakumAllah","IBM Plex Sans Arabic",system-ui,sans-serif;-we
 .lt .v.s b{background:none;color:#8a7448;-webkit-text-fill-color:#8a7448}
 [dir=rtl] .v i{text-align:start}
 .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px 11px;border-top:1px solid var(--ln);font-size:11px;color:var(--mut)}
-.ft a{color:var(--gold);text-decoration:none;font-weight:700}
+.ft a{color:var(--gold);text-decoration:none;font-weight:700;transition:opacity .15s}.ft a:hover{opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.lt .fg{box-shadow:0 0 0 1.5px rgba(138,116,72,.45)}
 ${FLAGS}
 `;
 ---
@@ -57,8 +59,8 @@ const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits
 const chgBadge=v=>{if(v==null||isNaN(+v))return "";const n=+v,cl=n>0.05?"up":n<-0.05?"dn":"eq",arw=n>0.05?"▲ ":n<-0.05?"▼ ":"";return `<span class="chg ${cl}">${arw}${fm(Math.abs(n),2)}%</span>`};
 const draw=(D,live,t)=>{const w=document.getElementById("wg");
  w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:T.saved}</span></div>`+
- cs.map(c=>{const r=D[c]||{};return `<div class="rw"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}${chgBadge(r.ch)}<small>${T.u[c]||T.unit}</small></div>`+
-  (r.b?`<div class="v"><i>${T.b}</i><b>${fm(r.b,snap[c].dp)}</b></div>`:"<div></div>")+`<div class="v s"><i>${T.s}</i><b>${fm(r.s,snap[c].dp)}</b></div></div>`}).join("")+
+ cs.map(c=>{const r=D[c]||{};return `<div class="rw${r.b?"":" no-b"}"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}${chgBadge(r.ch)}<small>${T.u[c]||T.unit}</small></div>`+
+  (r.b?`<div class="v"><i>${T.b}</i><b>${fm(r.b,snap[c].dp)}</b></div>`:"")+`<div class="v s"><i>${T.s}</i><b>${fm(r.s,snap[c].dp)}</b></div></div>`}).join("")+
  `<div class="ft"><span>${t?T.up+" "+t:""}</span><a href="${url}" target="_blank" rel="noopener">${T.more}</a></div>`;
  try{parent.postMessage({liratna:1,h:w.offsetHeight+2},"*")}catch(e){}};
 const D0={};for(const c of ALL)D0[c]={s:snap[c].s,b:snap[c].b,ch:snap[c].ch};const d0=snap.USD.d;
