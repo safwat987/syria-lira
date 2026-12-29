@@ -147,7 +147,14 @@ const SUBPAGE_SOURCES = [
   join(cwd, "src/legacy/symbols.svg"),
   ...listDir(join(cwd, "src/components/site")),
 ];
-export const SUBPAGE_CSS = minifyCss(slimCss(DEDUPED_CSS, SUBPAGE_SOURCES));
+// SubPage.astro defines its own @font-face (font-display: block) to avoid mobile title re-wrap;
+// strip the duplicate font-display: swap declarations from the shared stylesheet for subpages.
+function stripFontFaces(raw: string): string {
+  const root = postcss.parse(raw);
+  root.walkAtRules("font-face", (at) => { at.remove(); });
+  return root.toString();
+}
+export const SUBPAGE_CSS = minifyCss(stripFontFaces(slimCss(DEDUPED_CSS, SUBPAGE_SOURCES)));
 
 const ROZNAMA_SOURCES = [
   join(cwd, "src/layouts/Base.astro"),

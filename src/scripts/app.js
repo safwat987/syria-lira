@@ -10,6 +10,7 @@ const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
  if(!m)return fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json"+bk()).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return j.built_at&&Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u,6000).catch(()=>j)});
  return hj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p.slice()}})};
 return u=>ours(u).catch(()=>fj(API+u))})();
+const _obs=new WeakMap(),obsTxt=(el,fn)=>{if(!el)return;let e=_obs.get(el);if(!e){e=[];const mo=new MutationObserver(()=>{for(const cb of e)cb()});mo.observe(el,{childList:true,characterData:true,subtree:true});_obs.set(el,e)}e.push(fn)};
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
@@ -538,7 +539,7 @@ const cvRow=()=>{const p=$("res").closest(".out").parentNode;return p.querySelec
   box.innerHTML=`<p class="cvh">${f(a,a%1?2:0)} ${fr==="SYP"?unit():NAMES[fr][0]} ${L("بتساوي:","is worth:")}</p>`+LIST.filter(c=>c!==fr&&(c==="SYP"||c==="G21"||S.cur[c])).map((c,i)=>{let v,nm,ic,nd;if(c==="SYP"){v=old?syp*100:syp;nm=unit();ic='<svg class="fg fsy" aria-hidden="true"><use href="#fl"/></svg>';nd=old?0:2}else if(c==="G21"){v=syp/+S.gold.G21[1];nm=L("غرام دهب 21","g gold 21K");ic='<i class="fg ing"></i>';nd=2}else{v=syp/rateOf(c,true);nm=NAMES[c][0];ic=`<i class="fg fg-${c}"></i>`;nd=v<1?4:2}
    return `<div class="cvr" style="--i:${i}">${ic}<span>${nm}</span><b dir="ltr">${f(v,nd)}</b></div>`}).join("")};
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
- for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}new MutationObserver(()=>fill()).observe($("res"),{childList:true,characterData:true,subtree:true});for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
+ for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}obsTxt($("res"),()=>fill());for(const id of["tMk","tOf","swap"]){const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(fill,0))}
  const _r=render;render=function(){_r.apply(this,arguments);fill()}}}
 /* 3b. amount in formal Arabic words (receipts, contracts). Nominative case, as after «مبلغ وقدره» */
 const AR_M=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],AR_F=["","واحدة","اثنتان","ثلاث","أربع","خمس","ست","سبع","ثمانٍ","تسع","عشر"],
@@ -594,7 +595,7 @@ function enAmount(v,key){if(!(v>=0)||v>=1e12)return "";const m=["KWD","IQD"].inc
  k0.onclick=()=>{pick=0;fill()};k1.onclick=()=>{pick=1;fill()};only.onchange=fill;
  cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt.textContent);cp.textContent=L("تم النسخ ✓","Copied ✓")}catch(e){getSelection().selectAllChildren(txt)}};
  bt.onclick=()=>{const o=box.hidden;box.hidden=!o;bt.setAttribute("aria-expanded",o);bt.classList.toggle("on",o);fill()};
- new MutationObserver(fill).observe(res,{childList:true,characterData:true,subtree:true});for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}}
+ obsTxt(res,fill);for(const id of["amt","from","to"]){$(id).addEventListener("input",fill);$(id).addEventListener("change",fill)}}
 }}
 /* shared by the result pictures: fonts, header fields, and sending the finished picture */
 const picFonts=()=>Promise.all([document.fonts.load('400 30px "HayyakumAllah"',"ليرة"),document.fonts.load('700 30px "HayyakumAllah"',"ليرة")]).catch(()=>{});
@@ -682,9 +683,9 @@ if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new Intersect
  document.addEventListener("click",e=>{if(selId&&!box.contains(e.target))hide()})}}
 /* ٤ نتيجة الحاسبة بتعدّ */
 {const r=$("res");let mine="",prev="";const RMr=matchMedia("(prefers-reduced-motion: reduce)").matches;const st=/^([\d,.]+)(.*)$/.exec(r.textContent);if(st)prev=st[1];
- new MutationObserver(()=>{const t=r.textContent;if(t===mine)return;const m=/^([\d,.]+)(.*)$/.exec(t);if(!m||RMr||!prev||m[1]===prev){if(m)prev=m[1];return}
+ obsTxt(r,()=>{const t=r.textContent;if(t===mine)return;const m=/^([\d,.]+)(.*)$/.exec(t);if(!m||RMr||!prev||m[1]===prev){if(m)prev=m[1];return}
   const n=m[1],o=prev.padStart(n.length," "),N=n.length;prev=n;let h="",j=0;for(let i=0;i<N;i++){const c=n[i],ch=c!==o[i]||o.length!==N;h+=ch&&/\d/.test(c)?`<span class="fdg" style="--d:${(j++)*28}ms">${c}</span>`:c}
-  mine=t;r.innerHTML='<span class="fdw" dir="ltr">'+h+'</span>'+m[2].replace(/[&<>]/g,x=>"&#"+x.charCodeAt(0)+";")}).observe(r,{childList:true,characterData:true,subtree:true})}
+  mine=t;r.innerHTML='<span class="fdw" dir="ltr">'+h+'</span>'+m[2].replace(/[&<>]/g,x=>"&#"+x.charCodeAt(0)+";")})}
 }
 {
 /* الأوراق */
@@ -997,7 +998,7 @@ window.openCx=open;
 /* v74 zakat calculator, market activity clock, animated status video */
 {const D=document,G=id=>D.getElementById(id),RT=D.documentElement.dir==="rtl",L=(a,e)=>RT?a:e,S=()=>window.LS&&window.LS()||{};
 const n2=(v,d=0)=>(+v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),sl=(o,c)=>o&&o[c]&&+o[c][1]||0;
-const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(onLive.t);onLive.t=setTimeout(fn,400)}).observe(h,{childList:true,characterData:true,subtree:true})};
+const onLive=fn=>{const h=G("hUsd");if(h)obsTxt(h,()=>{clearTimeout(onLive.t);onLive.t=setTimeout(fn,400)})};
 /* zakat */
 {const ids=["zSyp","zUsd","zEur","zTry","zG21","zG18","zG24","zGlr"];
  if(G("zRes")){const nv=id=>Math.max(0,parseFloat(G(id).value)||0);
@@ -1112,8 +1113,8 @@ const onLive=fn=>{const h=G("hUsd");if(h)new MutationObserver(()=>{clearTimeout(
   }catch(e){}};
   if(au){bake();if("ResizeObserver" in window)new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(bake,400)}).observe(au)}}
  const e=D.getElementById("hUsd");if(e){let last=e.textContent,lc=window.LHC&&window.LHC(),busy=false;
-  new MutationObserver(()=>{if(busy||window.SCRUB||e.classList.contains("odo")||performance.now()-(window.SWT||-1e4)<2000){last=e.textContent;return}const t=e.textContent,c=window.LHC&&window.LHC();
-   if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;window.ODO(e,last,t);setTimeout(()=>busy=false,1900)}last=t;lc=c}).observe(e,{childList:true,characterData:true,subtree:true});
+  obsTxt(e,()=>{if(busy||window.SCRUB||e.classList.contains("odo")||performance.now()-(window.SWT||-1e4)<2000){last=e.textContent;return}const t=e.textContent,c=window.LHC&&window.LHC();
+   if(c===lc&&t!==last&&performance.now()>8000&&/^[\d,.]+$/.test(t)&&/^[\d,.]+$/.test(last)){busy=true;window.ODO(e,last,t);setTimeout(()=>busy=false,1900)}last=t;lc=c});
   const nm=()=>{const c=window.LHC&&window.LHC();if(c)e.style.viewTransitionName="px-"+c};nm();D.getElementById("tiles")&&D.getElementById("tiles").addEventListener("click",()=>setTimeout(nm,0));
   D.querySelectorAll("#tiles .tl").forEach(t=>{t.style.viewTransitionName="cd-"+t.dataset.c})}}
 /* v80 graphics: drawing icons, eagle draw (rotating tile edge is CSS) */
@@ -1184,7 +1185,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(all)all.addEventListener("click",()=>{if(all.getAttribute("aria-expanded")!=="true")return;let i=0;document.querySelectorAll(".ct tbody tr").forEach(r=>{const t=r.getBoundingClientRect().top;if(t>all.getBoundingClientRect().top-1500&&r.offsetHeight&&t<innerHeight)r.animate([{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(i++,10)*25,easing:E,fill:"backwards"})})})})();
 
 /* banknote result: one light sweep when the amount changes */
-{const r=document.getElementById("res");if(r){const b=r.parentElement;new MutationObserver(()=>{b.classList.remove("go");void b.offsetWidth;b.classList.add("go")}).observe(r,{childList:true,characterData:true,subtree:true})}}
+{const r=document.getElementById("res");if(r){const b=r.parentElement;obsTxt(r,()=>{b.classList.remove("go");void b.offsetWidth;b.classList.add("go")})}}
 
 /* phone Back button closes the open panel instead of leaving the site */
 if(window.self===window.top){const SEL="#shs,#cpS,#kpS,.cxs,#gsh,#imod,#smod,#pmod,#scrm,#mod,.vmod";
@@ -1195,5 +1196,4 @@ if(window.self===window.top){const SEL="#shs,#cpS,#kpS,.cxs,#gsh,#imod,#smod,#pm
  const shut=e=>{const b=e.querySelector("#iX,#sX,#pX,#scX,#mX,.vx")||e.previousElementSibling;if(b)b.click()};
  addEventListener("popstate",()=>{if(popping){popping=false;sync();return}if(!held)return;held=false;const top=stack.pop();if(!top)return;shut(top);
   if(stack.length){held=true;history.pushState({lp:1},"")}else{popping=true;setTimeout(()=>{popping=false;sync()},400)}});
- new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["hidden"],subtree:true});
- new MutationObserver(sync).observe(document.body,{childList:true})}
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true})}
