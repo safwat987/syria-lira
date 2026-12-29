@@ -17,7 +17,7 @@ const at = order.indexOf(code);
 if(d){h.classList.add("swp","swp-"+d);setTimeout(()=>h.classList.remove("swp","swp-l","swp-r"),900)}})();
 </script>
 <div role="navigation" class="swt md:col-span-2" aria-label={lang === "ar" ? "العملات" : "Currencies"}>
-  {order.map((c, i) => <a href={links[i]} data-i={i} aria-current={i === at ? "page" : undefined}>{names[i]}</a>)}
+  {order.map((_, i) => <a href={links[i]} data-i={i} aria-current={i === at ? "page" : undefined}>{names[i]}</a>)}
 </div>
 <style is:global>
 .swt{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(237,235,224,.07);border:1px solid rgba(237,235,224,.14);max-width:460px;width:100%}
