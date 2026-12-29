@@ -157,8 +157,6 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .gcf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.goldb label{color:#c9c3ad}.goldb input,.goldb select{background:rgba(255,255,255,.06);color:#edebe0;border-color:rgba(185,167,121,.4)}.goldb select option{color:#161616}
 .gout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
 .gb{background:rgba(185,167,121,.1);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.gb span{color:#c9c3ad;font-size:14px}.gb b{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:30px;color:var(--gold);line-height:1.2}.gb b small{font-size:15px;color:#edebe0;font-family:inherit}.gb em{font-style:normal;color:#edebe0;font-size:15px}
-.oldc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:clamp(18px,3vw,26px);background:var(--card)}
-@media(max-width:700px){.oldc{grid-template-columns:minmax(0,1fr)}}
 .oout{background:var(--g);color:#edebe0;border-radius:16px;padding:18px 20px;text-align:center}.oout p{margin:0;color:#c9c3ad;font-size:14px}.oout b{display:block;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:clamp(36px,6vw,52px);color:var(--gold);line-height:1.15}.oout span{font-size:15px}
 .ox{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}.ox i{font-style:normal;direction:ltr;background:rgba(185,167,121,.14);border-radius:99px;padding:4px 12px;font-size:15px}
 .thm{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(185,167,121,.5);color:#edebe0;font-size:17px}.thm:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -182,9 +180,6 @@ h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
 .mc circle{fill:var(--g3);stroke:var(--bg);stroke-width:3}.mc rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}.mc text{font:600 15px "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;fill:var(--ink)}.mc tspan{font-weight:700;fill:var(--g3)}
 :root[data-theme=dark] .mc tspan{fill:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mc tspan{fill:var(--gold)}}
 .lnk{all:unset;cursor:pointer;margin-top:10px;font-size:14px;color:var(--g3);border-bottom:1.5px dashed var(--gold);display:inline-block}.lnk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.tl2{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--gold);margin-inline-start:8px}
-.tl2 li{position:relative;padding:0 22px 22px;display:grid;gap:2px}.tl2 li::before{content:"";position:absolute;inset-inline-start:-10px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g3)}
-.tl2 time{font-size:13px;color:var(--mut)}.tl2 b{font-size:18px}.tl2 span{color:var(--mut)}.tl2 li.up b{color:#b0303f}.tl2 li.dn b{color:#1f7a4a}.tl2 li.now::before{background:var(--gold);border-color:var(--gold)}
 .shc{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1.5px dashed var(--gold);border-radius:18px;padding:20px 22px}.shc h2{margin:0 0 4px}.shc .sub{margin:0}.shb{display:flex;gap:10px;flex-wrap:wrap}
 .pmod{position:fixed;inset:0;z-index:60;background:#d9d4c4;overflow:auto;padding:16px}.pmod[hidden],.scrm[hidden]{display:none}.pbar{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
 /* shop price sheet: the gold card, on white paper to save ink. Sized in cqw so screen and A4 match */
@@ -291,12 +286,6 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 @media(max-width:700px){.map{max-width:330px}}
 
 .ago{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 4px;max-width:340px}.ago:empty{display:none}
-.agi{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(237,235,224,.07);border:1px solid rgba(185,167,121,.3)}
-.agi span{font-size:13px;color:#c9c3ad;line-height:1.35}.agi small{display:block;font-size:12px;opacity:.8}
-.agi b{grid-row:1/3;grid-column:2;font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-size:24px;color:#edebe0;text-align:end}
-.agi em{font-style:normal;font-size:12px;grid-column:1}.agi em.up{color:#ff9aa6}.agi em.dn{color:#8fe0b5}.agi em.eq{color:#c9c3ad}
-.ld .agi b{color:transparent}
-@media(max-width:700px){.ago{max-width:none}.agi{padding:9px 12px}.agi b{font-size:22px}}
 
 @media(min-width:1000px){nav:not(.bnav){position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}#top,#conv,#goldsec,#fxsec{scroll-margin-top:80px}#top{scroll-margin-top:0}.tnav a.on{background:rgba(185,167,121,.2);color:var(--gold)}}
 
@@ -306,5 +295,5 @@ details.rdet{background:var(--card);border:1.5px solid var(--line);border-radius
 .rzbar .rzgo{margin-inline-start:auto;color:var(--gold);font-weight:700;flex:none}
 .rzbar .rzgo{background:var(--gold);color:#002623;border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}.rzbar .rzgo svg{flex:none}.rzbar a:hover .rzgo{filter:brightness(1.1)}
 @media(max-width:700px){.rzbar{font-size:13px}.rzbar .rzh,.rzbar .rzh+i{display:none}.rzbar a>span:not(.rzgo),.rzbar em{overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:700px){.rzbar .rzy,.rzbar .rzl{display:none}.rzbar a>span:not(.rzgo){flex:none}}
+@media(max-width:700px){.rzbar .rzy{display:none}.rzbar a>span:not(.rzgo){flex:none}}
 

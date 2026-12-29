@@ -83,7 +83,7 @@ a.mo:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.lcw.pre .ln{stroke-dasharray:none}.lcw.pre .ar,.lcw.pre .lp{opacity:1}}
 `;
 ---
-<Base lang={lang} pageCss={css}>
+<Base lang={lang} pageCss={css} cssScope="subpage">
   <PageHead slot="head" lang={lang} title={title} description={description} path={path} hasAlt={hasAlt} jsonld={jsonld} ogImage={ogImage} />
   <SiteNav lang={lang} path={path} hasAlt={hasAlt} />
   <slot />
