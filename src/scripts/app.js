@@ -15,7 +15,7 @@ var V41L=TX.V41L,V41D=TX.V41D;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 /* rolling digits for the big number: every column keeps its final width and slides on the compositor, so nothing shifts sideways. textContent stays the final price the whole time (copy, scrub and toggles read it). */
 window.ODO=(el,from,to,D=1800)=>{if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const tt=String(to),ft=String(from);if(tt===ft||!/^[\d,.]+$/.test(tt))return;
- window.setBig(el,tt);const r=document.createRange(),ch=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode()))for(let i=0;i<n.length;i++){r.setStart(n,i);r.setEnd(n,i+1);ch.push({c:n.data[i],w:r.getBoundingClientRect().width,fr:n.parentNode!==el})}
+ window.setBig(el,tt);const r=document.createRange(),ch=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode()))for(let i=0;i<n.length;i++){r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();ch.push({c:n.data[i],w:b.width,b:b.bottom,fr:n.parentNode!==el})}
  const cut=t=>{const i=t.lastIndexOf(".");return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]},[ti,tf]=cut(tt),[fi,ff]=cut(ft),old=fi.padStart(ti.length," ").slice(-ti.length)+(tf?" "+ff.padEnd(tf.length,"0").slice(0,tf.length):"");
  const up=+tt.replace(/,/g,"")>=+ft.replace(/,/g,""),mk=(tag,cls,txt)=>{const x=document.createElement(tag);x.className=cls;if(txt!=null)x.dataset.d=txt;return x},anims=[];
  const box=mk("span","odw");box.setAttribute("aria-hidden","true");let frBox=null;
@@ -27,6 +27,8 @@ window.ODO=(el,from,to,D=1800)=>{if(!el||!el.animate||matchMedia("(prefers-reduc
   for(let k=0;k<=steps;k++)strip.appendChild(mk("span","",String(up?(a+k)%10:(e+k)%10)));
   col.appendChild(strip);host.appendChild(col);if(steps){const y=v=>({transform:`translateY(${-v}em)`});anims.push([strip,up?[y(0),y(steps)]:[y(steps),y(0)]])}});
  const sr=mk("span","ods");sr.textContent=tt;
+ const iB=ch.find(o=>!o.fr&&/\d/.test(o.c)),fB=ch.find(o=>o.fr&&/\d/.test(o.c));
+ if(frBox&&iB&&fB){const dy=iB.b-fB.b;if(dy>0&&dy<32)frBox.style.marginBottom=dy.toFixed(1)+"px"}
  el._to=tt;el.classList.add("odo");el.textContent="";el.append(sr,box);
  anims.forEach(([x,kf])=>x.animate(kf,{duration:D,easing:"cubic-bezier(.3,0,.15,1)",fill:"both"}));
  clearTimeout(el._ot);el._ot=setTimeout(()=>{el.classList.remove("odo");if(el.contains(box))window.setBig(el,tt)},D+40)};
