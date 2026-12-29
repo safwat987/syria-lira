@@ -220,10 +220,9 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 #gold .c .kr{background:radial-gradient(circle at 32% 28%,#fff4cf,#e2c878 38%,#b0924d 70%,#7d6330)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 5px rgba(90,65,15,.5),0 4px 10px -2px rgba(0,0,0,.6)!important;color:#4a3813!important}
 #gold .c .bs b{color:#f2e2ad!important;text-shadow:0 1px 8px rgba(232,201,122,.25)}
 .gcal{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%),rgba(0,38,35,.7)!important;border:1px solid rgba(214,200,156,.4)!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,244,205,.25),0 24px 40px -24px rgba(0,0,0,.8)!important}
-.gcal .gb{border:1px solid rgba(214,200,156,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.gcal .gb:last-child{background:linear-gradient(145deg,#0b5a4d,#06332d)!important;border-color:rgba(232,201,122,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 26px -14px rgba(0,0,0,.8),0 0 28px -8px rgba(232,201,122,.35)!important}
-.gcal .gb:last-child b{background:linear-gradient(180deg,#fff4cf,#e2c878 55%,#b0924d);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0 .12em;filter:drop-shadow(0 2px 8px rgba(232,201,122,.35))}
-.gcal .gb:last-child b small{-webkit-text-fill-color:#d6c89c;opacity:.9}
+.gcal .gb{background:linear-gradient(155deg,rgba(11,90,77,.62),rgba(6,51,45,.72))!important;border:1px solid rgba(214,200,156,.34)!important;box-shadow:inset 0 1px 0 rgba(255,244,205,.18),0 12px 24px -16px rgba(0,0,0,.75)!important}
+.gcal .gb b{color:#f0dfaa!important;text-shadow:0 2px 10px rgba(232,201,122,.22)}
+.gcal .gb b small{color:#d6c89c;opacity:.92}
 .gcal input,.gcal select{background:rgba(0,20,18,.55)!important;border:1px solid rgba(214,200,156,.35)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
 #map{filter:drop-shadow(0 18px 18px rgba(0,38,35,.45))}
 #map .mc rect{stroke:#b9a779;stroke-width:1.2;filter:drop-shadow(0 4px 6px rgba(0,38,35,.35))}
@@ -326,7 +325,6 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .gcal input,.gcal select{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(185,167,121,.45)!important;border-radius:14px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06)!important;color:#f3e6b8!important}
 .gcal input:focus,.gcal select:focus{outline:none!important;border-color:#e2d4a6!important;box-shadow:0 0 0 3px rgba(185,167,121,.35),inset 0 2px 6px rgba(0,0,0,.35)!important}
 .gcal label{color:#d6c89c!important;font-weight:600!important}
-.gcal .gb{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01))!important}
 #allc,#allc.btn{background:light-dark(linear-gradient(180deg,#fffdf6,#f3ebd3),rgba(255,255,255,.06))!important;border:1px solid light-dark(#b9a779,rgba(185,167,121,.45))!important;color:light-dark(#05423a,#ecdca6)!important;font-weight:700!important;border-radius:99px!important;padding:10px 24px!important;box-shadow:0 4px 10px light-dark(rgba(120,95,30,.18),rgba(0,0,0,.3)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.1))!important}
 
 /* round 10: map glow, warm image modal, market clock ring */

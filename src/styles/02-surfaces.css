@@ -66,14 +66,14 @@ td b,.ct td b,#ch text,.mc text,.days b,.pt li b{font-family:"HayyakumAllah","Re
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media print{.rv{opacity:1!important;transform:none!important}}
-.hero,.goldb{position:relative}
+.hero,.goldb{position:relative;z-index:2}
 .hero{border-bottom:0;overflow:visible}
 .hero::after,.goldb::after,footer::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,rgba(138,118,72,.35),#b9a779 18%,#f3e2aa 38%,#fff4cf 50%,#f3e2aa 62%,#b9a779 82%,rgba(138,118,72,.35));background-size:220% 100%;box-shadow:0 0 18px 1px rgba(232,201,122,.4);animation:hairlineGlow 9s ease-in-out infinite;z-index:2;pointer-events:none}
 @keyframes hairlineGlow{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.hero::after,.goldb::after,footer::before{animation:none;background-size:100% 100%}}
 .hero::before,.goldb::before,footer .ft::before{content:"";position:absolute;left:50%;bottom:-15px;width:30px;height:30px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%23b9a779'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23002623'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .hero::before{top:auto}
-footer{position:relative;border-top:0;background:radial-gradient(90% 120% at 85% 0%,#0b5a4c 0%,transparent 60%),linear-gradient(180deg,#003a33,#001f1c)}
+footer{position:relative;z-index:2;border-top:0;background:radial-gradient(90% 120% at 85% 0%,#0b5a4c 0%,transparent 60%),linear-gradient(180deg,#003a33,#001f1c)}
 footer::before{top:-1px;bottom:auto}
 footer .ft{position:relative;padding-top:18px}
 footer .ft::before{top:-41px;bottom:auto}
