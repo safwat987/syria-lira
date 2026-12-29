@@ -38,8 +38,10 @@ if (gold) Object.assign(T, ar
 [dir=rtl] div.tmv.sp-num{text-align:center}
 .tmc{font-size:13px;color:var(--mut)}
 .tmw{display:flex;align-items:center;gap:4px;margin-top:12px}
-.tmw button{flex:none;width:36px;height:52px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation}
-.tmw button:disabled{opacity:.3}
+.tmw button{flex:none;width:40px;height:52px;border:1px solid rgba(185,167,121,.45);border-radius:14px;background:light-dark(linear-gradient(180deg,#fffdf6,#f6efdc),rgba(255,255,255,.06));color:light-dark(#05423a,#ecdca6);font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 8px light-dark(rgba(120,95,30,.12),rgba(0,0,0,.25)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.08));transition:transform .15s,border-color .15s,background-color .15s}
+.tmw button:hover:not(:disabled){border-color:#b9a779;background:light-dark(#fbf3dc,rgba(185,167,121,.16))}
+.tmw button:active:not(:disabled){transform:scale(.95)}
+.tmw button:disabled{opacity:.3;cursor:not-allowed}
 .tmr{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;height:62px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .tmr::-webkit-scrollbar{display:none}
 .tmr::before,.tmr::after{content:"";flex:none;width:calc(50% - 5.5px)}
@@ -47,13 +49,13 @@ if (gold) Object.assign(T, ar
 .tmr i{flex:none;width:11px;height:100%;display:flex;justify-content:center;align-items:flex-end;scroll-snap-align:center}
 .tmr i::before{content:"";width:2px;height:18px;border-radius:2px;background:light-dark(#9a8c66,#8fb5a8);transition:height .15s,width .15s,background .15s}
 .tmr i.m::before{height:30px}
-.tmr i.on::before{width:4px;height:54px;background:light-dark(#8a6b2e,#f0dca4)}
-.tml{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px;padding-inline:40px}
+.tmr i.on::before{width:4px;height:54px;background:light-dark(#8a6b2e,#f0dca4);box-shadow:0 0 10px rgba(232,201,122,.45)}
+.tml{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px;padding-inline:44px}
 .tmb{display:inline-flex;align-items:center;justify-content:center;margin:10px auto 0;min-height:36px;padding:4px 16px;border-radius:999px;border:1.5px solid rgba(185,167,121,.55);background:rgba(185,167,121,.12);color:light-dark(#05563f,#eadba6);font:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:opacity .2s,transform .15s}
 .tmb:active{transform:scale(.96)}
 .tmb[hidden]{display:none}
-.tmn{margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid var(--line);font-size:15px}
-.tmn span{display:block}
+.tmn{margin-top:14px;padding:13px 16px;border-radius:16px;background:light-dark(linear-gradient(180deg,#faf4e2,#f3ebd3),rgba(255,255,255,.05));border:1px solid light-dark(#e3d6b0,rgba(185,167,121,.32));box-shadow:0 6px 16px -10px light-dark(rgba(120,95,30,.22),rgba(0,0,0,.35)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.08));font-size:15px}
+.tmn span{display:block;font-weight:700;margin-top:2px}
 </style>
 <script is:inline define:vars={{ days, T, ar, qty }}>
 (()=>{const box=document.querySelector("[data-tm]"),q=k=>box.querySelector(`[data-k=${k}]`),r=box.querySelector(".tmr"),W=11;
