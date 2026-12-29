@@ -11,7 +11,7 @@ const ours=u=>{const m=u.match(/^history\?code=(\w+).*range=(\w+)/);
  return hj(MIR+(m[2]==="1d"?"h1d":"h30")+".json"+bk()).then(j=>{const p=j[m[1]];if(!p||!p.length)throw 0;return{points:m[2]==="7d"?p.slice(-7):p.slice()}})};
 return u=>ours(u).catch(()=>fj(API+u))})();
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
-var V41L=TX.V41L,V41D=TX.V41D;
+var V41L=TX.V41L;
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 /* rolling digits for the big number: every column keeps its final width and slides on the compositor, so nothing shifts sideways. textContent stays the final price the whole time (copy, scrub and toggles read it). */
 window.ODO=(el,from,to,D=1800)=>{if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const tt=String(to),ft=String(from);if(tt===ft||!/^[\d,.]+$/.test(tt))return;
@@ -687,30 +687,13 @@ if(chv&&"IntersectionObserver" in window){chv.classList.add("pre");new Intersect
   mine=t;r.innerHTML='<span class="fdw" dir="ltr">'+h+'</span>'+m[2].replace(/[&<>]/g,x=>"&#"+x.charCodeAt(0)+";")}).observe(r,{childList:true,characterData:true,subtree:true})}
 }
 {
-const ch=$("ch"),host=ch&&ch.closest(".w");let gW=null;
-if(0&&host){/* gauge+heatmap removed 14 Dec: not built any more */gW=document.createElement("div");gW.className="v41g";gW.innerHTML=`<div class="v41c gauge"><span class="kk">${V41L[1]}</span><h3>${V41L[0]}</h3><svg class="gsv" viewBox="0 0 240 150" aria-hidden="true"></svg><p class="gtx"></p></div><div class="v41c heat"><h3>${V41L[7]}</h3><p class="sub">${V41L[8]}</p><div class="hm"></div><div class="hlg"><span><i class="h-dn3"></i>${V41L[9]}</span><span><i class="h-eq"></i>${V41L[10]}</span><span><i class="h-up3"></i>${V41L[11]}</span></div></div>`;
- const after=$("chN")||ch;after.after(gW)}
-const gauge=()=>{if(!gW)return;const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").map(p=>k(p.s));const now=k(+S.cur.USD[1]);all.push(now);const lo=Math.min(...all),hi=Math.max(...all),fr=hi>lo?(now-lo)/(hi-lo):.5;
- const R=96,cx=120,cy=120,pt=a=>[cx+R*Math.cos(Math.PI*(1-a)),cy-R*Math.sin(Math.PI*(1-a))];const [x0,y0]=pt(0),[x1,y1]=pt(1);
- const tk=[0,.25,.5,.75,1].map(a=>{const [ax,ay]=[cx+(R-16)*Math.cos(Math.PI*(1-a)),cy-(R-16)*Math.sin(Math.PI*(1-a))],[bx,by]=[cx+(R-9)*Math.cos(Math.PI*(1-a)),cy-(R-9)*Math.sin(Math.PI*(1-a))];return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="gtk"/>`}).join("");
- gW.querySelector(".gsv").innerHTML=`<defs><linearGradient id="ggr" x1="0" x2="1"><stop offset="0" stop-color="#2f9e63"/><stop offset=".5" stop-color="#d6c89c"/><stop offset="1" stop-color="#c23a49"/></linearGradient></defs><path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" class="gtr"/><path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" class="gar" stroke="url(#ggr)"/>${tk}<g class="gnd" style="--a:${(fr*180-90).toFixed(1)}deg"><path d="M${cx-5} ${cy}L${cx} ${cy-R+20}L${cx+5} ${cy}Z"/><circle cx="${cx}" cy="${cy}" r="9"/><circle cx="${cx}" cy="${cy}" r="3.5" class="gcn"/></g><text x="${x0}" y="${cy+22}" text-anchor="middle" class="glb">${f(lo,old?0:2)}</text><text x="${x1}" y="${cy+22}" text-anchor="middle" class="glb">${f(hi,old?0:2)}</text><text x="${x0}" y="${cy+36}" text-anchor="middle" class="gls">${V41L[2]}</text><text x="${x1}" y="${cy+36}" text-anchor="middle" class="gls">${V41L[3]}</text>`;
- gW.querySelector(".gtx").innerHTML=`<b>${f(now,old?0:2)}</b> <span class="${fr<1/3?"dn":fr>2/3?"up":""}">${fr<1/3?V41L[4]:fr>2/3?V41L[6]:V41L[5]}</span>`};
-const heat=()=>{if(!gW)return;const D=(HIST[cc]||[]).slice(-31);if(D.length<2)return;const ch2=D.map((p,i)=>i?k(p.s)-k(D[i-1].s):0),mx=Math.max(...ch2.map(Math.abs),.01);
- const first=new Date(D[1].d+"T12:00:00Z"),pad=first.getUTCDay();let h=V41D.map(d=>`<b>${d}</b>`).join("")+"<i class='hx'></i>".repeat(pad);
- const map={};D.forEach((p,i)=>{if(i)map[p.d]=[ch2[i],k(p.s)]});
- for(let t=Date.parse(D[1].d+"T12:00:00Z");t<=Date.parse(D[D.length-1].d+"T12:00:00Z");t+=864e5){const d=new Date(t).toISOString().slice(0,10),m=map[d];
-  if(!m){h+=`<i class="h-na" title="${dl(d)}"></i>`;continue}const lv=Math.min(3,Math.ceil(Math.abs(m[0])/mx*3)),cl=m[0]>0?"h-up"+lv:m[0]<0?"h-dn"+lv:"h-eq";
-  h+=`<i class="${cl}" tabindex="0" title="${dl(d)}: ${f(m[1],old?0:2)} (${m[0]>0?"▲":m[0]<0?"▼":""}${f(Math.abs(m[0]),2)})" style="--hi:${(t-first)/864e5|0}"><em>${+d.slice(8,10)}</em></i>`}
- gW.querySelector(".hm").innerHTML=h};
 /* الأوراق */
 let stW=null;const nb=$("notes");if(nb){stW=document.createElement("div");stW.className="v41st";nb.before(stW)}
 const stack=()=>{if(!stW)return;const r=+S.cur[ntc][1];if(!(r>0))return;const sy=ntc==="USD"?"$":"€",tot=Math.round(100*r);let left=tot;const piles=[];for(const n of NT){const c=Math.floor(left/n[0]);if(c>0){piles.push([n,c]);left-=c*n[0]}}
  const cnt=piles.reduce((a,p)=>a+p[1],0);
  stW.innerHTML=`<div class="sth"><b>100${sy} = ${f(tot,0)} ${V41L[16]}</b><span>${V41L[15]}: <b>${cnt}</b> ${V41L[17]}</span></div><div class="stp">${piles.map(([n,c],pi)=>`<div class="pile" style="--n1:${n[2]};--n2:${n[3]}"><div class="bills" style="--n:${Math.min(c,24)}">${Array.from({length:Math.min(c,24)},(_,i)=>`<i style="--k:${i};--d:${pi*.12+i*.03}s"></i>`).join("")}</div><span><b>${c}×</b> ${n[0]}</span></div>`).join("")}</div>`};
-const _r41=render;render=function(){_r41.apply(this,arguments);try{gauge();heat();stack()}catch(e){}};try{gauge();heat();stack()}catch(e){}
-for(const id of["cU","cE"]){const b=$(id);if(b)b.addEventListener("click",()=>setTimeout(heat,0))}
+const _r41=render;render=function(){_r41.apply(this,arguments);try{stack()}catch(e){}};try{stack()}catch(e){}
 for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>setTimeout(stack,0))}
-if("IntersectionObserver" in window&&gW){gW.classList.add("pre");new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();requestAnimationFrame(()=>gW.classList.remove("pre"))}},{threshold:.3}).observe(gW)}
 }
 
 /* v42 منحنيات ناعمة + أقسام */
@@ -987,7 +970,7 @@ const S0=()=>window.LS&&window.LS()||{},FM=v=>window.LFK?window.LFK(v):v;
 /* 2. mesh blobs */
 const hg=document.querySelector(".hero .hglow");if(hg&&!hg.querySelector(".mb"))hg.insertAdjacentHTML("beforeend",'<i class="mb mb1"></i><i class="mb mb2"></i><i class="mb mb3"></i>');
 /* 3. spotlight border (desktop) */
-if(fine&&!RMm){const SEL="#cards .c2,#gold .c,details.rdet,.shc,#tiles .tl,.v41c";document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest(SEL);if(!el)return;if(!el.querySelector(":scope>.spot")){if(getComputedStyle(el).position==="static")el.style.position="relative";el.insertAdjacentHTML("beforeend",'<span class="spot" aria-hidden="true"></span>')}const r=el.getBoundingClientRect();el.style.setProperty("--sx",(e.clientX-r.left)+"px");el.style.setProperty("--sy",(e.clientY-r.top)+"px");el.classList.add("spon")},{passive:true});
+if(fine&&!RMm){const SEL="#cards .c2,#gold .c,details.rdet,.shc,#tiles .tl";document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest(SEL);if(!el)return;if(!el.querySelector(":scope>.spot")){if(getComputedStyle(el).position==="static")el.style.position="relative";el.insertAdjacentHTML("beforeend",'<span class="spot" aria-hidden="true"></span>')}const r=el.getBoundingClientRect();el.style.setProperty("--sx",(e.clientX-r.left)+"px");el.style.setProperty("--sy",(e.clientY-r.top)+"px");el.classList.add("spon")},{passive:true});
  document.addEventListener("pointerout",e=>{const el=e.target.closest&&e.target.closest(SEL);if(el&&!el.contains(e.relatedTarget))el.classList.remove("spon")},{passive:true})}
 /* 4. tilt: pointer on desktop, device motion on phones */
 if(!RMm){const cs=G("cards");const tilt=(x,y)=>{if(!cs)return;cs.querySelectorAll(".c2").forEach(c=>{c.style.setProperty("--tx",x.toFixed(2)+"deg");c.style.setProperty("--ty",y.toFixed(2)+"deg");c.style.setProperty("--gx",(50+y*6)+"%");c.style.setProperty("--gy",(50-x*6)+"%")})};

@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build && node tools/postbuild.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "smoke": "node tools/smoke.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

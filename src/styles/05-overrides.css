@@ -234,8 +234,8 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/
 
 /* 26 Dec: lighter headings, one thin gold line instead of the small word and the ornament */
 .hm2 .kk{display:none!important}
-.hm2 .bk .kk,.hm2 .gauge .kk{display:block!important}
-.hm2 section>.w>h2::after,.hm2 .oldc h2::after{width:44px!important;height:2px!important;border-radius:2px!important;background:linear-gradient(90deg,#d6c89c,#b9a779)!important}
+.hm2 .bk .kk{display:block!important}
+.hm2 section>.w>h2::after{width:44px!important;height:2px!important;border-radius:2px!important;background:linear-gradient(90deg,#d6c89c,#b9a779)!important}
 
 /* 26 Dec: bottom bar gets out of the way */
 .bnav{transition:transform .28s ease}

@@ -21,7 +21,7 @@ const ar = lang === "ar";
 const t = useRZ(lang);
 const script = (ar ? txAr : txEn) + page;
 ---
-<Base lang={lang} headHtml={ar ? headAr : headEn} pageCss={css}>
+<Base lang={lang} headHtml={ar ? headAr : headEn} pageCss={css} cssScope="roznama">
 <RzNav t={t} />
 <RzHero t={t} />
 <main>
