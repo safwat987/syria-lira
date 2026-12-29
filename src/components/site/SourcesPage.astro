@@ -59,7 +59,7 @@ const S: Src[] = ar ? [
 ];
 const css = `
 .src-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.src-c{padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.src-c{padding:20px;border-radius:22px;background:light-dark(linear-gradient(180deg,#fffdf6,#f7f0dd),var(--card));border:1px solid rgba(168,143,88,.28);box-shadow:0 10px 26px -14px light-dark(rgba(120,95,30,.22),rgba(0,0,0,.45)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06))}
 .src-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .src-h i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 "HayyakumAllah",sans-serif;font-style:normal;color:#3d3014;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
 .src-h b{font-size:18px}
@@ -71,7 +71,7 @@ const css = `
 :root[data-theme=dark] .src-l a{color:var(--gold)}
 .src-how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .src-calc{display:grid;gap:10px;counter-reset:st}
-.src-calc div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.src-calc div{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:22px;background:light-dark(linear-gradient(180deg,#fffdf6,#f7f0dd),var(--card));border:1px solid rgba(168,143,88,.28);box-shadow:0 10px 24px -16px light-dark(rgba(120,95,30,.2),rgba(0,0,0,.45)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06))}
 .src-calc div:before{counter-increment:st;content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#3d3014;background:radial-gradient(circle at 32% 28%,#fff6d8,#e4cf92 45%,#b49455 80%,#8e6b2e)}
 .src-calc b{display:block;margin-bottom:2px}.src-calc p{margin:0;font-size:14px;color:var(--mut)}
 .src-how div{padding:14px 16px;border-radius:16px;background:var(--g2)}.src-how b{display:block;margin-bottom:3px}.src-how p{margin:0;font-size:14px;color:var(--mut)}

@@ -76,22 +76,25 @@ const jsonld = {
   <p class="note">{lang === "ar" ? "مبيع بالليرة الجديدة، سوق دمشق. عيار 21 فوق." : "Sell prices in new SYP, Damascus market. 21K is shown above."}</p>
 </div></div></section>}
 {(code === "USD" || code === "G21") && <TimeMachine lang={lang} code={code} />}
-<section><div class="w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start">
-  <div class="sp-card">
-    <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{gold ? (lang === "ar" ? `حوّل ${c.short} لليرة` : `${c.short} to SYP`) : (lang === "ar" ? `حوّل بين ${toName} والليرة` : `${c.short} and SYP`)}</h2>
-    {!gold && <div class="swd" role="group">
+{gold ? (
+  <section style="padding-top:0" id="goldconv"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>
+) : null}
+<section style={gold ? "padding-top:0" : undefined}><div class={gold ? "w" : "w [display:grid] gap-5 lg:grid-cols-[1fr_1.4fr] items-start"}>
+  {!gold && <div class="sp-card">
+    <span class="kk">{p.convert}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? `حوّل بين ${toName} والليرة` : `${c.short} and SYP`}</h2>
+    <div class="swd" role="group">
       <button type="button" data-dir="f" aria-pressed="true">{lang === "ar" ? `${c.short} ← ليرة` : `${c.short} → SYP`}</button>
       <button type="button" data-dir="r" aria-pressed="false">{lang === "ar" ? `ليرة ← ${c.short}` : `SYP → ${c.short}`}</button>
-    </div>}
-    <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{gold ? (lang === "ar" ? "كم غرام؟" : "How many grams?") : `${p.amount} (${c.short})`}</label>
-    <input id="cA" type="number" inputmode="decimal" value={code === "G21" ? "1" : "100"} min="0">
-    <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt((code === "G21" ? 1 : 100) * convRate, 0)}</b></div>
+    </div>
+    <label for="cA" id="cL" data-f={`${p.amount} (${c.short})`} data-r={lang === "ar" ? `${p.amount} (ليرة جديدة)` : `${p.amount} (new SYP)`}>{`${p.amount} (${c.short})`}</label>
+    <input id="cA" type="number" inputmode="decimal" value="100" min="0">
+    <div class="out mt-3"><span id="cO" data-f={p.inSyp} data-r={lang === "ar" ? "ب" + toName : "in " + c.short}>{p.inSyp}</span><b id="cR" class="sp-num">{fmt(100 * convRate, 0)}</b></div>
     <p class="note"><span id="cS" data-b={sideBuy} data-s={sideSell}>{sideNote}</span> {lang === "ar" ? "للحاسبة الكاملة بكل العملات روح للصفحة الرئيسية." : "The home page has the full converter for every currency."}</p>
-  </div>
+  </div>}
   <div class="sp-card">
     <span class="kk">{p.month}</span><h2 class="text-[24px]! mb-1!">{lang === "ar" ? `${c.name} خلال آخر شهر` : `${c.name}, last month`}</h2>
     <p class="sub mb-3!"><span class={cls(st.pct)}>{pct(st.pct)}</span> · {dayName(st.first.d, lang)} – {dayName(st.last.d, lang)}</p>
-    <LineChart points={last30} rtl={rtl} dp={d} label={c.h1} id={"lc" + code} />
+    <LineChart points={last30} rtl={rtl} dp={d} label={c.h1} id={"lc" + code} wide={gold} />
     <div class="[display:grid] grid-cols-3 gap-3 mt-4 text-center">
       <div><div class="text-[13px]" style="color:var(--mut)">{p.low}</div><div class="sp-num text-[22px] dn">{fmt(st.lo.v, d)}</div><div class="text-[12px]" style="color:var(--mut)">{dayName(st.lo.d, lang)}</div></div>
       <div><div class="text-[13px]" style="color:var(--mut)">{p.avg}</div><div class="sp-num text-[22px]">{fmt(st.avg, d)}</div></div>
@@ -100,7 +103,6 @@ const jsonld = {
     <p class="note" style="margin-top:14px">{sum}</p>
   </div>
 </div></section>
-{code === "G21" && <section style="padding-top:0"><div class="w"><div class="sp-card"><GoldConverter lang={lang} /></div></div></section>}
 <section style="padding-top:0"><div class="w [display:grid] gap-5 lg:grid-cols-[1.4fr_1fr] items-start">
   <div class="sp-card">
     <span class="kk">{p.archive}</span><h2 class="text-[24px]! mb-3!">{p.last14}</h2>
@@ -124,7 +126,7 @@ const jsonld = {
 let rate=+q("sell").textContent.replace(/,/g,""),buy=q("buyw").style.visibility==="hidden"?0:+q("buy").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
 const A=document.getElementById("cA"),R=document.getElementById("cR");
-let rev=false;const S=document.getElementById("cS");const conv=()=>{const a=+A.value||0,b=!rev&&buy>0;R.textContent=fm(rev?a/rate:a*(b?buy:rate),code==="G21"?0:2);S.textContent=S.dataset[b?"b":"s"]};A.addEventListener("input",conv);
+let rev=false;const S=document.getElementById("cS");const conv=()=>{if(!A||!R||!S)return;const a=+A.value||0,b=!rev&&buy>0;R.textContent=fm(rev?a/rate:a*(b?buy:rate),code==="G21"?0:2);S.textContent=S.dataset[b?"b":"s"]};if(A)A.addEventListener("input",conv);
 const dirs=[...document.querySelectorAll(".swd button")];dirs.forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.dir==="r";if(r===rev)return;rev=r;
  dirs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));for(const id of["cL","cO"]){const e=document.getElementById(id);e.textContent=e.dataset[rev?"r":"f"]}A.value=rev?"10000":"100";conv()}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
