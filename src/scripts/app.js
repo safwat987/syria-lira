@@ -710,6 +710,26 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
 /* v99 hero scrub chart: drag a finger along the 30-day line to see each day's price */
 {const _h9=hero;hero=function(){_h9();try{hScrub()}catch(_){}};
  const hsv=(c,v)=>c==="G21"?f(k(v),0):fk(v);
+ /* light on the 30-day line, drawn on a canvas that is removed when it ends. No colour: first draw of the line; colour: one pulse along it */
+ function hGlow(box,col){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(box._g)box._g();
+  const sv=$("hscv"),sw=box.querySelector(".hsw"),dt=box.querySelector(".hsd"),cv=document.createElement("canvas"),x=cv.getContext("2d");if(!x)return;
+  const first=!col,M=50,q=Math.min(2,devicePixelRatio||1),T=first?1.5:.7;col=col||"246,226,166";let w=0,t0=0,rq=0;
+  const end=()=>{cancelAnimationFrame(rq);cv.remove();sv.style.clipPath=dt.style.opacity="";box._g=null};box._g=end;
+  cv.style.cssText="position:absolute;top:-"+M+"px;pointer-events:none;z-index:3";sw.append(cv);if(first){sv.style.clipPath="inset(100%)";dt.style.opacity=0}
+  const frame=now=>{if(box.classList.contains("on")||box.hidden)return end();
+   if(!t0)t0=now;const t=(now-t0)/1e3,r=sw.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(t>T+.8)return end();
+   /* never wider than the screen, so the page cannot scroll sideways */
+   if(w!==r.width){w=r.width;const l=Math.min(M,Math.max(0,r.left)),g=Math.min(M,Math.max(0,vw-r.right));cv.style.left=-l+"px";cv.style.width=w+l+g+"px";cv.style.height=r.height+2*M+"px";cv.width=(w+l+g)*q;cv.height=(r.height+2*M)*q;x.setTransform(q,0,0,q,l*q,M*q)}
+   const o=box._d,n=o.D.length-1,P=o.D.map((p,i)=>[o.X(i)/o.W*w,o.Y(p.s)/o.H*r.height]),
+    at=u=>{u=Math.max(0,u)*n;const i=Math.min(n-1,Math.floor(u)),k=u-i;return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]},
+    glow=(p,R,a)=>{const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],R);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.35,`rgba(${col},${a*.35})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(p[0]-R,p[1]-R,2*R,2*R)};
+   x.clearRect(-M,-M,w+2*M,r.height+2*M);x.globalCompositeOperation="lighter";x.lineCap="round";
+   const u=Math.min(1,t/T),e=u<.5?2*u*u:1-2*(1-u)*(1-u),h=at(e),fd=u<1?1:Math.max(0,1-(t-T)/.35);
+   if(first){const pc=h[0]/w*100;sv.style.clipPath=u<1?(RTL?`inset(-20% 0 -20% ${pc}%)`:`inset(-20% ${100-pc}% -20% 0)`):"";dt.style.opacity=u<1?0:""}
+   if(fd){for(let i=0;i<40;i++){const b=e-.3*(39-i)/40;if(b<=0)continue;const A=at(b-.3/40),B=at(b),k=((i+1)/40)**2;x.strokeStyle=`rgba(${col},${.9*fd*k})`;x.lineWidth=1+5*k;x.beginPath();x.moveTo(...A);x.lineTo(...B);x.stroke()}glow(h,28,.85*fd)}
+   if(u===1){const s=(t-T)/.8,p=P[n];x.strokeStyle=`rgba(${col},${.9*(1-s)})`;x.lineWidth=.5+2.5*(1-s);x.beginPath();x.arc(p[0],p[1],6+34*(1-(1-s)**2.2),0,7);x.stroke();glow(p,36,.7*(1-s))}
+   rq=requestAnimationFrame(frame)};
+  rq=requestAnimationFrame(frame)}
  function hScrub(){const box=$("hsc"),sv=$("hscv");if(!box||!sv)return;const c=hc,r=val(c);
   const D=(HIST[c]||[]).filter(p=>+p.s>0).slice(-30).map(p=>({d:p.d,s:+p.s}));
   if(r&&+r[1]>0){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
@@ -719,9 +739,12 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
   const X=i=>RTL?W-i*(W/n):i*(W/n),Y=v=>PT+(H-PT-PD)*(1-(v-lo)/rg);
   const ln=D.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.s).toFixed(1)).join("");
   sv.innerHTML=`<defs><linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c97a" stop-opacity=".42"/><stop offset=".6" stop-color="#b9a779" stop-opacity=".1"/><stop offset="1" stop-color="#b9a779" stop-opacity="0"/></linearGradient><linearGradient id="hsl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0b9"/><stop offset=".55" stop-color="#edebe0"/><stop offset="1" stop-color="#e8c97a"/></linearGradient></defs><path d="${ln}L${X(n)} ${H}L${X(0)} ${H}Z" fill="url(#hsg)"/><path class="hln" d="${ln}" fill="none" stroke="url(#hsl)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><rect class="hsr" y="0" width="0" height="${H}"/><path class="hss" fill="none" vector-effect="non-scaling-stroke"/><line class="hsl" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/><line class="hsl hsl2" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
-  box._d={D,X,Y,W,H,c};
+  const was=box._d;box._d={D,X,Y,W,H,c};
   const dt=box.querySelector(".hsd");dt.style.left=(X(n)/W*100)+"%";dt.style.top=(Y(D[n].s)/H*100)+"%";
-  if(box._on)return;box._on=1;
+  if(box._on){
+   /* same currency, new price while the page is open: green when it got cheaper, red when dearer (the first seconds only bring the live price in) */
+   const d=was.c===c?D[n].s-was.D[was.D.length-1].s:0;if(d&&performance.now()>8000)hGlow(box,d<0?"110,231,160":"255,138,128");return}
+  box._on=1;hGlow(box);
   const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,li=-1;
   const at=(o,cx)=>{const rc=sv.getBoundingClientRect();let q=(cx-rc.left)/rc.width;q=Math.max(0,Math.min(1,q));if(RTL)q=1-q;return Math.round(q*(o.D.length-1))};
   const dt2=dt.cloneNode();dt2.classList.add("hsd2");dt.after(dt2);
