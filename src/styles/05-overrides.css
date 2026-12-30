@@ -211,9 +211,10 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/
 #conv .bn .eng i:nth-child(1){left:-3px;top:-3px}#conv .bn .eng i:nth-child(2){right:-3px;top:-3px}#conv .bn .eng i:nth-child(3){left:-3px;bottom:-3px}#conv .bn .eng i:nth-child(4){right:-3px;bottom:-3px}
 
 /* 26 Dec: first screen actions on one row */
-.hero .hact{display:flex;align-items:center;gap:8px;margin-top:18px}
-.hero .hact .share{margin:0!important;gap:8px!important;flex-wrap:nowrap!important;flex:none}
-.hero .hact .tgc{margin:0!important;min-height:44px;white-space:nowrap;flex:none}
+.hero .hact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.hero .hact .share{display:contents!important}
+.hero .hact .shb,.hero .hact .inst2,.hero .hact .tgc{margin:0!important;height:46px;min-height:46px!important;box-sizing:border-box;justify-content:center!important;white-space:nowrap}
+.hero .hact .tgc{padding:0 14px 0 8px}
 .hero .hact .inst2[hidden]{display:none!important}
 .hero .hact .tgt{font-style:normal}
 @media(max-width:699px){
@@ -370,11 +371,11 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 }
 /* 29 Dec: fit desktop hero and action row cleanly inside laptop viewports */
 @media(min-width:1000px){
-  .hero{padding-block:16px 24px}
+  .hero{padding-block:16px 48px}
   .hero .w{gap:clamp(20px,3vw,40px)}
   .hero .tiles{margin-top:12px}
   .hero .upd{margin-top:10px}
-  .hero .hact{margin-top:12px}
+  .hero .hact{margin-top:14px}
 }
 /* 29 Dec: warm ambient halo behind hero price & dark-mode specular card rims */
 .hero .w>div:has(>.big){position:relative;isolation:isolate}

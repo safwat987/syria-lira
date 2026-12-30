@@ -248,7 +248,7 @@ html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,f
 .note2.bn2 .m{font-size:13px}
 .note2.bn2 .u{position:absolute;top:20px;inset-inline-end:22px;font-size:13px;background:rgba(0,0,0,.22);padding:2px 9px;border-radius:99px;opacity:1}
 /* v37 ٥ حافة منحنية */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(18px,3.2vw,34px);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(18px,3.2vw,34px);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:none;animation:none;pointer-events:none}
 .hero>.w{position:relative;z-index:1}
 /* v37 ٦ زر التبديل بيلف */
 .swap{--rot:0deg;transform:rotate(var(--rot));transition:transform .5s cubic-bezier(.3,1.4,.5,1),background-color .2s,box-shadow .2s,color .2s!important}
