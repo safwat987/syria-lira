@@ -742,7 +742,8 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
   const was=box._d;box._d={D,X,Y,W,H,c};
   const dt=box.querySelector(".hsd");dt.style.left=(X(n)/W*100)+"%";dt.style.top=(Y(D[n].s)/H*100)+"%";
   if(box._on){
-   /* same currency, new price while the page is open: green when it got cheaper, red when dearer (the first seconds only bring the live price in) */
+   /* switched currency tile: replay the draw-on-load light; same currency with new live price: green/red pulse */
+   if(was&&was.c!==c){hGlow(box);return}
    const d=was.c===c?D[n].s-was.D[was.D.length-1].s:0;if(d&&performance.now()>8000)hGlow(box,d<0?"110,231,160":"255,138,128");return}
   box._on=1;hGlow(box);
   const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,li=-1;
