@@ -797,6 +797,132 @@ if(window.self===window.top){const h=document.documentElement,save=()=>{
   const o={};for(const id of window.TOPIDS){const e=$(id);if(!e||!e.innerHTML)return;o[id]=e.innerHTML}
   try{localStorage.setItem("syp-top-v1",JSON.stringify({k:window.TOPK,d:new Date().toDateString(),t:h.dataset.theme,dot:document.querySelector(".hsd").style.cssText,h:o}))}catch(e){}};
  setInterval(()=>{if(!document.hidden)save()},4000)}
+/* gold dust: when the dollar, euro or lira is clearly down today, its number sheds gold for a second (canvas, removed after) */
+{const DROP=-.5,FORCE=/[?&]dust=1/.test(location.search),CUR=["USD","EUR","TRY"],seen=new Set();let tm=0,sel=null;
+ const down=c=>FORCE||(+((val(c)||[])[2])<=DROP);
+ function dust(el){
+  const r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  if(!r.width||r.bottom<0||r.top>innerHeight)return false;
+  const cs=getComputedStyle(el),txt=el.textContent.trim(),q=Math.min(2,devicePixelRatio||1),
+   o=document.createElement("canvas"),ox=o.getContext("2d",{willReadFrequently:true});if(!ox||!txt)return false;
+  const ow=o.width=Math.ceil(r.width),oh=o.height=Math.ceil(r.height);
+  ox.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;ox.textAlign="center";ox.textBaseline="middle";ox.direction="ltr";ox.fillText(txt,ow/2,oh/2,ow);
+  const px=ox.getImageData(0,0,ow,oh).data,big=r.height>50,st=big?3:2,P=[];
+  for(let y=0;y<oh;y+=st)for(let x=0;x<ow;x+=st)if(px[(y*ow+x)*4+3]>128&&Math.random()<.6)
+   P.push([x,y,(Math.random()-.5)*(big?110:50),-Math.random()*(big?80:40)+10,Math.random()*.25+x/ow*.25,(big?1:.7)+Math.random()*(big?1.6:1),Math.random()*3|0]);
+  if(!P.length)return false;
+  const L=Math.min(50,Math.max(0,r.left)),R=Math.min(50,Math.max(0,vw-r.right)),T=60,B=110,w=ow+L+R,h=oh+T+B,
+   c=document.createElement("canvas"),x=c.getContext("2d"),col=["#fff1c4","#e8c97a","#c9a44a"];
+  c.width=w*q;c.height=h*q;c.className="gdust";c.setAttribute("aria-hidden","true");
+  c.style.cssText=`position:absolute;left:${r.left-L+scrollX}px;top:${r.top-T+scrollY}px;width:${w}px;height:${h}px;pointer-events:none;z-index:40`;
+  document.body.append(c);x.scale(q,q);
+  let t0=0;const frame=now=>{if(!t0)t0=now;const t=(now-t0)/1e3;if(t>1.5)return c.remove();x.clearRect(0,0,w,h);
+   for(const p of P){const a=t-p[4];if(a<0)continue;x.globalAlpha=Math.max(0,1-a/1.05)*(.75+.25*Math.sin(a*22+p[0]));x.fillStyle=col[p[6]];
+    x.fillRect(L+p[0]+p[2]*a,T+p[1]+p[3]*a+90*a*a,p[5],p[5])}
+   requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);return true}
+ function run(){
+  const big=$("hUsd");
+  if(!live||window.SCRUB||document.hidden||big.classList.contains("odo")||document.documentElement.classList.contains("ld")){tm=setTimeout(run,400);return}
+  const once=(k,el)=>{if(el&&!seen.has(k)&&dust(el))seen.add(k)};
+  for(const c of CUR){const v=val(c);if(!v||!down(c))continue;
+   once("t"+c+v[1],document.querySelector(`#tiles .tl[data-c="${c}"] .tb i:last-child b`));
+   if(c===hc)once("b"+c+v[1],big)}}
+ const queue=ms=>{clearTimeout(tm);tm=setTimeout(run,ms)};
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const _hd=hero;hero=function(){_hd();
+   /* picking a currency tile that is down sheds again */
+   if(sel&&sel!==hc){const v=val(hc);if(v)seen.delete("b"+hc+v[1])}sel=hc;queue(1100)};
+  queue(1100)}}
+
+/* the two zeros: switching to the new lira they break off the big number and scatter, switching back they gather again */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ function zeros(r,cs,gather){
+  const vw=document.documentElement.clientWidth,q=Math.min(2,devicePixelRatio||1),font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,
+   o=document.createElement("canvas"),ox=o.getContext("2d",{willReadFrequently:true});if(!ox||!r.width)return;
+  ox.font=font;const zw=Math.ceil(ox.measureText("00").width),zh=Math.ceil(r.height);if(!zw||!zh)return;
+  o.width=zw;o.height=zh;ox.font=font;ox.textBaseline="middle";ox.direction="ltr";ox.fillText("00",0,zh/2);
+  const px=ox.getImageData(0,0,zw,zh).data,P=[];
+  for(let y=0;y<zh;y+=3)for(let x=0;x<zw;x+=3)if(px[(y*zw+x)*4+3]>128)P.push([x,y,(Math.random()-.5)*150,-20-Math.random()*90,Math.random()*.2,1.8+Math.random()*1.6,Math.random()*3|0]);
+  const left=r.right-zw,L=Math.min(90,Math.max(0,left)),R=Math.min(90,Math.max(0,vw-r.right)),T=110,B=130,w=zw+L+R,h=zh+T+B,
+   c=document.createElement("canvas"),x=c.getContext("2d"),col=["#fff1c4","#e8c97a","#c9a44a"];
+  c.width=w*q;c.height=h*q;c.className="gzero";c.setAttribute("aria-hidden","true");
+  c.style.cssText=`position:absolute;left:${left-L+scrollX}px;top:${r.top-T+scrollY}px;width:${w}px;height:${h}px;pointer-events:none;z-index:40`;
+  document.body.append(c);x.scale(q,q);
+  let t0=0;const D=gather?1.1:1.3,frame=now=>{if(!t0)t0=now;const t=(now-t0)/1e3;if(t>D)return c.remove();x.clearRect(0,0,w,h);
+   for(const p of P){let a=Math.max(0,t-p[4]),dx,dy,al;
+    if(gather){const k=Math.min(1,a/.6),e=1-(1-k)**3;dx=p[2]*(1-e);dy=p[3]*(1-e);al=Math.min(1,k*2)*Math.min(1,Math.max(0,(D-t)/.3))}
+    else{dx=p[2]*a;dy=p[3]*a+110*a*a;al=Math.max(0,1-a/1.05)}
+    x.globalAlpha=al;x.fillStyle=col[p[6]];x.fillRect(L+p[0]+dx,T+p[1]+dy,p[5],p[5])}
+   requestAnimationFrame(frame)};
+  requestAnimationFrame(frame)}
+ /* on capture: the press is seen before the button changes the number */
+ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#uNew,#uOld");if(!b||b.getAttribute("aria-pressed")==="true")return;
+  const el=$("hUsd"),seenBy=r=>r.bottom>0&&r.top<innerHeight,r=el.getBoundingClientRect();if(!seenBy(r))return;
+  document.querySelectorAll("canvas.gzero").forEach(c=>c.remove());
+  if(b.id==="uNew")zeros(r,getComputedStyle(el),false);
+  else setTimeout(()=>{const n=el.getBoundingClientRect();if(seenBy(n))zeros(n,getComputedStyle(el),true)},60)},true)}
+
+/* today's pulse: the dollar through the day drawn like a heart monitor, one beat per real price change */
+{const box=$("pulse"),cv=$("plv"),x=cv&&cv.getContext("2d");
+ if(x){
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches,H=96;
+  const day=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(d),
+   hm=t=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(t));
+  let D=null,W=0,line=[],beats=[],raf=0,vis=false,t0=0,scrolled=0,pick=-1,sig="";
+  const times=n=>RTL?(n===1?"مرة وحدة":n===2?"مرتين":n+(n<11?" مرات":" مرة")):(n===1?"once":n===2?"twice":n+" times");
+  const text=()=>{const n=beats.length,last=D.pts[D.pts.length-1],d=last.s-D.open,sg=d>0?"+":d<0?"−":"";
+   $("plI").textContent=!n?(RTL?"هادي، السعر ما تغيّر":"Calm, no change"):(RTL?"تغيّر السعر "+times(n):"Changed "+times(n))+(d?" · \u2066"+sg+fk(Math.abs(d))+"\u2069":"");
+   $("plI").className="pli "+(d>0?"up":d<0?"dn":"");cv.setAttribute("aria-label",$("plT").textContent+": "+$("plI").textContent)};
+  /* the line as points; time runs right to left in Arabic, like the other charts */
+  function shape(){
+   W=cv.parentNode.clientWidth;if(!W||!D)return;const q=Math.min(2,devicePixelRatio||1);cv.width=W*q;cv.height=H*q;x.setTransform(q,0,0,q,0,0);
+   const M=H/2,a=Date.parse(D.pts[0].t),b=Date.parse(D.pts[D.pts.length-1].t),span=b-a||1,ch=[];let prev=D.open;
+   for(const p of D.pts){if(p.s!==prev){ch.push({t:p.t,s:p.s,d:p.s-prev});prev=p.s}}
+   const big=Math.max(...ch.map(c=>Math.abs(c.d)/D.open),.01),bw=Math.min(46,(W-40)/Math.max(1,ch.length));
+   let at=ch.map(c=>30+(W-60)*((Date.parse(c.t)-a)/span));
+   /* keep beats apart when several changes come minutes from each other */
+   for(let i=0;i<at.length;i++)at[i]=Math.max(at[i],i?at[i-1]+bw:bw/2+4);
+   for(let i=at.length-1;i>=0;i--)at[i]=Math.min(at[i],i<at.length-1?at[i+1]-bw:W-bw/2-4);
+   const P=[[0,M]];beats=ch.map((c,i)=>{const k=bw/46,h=12+26*Math.abs(c.d)/D.open/big,s=c.d>0?1:-1,m=at[i];
+    for(const[dx,dy]of[[-20,0],[-15,-4],[-11,0],[-6,0],[-3,-5],[0,h],[4,-h*.35],[7,0],[11,0],[15,6],[20,0]])P.push([m+dx*k,M-dy*s]);
+    return{...c,x:m,y:M-h*s}});
+   P.push([W,M]);line=RTL?P.map(p=>[W-p[0],p[1]]):P;if(RTL)beats.forEach(c=>c.x=W-c.x)}
+  /* u: how far the pen has gone, 0..1 along the time axis */
+  function paint(u){
+   const s=getComputedStyle(box),base=s.getPropertyValue("--pl").trim()||"#c9a44a",M=H/2;
+   x.clearRect(0,0,W,H);x.lineJoin=x.lineCap="round";x.lineWidth=2;
+   const at=px=>RTL?W-px:px,end=u*W;let head=[at(0),M];
+   const stroke=alpha=>{x.globalAlpha=alpha;
+    for(let i=1;i<line.length;i++){let[ax,ay]=line[i-1],[bx,by]=line[i];const ad=at(ax),bd=at(bx);if(ad>=end)break;
+     if(bd>end){const k=(end-ad)/(bd-ad||1);bx=ax+(bx-ax)*k;by=ay+(by-ay)*k}
+     const c=beats.find(c=>Math.abs((ax+bx)/2-c.x)<23);x.strokeStyle=c?(c.d>0?"#e4626f":"#3fae7c"):base;
+     x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();head=[bx,by]}
+    x.globalAlpha=1};
+   stroke(1);
+   const g=x.createRadialGradient(head[0],head[1],0,head[0],head[1],13);g.addColorStop(0,"rgba(246,226,166,.95)");g.addColorStop(1,"rgba(246,226,166,0)");
+   x.fillStyle=g;x.beginPath();x.arc(head[0],head[1],13,0,7);x.fill();x.fillStyle=base;x.beginPath();x.arc(head[0],head[1],3,0,7);x.fill();
+   x.font="12px "+getComputedStyle(document.body).fontFamily;x.fillStyle=s.color;x.textBaseline="bottom";x.direction=RTL?"rtl":"ltr";
+   x.globalAlpha=.65;x.textAlign=RTL?"right":"left";x.fillText(hm(D.pts[0].t),at(2),H);x.textAlign=RTL?"left":"right";x.fillText(hm(D.pts[D.pts.length-1].t),at(W-2),H);x.globalAlpha=1;
+   const c=beats[pick];if(c){const t=hm(c.t)+" · "+fk(c.s);x.textBaseline="top";x.textAlign="center";x.direction="ltr";const tw=x.measureText(t).width;x.fillText(t,Math.max(tw/2,Math.min(W-tw/2,c.x)),0)}}
+  const loop=now=>{raf=0;if(!vis||!D)return;if(!t0)t0=now;
+   /* 3s to draw, 4s still; nothing is repainted while the page scrolls */
+   const t=((now-t0)/1e3)%7;if(now-scrolled>160&&(t<3.2||pick>=0))paint(Math.min(1,t/3));raf=requestAnimationFrame(loop)};
+  const start=()=>{if(!D)return;if(still){paint(1);return}if(vis&&!raf)raf=requestAnimationFrame(loop)};
+  addEventListener("scroll",()=>{scrolled=performance.now()},{passive:true});
+  cv.addEventListener("pointerdown",e=>{const px=e.clientX-cv.getBoundingClientRect().left;let best=-1,bd=34;beats.forEach((c,i)=>{const d=Math.abs(c.x-px);if(d<bd){bd=d;best=i}});pick=best;t0=performance.now()-3200;paint(1)});
+  let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(D&&cv.parentNode.clientWidth!==W){shape();paint(1)}},150)});
+  async function load(){
+   try{const j=await window.R963("history?code=USD&city=damascus&range=1d");
+    const all=(j.points||[]).filter(p=>+p.sell>0&&!isNaN(Date.parse(p.t))).map(p=>({t:p.t,s:+p.sell})).sort((a,b)=>Date.parse(a.t)-Date.parse(b.t));
+    if(!all.length)return;const dd=day(new Date(all[all.length-1].t)),pts=all.filter(p=>day(new Date(p.t))===dd);
+    const k=dd+pts.length+pts[pts.length-1].s;if(k===sig)return;
+    const prev=(HIST.USD||[]).filter(p=>p.d<dd&&+p.s>0).pop();sig=k;pick=-1;
+    D={pts,open:prev?+prev.s:pts[0].s};box.hidden=false;
+    $("plT").textContent=dd===day(new Date())?(RTL?"نبض الدولار اليوم":"Today's dollar pulse"):(RTL?"نبض الدولار، آخر يوم فيه أسعار":"Dollar pulse, last day with prices");
+    shape();text();t0=0;paint(still?1:0);start()}catch(_){}}
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)start()}).observe(cv);
+  setTimeout(load,900);setInterval(()=>{if(!document.hidden)load()},3e5)}}
 window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LFK=fk;
 }
 

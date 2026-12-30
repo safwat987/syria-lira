@@ -1,0 +1,9 @@
+---
+import type { UI } from "../../i18n/ui";
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section id="pulse" class="pls" hidden><div class="w"><div class="plc">
+  <div class="plh"><h2 class="plt" id="plT"></h2><span class="pli" id="plI" aria-live="polite"></span></div>
+  <div class="plw"><canvas id="plv" role="img"></canvas></div>
+</div></div></section>

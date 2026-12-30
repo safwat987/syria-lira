@@ -390,3 +390,17 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 #tiles .tl:nth-child(3){animation-delay:-2.75s}
 #tiles .tl:nth-child(4){animation-delay:-4.125s}
 @media(prefers-reduced-motion:reduce){#tiles .tl,#tiles .tl[aria-pressed=true]{animation:none}}
+
+/* today's pulse card */
+.pls[hidden]{display:none}
+.pls{padding:18px 0 0;--pl:#8a7330}
+.plc{border-radius:22px;padding:12px 16px 8px;background:var(--card,transparent);border:1px solid rgba(185,167,121,.35)}
+.plh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pls h2.plt{font-size:17px;margin:0}
+.pli{font-size:13px;opacity:.85}
+.pli.up{color:#c23b4a}.pli.dn{color:#1f8a5b}
+.plw{width:100%;overflow:hidden}
+.plw canvas{display:block;width:100%;height:96px;touch-action:pan-y;cursor:pointer}
+:root[data-theme=dark] .pls{--pl:#d6c089}
+:root[data-theme=dark] .pli.up{color:#ff8a96}:root[data-theme=dark] .pli.dn{color:#6fd3a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pls{--pl:#d6c089}:root:not([data-theme=light]) .pli.up{color:#ff8a96}:root:not([data-theme=light]) .pli.dn{color:#6fd3a0}}

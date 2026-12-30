@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "./sections/Nav.astro";
 import RzBar from "./sections/RzBar.astro";
 import Hero from "./sections/Hero.astro";
+import Pulse from "./sections/Pulse.astro";
 import Cards from "./sections/Cards.astro";
 import FxTable from "./sections/FxTable.astro";
 import Gold from "./sections/Gold.astro";
@@ -36,6 +37,7 @@ const script = "\nvar HIST0=" + JSON.stringify(hist) + ";\nvar SPK7=" + JSON.str
 <RzBar t={t} />
 <Hero t={t} />
 <main class="hm2">
+<Pulse t={t} />
 <Cards t={t} />
 <FxTable t={t} />
 <Gold t={t} />
