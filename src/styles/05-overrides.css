@@ -382,3 +382,11 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 .hero .w>div:has(>.big)::before{content:"";position:absolute;top:-22px;inset-inline-start:-24px;width:min(110%,420px);height:190px;background:radial-gradient(closest-side,rgba(232,201,122,.16),rgba(15,106,90,.09) 52%,transparent 100%);pointer-events:none;z-index:-1}
 :root[data-theme=dark] :is(.c2,#conv.conv,.sp-card){border-color:rgba(185,167,121,.34)!important;box-shadow:inset 0 1px 0 rgba(233,215,156,.2),0 20px 42px -20px rgba(0,0,0,.78),0 0 0 1px rgba(185,167,121,.12)!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.c2,#conv.conv,.sp-card){border-color:rgba(185,167,121,.34)!important;box-shadow:inset 0 1px 0 rgba(233,215,156,.2),0 20px 42px -20px rgba(0,0,0,.78),0 0 0 1px rgba(185,167,121,.12)!important}}
+
+/* 30 Dec: moving gold edge beam on all 4 hero tiles (restores override from 04-polish) */
+#tiles .tl{border:1.5px solid transparent;background:linear-gradient(160deg,#0b463d,#032c27) padding-box,conic-gradient(from var(--ang),rgba(185,167,121,.16),rgba(185,167,121,.16) 30%,rgba(232,201,122,.78) 44%,rgba(255,246,216,.95) 50%,rgba(232,201,122,.78) 56%,rgba(185,167,121,.16) 70%,rgba(185,167,121,.16)) border-box;animation:tlang 5.5s linear infinite}
+#tiles .tl[aria-pressed=true]{border:1.5px solid transparent;background:linear-gradient(155deg,#e9d9a4,#c4ae72 58%,#a8925e) padding-box,conic-gradient(from var(--ang),#7d6a42,#fff6d8 10%,#b9a779 22%,#7d6a42 40%,#e9dcb2 60%,#fff 66%,#b9a779 75%,#7d6a42) border-box;animation:tlang 5s linear infinite}
+#tiles .tl:nth-child(2){animation-delay:-1.375s}
+#tiles .tl:nth-child(3){animation-delay:-2.75s}
+#tiles .tl:nth-child(4){animation-delay:-4.125s}
+@media(prefers-reduced-motion:reduce){#tiles .tl,#tiles .tl[aria-pressed=true]{animation:none}}
