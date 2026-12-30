@@ -404,3 +404,6 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 :root[data-theme=dark] .pls{--pl:#d6c089}
 :root[data-theme=dark] .pli.up{color:#ff8a96}:root[data-theme=dark] .pli.dn{color:#6fd3a0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pls{--pl:#d6c089}:root:not([data-theme=light]) .pli.up{color:#ff8a96}:root:not([data-theme=light]) .pli.dn{color:#6fd3a0}}
+
+/* the press ripple stays inside toggle buttons (their `all:unset` was winning, so it pushed the page sideways on phones) */
+.seg button.rph,.seg2 button.rph,.chips button.rph{overflow:hidden}
