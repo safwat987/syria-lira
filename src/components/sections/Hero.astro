@@ -3,18 +3,29 @@ import type { UI } from "../../i18n/ui";
 interface Props { t: UI }
 const { t } = Astro.props;
 import { series } from "../../lib/data";
+import { APP_V } from "../../lib/assets";
 const u = series("USD").at(-1)?.v;
 /* Last archived USD sell price, so the static HTML (what Google first sees) is close to live. */
+/* The four tiles as app.js draws them; prices stay hidden until the live ones arrive. */
+const tiles = ([["USD", t.tile_usd], ["EUR", t.tile_eur], ["TRY", t.tile_try], ["G21", t.tile_g21]] as const);
 const usd0 = u ? u.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "";
 ---
-<header class="hero" id="top"><div class="w">
+<header class="hero" id="top"><div class="hglow" aria-hidden="true"><div class="aur"></div><i class="mb mb1"></i><i class="mb mb2"></i><i class="mb mb3"></i></div><div class="w">
   <div>
     <p class="offl" id="offl" style="margin:0 0 12px" role="status" hidden></p><h1 class="kick" id="hKick">{t.us_dollar_in_damascus}</h1>
     <div class="big"><span id="hUsd">{usd0}</span><span class="dlt" id="hDl" hidden></span><small id="hUnit">{t.new_syp}</small></div><script is:inline>(function(){/* Before app.js arrives: show the last price this device saw (not the build-time snapshot) and start the loading shimmer at once. */try{var h=document.documentElement,e=document.getElementById("hUsd"),L=JSON.parse(localStorage.getItem("syp-last-v1")||"null"),v=L&&L.cur&&L.cur.USD&&+L.cur.USD[1];if(v>0){var t=v.toLocaleString("en-US",{maximumFractionDigits:2}),i=t.lastIndexOf(".");e.textContent=i>0?t.slice(0,i):t;if(i>0){var sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);e.appendChild(sp)}}if(window.self===window.top&&navigator.onLine!==false&&!localStorage.getItem("syp-rates-v2")){h.classList.add("ld");setTimeout(function(){if(!window.R963)h.classList.remove("ld")},15000)}}catch(_){}})()</script><p class="hbuy" id="hBuy"></p><div class="ago" id="hAgo"></div>
     <div class="hsc" id="hsc" hidden><div class="hsw"><svg id="hscv" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg><i class="hsd" aria-hidden="true"></i><span class="hst" id="hst" aria-hidden="true"></span></div><p class="hsh"><span class="ht">{t.scrub_hint}</span><span class="hm">{t.scrub_hint_mouse}</span></p></div>
     <div class="spr" id="spr"><svg class="spk" id="spk" role="img" aria-label={t.price_over_the_last}></svg><div class="bd"><span class="bdg" id="bD"></span><span class="bdg" id="bM"></span></div></div>
-    <div class="tiles" id="tiles" role="group" aria-label={t.choose_currency}></div>
+    <div class="tiles" id="tiles" role="group" aria-label={t.choose_currency}>{tiles.map(([c, name], i) => <button class="tl" data-c={c} aria-pressed={i === 0 ? "true" : "false"}><span><i class={c === "G21" ? "fg ing" : "fg fg-" + c} aria-hidden="true"></i>{name}</span><span class="tb"><i>{t.buy}<b>—</b></i><i>{t.sell}<b>—</b></i></span><svg class="tsp" viewBox="-2 -2 104 26" aria-hidden="true"></svg></button>)}</div>
     <p class="upd"><span id="live" class="dot" hidden></span><span id="hUpd"></span></p>
+    <script is:inline define:vars={{ v: APP_V + t.href }}>
+/* Same device, same day, same build: show the finished top of the page from the last visit until app.js takes over. */
+window.TOPK=v;window.TOPIDS=["thm","rzbar","tkrR","hBuy","hscv","tiles","hUpd"];
+try{const s=JSON.parse(localStorage.getItem("syp-top-v1")||"null"),h=document.documentElement;
+if(s&&s.k===v&&s.d===new Date().toDateString()&&window.self===window.top&&!localStorage.getItem("syp-rates-v2")){
+for(const id of TOPIDS)if(id!=="thm"||s.t===h.dataset.theme)document.getElementById(id).innerHTML=s.h[id];
+document.getElementById("rzbar").hidden=document.getElementById("hsc").hidden=false;document.querySelector(".hsd").style.cssText=s.dot;h.classList.add("ldc");window.TOP0=1}}catch(e){}
+    </script>
     <div class="hact"><div class="share">
       <button class="shb" id="shb" aria-haspopup="dialog" aria-controls="shs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg><span>{t.share_the_rate}</span></button>
       <button class="inst2" id="inst">{t.install_the_app}</button>

@@ -49,7 +49,8 @@ const H30={USD:"2026-11-11,147;2026-11-12,147.25;2026-11-13,147.25;2026-11-14,14
  EUR:"2026-11-11,164.44;2026-11-12,163.64;2026-11-13,162.98;2026-11-14,165.02;2026-11-15,165.57;2026-11-16,165.17;2026-11-17,165.09;2026-11-18,164.98;2026-11-20,164.7;2026-11-21,165.25;2026-11-22,165.98;2026-11-23,166.83;2026-11-24,165.73;2026-11-25,167.41;2026-11-26,168.29;2026-11-27,168.44;2026-11-28,169.38;2026-11-29,172.66;2026-11-30,173.9;2026-12-01,173.42;2026-12-02,169.96;2026-12-03,167.59;2026-12-04,167.18;2026-12-05,169.14;2026-12-06,168.32;2026-12-07,167.72;2026-12-08,168.42;2026-12-09,168.62;2026-12-10,168.92;2026-12-11,167.77"};
 const HY="2026-01-14,123.5;2026-02-10,117.4;2026-03-12,117.85;2026-04-11,128.9;2026-05-23,139.2;2026-06-12,146.2;2026-07-24,133.75;2026-08-24,132.7;2026-09-19,135.5;2026-10-08,138.75;2026-11-11,147;2026-12-11,155.25";
 const ps=s=>s.split(";").map(r=>{const[d,v]=r.split(",");return{d,s:+v}});
-const HIST={USD:ps(H30.USD),EUR:ps(H30.EUR)},YEAR=ps(HY);
+/* HIST0: last 30 archived days, written into the page at build time */
+const HIST=window.HIST0||{USD:ps(H30.USD),EUR:ps(H30.EUR)},YEAR=ps(HY);
 const KEY="syp-rates-v2";
 let S=JSON.parse(JSON.stringify(SNAP)),live=false,manual=false;
 const LK="syp-last-v1";let cached=false;
@@ -711,11 +712,11 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
 {const _h9=hero;hero=function(){_h9();try{hScrub()}catch(_){}};
  const hsv=(c,v)=>c==="G21"?f(k(v),0):fk(v);
  /* light on the 30-day line, drawn on a canvas that is removed when it ends. No colour: first draw of the line; colour: one pulse along it */
- function hGlow(box,col){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(box._g)box._g();
+ function hGlow(box,col,seen){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(box._g)box._g();
   const sv=$("hscv"),sw=box.querySelector(".hsw"),dt=box.querySelector(".hsd"),cv=document.createElement("canvas"),x=cv.getContext("2d");if(!x)return;
   const first=!col,M=50,q=Math.min(2,devicePixelRatio||1),T=first?1.5:.7;col=col||"246,226,166";let w=0,t0=0,rq=0;
   const end=()=>{cancelAnimationFrame(rq);cv.remove();sv.style.clipPath=dt.style.opacity="";box._g=null};box._g=end;
-  cv.style.cssText="position:absolute;top:-"+M+"px;pointer-events:none;z-index:3";sw.append(cv);if(first){sv.style.clipPath="inset(100%)";dt.style.opacity=0}
+  cv.style.cssText="position:absolute;top:-"+M+"px;pointer-events:none;z-index:3";sw.append(cv);if(first&&!seen){sv.style.clipPath="inset(100%)";dt.style.opacity=0}
   const frame=now=>{if(box.classList.contains("on")||box.hidden)return end();
    if(!t0)t0=now;const t=(now-t0)/1e3,r=sw.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(t>T+.8)return end();
    /* never wider than the screen, so the page cannot scroll sideways */
@@ -725,14 +726,14 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
     glow=(p,R,a)=>{const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],R);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.35,`rgba(${col},${a*.35})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(p[0]-R,p[1]-R,2*R,2*R)};
    x.clearRect(-M,-M,w+2*M,r.height+2*M);x.globalCompositeOperation="lighter";x.lineCap="round";
    const u=Math.min(1,t/T),e=u<.5?2*u*u:1-2*(1-u)*(1-u),h=at(e),fd=u<1?1:Math.max(0,1-(t-T)/.35);
-   if(first){const pc=h[0]/w*100;sv.style.clipPath=u<1?(RTL?`inset(-20% 0 -20% ${pc}%)`:`inset(-20% ${100-pc}% -20% 0)`):"";dt.style.opacity=u<1?0:""}
+   if(first&&!seen){const pc=h[0]/w*100;sv.style.clipPath=u<1?(RTL?`inset(-20% 0 -20% ${pc}%)`:`inset(-20% ${100-pc}% -20% 0)`):"";dt.style.opacity=u<1?0:""}
    if(fd){for(let i=0;i<40;i++){const b=e-.3*(39-i)/40;if(b<=0)continue;const A=at(b-.3/40),B=at(b),k=((i+1)/40)**2;x.strokeStyle=`rgba(${col},${.9*fd*k})`;x.lineWidth=1+5*k;x.beginPath();x.moveTo(...A);x.lineTo(...B);x.stroke()}glow(h,28,.85*fd)}
    if(u===1){const s=(t-T)/.8,p=P[n];x.strokeStyle=`rgba(${col},${.9*(1-s)})`;x.lineWidth=.5+2.5*(1-s);x.beginPath();x.arc(p[0],p[1],6+34*(1-(1-s)**2.2),0,7);x.stroke();glow(p,36,.7*(1-s))}
    rq=requestAnimationFrame(frame)};
   rq=requestAnimationFrame(frame)}
  function hScrub(){const box=$("hsc"),sv=$("hscv");if(!box||!sv)return;const c=hc,r=val(c);
   const D=(HIST[c]||[]).filter(p=>+p.s>0).slice(-30).map(p=>({d:p.d,s:+p.s}));
-  if(r&&+r[1]>0){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
+  if(r&&+r[1]>0&&(live||manual||cached)){const td=new Date().toISOString().slice(0,10);if(D.length&&D[D.length-1].d===td)D[D.length-1].s=+r[1];else D.push({d:td,s:+r[1]})}
   if(D.length<5){box.hidden=true;box.classList.add("nod");return}box.classList.remove("nod");box.hidden=false;
   const W=300,H=80,PD=7,PT=24,vs=D.map(p=>p.s),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1,n=D.length-1;
   /* PT: room at the top of the chart for the date label, so it never covers the line above the chart */
@@ -745,7 +746,8 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
    /* switched currency tile: replay the draw-on-load light; same currency with new live price: green/red pulse */
    if(was&&was.c!==c){hGlow(box);return}
    const d=was.c===c?D[n].s-was.D[was.D.length-1].s:0;if(d&&performance.now()>8000)hGlow(box,d<0?"110,231,160":"255,138,128");return}
-  box._on=1;hGlow(box);
+  /* a line restored from the last visit is already on screen: the light runs over it instead of hiding it */
+  box._on=1;hGlow(box,"",!!window.TOP0);
   const tip=$("hst"),big=$("hUsd"),kk=$("hKick"),hb=$("hBuy");let sav=null,li=-1;
   const at=(o,cx)=>{const rc=sv.getBoundingClientRect();let q=(cx-rc.left)/rc.width;q=Math.max(0,Math.min(1,q));if(RTL)q=1-q;return Math.round(q*(o.D.length-1))};
   const dt2=dt.cloneNode();dt2.classList.add("hsd2");dt.after(dt2);
@@ -789,6 +791,12 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
  }
  try{hScrub()}catch(_){}
 }
+/* keep the finished top of the page, so the next visit paints it at once instead of filling it in (restored by the script in Hero.astro) */
+if(window.self===window.top){const h=document.documentElement,save=()=>{
+  if(!live||manual||old||hc!=="USD"||h.classList.contains("ld")||document.querySelector("#hsc.on,#hsc canvas,#hUsd.odo"))return;
+  const o={};for(const id of window.TOPIDS){const e=$(id);if(!e||!e.innerHTML)return;o[id]=e.innerHTML}
+  try{localStorage.setItem("syp-top-v1",JSON.stringify({k:window.TOPK,d:new Date().toDateString(),t:h.dataset.theme,dot:document.querySelector(".hsd").style.cssText,h:o}))}catch(e){}};
+ setInterval(()=>{if(!document.hidden)save()},4000)}
 window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LFK=fk;
 }
 
@@ -856,7 +864,7 @@ setTimeout(()=>els.forEach(e=>e.classList.add("in")),8000)})();
  const sp=D.createElement("div");sp.id="sprog";sp.setAttribute("aria-hidden","true");D.body.appendChild(sp);let rq=0;
  const up=()=>{rq=0;const m=H.scrollHeight-innerHeight;sp.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"};addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(up)},{passive:true});addEventListener("resize",up);up();
  /* ٣ توهّج بيتنفّس */
- const hero=D.querySelector(".hero");if(hero){const g=D.createElement("div");g.className="hglow";g.setAttribute("aria-hidden","true");hero.prepend(g)}
+ const hero=D.querySelector(".hero");if(hero&&!hero.querySelector(".hglow")){const g=D.createElement("div");g.className="hglow";g.setAttribute("aria-hidden","true");hero.prepend(g)}
  /* ٤ أيقونات العناوين */
  /* v99 one icon set (thin gold line), picked by section, not by order: sections load lazily */
  const NI={calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>',

@@ -28,7 +28,8 @@ const { lang } = Astro.props;
 const t = useUI(lang);
 /* One inline script, as before: the language table (T, RTL) followed by the shared page code. */
 const spk7 = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) => [c, series(c).slice(-7).map((p) => p.v)]));
-const script = "\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? appAr : appEn) + "\n";
+const hist = Object.fromEntries((["USD", "EUR", "TRY", "G21"] as const).map((c) => [c, series(c).slice(-31).map((p) => ({ d: p.d, s: p.v }))]));
+const script = "\nvar HIST0=" + JSON.stringify(hist) + ";\nvar SPK7=" + JSON.stringify(spk7) + ";\n" + (lang === "ar" ? appAr : appEn) + "\n";
 ---
 <Base lang={lang}>
 <Nav t={t} />

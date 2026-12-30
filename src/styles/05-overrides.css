@@ -129,7 +129,7 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 /* narrow phones: keep the currency code in the calculator picker readable */
 @container (max-width:130px){.cpk{gap:6px;padding-inline:8px}}
 /* the top ticker starts from the prices built into the script: keep its numbers hidden until live ones arrive */
-.ld .tkr-r :is(.tv,.tc){visibility:hidden}
+.ld:not(.ldc) .tkr-r :is(.tv,.tc){visibility:hidden}
 
 /* one meaning per colour: the 7-day line in the currency table is neutral, red/green there is only today's change badge */
 .ct .fx7 polyline{stroke:#988561!important}
