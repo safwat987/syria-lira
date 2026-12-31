@@ -9,18 +9,25 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = P[lang], root = BASE + (lang === "en" ? "en/" : "");
 const daily = series("USD");
-const year = [...MONTHLY_2026, ...daily].filter((x) => x.d >= "2026-01-01");
+const all = [...MONTHLY_2026, ...daily];
 const dm = months();
 const rows = [
   ...dm.map((m) => ({ m, s: stats(daily.filter((x) => x.d.startsWith(m)))!, daily: true })),
   ...MONTHLY_2026.slice().reverse().filter((x) => !dm.includes(x.d.slice(0, 7))).map((x) => ({ m: x.d.slice(0, 7), s: stats([x])!, daily: false })),
 ];
 const rtl = lang === "ar";
-const ys = stats(year)!;
 const on = (d: string) => dayName(d, lang);
-const sum = lang === "ar"
-  ? `سعر الدولار في سوريا خلال 2026 حسب الأرشيف: كان ${fmt(ys.first.v)} ليرة جديدة (${on(ys.first.d)})، وآخر سعر محفوظ ${fmt(ys.last.v)} (${on(ys.last.d)})، يعني ${moved(ys.pct, lang)}. أعلى سعر محفوظ ${fmt(ys.hi.v)} (${on(ys.hi.d)}) وأقل سعر ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`
-  : `The US dollar in Syria in 2026, from the saved rates: ${fmt(ys.first.v)} new SYP on ${on(ys.first.d)} and ${fmt(ys.last.v)} on ${on(ys.last.d)}, the last saved day, so it ${moved(ys.pct, lang)}. The highest saved rate is ${fmt(ys.hi.v)} (${on(ys.hi.d)}) and the lowest ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`;
+/* one card per calendar year, newest first; a year shows up once it has two saved days to draw */
+const years = [...new Set(all.map((x) => x.d.slice(0, 4)))].sort().reverse()
+  .map((y) => ({ y, points: all.filter((x) => x.d.startsWith(y)) }))
+  .filter((x) => x.points.length > 1)
+  .map((x) => {
+    const ys = stats(x.points)!;
+    const sum = lang === "ar"
+      ? `سعر الدولار في سوريا خلال ${x.y} حسب الأرشيف: كان ${fmt(ys.first.v)} ليرة جديدة (${on(ys.first.d)})، وآخر سعر محفوظ ${fmt(ys.last.v)} (${on(ys.last.d)})، يعني ${moved(ys.pct, lang)}. أعلى سعر محفوظ ${fmt(ys.hi.v)} (${on(ys.hi.d)}) وأقل سعر ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`
+      : `The US dollar in Syria in ${x.y}, from the saved rates: ${fmt(ys.first.v)} new SYP on ${on(ys.first.d)} and ${fmt(ys.last.v)} on ${on(ys.last.d)}, the last saved day, so it ${moved(ys.pct, lang)}. The highest saved rate is ${fmt(ys.hi.v)} (${on(ys.hi.d)}) and the lowest ${fmt(ys.lo.v)} (${on(ys.lo.d)}).`;
+    return { ...x, sum };
+  });
 /* tiny sparkline path for a month with daily points (viewBox 100x30) */
 const spark = (m: string) => {
   const pts = daily.filter((x) => x.d.startsWith(m)); if (pts.length < 2) return "";
@@ -40,13 +47,14 @@ const cls = (v: number) => (v > 0.05 ? "up" : v < -0.05 ? "dn" : "");
 </div></header>
 <main>
 <section style="padding-bottom:0"><div class="w"><ArchiveCalendar lang={lang} /></div></section>
-<section><div class="w">
+{years.map((x, i) => (
+<section style={i ? "padding-top:0" : undefined}><div class="w">
   <div class="sp-card">
-    <span class="kk">2026</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "الدولار خلال 2026" : "The dollar in 2026"}</h2>
-    <LineChart points={year} rtl={lang === "ar"} label={p.archiveH} id="lcY" height={300} wide />
-    <p class="note" style="margin-top:14px">{sum}</p>
+    <span class="kk">{x.y}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "الدولار خلال " + x.y : "The dollar in " + x.y}</h2>
+    <LineChart points={x.points} rtl={lang === "ar"} label={p.archiveH} id={i ? "lcY" + x.y : "lcY"} height={300} wide />
+    <p class="note" style="margin-top:14px">{x.sum}</p>
   </div>
-</div></section>
+</div></section>))}
 <section style="padding-top:0"><div class="w">
   <div class="sp-card">
     <span class="kk">{lang === "ar" ? "الأشهر" : "Months"}</span><h2 class="text-[24px]! mb-3!">{lang === "ar" ? "كل شهر" : "Month by month"}</h2>

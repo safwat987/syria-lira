@@ -390,3 +390,5 @@ html .hero .hact:has(.inst2[hidden]) .tgc>span:last-child{display:inline!importa
 #tiles .tl:nth-child(3){animation-delay:-2.75s}
 #tiles .tl:nth-child(4){animation-delay:-4.125s}
 @media(prefers-reduced-motion:reduce){#tiles .tl,#tiles .tl[aria-pressed=true]{animation:none}}
+/* narrow phones: no room for the corner icon beside the title, and five-digit prices need air */
+@media(max-width:379px){#gold .c .gil{display:none}#gold .bs b{font-size:17px!important}#gold .bs>div+div{padding-inline-start:8px}#gold .bs>div:first-child{padding-inline-end:8px}}

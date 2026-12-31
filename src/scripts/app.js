@@ -166,12 +166,12 @@ function mapR(){let g="";const NW=matchMedia("(max-width:699px)").matches; /* no
  let lx=s==="r"?p[0]+12*Z:s==="l"?p[0]-12*Z-w:p[0]-w/2,ly=s==="b"?p[1]+14*Z:p[1]-17*Z;lx=Math.max(4,Math.min(600-w-4,lx));
  g+=`<g class="mc${c[0]==="damascus"?" dm":""}"><circle class="mpu" cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/><circle cx="${p[0]}" cy="${p[1]}" r="${7*Z}"/><rect x="${lx}" y="${ly}" width="${w}" height="${34*Z}" rx="${10*Z}"/><text x="${lx+w/2}" y="${ly+23*Z}" text-anchor="middle" style="font-size:${15*Z}px">${esc(nm)} <tspan>${fk(+c[2])}</tspan></text></g>`}
  $("mapc").innerHTML=g}
-function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
- const today=new Date().toISOString().slice(0,10),last=all[all.length-1];if(S.cur.USD&&S.cur.USD[1]>0&&today>last.d)all.push({d:today,s:S.cur.USD[1]});
+function tlineR(){if(!LZ.tl){LZ.q.tl=tlineR;return}const all=[...YEAR,...(HIST.USD||[])].filter(p=>p.d>="2026-01-01"&&p.d<"2027").sort((x,y)=>x.d<y.d?-1:1);if(!all.length)return;
+ const today=new Date().toISOString().slice(0,10),last=all[all.length-1];if(S.cur.USD&&S.cur.USD[1]>0&&today>last.d&&today<"2027")all.push({d:today,s:S.cur.USD[1]});
  let lo=all[0],hi=all[0];for(const p of all){if(p.s<lo.s)lo=p;if(p.s>hi.s)hi=p}
  const nw=all[all.length-1],dd=d=>+d.slice(8,10)+" "+MO[+d.slice(5,7)-1]+" "+d.slice(0,4);
  const ev=[["2026-01-01",TX.the_new_pound_begins,TX.the_new_notes_were],[lo.d,TX.lowest_dollar_rate_of,"","dn",lo.s],["2026-07-31",TX.last_day_for_old,TX.they_stopped_being_legal],[hi.d,TX.highest_dollar_rate_of,"","up",hi.s]].sort((x,y)=>x[0]<y[0]?-1:1);
- ev.push([nw.d,TX.today_s_rate,"","now",nw.s]);
+ if(today<"2027")ev.push([nw.d,TX.today_s_rate,"","now",nw.s]);
  const sv=$("tline"),rtl=document.documentElement.dir==="rtl",W=Math.max(340,Math.min(900,sv.parentNode.clientWidth||900)),H=W<600?240:300,ax=old?58:44,pe=18,pt=26,pb=30;
  const t0=Date.parse("2025-12-24"),t1=Math.max(Date.parse(nw.d),t0+864e5)+12*864e5,st=hi.s-lo.s>60?20:10,vlo=Math.floor((lo.s-2)/st)*st,vhi=Math.ceil((hi.s+2)/st)*st;
  const fr=d=>(Date.parse(d)-t0)/(t1-t0),X=d=>rtl?W-ax-fr(d)*(W-ax-pe):ax+fr(d)*(W-ax-pe),Y=v=>pt+(1-(v-vlo)/(vhi-vlo))*(H-pt-pb);
@@ -274,9 +274,12 @@ function conv(){
   $("resNote").textContent=(mk?TX.at_market_rate:TX.at_official_rate)+(fr===to?"":fr==="SYP"?TX.sell_price:TX.buy_price)+(offOnly?TX.no_official_rate_for:"");
 }
 const DAY={};
-function series(){if(rg==="Y")return YEAR;if(rg==="D"&&DAY[cc])return DAY[cc];return HIST[cc]}
+/* newest year with two points to draw, so 1 January still shows the year that just ended */
+const chYear=()=>{for(let i=YEAR.length-1;i>0;i--)if(YEAR[i-1].d.slice(0,4)===YEAR[i].d.slice(0,4))return YEAR[i].d.slice(0,4)};
+function series(){if(rg==="Y"){const y=chYear();return YEAR.filter(p=>p.d.startsWith(y))}if(rg==="D"&&DAY[cc])return DAY[cc];return HIST[cc]}
 function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   const sv=$("ch"),W=sv.clientWidth||700,Ht=300,P={t:28,b:30,l:14,r:56};
+  $("rY").textContent=chYear();
   const D=series(),v=D.map(x=>k(x.s)),T=D.map(x=>Date.parse(x.d));
   let lo=Math.min(...v),hi=Math.max(...v);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
   const t0=T[0],t1=T[T.length-1];
@@ -293,7 +296,7 @@ function draw(){if(!LZ.ch){LZ.q.ch=draw;return}
   g+=`<circle class="cpu" cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#b9a779"/><circle cx="${X(L)}" cy="${Y(v[L])}" r="5" fill="#988561" stroke="var(--bg)" stroke-width="2"/><g transform="translate(0,${Y(v[L])})"><rect x="${W-P.r+2}" y="-11" width="${P.r-4}" height="22" rx="5" fill="#054239" stroke="#b9a779"/><text x="${W-P.r/2}" y="4" text-anchor="middle" direction="ltr" style="fill:#f3ead0;font-weight:700">${f(v[L],old?0:2)}</text></g><g id="hv" visibility="hidden"><line id="hl" y1="${P.t}" y2="${Ht-P.b}" stroke="var(--gold)" stroke-dasharray="3 3"/><line id="hh" x1="${P.l}" x2="${W-P.r}" stroke="var(--gold)" stroke-dasharray="3 3" opacity=".7"/><g id="hy"><rect x="${W-P.r+2}" y="-11" width="${P.r-4}" height="22" rx="11" fill="var(--g)"/><text id="hyt" x="${W-P.r+P.r/2}" y="4" text-anchor="middle" direction="ltr" fill="#e2d4a6" style="font-weight:700"></text></g><circle id="hc" r="5" fill="var(--g3)" stroke="var(--bg)" stroke-width="2"/></g>`;
   sv.innerHTML=g;
   const name=cc==="USD"?TX.the_dollar:TX.the_euro,ch=(v[L]/v[0]-1)*100,mxv=Math.max(...v),mi=v.indexOf(mxv),mnv=Math.min(...v),ni=v.indexOf(mnv);
-  $("chT").textContent=name+(ch>=0?TX.rose:TX.fell)+f(Math.abs(ch),1)+"% "+(rg==="Y"?TX.since_january_2026:rg==="D"?TX.today_2:TX.over_the_last_month);
+  $("chT").textContent=name+(ch>=0?TX.rose:TX.fell)+f(Math.abs(ch),1)+"% "+(rg==="Y"?TX.since_january_2026.replace("2026",chYear()):rg==="D"?TX.today_2:TX.over_the_last_month);
   $("chS").textContent=TX.from+f(v[0],old?0:2)+TX.to+f(v[L],old?0:2)+" "+unit()+TX.high+f(mxv,old?0:2)+" ("+dl(D[mi].d)+")"+(rg==="Y"?TX.low+f(mnv,old?0:2)+" ("+dl(D[ni].d)+").":".");
   $("chN").textContent=rg==="D"?TX.market_sell_price_in:rg==="Y"?TX.market_sell_price_of:TX.parallel_market_sell_price;
   const mv=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left;let bi=0,bd=1e9;for(let i=0;i<=L;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;bi=i}}const i=bi;$("hv").setAttribute("visibility","visible");$("hl").setAttribute("x1",X(i));$("hl").setAttribute("x2",X(i));$("hc").setAttribute("cx",X(i));$("hc").setAttribute("cy",Y(v[i]));$("hh").setAttribute("y1",Y(v[i]));$("hh").setAttribute("y2",Y(v[i]));$("hy").setAttribute("transform","translate(0,"+Y(v[i])+")");$("hyt").textContent=f(v[i],old?0:(v[i]<10?3:1));const t=$("tip");t.hidden=false;t.textContent="";const b=document.createElement("b");b.textContent=f(v[i],old?0:2);t.append(b," · "+dl(D[i].d)+(rg==="Y"?" "+D[i].d.slice(0,4):""));if(hasB){const sm=document.createElement("small");sm.textContent=V41L[14]+" "+f(vb[i],old?0:2);t.append(sm)}if(sv._li!==i){sv._li=i;try{if(e.pointerType==="touch"&&navigator.vibrate)navigator.vibrate(4)}catch(_){}}t.style.left=Math.max(70,Math.min(W-70,X(i)))+"px"};
@@ -397,7 +400,7 @@ async function loadArchive(){
     const L=t.trim().split(/\r?\n/),hd=L.shift().split(","),iu=hd.indexOf("usd_sell");
     const pts=L.map(l=>l.split(",")).filter(c=>/^\d{4}-\d\d-\d\d$/.test(c[0])&&+c[iu]>0).map(c=>({d:c[0],s:+c[iu]}));
     if(pts.length<5)return;
-    const keep=YEAR.filter(p=>p.d<pts[0].d);YEAR.length=0;YEAR.push(...keep,...pts);draw()}catch(e){}
+    const keep=YEAR.filter(p=>p.d<pts[0].d);YEAR.length=0;YEAR.push(...keep,...pts);draw();tlineR()}catch(e){}
 }
 let rOld=false;const RK="syp-remit-v1";
 $("rc").innerHTML=CODES.map(c=>`<option value="${c}">${NAMES[c][0]} ${NAMES[c][1]}</option>`).join("");$("rc").value="EUR";

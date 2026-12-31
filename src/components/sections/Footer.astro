@@ -11,5 +11,5 @@ const { t } = Astro.props;
     <div class="fgr"><b>{t.fg_tools}</b><div><button type="button" data-go="pst">{t.shop_poster}</button><button type="button" data-go="inst">{t.install_the_app}</button><a href="roznama/">{t.hreflang_ar === "en" ? "الروزنامة" : "Calendar"}</a><a href="embed/">{t.nav_embed}</a></div></div>
     <div class="fgr"><b>{t.fg_follow}</b><div><a href="https://t.me/lira963_sy" target="_blank" rel="noopener" dir="ltr">Telegram</a><a href={t.href} hreflang={t.hreflang_ar} lang={t.hreflang_ar}>{t.x}</a><a href="#top">{t.back_to_top}</a></div></div>
   </div>
-  <p class="by"><bdi dir="ltr">© 2026 Lira963</bdi></p>
+  <p class="by"><bdi dir="ltr">© {new Date().getFullYear()} Lira963</bdi></p>
 </div></div></footer>
