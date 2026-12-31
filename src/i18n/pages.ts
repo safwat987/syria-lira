@@ -28,7 +28,7 @@ export const CUR: Record<Lang, Record<Code, CurText>> = {
 
 export const P = {
   ar: {
-    home: "أسعار اليوم", buy: "شراء", sell: "مبيع", today: "اليوم", updated: "آخر تحديث", live: "مباشر", saved: "آخر سعر محفوظ",
+    home: "أسعار اليوم", buy: "شراء", sell: "مبيع", today: "اليوم", updated: "آخر تحديث", live: "مباشر", latest: "آخر سعر", saved: "آخر سعر محفوظ",
     month: "آخر شهر", change: "التغيّر", low: "أقل سعر", high: "أعلى سعر", avg: "المتوسط", date: "التاريخ",
     convert: "حوّل", amount: "المبلغ", inSyp: "بالليرة الجديدة", last14: "آخر 14 يوم", others: "عملات تانية",
     archive: "الأرشيف", archiveT: "أرشيف سعر الدولار بسوريا · ليرة 963", archiveD: "سعر الدولار بدمشق لكل شهر من أول 2026، مع جدول يومي من تشرين الثاني 2026.",
@@ -39,7 +39,7 @@ export const P = {
     weekH: "أسبوعك بالليرة", weekSub: (a: string, b: string) => `من ${a} لـ ${b}`, rose: "طلع", fell: "نزل", flat: "ما تغيّر", source: "سعر الدولار من ليرتي (liraty.com)، والباقي محسوب من الأسعار العالمية. سوق دمشق.",
   },
   en: {
-    home: "Today's rates", buy: "Buy", sell: "Sell", today: "Today", updated: "Updated", live: "Live", saved: "Last saved rate",
+    home: "Today's rates", buy: "Buy", sell: "Sell", today: "Today", updated: "Updated", live: "Live", latest: "Latest rate", saved: "Last saved rate",
     month: "Last month", change: "Change", low: "Low", high: "High", avg: "Average", date: "Date",
     convert: "Convert", amount: "Amount", inSyp: "in new SYP", last14: "Last 14 days", others: "Other rates",
     archive: "Archive", archiveT: "Syrian pound to US dollar history · Lira963", archiveD: "The dollar rate in Damascus for every month since 2026, with daily rows from November 2026.",

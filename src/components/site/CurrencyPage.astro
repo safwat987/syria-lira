@@ -121,7 +121,7 @@ const jsonld = {
   </div>
 </div></section>
 </main>
-<script is:inline define:vars={{ code, d, lang, liveTxt: p.live }}>
+<script is:inline define:vars={{ code, d, lang, liveTxt: p.live, lastTxt: p.latest }}>
 (()=>{const box=document.querySelector("[data-cur]"),q=k=>box.querySelector(`[data-k=${k}]`);
 let rate=+q("sell").textContent.replace(/,/g,""),buy=q("buyw").style.visibility==="hidden"?0:+q("buy").textContent.replace(/,/g,"");
 const fm=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:n});
@@ -135,7 +135,7 @@ const tiles=items=>items.forEach(i=>{const t=document.querySelector(`.ktg [data-
 .then(o=>{if(!o||!o.r||!(+o.r.sell>0))return;rate=+o.r.sell;q("sell").textContent=fm(rate,d);if(+o.r.buy>0){buy=+o.r.buy;q("buy").textContent=fm(+o.r.buy,d);q("buyw").style.visibility=""}
  const ch=+o.r.change_pct||0,c=q("ch");c.className="pl "+(ch>0?"up":ch<0?"dn":"");c.textContent=(ch>0?"▲ ":ch<0?"▼ ":"")+fm(Math.abs(ch),2)+"%";
  if(o.t){const t=new Date(o.t);if(!isNaN(t))q("upd").textContent=t.toLocaleString(lang==="ar"?"ar-SY-u-nu-latn":"en-GB",{timeZone:"Asia/Damascus",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}
- const s=q("st");s.textContent="● "+liveTxt;s.style.color="#8fe0b5";conv()}).catch(()=>{});
+ const dd=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Damascus"}),now=!!o.t&&dd(o.t)===dd(Date.now()),s=q("st");s.textContent=now?"● "+liveTxt:lastTxt;s.style.color=now?"#8fe0b5":"";conv()}).catch(()=>{});
 })();
 </script>
 </SubPage>

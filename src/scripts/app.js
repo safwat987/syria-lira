@@ -13,6 +13,8 @@ return u=>ours(u).catch(()=>fj(API+u))})();
 const _obs=new WeakMap(),obsTxt=(el,fn)=>{if(!el)return;let e=_obs.get(el);if(!e){e=[];const mo=new MutationObserver(()=>{for(const cb of e)cb()});mo.observe(el,{childList:true,characterData:true,subtree:true});_obs.set(el,e)}e.push(fn)};
 window.LZ={ch:0,tl:0,q:{}};(()=>{const go=(k,id)=>{let done=false;const fire=()=>{if(done)return;done=true;LZ[k]=1;const f=LZ.q[k];LZ.q[k]=null;if(f)f()};const el=document.getElementById(id);if(!el||!("IntersectionObserver" in window)){LZ[k]=1;return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fire()}},{rootMargin:"900px 0px"});io.observe(el);addEventListener("load",()=>setTimeout(()=>{io.disconnect();fire()},4000))};go("ch","ch");go("tl","tline")})();
 var V41L=TX.V41L;
+/* lay out the skipped sections first: their placeholder heights made the jump stop short */
+var jump=(s,b="smooth")=>{document.querySelector(".hm2")?.classList.add("all");const go=()=>s.scrollIntoView({behavior:b,block:"start"});/* sections that draw on the way change height: settle once, unless the visitor scrolled elsewhere */addEventListener("scrollend",()=>{if(Math.abs(s.getBoundingClientRect().top)<200)go()},{once:true});go()};
 window.setBig=(el,t)=>{const i=t.lastIndexOf(".");el.style.setProperty("--nw",[...t].reduce((w,ch,j)=>w+(/\d/.test(ch)?.56:.28)*(i>0&&j>=i&&ch!==","&&/^\d+$/.test(t.slice(i+1))?.55:1),0).toFixed(2));if(i>0&&/^\d+$/.test(t.slice(i+1))){el.textContent=t.slice(0,i);const sp=document.createElement("span");sp.className="fr";sp.textContent=t.slice(i);el.appendChild(sp)}else el.textContent=t};
 /* rolling digits for the big number: every column keeps its final width and slides on the compositor, so nothing shifts sideways. textContent stays the final price the whole time (copy, scrub and toggles read it). */
 window.ODO=(el,from,to,D=1800)=>{if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const tt=String(to),ft=String(from);if(tt===ft||!/^[\d,.]+$/.test(tt))return;
@@ -73,6 +75,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const MO=[TX.jan,TX.feb,TX.mar,TX.apr,TX.may,TX.jun,TX.jul,TX.aug,TX.sep,TX.oct,TX.nov,TX.dec];
 const dl=d=>d.length>10?d.slice(11,16):+d.slice(8,10)+" "+MO[+d.slice(5,7)-1];
 const DAYS=[TX.sun,TX.mon,TX.tue,TX.wed,TX.thu,TX.fri,TX.sat];
+/* "live" only for a price from today (Damascus); an older one is still the latest, just not live */
+const dday=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(t),fresh=()=>{const t=new Date(S.upd);return live&&!isNaN(t)&&dday(t)===dday(new Date())};
 function updLabel(){if(S.updText)return S.updText;const t=new Date(S.upd);if(isNaN(t))return "";const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(t).reduce((a,x)=>(a[x.type]=x.value,a),{});const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);return DAYS[wd]+" "+(+p.day)+" "+MO[+p.month-1]+" "+p.year+TX.x+p.hour+":"+p.minute+TX.damascus_time}
 const offEur=()=>S.off.EUR;
 const CODES=["USD","EUR",...ORDER];
@@ -201,7 +205,7 @@ $("pst").onclick=()=>{posterR();$("pmod").hidden=false;document.body.classList.a
 $("pX").onclick=()=>{$("pmod").hidden=true;document.body.classList.remove("pr")};$("pPr").onclick=()=>window.print();
 function scrR(){if($("scrm").hidden)return;const rows=[[TX.dollar_2,S.cur.USD,2,"USD"],[TX.euro_4,S.cur.EUR,2,"EUR"],[TX.lira_2,S.cur.TRY,3,"TRY"],[TX.gold_21k,S.gold.G21,0,"G21"]];
  $("scG").innerHTML=rows.map(r=>`<div class="sci"><span>${pfl(r[3])}${r[0].replace(/[$€₺]/g,"").trim()}${TX.span_div_i_buy}${f(+r[1][0],r[2])}${TX.b_div_div_i}${f(+r[1][1],r[2])}</b></div></div>`).join("");
- $("scU").textContent=(live?TX.live:"")+updLabel()}
+ $("scU").textContent=(fresh()?TX.live:live?TX.latest_rate:"")+updLabel()}
 const tick=()=>{$("scClock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
 /* Keep the phone or tablet awake while the shop screen is open. The browser drops the lock when the page is hidden, so ask again on return (or on a tap). */
 let wl=null;
@@ -219,8 +223,8 @@ window.UTR=()=>{const U=S.cur.USD;return U?[U[0]*utR(),U[1]*utR(),+U[2]||0]:null
 function render(){
   const U=S.cur.USD,E=S.cur.EUR,O=S.off.USD,OE=offEur();
   hero();
-  {const t=new Date(S.upd),ok=!S.updText&&!isNaN(t);if(!ok)$("hUpd").textContent=(live?TX.live_rates:manual?"":TX.last_update)+updLabel();else{const L=updLabel(),i=L.lastIndexOf(TX.x),hm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(t);
-   $("hUpd").parentNode.classList.toggle("on",live);$("hUpd").innerHTML=`<b>${live?(RTL?"مباشر":"Live"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc((i>0?L.slice(0,i):L).replace(/,?\s*20\d\d$/,""))}<br>${RTL?"بتوقيت دمشق":"Damascus time"}</small>`}}$("live").hidden=!live;
+  {const t=new Date(S.upd),ok=!S.updText&&!isNaN(t);if(!ok)$("hUpd").textContent=(fresh()?TX.live_rates:manual?"":TX.last_update)+updLabel();else{const L=updLabel(),i=L.lastIndexOf(TX.x),hm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",hour12:false}).format(t);
+   $("hUpd").parentNode.classList.toggle("on",fresh());$("hUpd").innerHTML=`<b>${fresh()?(RTL?"مباشر":"Live"):live?(RTL?"آخر سعر":"Latest rate"):(RTL?"آخر تحديث":"Updated")} ·&nbsp;<bdi>${hm}</bdi></b><small>${esc((i>0?L.slice(0,i):L).replace(/,?\s*20\d\d$/,""))}<br>${RTL?"بتوقيت دمشق":"Damascus time"}</small>`}}$("live").hidden=!fresh();
   $("subU").textContent=old?TX.in_old_syrian_pounds:TX.in_new_syrian_pounds;
   const cards=[[TX.us_dollar_4,"USD",U,O],[TX.euro_2,"EUR",E,OE]];
   /* Market vs central bank: two bars on one scale plus the gap between the two sell prices. */
@@ -808,7 +812,7 @@ window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LF
  const tn=[...document.querySelectorAll(".tnav a")];const set=i=>{bn.forEach((x,j)=>x.classList.toggle("on",j===i));const h=bn[i]&&bn[i].getAttribute("href");tn.forEach(x=>x.classList.toggle("on",x.getAttribute("href")===h))};
  const upd=()=>{rq=0;if(Date.now()<lock)return;const y=innerWidth>=1000?120:innerHeight*.35;let k=0,bt=-1e9;tg.forEach((s,i)=>{const t=s?s.getBoundingClientRect().top:1e9;if(t<=y&&t>bt){bt=t;k=i}});const end=k?tg[k].getBoundingClientRect().bottom:0;if(k===1&&end<=y)k=0;else if(k>1&&end<=(innerWidth>=1000?y:innerHeight*.5))k=-1;set(k)};
  addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});
- bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(i===0)scrollTo({top:0,behavior:"smooth"});else if(s)s.scrollIntoView({behavior:"smooth",block:"start"});set(i);lock=Date.now()+900;setTimeout(upd,950)}));requestAnimationFrame(upd)})();
+ bn.forEach((x,i)=>x.addEventListener("click",ev=>{ev.preventDefault();const s=tg[i];if(i===0)scrollTo({top:0,behavior:"smooth"});else if(s)jump(s);set(i);lock=Date.now()+900;setTimeout(upd,950)}));requestAnimationFrame(upd)})();
 /* the bottom bar slides away while you scroll down and comes back as soon as you scroll up */
 (function(){const bn=document.querySelector(".bnav");if(!bn)return;let last=0,acc=0,rq=0,hold=0;const show=v=>bn.classList.toggle("away",!v);
  const upd=()=>{rq=0;const y=Math.max(0,scrollY),d=y-last;last=y;if(Date.now()>=hold&&y<60){acc=0;show(0);return}
@@ -822,9 +826,9 @@ window.LS=()=>S;window.LF=f;window.CPXK=c=>!!CPX[c];window.LH=()=>HIST;window.LF
  const mv=()=>{const a=bn.querySelector("a.on");if(!a){p.style.opacity=0;return}const br=bn.getBoundingClientRect(),r=a.getBoundingClientRect();p.style.opacity=1;p.style.width=r.width+"px";p.style.height=r.height+"px";p.style.transform=`translate(${r.left-br.left-bn.clientLeft}px,${r.top-br.top-bn.clientTop}px)`};
  new MutationObserver(mv).observe(bn,{subtree:true,attributes:true,attributeFilter:["class"]});addEventListener("resize",mv);mv();setTimeout(()=>{mv();p.classList.add("rdy")},60)})();
 
-if("scrollRestoration" in history)history.scrollRestoration="manual";if(/^#(top|conv|goldsec|fxsec)$/.test(location.hash)){const h0=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}addEventListener("load",()=>setTimeout(()=>{const e=h0!=="#top"&&document.querySelector(h0);if(e)e.scrollIntoView();else scrollTo(0,0)},0))}scrollTo(0,0);
+if("scrollRestoration" in history)history.scrollRestoration="manual";if(/^#(top|conv|goldsec|fxsec)$/.test(location.hash)){const h0=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}addEventListener("load",()=>setTimeout(()=>{const e=h0!=="#top"&&document.querySelector(h0);if(e)jump(e,"auto");else scrollTo(0,0)},0))}scrollTo(0,0);
 
-document.querySelectorAll(".tnav a,.fl2 a[href^='#']").forEach(x=>x.addEventListener("click",e=>{const h=x.getAttribute("href"),s=document.querySelector(h);if(!s)return;e.preventDefault();if(h==="#top")scrollTo({top:0,behavior:"smooth"});else s.scrollIntoView({behavior:"smooth",block:"start"})}));
+document.querySelectorAll(".tnav a,.fl2 a[href^='#']").forEach(x=>x.addEventListener("click",e=>{const h=x.getAttribute("href"),s=document.querySelector(h);if(!s)return;e.preventDefault();if(h==="#top")scrollTo({top:0,behavior:"smooth"});else jump(s)}));
 document.querySelectorAll(".fl2 [data-go]").forEach(x=>x.addEventListener("click",()=>{const t=document.getElementById(x.dataset.go);if(t)t.click()}));
 if(document.getElementById("inst").hidden){const fi=document.querySelector('.fl2 [data-go="inst"]');if(fi)fi.hidden=true}
 // السعر الكبير بيعد من آخر سعر شافو الزائر للسعر الجديد، وبس إذا تغيّر

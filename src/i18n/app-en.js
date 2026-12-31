@@ -132,6 +132,7 @@ var TX={
  b_div_div_i:"</b></div><div><i>Sell</i><b>",
  live:"Live · ",
  liratna:"Lira963",
+ latest_rate:"Latest rate · ",
  live_rates:"Live rates · ",
  last_update:"Last update: ",
  in_old_syrian_pounds:"In old Syrian pounds, buy and sell.",

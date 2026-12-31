@@ -132,6 +132,7 @@ var TX={
  b_div_div_i:"</b></div><div><i>مبيع</i><b>",
  live:"مباشر · ",
  liratna:"ليرة 963",
+ latest_rate:"آخر سعر · ",
  live_rates:"أسعار مباشرة · ",
  last_update:"آخر تحديث: ",
  in_old_syrian_pounds:"بالليرة السورية القديمة، شراء ومبيع.",

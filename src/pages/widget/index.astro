@@ -52,13 +52,13 @@ ${FLAGS}
 (()=>{const q=new URLSearchParams(location.search),en=q.get("l")==="en",H=document.documentElement;
 if(en){H.lang="en";H.dir="ltr";document.title="Lira963 · rate widget"}if(q.get("t")==="light")H.classList.add("lt");
 const ALL=["USD","EUR","TRY","G21"];let cs=(q.get("c")||"USD,EUR").toUpperCase().split(",").filter(c=>ALL.includes(c));if(!cs.length)cs=["USD"];
-const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{G21:"per gram"},b:"Buy",s:"Sell",live:"● Live",saved:"Saved rate",more:"Full rates →",site:"Lira963",up:"Updated",unit:"New SYP"}
- :{n:{USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"},u:{G21:"الغرام"},b:"شراء",s:"مبيع",live:"● مباشر",saved:"آخر سعر محفوظ",more:"كل الأسعار ←",site:"ليرة 963",up:"آخر تحديث",unit:"بالليرة الجديدة"};
+const T=en?{n:{USD:"US dollar",EUR:"Euro",TRY:"Turkish lira",G21:"Gold 21K"},u:{G21:"per gram"},b:"Buy",s:"Sell",live:"● Live",last:"Latest rate",saved:"Saved rate",more:"Full rates →",site:"Lira963",up:"Updated",unit:"New SYP"}
+ :{n:{USD:"الدولار",EUR:"اليورو",TRY:"التركي",G21:"دهب 21"},u:{G21:"الغرام"},b:"شراء",s:"مبيع",live:"● مباشر",last:"آخر سعر",saved:"آخر سعر محفوظ",more:"كل الأسعار ←",site:"ليرة 963",up:"آخر تحديث",unit:"بالليرة الجديدة"};
 const url=base+(en?"en/":"")+"?utm_source=widget";
 const fm=(v,d)=>v==null?"—":(+v).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});
 const chgBadge=v=>{if(v==null||isNaN(+v))return "";const n=+v,cl=n>0.05?"up":n<-0.05?"dn":"eq",arw=n>0.05?"▲ ":n<-0.05?"▼ ":"";return `<span class="chg ${cl}">${arw}${fm(Math.abs(n),2)}%</span>`};
 const draw=(D,live,t)=>{const w=document.getElementById("wg");
- w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:T.saved}</span></div>`+
+ w.innerHTML=`<div class="hd"><a class="lg" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 152 192" aria-hidden="true"><use href="#lmk"/></svg>${T.site}</a><span class="st${live?" on":""}">${live?T.live:live===0?T.last:T.saved}</span></div>`+
  cs.map(c=>{const r=D[c]||{};return `<div class="rw${r.b?"":" no-b"}"><i class="fg ${c==="G21"?"ing":"fg-"+c}" aria-hidden="true">${c==="G21"?"21":""}</i><div class="nm">${T.n[c]}${chgBadge(r.ch)}<small>${T.u[c]||T.unit}</small></div>`+
   (r.b?`<div class="v"><i>${T.b}</i><b>${fm(r.b,snap[c].dp)}</b></div>`:"")+`<div class="v s"><i>${T.s}</i><b>${fm(r.s,snap[c].dp)}</b></div></div>`}).join("")+
  `<div class="ft"><span>${t?T.up+" "+t:""}</span><a href="${url}" target="_blank" rel="noopener">${T.more}</a></div>`;
@@ -66,12 +66,13 @@ const draw=(D,live,t)=>{const w=document.getElementById("wg");
 const D0={};for(const c of ALL)D0[c]={s:snap[c].s,b:snap[c].b,ch:snap[c].ch};const d0=snap.USD.d;
 draw(D0,false,new Date(d0+"T12:00:00").toLocaleDateString(en?"en-GB":"ar-SY-u-nu-latn",{day:"numeric",month:"long"}));
 const MIR="https://data.lira963.com/",API="https://liraty.com/api/v1/",fj=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),get=u=>fj(MIR+(u.startsWith("gold")?"gold":"latest")+".json?t="+Math.floor(Date.now()/3e5)).then(j=>{if(!j||!Date.parse(j.built_at))throw 0;return Date.now()-Date.parse(j.built_at)<108e5?j:fj(API+u).catch(()=>j)}).catch(()=>fj(API+u));
-const tm=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleTimeString(en?"en-GB":"ar-SY-u-nu-latn",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit"})};
+const dd=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Damascus"}),old=t=>dd(t)!==dd(Date.now());
+const tm=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString(en?"en-GB":"ar-SY-u-nu-latn",{timeZone:"Asia/Damascus",hour:"2-digit",minute:"2-digit",...(old(t)&&{day:"numeric",month:"short"})})};
 const load=()=>Promise.all([get("latest?city=damascus").catch(()=>null),cs.includes("G21")?get("gold?city=damascus").catch(()=>null):null]).then(([L,G])=>{
  if(!L&&!G)return;const D={...D0};let t="";
  if(L){for(const r of L.rates||[])if(ALL.includes(r.code)&&+r.sell>0)D[r.code]={s:+r.sell,b:+r.buy||null,ch:r.change_pct!=null?+r.change_pct:null};t=tm(L.updated_at)}
  if(G){const g=(G.items||[]).find(i=>i.code==="G21");if(g&&+g.sell>0)D.G21={s:+g.sell,b:+g.buy||null,ch:g.change_pct!=null?+g.change_pct:null};t=t||tm(G.updated_at)}
- draw(D,true,t)});
+ const u=(L||G).updated_at;draw(D,u&&!old(u)?true:0,t)});
 load();setInterval(load,5*60*1000);
 })();
 </script>
