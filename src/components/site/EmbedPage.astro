@@ -43,7 +43,7 @@ const tkUrl = site + "ticker/" + (ar ? "" : "?l=en");
       </div>
     </div>
     <span class="kk">{T.code}</span>
-    <textarea id="eX" readonly rows="5" dir="ltr" class="w-full mt-1 rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink);resize:vertical"></textarea>
+    <textarea id="eX" aria-label={T.code} readonly rows="5" dir="ltr" class="w-full mt-1 rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink);resize:vertical"></textarea>
     <div class="emb-act mt-3"><button type="button" id="eB" class="btn">{T.copy}</button></div>
     <p class="note">{T.how}</p>
   </div>
@@ -89,7 +89,7 @@ const tkUrl = site + "ticker/" + (ar ? "" : "?l=en");
     </div>
   </div>
   <ol style="margin:12px 0;padding-inline-start:20px;line-height:1.9">{K.st.map((x) => <li>{x}</li>)}</ol>
-  <input id="tkU" readonly value={tkUrl} dir="ltr" class="w-full rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink)" />
+  <input id="tkU" aria-label="URL" readonly value={tkUrl} dir="ltr" class="w-full rounded-xl p-3 text-[13px]" style="font-family:ui-monospace,monospace;border:1.5px solid var(--line);background:var(--g2);color:var(--ink)" />
   <div class="emb-act mt-3"><button type="button" id="tkB" class="btn">{K.cp}</button><a class="btn s" id="tkA" href={tkUrl} target="_blank" rel="noopener">{K.open}</a></div>
 </div></div></section></main>
 <style is:inline>

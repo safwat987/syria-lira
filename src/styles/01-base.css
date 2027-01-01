@@ -22,7 +22,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .hero{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23b9a779' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E");color:#edebe0;padding-block:28px 56px;border-bottom:4px solid var(--gold)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
-.kick{font-size:15px;opacity:.85;margin:0 0 6px}
+.kick{font-size:15px;opacity:1;margin:0 0 6px}
 .big{color:var(--gold);font-family:"HayyakumAllah","Reem Kufi";font-size:clamp(64px,12vw,128px);line-height:1;letter-spacing:-1px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .big small{font-size:clamp(18px,2.4vw,26px);font-family:"HayyakumAllah","IBM Plex Sans Arabic";color:#edebe0;opacity:.85}
 .hero h1{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
@@ -98,7 +98,7 @@ footer a{color:#cdbd91}
 .mbox img{width:100%;height:auto;border-radius:12px;display:block}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
-h1.kick{font:inherit;font-size:15px;opacity:.85;margin:0 0 6px;line-height:1.5}
+h1.kick{font:inherit;font-size:15px;opacity:1;margin:0 0 6px;line-height:1.5}
 .spr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .spk{width:min(100%,280px);height:72px}.spk[hidden]{display:none}
 .bd{display:flex;flex-direction:column;gap:6px}

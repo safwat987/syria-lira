@@ -31,7 +31,7 @@ function holis(){const t=day;let soonSet=false;
 /* twelve months at a glance with the holiday dates lit; a tap jumps to that month in the list below */
 function yearGrid(y){const ar=TX.L==="ar",all=R.holidays(y),names=ar?R.MO_AR:R.MO_EN;
  $("hyr").innerHTML=`<h3>${ar?"عطل "+y+" بنظرة وحدة":y+" holidays at a glance"}</h3><div class="hyg">${names.map((n,m)=>{const hs=all.filter(h=>+h.d.slice(5,7)===m+1),over=hs.length&&hs.every(h=>R.add(h.d,h.days-1)<day),inner=`<span>${n}</span><i>${hs.map(h=>`<b>${+h.d.slice(8)}</b>`).join("")}</i>`;
-  return hs.length?`<button type="button" class="${over?"old":""}" data-m="${y}-${String(m+1).padStart(2,"0")}" aria-label="${n}: ${hs.map(h=>+h.d.slice(8)+" "+h[TX.L]).join(ar?"، ":", ")}">${inner}</button>`:`<div aria-hidden="true">${inner}</div>`}).join("")}</div><p>${ar?"كبسة عالشهر بتورجيك عطله":"Tap a month to see its holidays"}</p>`}
+  return hs.length?`<button type="button" class="${over?"old":""}" data-m="${y}-${String(m+1).padStart(2,"0")}" title="${n}: ${hs.map(h=>+h.d.slice(8)+" "+h[TX.L]).join(ar?"، ":", ")}">${inner}</button>`:`<div aria-hidden="true">${inner}</div>`}).join("")}</div><p>${ar?"كبسة عالشهر بتورجيك عطله":"Tap a month to see its holidays"}</p>`}
 $("hyr").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;const m=b.dataset.m,find=()=>[...document.querySelectorAll(`#hl li[data-d^="${m}"]`)];
  let li=find();if(!li.length){yrSel=+m.slice(0,4);years();holis();li=find()}if(!li.length)return;
  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;li[0].scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});

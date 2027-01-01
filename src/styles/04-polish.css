@@ -370,7 +370,7 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .mht.l2 i{background:linear-gradient(145deg,#ff8b7c,#d23f33)!important;color:#fff!important;box-shadow:0 0 14px rgba(224,90,79,.7)!important}
 .mht.l2{border-color:rgba(240,120,108,.5)!important;color:#ffd9d4!important}
 .mht.l1{color:#fbe6a8!important}
-.mht.l0{color:#c9f3dc!important}
+.mht.l0{color:#e9fbf1!important}
 
 /* graphics 49-51: hero hint, install pill, telegram pill */
 .hsh{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;color:#cfc08e!important;font-size:12.5px!important}

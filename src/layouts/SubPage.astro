@@ -15,8 +15,8 @@ const css = `
 @font-face{font-family:"HayyakumAllah";src:url("${BASE}fonts/HayyakumAllah-Bold.woff2") format("woff2");font-weight:700;font-display:block}
 .sp-hero{overflow:hidden;background:var(--g) radial-gradient(120% 70% at 85% 0%,#0b5a4c 0%,transparent 60%);color:#edebe0;padding-block:30px 46px;border-bottom:4px solid var(--gold);position:relative}
 .sp-hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 10px}
-.sp-hero .sub{color:#c9c3ad;margin:0}
-.sp-crumb{font-size:14px;color:#e2ddc9;margin:0}.sp-crumb a{color:#dccb96;text-decoration:none}
+.sp-hero .sub{color:#f6f3e7;margin:0}
+.sp-crumb{font-size:14px;color:#e2ddc9;margin:0}.sp-crumb a{color:#f3e6bd;text-decoration:none}
 .backr{display:inline-flex;align-items:center;gap:6px;color:#edebe0;text-decoration:none;border:1px solid rgba(185,167,121,.45);border-radius:99px;padding:6px 14px;font-size:14px}
 .sp-card{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:clamp(16px,3vw,24px)}
 .sp-num{font-family:"HayyakumAllah","Reem Kufi",sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
@@ -74,6 +74,7 @@ a.mo:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .swd button[aria-pressed=true],.cch button[aria-pressed=true]{background:linear-gradient(180deg,#ebd9a0,#c4a45a);color:#10312a;box-shadow:0 3px 8px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.55)}
 .am-m{display:none}
 @media(max-width:639px){.am-d{display:none}.am-m{display:block}.am-m .sp-tbl th,.am-m .sp-tbl td{padding-inline:6px!important;white-space:nowrap}}
+@media(max-width:359px){.am-m .sp-tbl td:first-child{white-space:normal}}
 /* phones: months with a single reading sit three to a row */
 @media(max-width:520px){.mo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}a.mo{grid-column:1/-1}
   div.mo{align-items:center;text-align:center;gap:3px;padding:10px 4px;border-radius:16px}

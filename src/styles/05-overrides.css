@@ -58,9 +58,9 @@ a.backr::after{content:"";position:absolute;inset:-4px -2px}
 .svl-x{width:28px;height:28px}}
 
 /* readability of small and faint text */
-#hUpd small{color:#d8d3c0!important}
-.hsh{color:#e6dab0!important}
-.big #hUnit{opacity:.95!important}
+#hUpd small{color:#edebe0!important}
+.hsh{color:#f3e9c8!important}
+.big #hUnit{opacity:1!important}
 .tl .tb i{font-size:12px!important;opacity:1!important}
 .ut-t{font-size:11px}
 .note2.bn2 .m{font-size:13.5px!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}

@@ -490,7 +490,7 @@ const btns={};for(const id of["from","to"]){const s=$(id);s.classList.add("cpsel
 const updB=()=>{for(const id in btns){const s=$(id),o=s.options[s.selectedIndex];btns[id].innerHTML=`${flagI(s.value)}<span class="nm">${o?o.text:""}</span><span class="cd">${s.value}</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}};
 const fill=q=>{const s=$(cTgt);q=(q||"").trim().toLowerCase();const it=[...s.options].filter(o=>!q||o.text.toLowerCase().includes(q)||o.value.toLowerCase().includes(q));cL.innerHTML=it.length?it.map(o=>`<li role="option" tabindex="0" data-v="${o.value}" aria-selected="${o.value===s.value}">${flagI(o.value)}<span>${o.text}</span><small>${o.value}</small></li>`).join(""):`<li class="cpn">${V37L[2]}</li>`};
 const closeCp=()=>{cS.classList.remove("on");cD.classList.remove("on");setTimeout(()=>{cS.hidden=true;cD.hidden=true},300);if(cTgt&&btns[cTgt])btns[cTgt].focus()};
-function openCp(id){cTgt=id;cQ.value="";fill("");cS.hidden=false;cD.hidden=false;requestAnimationFrame(()=>{cS.classList.add("on");cD.classList.add("on")});const sel=cL.querySelector('[aria-selected="true"]');if(sel)setTimeout(()=>sel.scrollIntoView({block:"center"}),30);if(matchMedia("(pointer:fine)").matches)setTimeout(()=>cQ.focus(),320)}
+function openCp(id){cTgt=id;cQ.value="";fill("");cS.hidden=false;cD.hidden=false;requestAnimationFrame(()=>{cS.classList.add("on");cD.classList.add("on")});const sel=cL.querySelector('[aria-selected="true"]');if(sel)setTimeout(()=>sel.scrollIntoView({block:"center"}),30);setTimeout(()=>(matchMedia("(pointer:fine)").matches?cQ:cS.querySelector(".cpx")).focus({preventScroll:true}),320)}
 cQ.addEventListener("input",()=>fill(cQ.value));
 const pick=li=>{if(!li||!li.dataset.v)return;const s=$(cTgt);s.value=li.dataset.v;s.dispatchEvent(new Event("input"));updB();btns[cTgt].classList.remove("pk");void btns[cTgt].offsetWidth;btns[cTgt].classList.add("pk");closeCp()};
 cL.addEventListener("click",e=>pick(e.target.closest("li")));cL.addEventListener("keydown",e=>{if(e.key==="Enter")pick(e.target.closest("li"))});
@@ -512,7 +512,7 @@ updB();
  const kd=document.createElement("div");kd.innerHTML=`<div class="shd" id="kpD" hidden></div><div class="kpd" id="kpS" role="dialog" aria-modal="true" aria-label="${L("لوحة الأرقام","Keypad")}" hidden><div class="gr"></div><div class="kpv"><span class="kpc"></span><b id="kpV" dir="ltr">0</b></div><p class="kpr" id="kpR" aria-live="polite"></p><div class="kpq">${[100,500,1000,5000].map(n=>`<button type="button" data-q="${n}">${f(n,0)}</button>`).join("")}</div><div class="kpg">${["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(x=>`<button type="button" data-k="${x}"${x==="⌫"?' aria-label="'+L("امسح","Delete")+'"':""}>${x}</button>`).join("")}</div><button type="button" class="kpok">${L("تمام","Done")}</button></div>`;document.body.appendChild(kd);
  const sh=$("kpS"),dm=$("kpD"),vv=$("kpV");let s="",fresh=true;
  const put=()=>{vv.textContent=s?(s.endsWith(".")?f(+s.slice(0,-1),0)+".":(s.includes(".")?f(+s.split(".")[0],0)+"."+s.split(".")[1]:f(+s,0))):"0";am.value=s||"0";am.dispatchEvent(new Event("input",{bubbles:true}));sh.querySelector(".kpc").textContent=$("from").value;$("kpR").textContent="= "+$("res").textContent};
- const open=()=>{s=String(+am.value||"");fresh=true;put();dm.hidden=sh.hidden=false;requestAnimationFrame(()=>sh.classList.add("on"))},close=()=>{sh.classList.remove("on");setTimeout(()=>{dm.hidden=sh.hidden=true},260)};
+ const open=()=>{s=String(+am.value||"");fresh=true;put();dm.hidden=sh.hidden=false;requestAnimationFrame(()=>sh.classList.add("on"));sh.querySelector(".kpok").focus({preventScroll:true})},close=()=>{sh.classList.remove("on");setTimeout(()=>{dm.hidden=sh.hidden=true},260);am.focus({preventScroll:true})};
  am.addEventListener("click",open);dm.onclick=close;sh.querySelector(".kpok").onclick=close;
  sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;try{if(navigator.vibrate)navigator.vibrate(5)}catch(_){}
   if(b.dataset.q){s=b.dataset.q;fresh=false;put();return}const x=b.dataset.k;if(!x)return;if(fresh&&x!=="⌫"){s="";}fresh=false;
@@ -1242,3 +1242,17 @@ if(window.self===window.top){const SEL="#shs,#cpS,#kpS,.cxs,#gsh,#imod,#smod,#pm
   if(stack.length){held=true;history.pushState({lp:1},"")}else{popping=true;setTimeout(()=>{popping=false;sync()},400)}});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true})}
 });
+/* النوافذ: Tab بيضل جوّا، Escape بيسكّر، والتركيز بيرجع للزر اللي فتحها */
+(()=>{const Q='[role="dialog"],#pmod,#scrm',X={pmod:"#pX",scrm:"#scX",kpS:".kpok"};let back=null;
+const top=()=>[...document.querySelectorAll(Q)].filter(d=>!d.closest("[hidden]")&&d.getClientRects().length).pop();
+addEventListener("focusin",e=>{if(!e.target.closest(Q))back=e.target});
+addEventListener("keydown",e=>{const d=top();if(!d)return;
+ if(e.key==="Escape"&&X[d.id]){d.querySelector(X[d.id]).click();return}
+ if(e.key!=="Tab")return;
+ const a=[...d.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].filter(x=>!x.disabled&&x.tabIndex>=0&&x.getClientRects().length);if(!a.length)return;
+ const i=a.indexOf(document.activeElement);
+ if(i<0||(e.shiftKey?i===0:i===a.length-1)){e.preventDefault();a[e.shiftKey?a.length-1:0].focus()}});
+// setTimeout: زر الصورة بيسكّر لوحة المشاركة بنفس الكبسة، وملء الشاشة بيمنع التركيز لحد ما يخلص
+const fix=()=>{const d=top();if(!d){back&&back.focus({preventScroll:true});return}if(!d.contains(document.activeElement)){const x=d.querySelector(".mx");x&&x.focus({preventScroll:true})}};
+const mo=new MutationObserver(()=>setTimeout(()=>document.fullscreenElement&&!top()?document.addEventListener("fullscreenchange",fix,{once:true}):fix(),0));
+for(const id of["imod","smod","mod","pmod","scrm"]){const m=document.getElementById(id);m&&mo.observe(m,{attributes:true,attributeFilter:["hidden"]})}})();
