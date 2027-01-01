@@ -81,8 +81,8 @@ const pos = st.hi.v > st.lo.v ? Math.max(0, Math.min(100, ((st.last.v - st.lo.v)
 [dir=rtl] .bkrg{background:linear-gradient(270deg,rgba(46,190,140,.45),rgba(185,167,121,.45),rgba(232,84,100,.45))}
 .bkrg i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--gold);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(185,167,121,.65),0 2px 6px rgba(0,0,0,.3)}
 [dir=rtl] .bkrg i{transform:translate(50%,-50%)}
-.mhl{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;vertical-align:middle}
-.mhl.up{background:color-mix(in srgb,#e85464 16%,transparent)}.mhl.dn{background:color-mix(in srgb,#2ebe8c 16%,transparent)}
+.mhl{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle}
+.mhl.up{background:color-mix(in srgb,#e85464 16%,transparent)}.mhl.dn{color:light-dark(#14663f,#7fd8a9);background:color-mix(in srgb,#2ebe8c 16%,transparent)}
 </style>
 <script is:inline>
 document.querySelectorAll(".cch button").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".am-m");w.querySelectorAll(".cch button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));w.querySelectorAll("table").forEach(t=>t.hidden=t.dataset.t!==b.dataset.c)}));

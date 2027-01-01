@@ -71,7 +71,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 #ch text{font:13px "HayyakumAllah","IBM Plex Sans Arabic",sans-serif;fill:var(--mut)}
 .tip{position:absolute;top:0;transform:translateX(-50%);background:var(--g);color:#edebe0;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap;pointer-events:none}.tip b{color:var(--gold);font-family:"HayyakumAllah","Reem Kufi";font-size:17px}
 footer{background:var(--g);color:#edebe0;border-top:4px solid var(--gold);padding-block:26px;font-size:14px}
-footer a{color:var(--gold)}
+footer a{color:#cdbd91}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}

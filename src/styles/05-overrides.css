@@ -166,7 +166,7 @@ html[data-theme=dark] .wdst{color:#e5d3a1}
 #fxsec .cn{display:grid!important;grid-template-columns:34px minmax(0,1fr);column-gap:8px;align-items:center;justify-content:start;font-size:15px!important;line-height:1.3;white-space:normal!important;text-align:start}
 #fxsec .cn .fg{margin:0!important;grid-row:1/span 2}
 #fxsec .cn .cd{display:none!important}
-#fxsec .cn .tag{display:block!important;grid-column:2;justify-self:start;font-size:11.5px!important;opacity:.65;margin:0!important;background:none!important;padding:0!important;border:0!important}
+#fxsec .cn .tag{display:block!important;grid-column:2;justify-self:start;font-size:11.5px!important;opacity:.85;margin:0!important;background:none!important;padding:0!important;border:0!important}
 #fxsec table.ct td:nth-child(4) svg{width:52px!important;height:auto!important;display:block;margin:0 auto 4px!important}
 #fxsec .pl{font-size:13px!important}
 }

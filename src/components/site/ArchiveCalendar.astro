@@ -18,7 +18,7 @@ const cals = ([["USD", ar ? "الدولار" : "Dollar"], ["EUR", ar ? "اليو
       const d = `${m}-${String(i + 1).padStart(2, "0")}`, x = by.get(d);
       if (!x) return { n: i + 1, d, v: "", bg: "", t: "" };
       const a = Math.round(22 + Math.min(Math.abs(x.pct) / 2.5, 1) * 50);
-      const bg = x.c > 0 ? `color-mix(in srgb,#e85464 ${a}%,transparent)` : x.c < 0 ? `color-mix(in srgb,#2ebe8c ${a}%,transparent)` : "color-mix(in srgb,#c5a059 24%,transparent)";
+      const bg = x.c > 0 ? `color-mix(in srgb,#e85464 ${a}%,transparent)` : x.c < 0 ? `color-mix(in srgb,light-dark(#2ebe8c,#177455) ${a}%,transparent)` : "color-mix(in srgb,#c5a059 24%,transparent)";
       const move = x.c > 0 ? (ar ? "طلع " : "up ") + fmt(x.c) : x.c < 0 ? (ar ? "نزل " : "down ") + fmt(-x.c) : ar ? "ثابت" : "unchanged";
       return { n: i + 1, d, v: fmt(x.v), bg, t: `${dayName(d, lang)}: ${fmt(x.v)} (${move})` };
     });
