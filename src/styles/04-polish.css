@@ -419,5 +419,5 @@ table.ct .shr{border:1px solid rgba(185,167,121,.6)!important;background:light-d
 .shr[hidden]{display:none!important}
 
 /* pause endless decorative animations while scrolling (smoother scroll on phones) */
-html.scr .mc circle,html.scr .mpu,html.scr .cpu,html.scr .mht i::after,html.scr .sky .nt rect,html.scr .tl{animation-play-state:paused!important}
+html.gl .mc circle,html.gl .mpu,html.gl .cpu,html.gl .mht i::after,html.gl .sky .nt rect,html.gl .tl,html.gl .aur,html.gl .aur::after,html.gl .mb,html.gl .hglow::before,html.gl .hglow::after,html.scr .mc circle,html.scr .mpu,html.scr .cpu,html.scr .mht i::after,html.scr .sky .nt rect,html.scr .tl{animation-play-state:paused!important}
 

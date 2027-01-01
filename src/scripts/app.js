@@ -723,11 +723,13 @@ for(const id of["vU","vE"]){const b=$(id);if(b)b.addEventListener("click",()=>se
  /* light on the 30-day line, drawn on a canvas that is removed when it ends. No colour: first draw of the line; colour: one pulse along it */
  function hGlow(box,col,seen){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(box._g)box._g();
   const sv=$("hscv"),sw=box.querySelector(".hsw"),dt=box.querySelector(".hsd"),cv=document.createElement("canvas"),x=cv.getContext("2d");if(!x)return;
-  const first=!col,M=50,q=Math.min(2,devicePixelRatio||1),T=first?1.5:.7;col=col||"246,226,166";let w=0,t0=0,rq=0;
-  const end=()=>{cancelAnimationFrame(rq);cv.remove();sv.style.clipPath=dt.style.opacity="";box._g=null};box._g=end;
+  const first=!col,M=50,q=Math.min(2,devicePixelRatio||1),T=first?1.5:.7;col=col||"246,226,166";let w=0,t=0,pv=0,w0=0,ok=0,rq=0;const H=document.documentElement;
+  const end=()=>{cancelAnimationFrame(rq);H.classList.remove("gl");cv.remove();sv.style.clipPath=dt.style.opacity="";box._g=null};box._g=end;
   cv.style.cssText="position:absolute;top:-"+M+"px;pointer-events:none;z-index:3";sw.append(cv);if(first&&!seen){sv.style.clipPath="inset(100%)";dt.style.opacity=0}
   const frame=now=>{if(box.classList.contains("on")||box.hidden)return end();
-   if(!t0)t0=now;const t=(now-t0)/1e3,r=sw.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(t>T+.8)return end();
+   /* wait for 3 calm frames (1.5s at most), then step by frame: a late frame must not make the light jump */
+   const dt0=pv?now-pv:99;pv=now;if(!w0)w0=now;if(ok<3&&now-w0<1500){ok=dt0<40?ok+1:0;rq=requestAnimationFrame(frame);return}
+   ok=3;H.classList.add("gl");t+=Math.min(dt0,50)/1e3;const r=sw.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(t>T+.8)return end();
    /* never wider than the screen, so the page cannot scroll sideways */
    if(w!==r.width){w=r.width;const l=Math.min(M,Math.max(0,r.left)),g=Math.min(M,Math.max(0,vw-r.right));cv.style.left=-l+"px";cv.style.width=w+l+g+"px";cv.style.height=r.height+2*M+"px";cv.width=(w+l+g)*q;cv.height=(r.height+2*M)*q;x.setTransform(q,0,0,q,l*q,M*q)}
    const o=box._d,n=o.D.length-1,P=o.D.map((p,i)=>[o.X(i)/o.W*w,o.Y(p.s)/o.H*r.height]),
