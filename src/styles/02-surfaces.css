@@ -172,7 +172,7 @@ section>.w>h2::after{content:"";display:block;width:44px;height:3px;border-radiu
 #fxsec tbody tr:nth-child(even){background:light-dark(rgba(0,38,35,.025),rgba(255,255,255,.025))}
 #fxsec tbody tr{transition:background-color .2s}
 #fxsec tbody tr:hover{background:light-dark(rgba(185,167,121,.12),rgba(185,167,121,.08))}
-#fxsec thead th{font-size:12px;letter-spacing:.2px;text-transform:none;border-bottom:1.5px solid var(--line);padding-bottom:10px}
+#fxsec thead th{font-size:12px;text-transform:none;border-bottom:1.5px solid var(--line);padding-bottom:10px}
 /* 5. انتقال ناعم */
 html.thx,html.thx *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s!important}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}

@@ -177,7 +177,7 @@ section.alt>.crv{position:absolute;inset:0;z-index:-1;pointer-events:none;backgr
 
 /* USDT row in the currencies table */
 .fg-USDT{background:#26a17b!important;background-image:none!important;color:#fff;display:inline-grid;place-items:center;font:700 13px/1 system-ui,sans-serif;font-style:normal;flex:none}.fg-USDT::before{content:"₮"}
-#otherU .ut-t{font-size:10px;padding:1px 7px;margin-inline-start:6px}
+#otherU .ut-t{font-size:11px;padding:1px 7px;margin-inline-start:6px}
 
 /* Graphics polish (Dec 2026): hero chart glow, tile sparklines, paper-like calculator, clearer bottom nav */
 .hsc .hln{filter:drop-shadow(0 0 4px rgba(232,201,122,.5))}
@@ -373,7 +373,7 @@ html,body,button,a,input,select,label,.kpd,.kpd *{touch-action:manipulation}
 .mht.l0{color:#c9f3dc!important}
 
 /* graphics 49-51: hero hint, install pill, telegram pill */
-.hsh{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;color:#cfc08e!important;font-size:12.5px!important;letter-spacing:.2px!important}
+.hsh{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;color:#cfc08e!important;font-size:12.5px!important}
 .hsh::before,.hsh::after{content:""!important;height:1px!important;flex:1!important;max-width:64px!important;background:linear-gradient(90deg,transparent,rgba(185,167,121,.7))!important}
 .hsh::after{transform:scaleX(-1)!important}
 .hsh span,.hsh{position:relative!important}
